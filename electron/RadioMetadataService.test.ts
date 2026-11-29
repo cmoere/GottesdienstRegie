@@ -62,3 +62,11 @@ describe('RadioMetadataService redirects',()=>{
     expect(opened).toBe(second);
   });
 });
+
+it('bounds redirect cycles and rejects protocols that are not audio-stream HTTP transports',()=>{
+ const get=vi.fn((_url:string,_options:unknown,callback:(value:any)=>void)=>{callback(response(302,{location:'https://radio.example.test/cycle'}));return request()}),http=vi.fn(),opened=vi.fn();
+ const connection=openRadioMetadataStream('https://radio.example.test/cycle',opened,get as any,2,http as any);
+ expect(get).toHaveBeenCalledTimes(3);expect(opened).not.toHaveBeenCalled();connection.destroy();get.mockClear();
+ for(const url of ['file:///local','ftp://radio.example.test/live','data:text/plain,radio'])openRadioMetadataStream(url,opened,get as any,2,http as any).destroy();
+ expect(get).not.toHaveBeenCalled();expect(http).not.toHaveBeenCalled();
+});

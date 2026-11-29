@@ -48,3 +48,13 @@ it('releases only its own preview media and preview metadata subscription on clo
  fireEvent.click(screen.getByRole('button',{name:'Neuer Sender abspielen'}));await waitFor(()=>expect(session).not.toBe(''));expect(audio.getAttribute('src')).toBe('https://example.test/new');
  fireEvent.click(screen.getByRole('button',{name:'Hinzufügen'}));expect(audio.getAttribute('src')).toBeNull();expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled();expect(off).toHaveBeenCalledTimes(1);expect(stopMetadata).toHaveBeenCalledWith(session,'preview');
 });
+it('opens each audio source action with its original target and browser destination',()=>{
+ const open=vi.fn();window.desktop={mediaWindow:{open}} as any;
+ render(<Fixture initialRadio={false}/>);
+ fireEvent.click(screen.getByRole('button',{name:'Medienbrowser'}));
+ expect(open).toHaveBeenLastCalledWith('select','audio','section','pre');
+ fireEvent.click(screen.getByRole('button',{name:'Gerade verwendet'}));
+ expect(open).toHaveBeenLastCalledWith('select','audio','section','pre','recent');
+ fireEvent.click(screen.getByRole('button',{name:'Importieren'}));
+ expect(open).toHaveBeenLastCalledWith('select','audio','section','pre','import');
+});
