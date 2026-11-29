@@ -3745,7 +3745,6 @@ function Inspector({ canEdit }: { canEdit: boolean }) {
               {item.type === "nowPlaying" && <NowPlayingDesigner item={item} canEdit={canEdit}/>}
               {(item.type === "event" || item.type === "nextEvents") && <EventSlideDesigner item={item} canEdit={canEdit}/>}
               {item.type==='announcement'&&<AnnouncementSlideDesigner item={item} canEdit={canEdit}/>}
-              {(item.type === "announcement" || item.type === "birthday" || item.type === "event") && <p className="muted">{tx("Quelle: Firebase · öffentliche Daten werden vor der Ausgabe validiert.")}</p>}
             </div>
           )}
           {item?.type === "web" && (

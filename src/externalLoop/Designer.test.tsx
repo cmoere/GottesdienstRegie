@@ -41,8 +41,8 @@ describe('real stored news and football configuration',()=>{
   expect(usePresentation.getState().items[0].metadata).toMatchObject({footballLeague:'bl2',footballTeamId:0});
   fireEvent.click(screen.getByRole('button',{name:'Tabelle'}));expect(usePresentation.getState().items[0].metadata.footballMode).toBe('table');
  });
- it('exposes last-success information, empty status and a numeric readable duration',async()=>{
-  await fixture('news');expect(screen.getByText(/Datenstand:/)).toBeInTheDocument();
+ it('omits fetched-at captions and retains empty status and a numeric readable duration',async()=>{
+  await fixture('news');expect(screen.queryByText(/Datenstand:/)).toBeNull();
   const duration=screen.getByRole('spinbutton',{name:'Anzeigedauer in Sekunden'});expect(duration).toHaveAttribute('min','1');
   fireEvent.change(duration,{target:{value:'1'}});expect(usePresentation.getState().items[0].plannedDuration).toBeGreaterThanOrEqual(10000);
   cleanup();await fixture('news',async()=>({snapshot:null,status:'unavailable'}));expect(screen.getByText(/keine gültigen Daten/i)).toBeInTheDocument();

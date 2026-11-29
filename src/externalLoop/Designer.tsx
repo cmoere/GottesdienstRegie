@@ -34,6 +34,6 @@ export function ExternalLoopDesigner({item,canEdit=true}:{item:ServiceItem;canEd
   </fieldset>}
   <label>{tx("Anzeigedauer in Sekunden")}<input type="number" min="1" max="86400" disabled={!canEdit} value={settings.durationSeconds} onChange={event=>change({durationSeconds:Math.max(1,Math.min(86400,Number(event.target.value)||1))})}/></label>
   <p>{tx("Lesbare Mindestdauer:")}{" "}{Math.ceil(minimum/1000)} {" "}{tx("Sekunden.")}{" "}{settings.kind==='news'?settings.newsRotation==='interval'?tx("Das eingestellte Wechselintervall gilt genau je Nachricht."):tx("Bei jedem neuen Live-Aufruf erscheint die nächste Nachricht. Vorschau und Aktualisierungen schalten nicht weiter."):tx("Bei Platzmangel wird automatisch gescrollt; die Ausgabe dauert mindestens so lange.")}</p>
-  {snapshot?<p>{tx("Datenstand:")}{" "}{new Date(snapshot.fetchedAt).toLocaleString('de-DE')}{reply?.status==='stale'?tx("· Offline / letzter gültiger Stand"):''}</p>:<p>{tx("Keine gültigen Daten verfügbar. Das Element wird bei der Ausgabe übersprungen.")}</p>}
+  {snapshot?<>{reply?.status==='stale'&&<p role="status">{tx("· Offline / letzter gültiger Stand").replace(/^[·\s]+/,'')}</p>}</>:<p>{tx("Keine gültigen Daten verfügbar. Das Element wird bei der Ausgabe übersprungen.")}</p>}
  </section>;
 }

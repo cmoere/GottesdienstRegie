@@ -33,7 +33,7 @@ function Frame({snapshot,settings,elapsed,reduced}:{snapshot:ExternalSnapshot;se
     </div>):payload.matches.map((match,index)=>visible(index)&&<article className="external-match-row" key={match.id}><div><div className="football-club-cell"><span className="football-logo-pair">{logo(match.home)}{logo(match.away)}</span>{title(match.home.name+' – '+match.away.name,index)}</div><p>{date(match.startsAt)} · {time(match.startsAt)} · {match.status==='finished'?'Endstand':match.status==='in-progress'?'Zwischenstand':'Anstoß'}</p></div><strong>{match.score?match.score.home+':'+match.score.away:'–'}</strong></article>)}
    </EventScrollViewport>
   </div>
-  <footer>{payload.kind==='football'?'Quelle: OpenLigaDB · ':''}Datenstand: {new Date(snapshot.fetchedAt).toLocaleString('de-DE')}{snapshot.stale?' · Letzter gültiger Stand':''}</footer>
+  <footer>OpenLigaDB{snapshot.stale?' · Offline':''}</footer>
  </div>;
 }
 function AnimatedView(props:Props){const clock=useEventPresentationClock(props.startedAt,false,props.snapshot.payload.kind==='news'||props.snapshot.payload.kind==='transit');return <Frame {...props} {...clock}/>}

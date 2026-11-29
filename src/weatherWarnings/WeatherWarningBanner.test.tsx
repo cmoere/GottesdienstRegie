@@ -13,7 +13,7 @@ it('shows the matching 1/2 and 2/2 positions on the existing common cycle',()=>{
  render(<View value={state([make('a','STURM'),make('b','GEWITTER')])}/>);
  expect(screen.getByLabelText('Warnung 1 von 2')).toHaveTextContent('1/2');expect(screen.getByRole('img',{name:'Sturm und Wind'})).toBeVisible();
  now+=20000;act(()=>vi.advanceTimersByTime(250));expect(screen.getByLabelText('Warnung 2 von 2')).toHaveTextContent('2/2');expect(screen.getByRole('img',{name:'Gewitter'})).toBeVisible();
- expect(screen.getByText('Unveränderter Originaltext.')).toBeVisible();expect(screen.getByText('Quelle: Deutscher Wetterdienst')).toBeVisible();
+ expect(screen.getByText('Unveränderter Originaltext.')).toBeVisible();expect(screen.getByText('Deutscher Wetterdienst')).toBeVisible();
 });
 it('removes expired warnings from selection and count instead of leaving an empty time slot',()=>{
  const value=state([make('a','STURM',{validUntil:new Date(start+5000).toISOString()}),make('b','FROST')]);

@@ -12119,6 +12119,54 @@
       "context": "JsxExpression",
       "text": "{expression1}: {expression2} s",
       "reason": "Numeric remaining time with SI seconds symbol; the accompanying operator label is independently registered and localized."
+    },
+    "source.2158620b3ce9205d4554.1": {
+      "source": "src/LyricScrollRenderer.tsx",
+      "text": "(prefers-reduced-motion: reduce)",
+      "context": "CallExpression",
+      "reason": "Technical media-query syntax, not operator copy."
+    },
+    "source.ebf8368fc5ac6d89de7a.1": {
+      "source": "src/externalLoop/NewsStoryView.tsx",
+      "text": "· Offline",
+      "context": "ConditionalExpression",
+      "reason": "Visitor-facing offline status on the unchanged news source presentation."
+    },
+    "source.99593707859a0598a470.1": {
+      "source": "src/slideOutputLayout.ts",
+      "text": "calc({expression1} * var(--output-layout-unit, 1cqw))",
+      "context": "ArrowFunction",
+      "reason": "Technical CSS geometry expression for the adaptive output unit."
+    },
+    "source.e4a8c01497b7916f2905.1": {
+      "source": "src/weatherWarnings/WeatherWarningBanner.tsx",
+      "text": "Deutscher Wetterdienst",
+      "context": "jsx-text:footer",
+      "reason": "Public warning source identity, kept as attribution after removal of the redundant prefix."
+    },
+    "source.74c771b192e3a3ff3f5d.1": {
+      "source": "src/externalLoop/DotMatrixText.tsx",
+      "context": "CallExpression",
+      "text": "NFD",
+      "reason": "Reviewed technical Unicode normalization, numeric SVG path or viewBox geometry for supplied public transit text; no operator prose."
+    },
+    "source.c13c3796ba57a457df6c.1": {
+      "source": "src/externalLoop/DotMatrixText.tsx",
+      "context": "BinaryExpression",
+      "text": "M{expression1} {expression2}a.4.4 0 1 1 0 .8a.4.4 0 1 1 0-.8z",
+      "reason": "Reviewed technical Unicode normalization, numeric SVG path or viewBox geometry for supplied public transit text; no operator prose."
+    },
+    "source.eb4f4f1b70e95892aea3.1": {
+      "source": "src/externalLoop/DotMatrixText.tsx",
+      "context": "JsxExpression",
+      "text": "0 0 {expression1} {expression2}",
+      "reason": "Reviewed technical Unicode normalization, numeric SVG path or viewBox geometry for supplied public transit text; no operator prose."
+    },
+    "source.ae4dc77c062234040850.1": {
+      "source": "src/screenQuiz/ScreenQuizDesigner.tsx",
+      "context": "jsx-text:button",
+      "text": "s",
+      "reason": "Standard SI seconds unit beside the numeric suggested duration, identical in all supported interface locales."
     }
   },
   "reviewedTechnicalFiles": {
@@ -12167,8 +12215,8 @@
       "reason": "Reviewed entire module: supplied visitor event title measurement/animation and reduced-motion handling; strings are geometry and browser APIs, with no operator copy."
     },
     "src/LyricScrollRenderer.tsx": {
-      "sha256": "1b06dbe0be9c56855d5814d259a5662fbf212a0610005f6e147c7a8da99fd5f6",
-      "reason": "Manually read in full 2026-10-16: output renderer for supplied song and translation content, excluded from regional UI rewriting. Its authored strings are CSS/layout/element identities, not operator labels. Any source change revokes this exact review."
+      "sha256": "79f001bf3cb8e0f433a75b8c778003bc107399a063da7e320f8840e1cfcfe0d2",
+      "reason": "Manually read in full 2026-10-16: output renderer for supplied song and translation content, excluded from regional UI rewriting. Its authored strings are CSS/layout/element identities, not operator labels. Any source change revokes this exact review. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/AnnouncementBannerController.tsx": {
       "sha256": "4c5b1e6bfa98d11058215bd8861262efb1473a6c64b1be45efcad14130209bcc",
@@ -12187,12 +12235,12 @@
       "reason": "Reviewed entire module: visitor event-table headings, supplied public event content and title scrolling only; no operator controls. Presentation output remains independent of regional operator selection."
     },
     "src/EventScrollViewport.tsx": {
-      "sha256": "abd02c7d19ecb6cf40138598ee185252b04650f18d1a63cc5a9943e2865a4493",
-      "reason": "Manually read in full 2026-10-19: Output animation/clock and CSS reduced-motion media-query tokens only; no operator prose. Any source content change revokes this exact review."
+      "sha256": "9b0f2bd567d3fe47ceab66d711616da5871fb8a5611a79c67a434f252c15917c",
+      "reason": "Manually read in full 2026-10-19: Output animation/clock and CSS reduced-motion media-query tokens only; no operator prose. Any source content change revokes this exact review. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/PostProgramRoomNotice.tsx": {
-      "sha256": "0af7f52257cd9514ee2b36402574b8fddd5ba89579104f6831aa479d9c6e33a9",
-      "reason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested."
+      "sha256": "89faaa202ad2cd69425bf8acb84346a4d98686f896bc7eb65932141c377dbaeb",
+      "reason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/CountdownView.tsx": {
       "sha256": "adb80f592e8731fe167a7d06373d307db00117cccc0a44d194c24fb6ff7bfc58",
@@ -12287,12 +12335,12 @@
       "reason": "Reviewed entire module: visitor announcement rich-text runs and CSS formatting only; provided announcement prose is never rewritten as regional operator text."
     },
     "src/AnnouncementScrollingText.tsx": {
-      "sha256": "8d6dea7965be965eaeb30cd013d4a86d9cd747b4537d845fd987518d647a4a99",
-      "reason": "Reviewed entire module: visitor announcement scroll composition, supplied public content and geometry only. No settings or other operator controls in this module."
+      "sha256": "92effe719eef08001f081dc51d00ed64339b5687dcbaaf3ecd4504f258277094",
+      "reason": "Reviewed entire module: visitor announcement scroll composition, supplied public content and geometry only. No settings or other operator controls in this module. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/SlideRenderer.tsx": {
-      "sha256": "7c1ba6beae23eca8f8789a6565da8bc7ab0aaacea4e5bcb8442befdf3240bee6",
-      "reason": "Reviewed stable document shape IDs, canonical catalog names, dimensions, original/projected SVG geometry and visitor paint rendering. Operator labels are separately registered in shapeControlTemplates including generated expandedShapeLabels. These canonical metadata and geometry values must not be translated."
+      "sha256": "497fbbd531c6dae6a57c8febfe9dc49262334299a7e0f0ee02713d045d2fff68",
+      "reason": "Reviewed stable document shape IDs, canonical catalog names, dimensions, original/projected SVG geometry and visitor paint rendering. Operator labels are separately registered in shapeControlTemplates including generated expandedShapeLabels. These canonical metadata and geometry values must not be translated. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/languageCatalog.ts": {
       "sha256": "f01c17273e48b2e62eabca71cd1a3f7b5c7d7fe69cc0c8a042f5df36006e7a31",
@@ -12303,12 +12351,12 @@
       "reason": "Reviewed 2026-10-29: versioned terms document data (TERMS_VERSION/effective date, sections, existing language editions and plain-document export), not operator controls. Regional interface selection does not rewrite the published document body or its version. Consent/dialog controls live outside this module and remain independently inventoried/localized. No terms content or acceptance behavior was changed."
     },
     "src/externalLoop/View.tsx": {
-      "sha256": "36006cf5d1d1f78ff864dc52bf000784a8078fb14d23d493237c5bc9fec4ccc3",
-      "reason": "Reviewed all candidate text, complete render structure and control/dialog AST on 2026-10-29: visitor football standings/results and source attribution output only, with club/provider data. No operator controls. The explicitly preserved visitor-slide design/content remains independent of the operator regional interface. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose."
+      "sha256": "2855d5c6c6d320d39419398c3f0691a847ec1f96a6919b968c4462f4e9a7fe4f",
+      "reason": "Reviewed all candidate text, complete render structure and control/dialog AST on 2026-10-29: visitor football standings/results and source attribution output only, with club/provider data. No operator controls. The explicitly preserved visitor-slide design/content remains independent of the operator regional interface. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/externalLoop/WeatherView.tsx": {
-      "sha256": "5c2dd5575ae6a4ba4b6641370d120fb907d875d8f56adbe5ec810a5240e8d438",
-      "reason": "Reviewed complete module and every candidate literal on 2026-10-29: public weather output, forecast labels, observation data and provider attribution only. No operator controls. Regional UI changes must not rewrite the visitor weather slide. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose."
+      "sha256": "ed4ebdf365303995007175e496a6f26aee720d641f4dd01c2269efe3e73f6a84",
+      "reason": "Reviewed complete module and every candidate literal on 2026-10-29: public weather output, forecast labels, observation data and provider attribution only. No operator controls. Regional UI changes must not rewrite the visitor weather slide. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/externalLoop/weatherCondition.ts": {
       "sha256": "5a7607d5fe25e5388ebb87e346e4de0a02c120751317f04c5d692cf40741e175",
@@ -12359,8 +12407,8 @@
       "reason": "Reviewed canonical color parsing, CSS/SVG paint expressions, scoped gradient IDs, alpha and projected-solid shading. Contains geometry/style values only; no operator prose. Actual color/library controls are separately localized."
     },
     "src/externalLoop/TransitView.tsx": {
-      "sha256": "3feb4f8f27f6d1ad0844e7646a12254b4549101a54efa13810d3021ed82d5b51",
-      "reason": "Public visitor-facing transit slide for the fixed Bielefeld stop, not operator copy. Route and stop names, displayed notices and source times must remain canonical across regional operator interfaces."
+      "sha256": "dc8ffbe5f555813813dfe10a5beb46b5df24326efe7734a10a5311bf0ca57b23",
+      "reason": "Public visitor-facing transit slide for the fixed Bielefeld stop, not operator copy. Route and stop names, displayed notices and source times must remain canonical across regional operator interfaces. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. Reviewed 2026-11-29: original quiz duration defaults and visitor matrix rendering; operator labels remain registered."
     },
     "src/screenQuiz/ScreenQuizFrame.tsx": {
       "sha256": "59e583e23619dc5ac92d7d48819c909ea285e879b5f5a477909005d2ec603327",

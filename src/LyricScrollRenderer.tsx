@@ -1,3 +1,4 @@
+import {slideOutputLayout} from './slideOutputLayout';
 import {useLayoutEffect,useRef,useState} from 'react';
 import {SlideRenderer,elementStyle} from './SlideRenderer';
 import type {LyricScrollPacket} from './lyricScrolling';
@@ -43,7 +44,7 @@ export function LyricScrollRenderer({packet,live=false,mirror=false}:{packet:Lyr
   const style=elementStyle(text),duration=animate?packet.settings.durationMs:0;
   const background={...slide,translation:undefined,elements:slide.elements.map(element=>element.id===text.id?{...element,id:'lyrics-placeholder',properties:{...element.properties,text:''}}:element)};
   background.id=`${packet.itemId}:background:${JSON.stringify([slide.background,slide.backgroundImage,slide.backgroundFit,slide.backgroundPositionX,slide.backgroundPositionY,slide.backgroundBlur,slide.backgroundRotation,background.elements])}`;
-  return <div className="lyric-scroll-output">
+  return <div data-output-layout={slideOutputLayout(slide)} className="lyric-scroll-output">
     <TransitionStage slide={background} transition={resolveTransition(slide)} role={live?'main':'operator'} renderMode={mirror?'mirror':undefined}/>
     <div ref={container} className="lyric-scroll-viewport" style={{...style,position:'absolute',overflow:'hidden',display:'block',boxSizing:'border-box'}}>
       <div style={{height:layout.height||'100%',overflow:'hidden'}}>

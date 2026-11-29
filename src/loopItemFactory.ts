@@ -1,3 +1,4 @@
+import {SCREEN_QUIZ_ROUND_SECONDS} from './screenQuiz/model';
 import {
   WEATHER_SCREEN_DURATION_MS,
   WEATHER_SCREEN_URL,
@@ -42,7 +43,7 @@ export function createLoopItem(
   _now = Date.now(),
   input: { body?: string; url?: string } = {},
 ): LoopItemDraft {
-  const durationMs = type === 'weather' ? WEATHER_SCREEN_DURATION_MS : type==='transit'?30000:type==='screenQuiz'?60000:15_000;
+  const durationMs = type === 'weather' ? WEATHER_SCREEN_DURATION_MS : type==='transit'?30000:type==='screenQuiz'?SCREEN_QUIZ_ROUND_SECONDS*1000:15_000;
   let body = input.body ?? '';
   const metadata: Record<string, string | number | boolean> = {
     source: ['announcement', 'birthday', 'event'].includes(type) ? 'firebase' : 'local',

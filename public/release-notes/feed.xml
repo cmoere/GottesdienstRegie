@@ -1,5 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>GottesdienstRegie – Versionshinweise</title><link>https://cmoere.github.io/GottesdienstRegie/release-notes/</link><description>Neue Versionen, Verbesserungen und Fehlerbehebungen für GottesdienstRegie.</description><language>de</language><atom:link href="https://cmoere.github.io/GottesdienstRegie/release-notes/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>GottesdienstRegie 0.99.23</title><link>https://cmoere.github.io/GottesdienstRegie/release-notes/#version-0.99.23</link><guid isPermaLink="true">https://cmoere.github.io/GottesdienstRegie/release-notes/#version-0.99.23</guid><pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate><description>Flexible Ausgabe und präzisere Loop-Anzeigen
+Informationsfolien nutzen die verfügbare Bildschirmbreite auch bei eingeblendeten Meldungen und Warnungen. Screenquiz schlägt eine vollständige 30-Sekunden-Runde vor. Die ÖPNV-Punktmatrix orientiert sich mit orangefarbenen Leuchtpunkten und klaren Spalten an echten Abfahrtstafeln.
+
+Volle Breite über dem Meldungsband
+Text- und Informationsfolien passen sich an den verbleibenden Ausgabebereich an. Das gilt auch zusammen mit Wetterwarnungen und Abschnittsleisten. Schrift bleibt unverzerrt. Bilder, Videos, Originaldokumente und formatgebundene Inhalte behalten ihr Seitenverhältnis; gemischte Folienübergänge passen beide Ebenen unabhängig an.
+
+Screenquiz mit passender Dauer
+Der geprüfte Originalablauf zeigt die Frage 17 Sekunden und die Auflösung 13 Sekunden. Neue Screenquiz-Elemente werden deshalb mit 30 Sekunden vorgeschlagen. Im Bearbeiten-Bereich lässt sich diese Dauer direkt übernehmen. Vorhandene Anzeigezeiten bleiben erhalten; der eingebettete Originalcode wird nicht verändert.
+
+ÖPNV mit echten Punktglyphen
+Das Design LED-Punktmatrix verwendet runde orangefarbene Leuchtpunkte auf einer dunklen Anzeige. Linien und Ziele sind klar von den Abfahrtszeiten getrennt. Umlaute, Prognosen, Ausfälle, optionale Gleise und zugehörige Verkehrsmeldungen bleiben lesbar. Die sechs übrigen Designs und der bestehende Worker bleiben erhalten.
+
+Ruhigere Quellen- und Datenanzeige
+Die zusätzlichen Zeilen mit Quelle und Datenstand sowie Abrufzeitstempel entfallen in den betroffenen Anzeigen. Anbieterlogos, Bildnachweise, Veröffentlichungs- und Veranstaltungsdaten sowie die Gültigkeit amtlicher Warnungen bleiben erhalten.
+
+Unverzerrte Logos und stabile Vorschau
+Gemeindelogo und Informationskopf werden bei breiteren Meldungsfolien vollständig dargestellt. Die verkleinerte Vorschau verwendet denselben logischen Maßstab wie die Ausgabe. Änderungen an reservierten Leisten starten laufende Medien nicht neu.
+
+Hinweise zum Live-Betrieb
+Der Monitorwechsel ist bei PowerPoint-Originalwiedergabe und aktiver Bildschirmfreigabe gesperrt. KI-Modelle werden bei OFF AIR vorbereitet. Bei knappem Arbeitsspeicher bleibt der Textentwurf verfügbar.
+
+Originalgetreue PowerPoint-Wiedergabe
+Die originalgetreue Wiedergabe benötigt weiterhin Windows und installiertes Microsoft PowerPoint. Die neuen Vorbereitungs- und Diagnosefunktionen ersetzen diesen Wiedergabeweg nicht.
+
+Bildrate im lokalen Netzwerk
+Die tatsächliche Bildrate hängt von Ausgabeleistung, Browser und Netzwerk ab. Die Prüfungen umfassen einen lokalen Browser-Bildstrom und die native Bildaufnahme; sie ersetzen keine Prüfung im jeweiligen Saalnetz.
+
+Erreichbarkeit der Lichtoperator-Ansicht
+Solange der Lichtoperator aktiviert ist, kann jedes Gerät mit Zugriff auf den lokalen Regieserver seine ON-AIR-Inhalte über die feste Adresse sehen. Die Ansicht erlaubt keine Steuerbefehle. Lichtempfehlungen sind Vorschläge und ersetzen keine Prüfung am eingesetzten Scheinwerfer.
+
+Lokales Netzwerk und Vertrauen des Zertifikats
+regie.local benötigt ein gemeinsames lokales Netzwerk, das mDNS zulässt. Die erfolgreiche Anmeldung ist keine Prüfung aller verbundenen Geräte. Beim ersten Öffnen kann es nötig sein, das erneuerte lokale Zertifikat anhand des angezeigten Fingerabdrucks zu bestätigen. Die Anwendung installiert kein Vertrauen automatisch. Ein zweites Gerät im tatsächlichen Saalnetz wurde hier nicht geprüft.
+
+Räumliche Darstellung und lokale Farbpaletten
+Die räumlichen Objekte verwenden projizierte SVG-Geometrie mit Schattierung. Eigene Farben, Favoriten und zuletzt verwendete Einträge werden lokal am jeweiligen Regie-PC beziehungsweise Browser gespeichert. Die Verfügbarkeit der Pipette hängt vom Browser und Betriebssystem ab.
+
+Feste Haltestelle und regionale Fachbegriffe
+Die ÖPNV-Anbindung ist auf Bielefeld, Beckhausstraße und die dort unterstützten Linien begrenzt. Eine freie Haltestellensuche ist nicht enthalten. Neue ÖPNV-Bedientexte verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Der vorhandene Worker und seine Verwaltungsoberfläche werden durch dieses Update nicht verändert.
+
+Originalquiz und fachliche Schreibweisen
+Die unveränderte Quiz-Webseite benötigt eine Internetverbindung und wählt ihre Fragen je geöffnetem Fenster selbst zufällig. Getrennte Ausgaben können deshalb unterschiedliche Fragen zeigen. Neue Bedienbegriffe und Versionshinweise verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Radiotitel können nur angezeigt werden, wenn der Sender passende Metadaten bereitstellt.</description></item>
 <item><title>GottesdienstRegie 0.99.22</title><link>https://cmoere.github.io/GottesdienstRegie/release-notes/#version-0.99.22</link><guid isPermaLink="true">https://cmoere.github.io/GottesdienstRegie/release-notes/#version-0.99.22</guid><pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate><description>Übersichtliche Radiosteuerung und verbesserte Live-Vorschau
 Dieses Update vereinfacht die Bedienung von Radiosendern, behebt das überlaufende Audio-Fenster und ergänzt eine LED-Punktmatrix für ÖPNV-Abfahrten. Die Live-Vorschau erhält eine kompakte Restzeitanzeige. Bedientexte verwenden reguläre Groß- und Kleinschreibung. Zusätzlich stehen Screenquiz und Korrekturen für Meldungsband, Radiotitel und automatischen Raumhinweis bereit.
 

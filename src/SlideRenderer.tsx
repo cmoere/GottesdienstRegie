@@ -1,3 +1,4 @@
+import {slideOutputLayout,outputLength} from './slideOutputLayout';
 import {shapeByKind,shapeGeometry} from './shapeCatalog';
 import {ShapeVector} from './ShapeVector';
 import {cssPaint,colorWithAlpha} from './colorModel';
@@ -49,14 +50,15 @@ export type SlideRendererMode = "editor" | "preview" | "thumbnail" | "live" | "m
 
 export function elementStyle(element: SlideElement): CSSProperties {
   const value = element.properties;
+  const systemHeader=element.id.endsWith("-announcement-info-mark")||element.id.endsWith("-announcement-info-label");
   const shadows =
     [String(value.textShadow ?? ""), String(value.textGlow ?? "")]
       .filter(Boolean)
       .join(", ") || "none";
   return {
-    left: `${element.x / 19.2}%`,
+    left: systemHeader?outputLength(element.x/19.2):`${element.x / 19.2}%`,
     top: `${element.y / 10.8}%`,
-    width: `${element.width / 19.2}%`,
+    width: systemHeader?outputLength(element.width/19.2):`${element.width / 19.2}%`,
     height: `${element.height / 10.8}%`,
     opacity: element.opacity,
     transform: `rotate(${element.rotation}deg) scaleX(${value.flipX === true ? -1 : 1}) scaleY(${value.flipY === true ? -1 : 1})`,
@@ -67,13 +69,13 @@ export function elementStyle(element: SlideElement): CSSProperties {
     fontStyle: String(
       value.fontStyle ?? "normal",
     ) as CSSProperties["fontStyle"],
-    fontSize: `${Number(value.fontSize ?? 48) / 19.2}cqw`,
+    fontSize: outputLength(Number(value.fontSize ?? 48) / 19.2),
     lineHeight: Number(value.lineHeight ?? 1.15),
-    letterSpacing: `${Number(value.letterSpacing ?? 0) / 19.2}cqw`,
+    letterSpacing: outputLength(Number(value.letterSpacing ?? 0) / 19.2),
     textAlign: (value.align ?? "center") as CSSProperties["textAlign"],
     textShadow: shadows,
     WebkitTextStroke: String(value.textOutline ?? "") || undefined,
-    padding: `${Number(value.padding ?? 0) / 19.2}cqw`,
+    padding: outputLength(Number(value.padding ?? 0) / 19.2),
     alignItems:
       value.verticalAlign === "top"
         ? "flex-start"
@@ -356,7 +358,7 @@ function RenderElement({
     return (
       <img
         className="slide-renderer-element media"
-        style={style}
+        style={{...style,objectFit:properties.fit==='contain'?'contain':'cover'}}
         src={src}
         alt=""
         loading={mode === "thumbnail" ? "lazy" : "eager"}
@@ -475,12 +477,12 @@ function RenderElement({
         style={{
           ...style,
           background: cssPaint(properties),
-          border: `${Math.max(0, Number(properties.strokeWidth ?? 0)) / 19.2}cqw solid ${properties.strokeOpacity===undefined?String(properties.stroke??'transparent'):colorWithAlpha(String(properties.stroke??'#000000'),properties.strokeOpacity)}`,
+          border: `${outputLength(Math.max(0, Number(properties.strokeWidth ?? 0)) / 19.2)} solid ${properties.strokeOpacity===undefined?String(properties.stroke??'transparent'):colorWithAlpha(String(properties.stroke??'#000000'),properties.strokeOpacity)}`,
           borderRadius:
             kind === "ellipse"
               ? "50%"
               : kind === "rounded"
-                ? `${Number(properties.radius ?? 42) / 19.2}cqw`
+                ? outputLength(Number(properties.radius ?? 42) / 19.2)
                 : 0,
           clipPath,
           boxSizing: "border-box",
@@ -495,7 +497,7 @@ function RenderElement({
         style={{
           ...style,
           background: String(properties.color ?? "#fff"),
-          height: `${Math.max(1, Number(properties.strokeWidth ?? 4)) / 19.2}cqw`,
+          height: outputLength(Math.max(1, Number(properties.strokeWidth ?? 4)) / 19.2),
         }}
       />
     );
@@ -710,7 +712,7 @@ export const SlideRenderer=memo(function SlideRenderer({
   ).join("\n\n");
   slide = translatedSlide(slide, translationMode);
   const original=readPowerPointSurface((slide as Slide&{_powerPoint?:unknown})._powerPoint);
-  if(original)return <div className={`slide-renderer ${mode} powerpoint-original-surface`} data-slide-id={slide.id} data-powerpoint-session={original.sessionId} data-powerpoint-generation={original.generation} style={{width:'100%',height:'100%',background:'#000',overflow:'hidden'}}/>;
+  if(original)return <div className={`slide-renderer ${mode} powerpoint-original-surface`} data-output-layout={slideOutputLayout(slide)} data-slide-id={slide.id} data-powerpoint-session={original.sessionId} data-powerpoint-generation={original.generation} style={{background:'#000',overflow:'hidden'}}/>;
   const hasVisibleElements = slide.elements?.some((element) => element.visible);
   const backgroundStyle: CSSProperties = {
     backgroundColor: slide.background,
@@ -724,6 +726,7 @@ export const SlideRenderer=memo(function SlideRenderer({
     <div
       className={`slide-renderer ${mode}`}
       style={{ backgroundColor: slide.background }}
+      data-output-layout={slideOutputLayout(slide)}
       data-slide-id={slide.id}
     >
       <div

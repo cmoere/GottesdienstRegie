@@ -24,9 +24,163 @@
       "line": "0.99",
       "builds": [
         {
-          "version": "0.99.22",
+          "version": "0.99.23",
           "releaseDate": "2026-11-29",
           "current": true,
+          "overview": {
+            "label": {
+              "de": "Flexible Ausgabe und präzisere Loop-Anzeigen",
+              "en": "Flexible output and refined loop displays"
+            },
+            "text": {
+              "de": "Informationsfolien nutzen die verfügbare Bildschirmbreite auch bei eingeblendeten Meldungen und Warnungen. Screenquiz schlägt eine vollständige 30-Sekunden-Runde vor. Die ÖPNV-Punktmatrix orientiert sich mit orangefarbenen Leuchtpunkten und klaren Spalten an echten Abfahrtstafeln.",
+              "en": "Information slides use the available display width even when tickers and warnings are visible. Screen quiz suggests a complete 30-second round. The transit dot-matrix design uses amber LED glyphs and clear columns inspired by real departure boards."
+            }
+          },
+          "sections": {
+            "new": [],
+            "improved": [
+              {
+                "label": {
+                  "de": "Volle Breite über dem Meldungsband",
+                  "en": "Full width above the ticker"
+                },
+                "text": {
+                  "de": "Text- und Informationsfolien passen sich an den verbleibenden Ausgabebereich an. Das gilt auch zusammen mit Wetterwarnungen und Abschnittsleisten. Schrift bleibt unverzerrt. Bilder, Videos, Originaldokumente und formatgebundene Inhalte behalten ihr Seitenverhältnis; gemischte Folienübergänge passen beide Ebenen unabhängig an.",
+                  "en": "Text and information slides adapt to the remaining output area, including weather warnings and section strips. Typography remains undistorted. Images, videos, original documents and aspect-bound content retain their proportions; mixed transitions fit both layers independently."
+                }
+              },
+              {
+                "label": {
+                  "de": "Screenquiz mit passender Dauer",
+                  "en": "Screen quiz with matching duration"
+                },
+                "text": {
+                  "de": "Der geprüfte Originalablauf zeigt die Frage 17 Sekunden und die Auflösung 13 Sekunden. Neue Screenquiz-Elemente werden deshalb mit 30 Sekunden vorgeschlagen. Im Bearbeiten-Bereich lässt sich diese Dauer direkt übernehmen. Vorhandene Anzeigezeiten bleiben erhalten; der eingebettete Originalcode wird nicht verändert.",
+                  "en": "The reviewed original flow shows the question for 17 seconds and the answer for 13 seconds. New screen quiz elements therefore suggest 30 seconds. The editor offers a direct action to apply this duration. Saved durations are preserved and the embedded original code remains unchanged."
+                }
+              },
+              {
+                "label": {
+                  "de": "ÖPNV mit echten Punktglyphen",
+                  "en": "Transit with true dot glyphs"
+                },
+                "text": {
+                  "de": "Das Design LED-Punktmatrix verwendet runde orangefarbene Leuchtpunkte auf einer dunklen Anzeige. Linien und Ziele sind klar von den Abfahrtszeiten getrennt. Umlaute, Prognosen, Ausfälle, optionale Gleise und zugehörige Verkehrsmeldungen bleiben lesbar. Die sechs übrigen Designs und der bestehende Worker bleiben erhalten.",
+                  "en": "The LED dot-matrix design uses round amber dots on a dark panel. Routes and destinations are clearly separated from departure times. German characters, forecasts, cancellations, optional platforms and relevant service messages remain readable. The six other designs and existing worker are preserved."
+                }
+              }
+            ],
+            "fixed": [
+              {
+                "label": {
+                  "de": "Ruhigere Quellen- und Datenanzeige",
+                  "en": "Cleaner source and data captions"
+                },
+                "text": {
+                  "de": "Die zusätzlichen Zeilen mit Quelle und Datenstand sowie Abrufzeitstempel entfallen in den betroffenen Anzeigen. Anbieterlogos, Bildnachweise, Veröffentlichungs- und Veranstaltungsdaten sowie die Gültigkeit amtlicher Warnungen bleiben erhalten.",
+                  "en": "Redundant source and data-status captions and retrieval timestamps are removed from the affected displays. Provider logos, image credits, publication and event dates, and official warning validity remain available."
+                }
+              },
+              {
+                "label": {
+                  "de": "Unverzerrte Logos und stabile Vorschau",
+                  "en": "Undistorted logos and stable preview"
+                },
+                "text": {
+                  "de": "Gemeindelogo und Informationskopf werden bei breiteren Meldungsfolien vollständig dargestellt. Die verkleinerte Vorschau verwendet denselben logischen Maßstab wie die Ausgabe. Änderungen an reservierten Leisten starten laufende Medien nicht neu.",
+                  "en": "Congregation logos and information headers remain fully visible on wider announcement slides. Scaled previews use the same logical sizing as output. Changing reserved bands does not restart active media."
+                }
+              }
+            ],
+            "known": [
+              {
+                "label": {
+                  "de": "Hinweise zum Live-Betrieb",
+                  "en": "Live operation notes"
+                },
+                "text": {
+                  "de": "Der Monitorwechsel ist bei PowerPoint-Originalwiedergabe und aktiver Bildschirmfreigabe gesperrt. KI-Modelle werden bei OFF AIR vorbereitet. Bei knappem Arbeitsspeicher bleibt der Textentwurf verfügbar.",
+                  "en": "Monitor switching is disabled during original PowerPoint playback and active screen sharing. AI models are prepared OFF AIR. If memory runs low, the text draft remains available."
+                }
+              },
+              {
+                "label": {
+                  "de": "Originalgetreue PowerPoint-Wiedergabe",
+                  "en": "Original PowerPoint playback"
+                },
+                "text": {
+                  "de": "Die originalgetreue Wiedergabe benötigt weiterhin Windows und installiertes Microsoft PowerPoint. Die neuen Vorbereitungs- und Diagnosefunktionen ersetzen diesen Wiedergabeweg nicht.",
+                  "en": "Original playback still requires Windows and installed Microsoft PowerPoint. The new preparation and diagnostics features do not replace this playback path."
+                }
+              },
+              {
+                "label": {
+                  "de": "Bildrate im lokalen Netzwerk",
+                  "en": "Frame rate on the local network"
+                },
+                "text": {
+                  "de": "Die tatsächliche Bildrate hängt von Ausgabeleistung, Browser und Netzwerk ab. Die Prüfungen umfassen einen lokalen Browser-Bildstrom und die native Bildaufnahme; sie ersetzen keine Prüfung im jeweiligen Saalnetz.",
+                  "en": "Actual frame rate depends on output performance, browser and network. Checks cover a local browser image stream and native capture; they do not replace testing on the venue’s own network."
+                }
+              },
+              {
+                "label": {
+                  "de": "Erreichbarkeit der Lichtoperator-Ansicht",
+                  "en": "Lighting Operator view access"
+                },
+                "text": {
+                  "de": "Solange der Lichtoperator aktiviert ist, kann jedes Gerät mit Zugriff auf den lokalen Regieserver seine ON-AIR-Inhalte über die feste Adresse sehen. Die Ansicht erlaubt keine Steuerbefehle. Lichtempfehlungen sind Vorschläge und ersetzen keine Prüfung am eingesetzten Scheinwerfer.",
+                  "en": "While the Lighting Operator is enabled, any device with access to the local control server can view its ON-AIR content at the fixed address. The view does not allow control commands. Lighting recommendations are suggestions and do not replace checking the actual fixture."
+                }
+              },
+              {
+                "label": {
+                  "de": "Lokales Netzwerk und Vertrauen des Zertifikats",
+                  "en": "Local network and certificate trust"
+                },
+                "text": {
+                  "de": "regie.local benötigt ein gemeinsames lokales Netzwerk, das mDNS zulässt. Die erfolgreiche Anmeldung ist keine Prüfung aller verbundenen Geräte. Beim ersten Öffnen kann es nötig sein, das erneuerte lokale Zertifikat anhand des angezeigten Fingerabdrucks zu bestätigen. Die Anwendung installiert kein Vertrauen automatisch. Ein zweites Gerät im tatsächlichen Saalnetz wurde hier nicht geprüft.",
+                  "en": "regie.local requires a shared local network that permits mDNS. Successful registration does not verify every connected device. When first opening the page, the renewed local certificate may need to be confirmed against the displayed fingerprint. The application does not install certificate trust automatically. A second device on the actual venue network was not tested here."
+                }
+              },
+              {
+                "label": {
+                  "de": "Räumliche Darstellung und lokale Farbpaletten",
+                  "en": "Spatial rendering and local palettes"
+                },
+                "text": {
+                  "de": "Die räumlichen Objekte verwenden projizierte SVG-Geometrie mit Schattierung. Eigene Farben, Favoriten und zuletzt verwendete Einträge werden lokal am jeweiligen Regie-PC beziehungsweise Browser gespeichert. Die Verfügbarkeit der Pipette hängt vom Browser und Betriebssystem ab.",
+                  "en": "Spatial objects use projected SVG geometry with shading. Custom colors, favorites and recently used entries are stored locally on each control PC or browser. Eyedropper availability depends on the browser and operating system."
+                }
+              },
+              {
+                "label": {
+                  "de": "Feste Haltestelle und regionale Fachbegriffe",
+                  "en": "Fixed stop and regional terminology"
+                },
+                "text": {
+                  "de": "Die ÖPNV-Anbindung ist auf Bielefeld, Beckhausstraße und die dort unterstützten Linien begrenzt. Eine freie Haltestellensuche ist nicht enthalten. Neue ÖPNV-Bedientexte verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Der vorhandene Worker und seine Verwaltungsoberfläche werden durch dieses Update nicht verändert.",
+                  "en": "The public transport integration is limited to Bielefeld, Beckhausstraße and its supported routes. Arbitrary stop search is not included. New public transport controls initially use standard German terminology in German regional variants. This update does not change the existing worker or its administration interface."
+                }
+              },
+              {
+                "label": {
+                  "de": "Originalquiz und fachliche Schreibweisen",
+                  "en": "Original quiz and technical wording"
+                },
+                "text": {
+                  "de": "Die unveränderte Quiz-Webseite benötigt eine Internetverbindung und wählt ihre Fragen je geöffnetem Fenster selbst zufällig. Getrennte Ausgaben können deshalb unterschiedliche Fragen zeigen. Neue Bedienbegriffe und Versionshinweise verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Radiotitel können nur angezeigt werden, wenn der Sender passende Metadaten bereitstellt.",
+                  "en": "The unchanged original quiz website requires internet and selects questions randomly in each open window, so separate outputs can show different questions. New controls and release additions initially use standard German terminology in German regional variants. Radio titles can only be displayed when the station supplies suitable metadata."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": "0.99.22",
+          "releaseDate": "2026-11-29",
+          "current": false,
           "overview": {
             "label": {
               "de": "Übersichtliche Radiosteuerung und verbesserte Live-Vorschau",

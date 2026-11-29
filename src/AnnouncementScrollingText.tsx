@@ -1,3 +1,4 @@
+import {outputLength} from './slideOutputLayout';
 import {AnnouncementRichText} from './AnnouncementRichTextRenderer';
 import {EventScrollViewport,useEventPresentationClock} from './EventScrollViewport';
 import {eventScrollOffset,prepareEventScrollPlan} from './eventScroll';
@@ -8,6 +9,6 @@ export function AnnouncementScrollingText({properties,startedAtMs,live}:{propert
  const {elapsed,reduced}=useEventPresentationClock(startedAtMs,reduceMotion);
  const content=<AnnouncementRichText value={properties.announcementRichLines} text={String(properties.text??'')}/>;
  if(!live)return content;
- if(reduced){const offset=eventScrollOffset(plan,elapsed);return <div style={{height:'100%',overflow:'hidden'}}><div style={{transform:`translateY(-${offset/19.2}cqw)`}}>{content}</div></div>}
+ if(reduced){const offset=eventScrollOffset(plan,elapsed);return <div style={{height:'100%',overflow:'hidden'}}><div style={{transform:`translateY(${outputLength(-offset/19.2)})`}}>{content}</div></div>}
  return <EventScrollViewport className="announcement-scroll-viewport" plan={plan} elapsed={elapsed}>{content}</EventScrollViewport>;
 }

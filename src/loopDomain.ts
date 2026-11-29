@@ -1,3 +1,4 @@
+import {SCREEN_QUIZ_ROUND_SECONDS} from './screenQuiz/model';
 export const WEATHER_SCREEN_URL = 'https://weather.crbnm06.workers.dev';
 export const WEATHER_SCREEN_DURATION_MS = 20_000;
 export const LOOP_DURATION_PRESETS_MS = [5_000, 10_000, 15_000, 20_000, 30_000, 45_000, 60_000] as const;
@@ -84,7 +85,7 @@ export function canPlaceItem(item: LoopItemLike | null | undefined, targetSectio
 export function loopDurationMs(item: LoopItemLike | null | undefined): number {
   if (!item) return 0;
   const value = Number(item.durationMs ?? item.plannedDuration ?? (Number(item.timing?.slideDurationSeconds ?? 0) * 1000));
-  if(item.type==='screenQuiz')return Number.isFinite(value)&&value>0?Math.max(30000,value):60000;
+  if(item.type==='screenQuiz')return Number.isFinite(value)&&value>0?Math.max(SCREEN_QUIZ_ROUND_SECONDS*1000,value):SCREEN_QUIZ_ROUND_SECONDS*1000;
   return Number.isFinite(value) && value > 0 ? value : 15_000;
 }
 
@@ -94,7 +95,7 @@ export function isLoopItemType(type: string): type is LoopItemType {
 
 export function createLoopItemDefaults(type: LoopItemType): Record<string, string | number | boolean> {
   const base = { itemCategory: 'loop' as const, placementPolicy: 'loopOnly' as const, autoAdvance: true };
-  if (type === 'screenQuiz') return { ...base, source: 'original-web', durationMs: 60000 };
+  if (type === 'screenQuiz') return { ...base, source: 'original-web', durationMs: SCREEN_QUIZ_ROUND_SECONDS*1000 };
   if (type === 'transit') return { ...base, externalKind: 'transit', durationSeconds: 30, durationMs: 30000 };
   if (type === 'weather') return { ...base, refreshMode: 'beforeDisplay', mute: true, durationMs: WEATHER_SCREEN_DURATION_MS };
   if (type === 'announcement') return { ...base, source: 'firebase', rotationMode: 'rotate', durationMs: 15_000 };

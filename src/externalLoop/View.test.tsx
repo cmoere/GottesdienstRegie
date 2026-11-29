@@ -25,7 +25,7 @@ describe('public external loop frame',()=>{
   const {container}=render(<ExternalLoopView snapshot={snapshot} startedAt={Date.now()} settings={normalizeExternalSettings({externalKind:'news',newsSources:'westfalen-blatt'})}/>);
   expect(screen.getByRole('article',{name:'<script>bad()</script> und die vollständige Nachricht'})).toHaveTextContent('<script>bad()</script> und die vollständige Nachricht');
   expect(container.querySelector('script')).toBeNull();expect(screen.getByAltText('Westfalen-Blatt')).toHaveAttribute('src',expect.stringContaining('news-logos/westfalen-blatt.svg'));
-  expect(screen.getByText(/Quelle: Westfalen-Blatt/)).toBeInTheDocument();expect(screen.getByText(/Fr\., 23\.10\.2026/)).toBeInTheDocument();
+  expect(screen.queryByText(/Quelle:|Datenstand:/)).toBeNull();expect(screen.getByText(/Fr\., 23\.10\.2026/)).toBeInTheDocument();
   expect(container.querySelectorAll('img')).toHaveLength(1);
  });
  it('scrolls an overflowing table while keeping every rank and highlighting only the selected club',()=>{

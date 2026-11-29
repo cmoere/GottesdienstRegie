@@ -21,7 +21,7 @@ export function PostProgramRoomNoticeView({snapshot}:{snapshot:PostProgramRoomNo
  const plan=snapshot.scrollPlan??prepared?.scrollPlan;
  const reducedPages=snapshot.reducedMotionPages??prepared?.reducedMotionPages??[];
  const rows=reduced?reducedPages[Math.min(Math.floor(elapsed/12000),Math.max(0,reducedPages.length-1))]:((snapshot.pages??(notice.type==='next-events'?paginatePostEvents(notice.events):[]))[snapshot.page]);
- return <section className="post-program-room-notice" aria-label="Nachprogramm-Raumhinweis" style={{'--event-animation-delay':animationDelay} as CSSProperties}>
+ return <section data-output-layout="fluid" className="post-program-room-notice" aria-label="Nachprogramm-Raumhinweis" style={{'--event-animation-delay':animationDelay} as CSSProperties}>
   <header style={{background:snapshot.headerColor}}>{notice.type==='next-events'?'Ihre nächsten Veranstaltungen':''}</header>
   <div className="post-program-body" data-reduced-motion={reduced}>{notice.type==='leave-room'?<p>{notice.text}</p>:<><div className="post-program-columns">{['Datum','Uhrzeit','Veranstaltung','Raum'].map(label=><span key={label}>{label}</span>)}</div>{plan&&<EventScrollViewport plan={plan} elapsed={elapsed} reduced={reduced}>{rows?.map((event,index)=><div className="post-program-row" key={`${event.id}:${index}`}><ScrollCell>{date(event.start)}</ScrollCell><ScrollCell>{`${time(event.start)}${event.end?`–${time(event.end)}`:''}`}</ScrollCell><ScrollCell className="post-program-title">{postEventTitle(event)}</ScrollCell><ScrollCell>{event.room}</ScrollCell></div>)}</EventScrollViewport>}</>}</div>
  </section>;
