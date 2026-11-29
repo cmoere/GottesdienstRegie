@@ -17,6 +17,7 @@ import {announcementSettings} from './announcementSettings';
 import {AnnouncementRichText} from './AnnouncementRichTextRenderer';
 import {AnnouncementScrollingText} from './AnnouncementScrollingText';
 import { memo, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import {ScreenQuizFrame} from './screenQuiz/ScreenQuizFrame';
 import {CountdownView} from './CountdownView';
 import {remainingCountdownMs} from './countdownClock';
 import {AppClock} from './community/AppClock';
@@ -296,7 +297,7 @@ function TimedText({
     return () => clearInterval(timer);
   }, [duration, mode, element.id,startedAtMs]);
   const live=mode==='live'||mode==='mirror',left=Math.ceil(remainingCountdownMs(duration*1000,startedAtMs,live?now:startedAtMs)/1000);
-  if(element.properties.countdownPresetId)return <div className="slide-renderer-element" style={style}><CountdownView presetId={String(element.properties.countdownPresetId)} durationMs={duration*1000} startedAtMs={startedAtMs} nowMs={live?now:startedAtMs}/></div>;
+  if(element.properties.countdownPresetId||element.properties.screenQuiz===true)return <div className="slide-renderer-element" style={style}><CountdownView presetId={String(element.properties.countdownPresetId)} durationMs={duration*1000} startedAtMs={startedAtMs} nowMs={live?now:startedAtMs} screenQuiz={element.properties.screenQuiz===true} staticPreview={!live}/></div>;
   const value =
     left === 0 && element.properties.timerEndText
       ? String(element.properties.timerEndText)
@@ -326,6 +327,7 @@ function RenderElement({
   if (element.type === "loop") {
     const loopType = String(properties.loopType ?? "announcement");
     if(loopType==='news'||loopType==='football'||loopType==='weather'||loopType==='transit')return <ExternalLoopElement properties={properties} style={style} mode={mode}/>;
+    if(loopType==='screenQuiz')return <div className="slide-renderer-element" style={style}><ScreenQuizFrame staticPreview={mode==='thumbnail'||mode==='editor'}/></div>;
     if (loopType === "clock") return <div className="slide-renderer-element" style={style}><ActiveClockLoopView settings={normalizeClockSettings(properties)} staticPreview={mode==='thumbnail'||mode==='editor'}/></div>;
     if(loopType==='announcement')return mode==='live'||mode==='mirror'?<div className="slide-renderer-element" style={style}/>:<AnnouncementLoopPreview style={style} properties={properties}/>;
     if (loopType === "nowPlaying")

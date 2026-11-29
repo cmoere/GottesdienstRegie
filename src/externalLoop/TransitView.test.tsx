@@ -29,10 +29,11 @@ describe('native transit loop',()=>{
   expect(payload.messages).toHaveLength(1);
   expect(transitMinimumDuration(payload,transitSettings({transitDesign:'focus'}))).toBeGreaterThanOrEqual(72000);
  });
- it('provides six designs, restrictions and individual switches',()=>{
+ it('provides seven designs including a dot-matrix board, restrictions and individual switches',()=>{
   const onChange=vi.fn();render(<TransitDesigner settings={transitSettings({})} canEdit onChange={onChange}/>);
   expect(screen.getByText(/Beschränkt auf/)).toHaveTextContent(TRANSIT_STOP_NAME);
-  expect(screen.getAllByRole('button')).toHaveLength(6);
+  expect(screen.getAllByRole('button')).toHaveLength(7);
+  fireEvent.click(screen.getByRole('button',{name:'LED-Punktmatrix'}));expect(onChange).toHaveBeenCalledWith({transitDesign:'matrix'});
   fireEvent.click(screen.getByRole('button',{name:'Dunkle Abfahrtstafel'}));expect(onChange).toHaveBeenCalledWith({transitDesign:'board'});
   fireEvent.click(screen.getByLabelText('Verkehrsmeldungen anzeigen'));expect(onChange).toHaveBeenCalledWith({transitShowMessages:false});
  });

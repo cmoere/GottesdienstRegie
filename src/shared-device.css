@@ -687,7 +687,7 @@
   color: var(--muted);
   font-size: 10px;
   font-weight: 800;
-  text-transform: uppercase;
+  text-transform:none;
 }
 .user-profile-dialog dd {
   margin: 0;

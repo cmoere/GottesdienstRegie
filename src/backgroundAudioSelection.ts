@@ -10,3 +10,6 @@ export function replaceRadioTrack(tracks:readonly BackgroundAudioTrack[],selecte
  if(!inserted)next.push(selected);
  return next;
 }
+
+export const isRadioTrack=(track?:Pick<BackgroundAudioTrack,'assetId'>)=>Boolean(track?.assetId.startsWith('radio:'));
+export const isRadioOnly=(tracks:readonly BackgroundAudioTrack[])=>tracks.length>0&&tracks.every(isRadioTrack);

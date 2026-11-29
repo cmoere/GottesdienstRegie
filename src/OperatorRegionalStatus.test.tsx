@@ -38,9 +38,9 @@ it('regionalizes only the live-preview heading while preserving the mounted outp
   usePreferences.setState({language:'de',germanRegion:'ruhr'});
   render(<TestModeContext.Provider value={true}><MainLivePreview title="Gemeindeforum"><video data-testid="active-media"/><p>Am Anfang schuf Gott Himmel und Erde.</p></MainLivePreview></TestModeContext.Provider>);
   const media=screen.getByTestId('active-media');
-  expect(screen.getByRole('heading',{name:'LIVE AUFM MAIN'})).toBeVisible();
+  expect(screen.getByRole('heading',{name:"Live aufm MAIN"})).toBeVisible();
   act(()=>usePreferences.setState({language:'en'}));
-  expect(screen.getByRole('heading',{name:'LIVE ON MAIN'})).toBeVisible();
+  expect(screen.getByRole('heading',{name:"Live on MAIN"})).toBeVisible();
   expect(screen.getByTestId('active-media')).toBe(media);
   expect(screen.getByText('Gemeindeforum')).toBeVisible();
   expect(screen.getByText('Am Anfang schuf Gott Himmel und Erde.')).toBeVisible();

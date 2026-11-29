@@ -24,9 +24,184 @@
       "line": "0.99",
       "builds": [
         {
+          "version": "0.99.22",
+          "releaseDate": "2026-11-29",
+          "current": true,
+          "overview": {
+            "label": {
+              "de": "Übersichtliche Radiosteuerung und verbesserte Live-Vorschau",
+              "en": "Clearer radio controls and improved live preview"
+            },
+            "text": {
+              "de": "Dieses Update vereinfacht die Bedienung von Radiosendern, behebt das überlaufende Audio-Fenster und ergänzt eine LED-Punktmatrix für ÖPNV-Abfahrten. Die Live-Vorschau erhält eine kompakte Restzeitanzeige. Bedientexte verwenden reguläre Groß- und Kleinschreibung. Zusätzlich stehen Screenquiz und Korrekturen für Meldungsband, Radiotitel und automatischen Raumhinweis bereit.",
+              "en": "This update simplifies radio controls, fixes the overflowing audio editor and adds an LED dot-matrix transit display. The live preview gains a compact remaining-time indicator. Operator text uses normal capitalization. Screen quiz and corrections to announcement tickers, radio metadata and the automatic room notice are also included."
+            }
+          },
+          "sections": {
+            "new": [
+              {
+                "label": {
+                  "de": "ÖPNV im Stil einer LED-Abfahrtstafel",
+                  "en": "LED-style transit departure board"
+                },
+                "text": {
+                  "de": "Das siebte ÖPNV-Design „LED-Punktmatrix“ zeigt Abfahrten in einer bernsteinfarbenen Punktdarstellung. Linien, Ziele, Gleise, Planzeiten, Prognosen, Ausfälle und passende Verkehrsmeldungen verwenden weiterhin denselben zentralen Datenstand. Die Anbindung bleibt auf Bielefeld, Beckhausstraße begrenzt; der bestehende Worker wird nicht verändert.",
+                  "en": "The seventh transit design, LED dot matrix, presents departures as amber pixels. Routes, destinations, platforms, schedules, forecasts, cancellations and relevant service notices retain the same central data snapshot. The integration remains limited to Bielefeld, Beckhausstraße, and does not modify the existing worker."
+                }
+              },
+              {
+                "label": {
+                  "de": "Screenquiz als optionales Loop-Element",
+                  "en": "Screen quiz as an optional loop element"
+                },
+                "text": {
+                  "de": "„Element hinzufügen → Screenquiz“ öffnet die unveränderte Originalanzeige im Vor- oder Nachprogramm. Fragen und Antworten kommen aus der vorhandenen Quiz-Webseite. Eine Originalrunde dauert 30 Sekunden. Die einstellbare Anzeigezeit beträgt mindestens 30 Sekunden. Für die Countdown-Schnellanzeige lässt sich Screenquiz optional zuschalten. Miniaturen verwenden eine statische Vorschau und starten keine zusätzlichen Quiz-Abfragen.",
+                  "en": "Add element → Screen quiz opens the unchanged original display in the pre- or post-program loop. Questions and answers come from the existing quiz website. An original round takes 30 seconds. The configurable display duration is at least 30 seconds. Screen quiz can also be enabled for the countdown Quick Screen. Thumbnails use a static preview without starting additional quiz queries."
+                }
+              }
+            ],
+            "improved": [
+              {
+                "label": {
+                  "de": "Passende Bedienelemente für Radio und Audiodateien",
+                  "en": "Controls suited to radio streams and audio files"
+                },
+                "text": {
+                  "de": "Bei reinen Radio-Zuweisungen entfällt die zufällige Reihenfolge. Während ein Radiosender läuft, blendet die untere Audiosteuerung die nicht aussagekräftige Laufzeit und den Titelsprung aus; Pause, Fortsetzen, Stoppen und Lautstärke bleiben verfügbar. Dateiwiedergabe und gemischte Playlists behalten ihre passenden Bedienelemente. Das Audio-Fenster ordnet Schaltflächen und Eingaben responsiv an und lässt vollständige Sendernamen umbrechen.",
+                  "en": "Radio-only assignments omit shuffle. While a station is playing, the lower audio controller hides the meaningless elapsed/duration display and track navigation; pause, resume, stop and volume remain available. Files and mixed playlists retain their appropriate controls. The audio editor arranges actions and inputs responsively and wraps complete station names."
+                }
+              },
+              {
+                "label": {
+                  "de": "Normale Schreibweise und kompakte Folienrestzeit",
+                  "en": "Normal capitalization and compact slide timing"
+                },
+                "text": {
+                  "de": "Bedientexte in der Anwendung, ihren Dialogen und verbundenen Webansichten werden vor dem Einsetzen von Werten in regulärer Groß- und Kleinschreibung dargestellt. Technische Bezeichnungen wie MAIN, ON AIR, PDF, QR und Speichergrößen bleiben erhalten. Eigene Titel, Liedtexte, Bibeltexte und Besucherfolien werden nicht umgeschrieben. Bei zeitgesteuerten Folien zeigt „Live auf MAIN“ einen kleinen Kreis aus derselben Ablaufzeit wie die Live-Steuerung. Pausierte, manuell weitergeschaltete oder bereits überholte Folien erhalten keinen erfundenen Countdown.",
+                  "en": "Operator templates in the app, its dialogs and connected web views use normal capitalization before runtime values are inserted. Technical names such as MAIN, ON AIR, PDF, QR and storage units are preserved. Authored titles, lyrics, Bible text and visitor slides are not rewritten. Timed slides show a small progress ring in Live on MAIN using the same scheduled deadline as the live engine. Paused, manually advanced or superseded slides do not receive an invented countdown."
+                }
+              }
+            ],
+            "fixed": [
+              {
+                "label": {
+                  "de": "Automatischer Raumhinweis wird nicht wegen fehlender Daten übersprungen",
+                  "en": "Automatic room notice stays available without event data"
+                },
+                "text": {
+                  "de": "Sind keine passenden Folgeveranstaltungen vorhanden oder lässt sich die verknüpfte Veranstaltung beziehungsweise ihr Raum nicht auflösen, zeigt die geschützte Nachprogrammfolie „Wir bitten alle Besucher, den Raum zu verlassen.“. Sie bleibt im Nachprogramm verfügbar und behält ihre Mindestanzeigedauer. Vorhandene passende Termine werden weiterhin chronologisch über stabile Veranstaltungs- und Raum-IDs innerhalb von 61 Minuten ermittelt.",
+                  "en": "If there are no matching subsequent events or the linked event or room cannot be resolved, the protected post-program slide displays the instruction asking visitors to leave the room. It remains available in the post-program with its minimum display time. Matching events are still selected chronologically using stable event and room IDs within the 61-minute window."
+                }
+              },
+              {
+                "label": {
+                  "de": "Titel und Beschreibung im Meldungsband eindeutig trennen",
+                  "en": "Separate ticker titles and descriptions clearly"
+                },
+                "text": {
+                  "de": "Bei der Auswahl von Titel und Beschreibung verwendet das Laufband „Titel: Beschreibung“. Auch ältere gespeicherte Meldungen mit einem Zeilenumbruch zwischen beiden Teilen werden berücksichtigt. Individuell gepflegte Bannertexte und die Auswahl „nur Titel“ bleiben erhalten. Die Firebase-Struktur wird nicht verändert.",
+                  "en": "When title and description are selected, the ticker uses Title: Description. Older saved messages with a newline between the two parts are also supported. Custom banner copy and title-only selection are retained. The Firebase structure is not changed."
+                }
+              },
+              {
+                "label": {
+                  "de": "Radiotitel nach Weiterleitungen und Verbindungsabbrüchen",
+                  "en": "Radio metadata after redirects and disconnections"
+                },
+                "text": {
+                  "de": "Die Titelabfrage folgt unterstützten HTTPS- und HTTP-Weiterleitungen mit dem jeweils passenden Verbindungsweg. Damit werden unter anderem die Metadaten von radio ffn wieder übernommen. Unterbrochene Titelabfragen verbinden sich erneut, ohne die Tonwiedergabe neu zu starten. Beim Stoppen oder Senderwechsel werden ausstehende Neuverbindungen beendet; veraltete Titel und Cover werden weiterhin abgefangen.",
+                  "en": "Metadata retrieval follows supported HTTPS and HTTP redirects using the correct client, restoring metadata for stations including radio ffn. Interrupted metadata connections reconnect without restarting audio playback. Pending reconnects are cancelled on stop or station change, and stale titles and artwork remain guarded."
+                }
+              }
+            ],
+            "known": [
+              {
+                "label": {
+                  "de": "Hinweise zum Live-Betrieb",
+                  "en": "Live operation notes"
+                },
+                "text": {
+                  "de": "Der Monitorwechsel ist bei PowerPoint-Originalwiedergabe und aktiver Bildschirmfreigabe gesperrt. KI-Modelle werden bei OFF AIR vorbereitet. Bei knappem Arbeitsspeicher bleibt der Textentwurf verfügbar.",
+                  "en": "Monitor switching is disabled during original PowerPoint playback and active screen sharing. AI models are prepared OFF AIR. If memory runs low, the text draft remains available."
+                }
+              },
+              {
+                "label": {
+                  "de": "Originalgetreue PowerPoint-Wiedergabe",
+                  "en": "Original PowerPoint playback"
+                },
+                "text": {
+                  "de": "Die originalgetreue Wiedergabe benötigt weiterhin Windows und installiertes Microsoft PowerPoint. Die neuen Vorbereitungs- und Diagnosefunktionen ersetzen diesen Wiedergabeweg nicht.",
+                  "en": "Original playback still requires Windows and installed Microsoft PowerPoint. The new preparation and diagnostics features do not replace this playback path."
+                }
+              },
+              {
+                "label": {
+                  "de": "Bildrate im lokalen Netzwerk",
+                  "en": "Frame rate on the local network"
+                },
+                "text": {
+                  "de": "Die tatsächliche Bildrate hängt von Ausgabeleistung, Browser und Netzwerk ab. Die Prüfungen umfassen einen lokalen Browser-Bildstrom und die native Bildaufnahme; sie ersetzen keine Prüfung im jeweiligen Saalnetz.",
+                  "en": "Actual frame rate depends on output performance, browser and network. Checks cover a local browser image stream and native capture; they do not replace testing on the venue’s own network."
+                }
+              },
+              {
+                "label": {
+                  "de": "Erreichbarkeit der Lichtoperator-Ansicht",
+                  "en": "Lighting Operator view access"
+                },
+                "text": {
+                  "de": "Solange der Lichtoperator aktiviert ist, kann jedes Gerät mit Zugriff auf den lokalen Regieserver seine ON-AIR-Inhalte über die feste Adresse sehen. Die Ansicht erlaubt keine Steuerbefehle. Lichtempfehlungen sind Vorschläge und ersetzen keine Prüfung am eingesetzten Scheinwerfer.",
+                  "en": "While the Lighting Operator is enabled, any device with access to the local control server can view its ON-AIR content at the fixed address. The view does not allow control commands. Lighting recommendations are suggestions and do not replace checking the actual fixture."
+                }
+              },
+              {
+                "label": {
+                  "de": "Lokales Netzwerk und Vertrauen des Zertifikats",
+                  "en": "Local network and certificate trust"
+                },
+                "text": {
+                  "de": "regie.local benötigt ein gemeinsames lokales Netzwerk, das mDNS zulässt. Die erfolgreiche Anmeldung ist keine Prüfung aller verbundenen Geräte. Beim ersten Öffnen kann es nötig sein, das erneuerte lokale Zertifikat anhand des angezeigten Fingerabdrucks zu bestätigen. Die Anwendung installiert kein Vertrauen automatisch. Ein zweites Gerät im tatsächlichen Saalnetz wurde hier nicht geprüft.",
+                  "en": "regie.local requires a shared local network that permits mDNS. Successful registration does not verify every connected device. When first opening the page, the renewed local certificate may need to be confirmed against the displayed fingerprint. The application does not install certificate trust automatically. A second device on the actual venue network was not tested here."
+                }
+              },
+              {
+                "label": {
+                  "de": "Räumliche Darstellung und lokale Farbpaletten",
+                  "en": "Spatial rendering and local palettes"
+                },
+                "text": {
+                  "de": "Die räumlichen Objekte verwenden projizierte SVG-Geometrie mit Schattierung. Eigene Farben, Favoriten und zuletzt verwendete Einträge werden lokal am jeweiligen Regie-PC beziehungsweise Browser gespeichert. Die Verfügbarkeit der Pipette hängt vom Browser und Betriebssystem ab.",
+                  "en": "Spatial objects use projected SVG geometry with shading. Custom colors, favorites and recently used entries are stored locally on each control PC or browser. Eyedropper availability depends on the browser and operating system."
+                }
+              },
+              {
+                "label": {
+                  "de": "Feste Haltestelle und regionale Fachbegriffe",
+                  "en": "Fixed stop and regional terminology"
+                },
+                "text": {
+                  "de": "Die ÖPNV-Anbindung ist auf Bielefeld, Beckhausstraße und die dort unterstützten Linien begrenzt. Eine freie Haltestellensuche ist nicht enthalten. Neue ÖPNV-Bedientexte verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Der vorhandene Worker und seine Verwaltungsoberfläche werden durch dieses Update nicht verändert.",
+                  "en": "The public transport integration is limited to Bielefeld, Beckhausstraße and its supported routes. Arbitrary stop search is not included. New public transport controls initially use standard German terminology in German regional variants. This update does not change the existing worker or its administration interface."
+                }
+              },
+              {
+                "label": {
+                  "de": "Originalquiz und fachliche Schreibweisen",
+                  "en": "Original quiz and technical wording"
+                },
+                "text": {
+                  "de": "Die unveränderte Quiz-Webseite benötigt eine Internetverbindung und wählt ihre Fragen je geöffnetem Fenster selbst zufällig. Getrennte Ausgaben können deshalb unterschiedliche Fragen zeigen. Neue Bedienbegriffe und Versionshinweise verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Radiotitel können nur angezeigt werden, wenn der Sender passende Metadaten bereitstellt.",
+                  "en": "The unchanged original quiz website requires internet and selects questions randomly in each open window, so separate outputs can show different questions. New controls and release additions initially use standard German terminology in German regional variants. Radio titles can only be displayed when the station supplies suitable metadata."
+                }
+              }
+            ]
+          }
+        },
+        {
           "version": "0.99.21",
           "releaseDate": "2026-11-27",
-          "current": true,
+          "current": false,
           "overview": {
             "label": {
               "de": "ÖPNV-Abfahrten mit sechs wählbaren Designs",

@@ -1,3 +1,4 @@
+import {LiveSlideProgress} from './LiveSlideProgress';
 import {useLiveViewRevision} from './liveViewRecovery';
 import {ScreenSharingMirror} from './ScreenSharing';
 import type { ReactNode } from 'react';
@@ -18,7 +19,7 @@ export function MainLivePreview({ title, children,hideCountdown=false,suppressWe
   const info=useLiveOutputPreview(state=>state.slide?.sectionInfo);
   const {t}=useI18n();
   return <section className="live-slide-panel">
-    <h2>{t('livePreviewHeading')}</h2>
+    <h2>{t('livePreviewHeading')}<LiveSlideProgress hidden={hideCountdown}/></h2>
     <div style={{position:'relative',containerType:'size'}}><OutputComposition key={liveViewRevision} sectionInfo={suppressSectionInfo?undefined:info} weatherWarnings={suppressWeatherWarnings?null:warnings} hideCountdown={hideCountdown} serviceCountdownAtMs={serviceCountdownAtMs} banner={banner} testOverlay={<TestModeWatermark role="main"/>}>{children}<ScreenSharingMirror hidden={hideCountdown}/></OutputComposition></div>
     <p>{title}</p>
     <PowerPointPlaybackStatus/>

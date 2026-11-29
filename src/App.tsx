@@ -1,3 +1,6 @@
+import {publishLiveSlideSchedule,pauseLiveSlideSchedule,clearLiveSlideSchedule} from './LiveSlideProgress';
+import {operatorSectionTitle} from '../shared/operatorTypography';
+import {BackgroundAudioController} from './BackgroundAudioController';
 import {LiveViewResetSettings} from './LiveViewResetSettings';
 import {UiIcon} from './icons/UiIcon';
 import {NextPreviewOutput} from './NextPreviewOutput';
@@ -28,7 +31,6 @@ import {findMissingFonts} from './fonts';
 import {FontAvailabilityWarning} from './FontAvailabilityWarning';
 import {CommunityDataStatus} from './CommunityDataStatus';
 import {startRecoveryCheckpoints} from './recoveryCheckpoints';
-import {AudioDiagnostics} from './AudioDiagnostics';
 import './version39.css';
 import './version41.css';
 import './version42.css';
@@ -190,7 +192,6 @@ import {
 } from "./BackgroundAudioPanel";
 import {
   backgroundAudioEngine,
-  type BackgroundAudioState,
 } from "./BackgroundAudioEngine";
 import {
   defaultKeyboardShortcuts,
@@ -1190,6 +1191,7 @@ function SortableItem({
     news: "newspaper",
     football: "sports_soccer",
     transit: "directions_bus",
+    screenQuiz: "quiz",
   };
   const commit = () => {
     const seconds = parseDuration(durationValue);
@@ -1591,6 +1593,7 @@ export function AddPopover({
     { type: "news", label: tx("Nachrichten"), title: "Nachrichten", icon: "newspaper" },
     { type: "football", label: tx("Fußball"), title: "Fußball", icon: "sports_soccer" },
     { type: "transit", label: tx("ÖPNV"), title: "ÖPNV · Beckhausstraße", icon: "directions_bus" },
+    { type: "screenQuiz", label: tx("Screenquiz"), title: "Screenquiz", icon: "quiz" },
   ];
   async function addImported(option: (typeof options)[number]) {
     void option;
@@ -1743,7 +1746,7 @@ export function AddPopover({
   function addLoopElement(option: (typeof loopOptions)[number]) {
     if (!isLoopItemType(String(option.type))) return;
     const type = option.type as LoopItemType;
-    const loopSectionId=loopAvailable&&(type!=="siteMap"||sectionIsLoopTarget)?sectionId:(state.sections.find(section=>section.id==='pre')?.id??state.sections.find(section=>section.id==='post')?.id);
+    const loopSectionId=loopAvailable&&(!['siteMap','screenQuiz'].includes(type)||canPlaceItem({id:'',type,itemCategory:'loop'},state.sections.find(section=>section.id===sectionId)))?sectionId:(state.sections.find(section=>section.id==='pre')?.id??state.sections.find(section=>section.id==='post')?.id);
     if(!loopSectionId)return;
     let body = "";
     let url = "";
@@ -2675,7 +2678,7 @@ export function OrderOfService({
             .filter((section) => section.id !== item.sectionId && canPlaceItem(item, section))
             .map((section) => ({
               id: `link:${section.id}`,
-              label: section.title,
+              label: operatorSectionTitle(section),
             })),
         },
         sep,
@@ -2808,7 +2811,7 @@ export function OrderOfService({
                       onClick={(event) => toggleSection(event, section.id)}
                       onDoubleClick={(event)=>{event.preventDefault();event.stopPropagation();const first=sectionItems.find(item=>item.enabled&&!item.disabled)?.slides.find(slide=>slide.enabled);const owner=first&&sectionItems.find(item=>item.slides.some(slide=>slide.id===first.id));if(state.onAir&&owner&&first)state.goLive(owner.id,first.id)}}
                     >
-                      {section.title}
+                      {operatorSectionTitle(section)}
                     </button>
                     <div className="section-actions">
                       <button
@@ -2903,7 +2906,7 @@ export function OrderOfService({
         </DndContext>
       </div>
       {audioMenu && (
-        audioMenu.configured && (audioMenu.targetType==='section'?state.sections.find(s=>s.id===audioMenu.targetId)?.backgroundAudio:items.find(i=>i.id===audioMenu.targetId)?.backgroundAudio) ? <AssignedAudioPopover config={(audioMenu.targetType==='section'?state.sections.find(s=>s.id===audioMenu.targetId)?.backgroundAudio:items.find(i=>i.id===audioMenu.targetId)?.backgroundAudio)!} onClose={()=>setAudioMenu(null)} onChange={value=>{audioMenu.targetType==='section'?state.updateSectionAudio(audioMenu.targetId,value):state.updateItemAudio(audioMenu.targetId,value)}} onAdd={()=>{setAudioPanel({targetType:audioMenu.targetType,targetId:audioMenu.targetId});setAudioMenu(null)}}/> :
+        audioMenu.configured && (audioMenu.targetType==='section'?state.sections.find(s=>s.id===audioMenu.targetId)?.backgroundAudio:items.find(i=>i.id===audioMenu.targetId)?.backgroundAudio) ? <AssignedAudioPopover position={{x:audioMenu.x,y:audioMenu.y}} config={(audioMenu.targetType==='section'?state.sections.find(s=>s.id===audioMenu.targetId)?.backgroundAudio:items.find(i=>i.id===audioMenu.targetId)?.backgroundAudio)!} onClose={()=>setAudioMenu(null)} onChange={value=>{audioMenu.targetType==='section'?state.updateSectionAudio(audioMenu.targetId,value):state.updateItemAudio(audioMenu.targetId,value)}} onAdd={()=>{setAudioPanel({targetType:audioMenu.targetType,targetId:audioMenu.targetId});setAudioMenu(null)}}/> :
         <div
           className="audio-context-menu"
           style={{ left: audioMenu.x, top: audioMenu.y }}
@@ -2958,7 +2961,7 @@ export function OrderOfService({
       )}
       {audioPanel && audioTarget && (
         <BackgroundAudioPanel
-          title={audioTarget.title}
+          title={audioPanel?.targetType==='section'?operatorSectionTitle(audioTarget):audioTarget.title}
           targetType={audioPanel.targetType}
           targetId={audioPanel.targetId}
           initialRadio={audioPanel.initialRadio}
@@ -3385,7 +3388,7 @@ function Workspace({
               );
               return entries.length ? (
                 <div className="preview-section" key={section.id}>
-                  <h2>{section.title}</h2>
+                  <h2>{operatorSectionTitle(section)}</h2>
                   {entries.map((entry) => (
                     <div className="grid-item" key={entry.id}>
                       <h3>{entry.title}</h3>
@@ -3516,7 +3519,7 @@ function Inspector({ canEdit }: { canEdit: boolean }) {
                 >
                   {state.sections.map((section) => (
                     <option key={section.id} value={section.id}>
-                      {section.title}
+                      {operatorSectionTitle(section)}
                     </option>
                   ))}
                 </select>
@@ -7081,82 +7084,6 @@ function MenuPopup({
   );
 }
 
-function BackgroundAudioController() {
-  const {tx}=useI18n();
-  const [audio, setAudio] = useState<BackgroundAudioState>(() =>
-    backgroundAudioEngine.snapshot(),
-  );
-  useEffect(() => {
-    const update = (event: Event) =>
-      setAudio((event as CustomEvent<BackgroundAudioState>).detail);
-    addEventListener("gottesdienstregie:background-audio", update);
-    return () =>
-      removeEventListener("gottesdienstregie:background-audio", update);
-  }, []);
-  if (!audio.active && !audio.track) return null;
-  const saveVolume=()=>{
-    const {sourceKey,configuredVolume}=backgroundAudioEngine.snapshot();
-    if(configuredVolume===undefined)return;
-    const [kind,id]=sourceKey.split(":");
-    const state=usePresentation.getState();
-    const config=(kind==="item"?state.items.find(item=>item.id===id):kind==="section"?state.sections.find(section=>section.id===id):undefined)?.backgroundAudio;
-    if(!config||config.volume===configuredVolume)return;
-    const updated={...config,volume:configuredVolume};
-    if(kind==="item")state.updateItemAudio(id,updated);
-    else state.updateSectionAudio(id,updated);
-  };
-  const time = (value: number) =>
-    `${Math.floor(value / 60)}:${String(Math.floor(value % 60)).padStart(2, "0")}`;
-  return (
-    <div className="background-audio-controller">
-      <Icon name="volume_up" />
-      <span>
-        <b>{audio.track?.name ?? "Background Audio"}</b>
-        <small>
-          {time(audio.currentTime)} / {time(audio.duration)}
-        </small>
-      </span>
-      <button
-        title={audio.paused ? tx("Fortsetzen") : tx("Pause")}
-        onClick={() =>
-          audio.paused
-            ? void backgroundAudioEngine.resume()
-            : backgroundAudioEngine.pause()
-        }
-      >
-        <Icon name={audio.paused ? "play_arrow" : "pause"} />
-      </button>
-      <button
-        title={tx("Nächster Titel")}
-        onClick={() => void backgroundAudioEngine.next()}
-      >
-        <Icon name="skip_next" />
-      </button>
-      <button title={tx("Stoppen")} onClick={() => void backgroundAudioEngine.stop()}>
-        <Icon name="stop" />
-      </button>
-      <button
-        title={tx("Stumm")}
-        onClick={() => backgroundAudioEngine.setMuted(!audio.muted)}
-      >
-        <Icon name={audio.muted ? "volume_off" : "volume_up"} />
-      </button>
-      <input
-        aria-label={tx("Background-Audio-Lautstärke")}
-        type="range"
-        min="0"
-        max="100"
-        value={audio.configuredVolume??audio.volume}
-        onChange={(event) =>
-          backgroundAudioEngine.setVolume(Number(event.target.value))
-        }
-      />
-      {audio.sourceKey&&<button type="button" onClick={saveVolume}>{tx("Speichern")}</button>}
-      {audio.error && <small>{tx(audio.error)}</small>}
-      <AudioDiagnostics health={audio.health}/>
-    </div>
-  );
-}
 
 function PresentationInfoDialog({ close }: { close: () => void }) {
   const {tx}=useI18n();
@@ -8028,8 +7955,10 @@ function AppShell({
     appMode.mode,
   ]);
   useEffect(() => {
-    if (!state.onAir || state.liveTimerPausedSlideId === state.liveSlideId)
-      return;
+    if(!state.onAir){clearLiveSlideSchedule();return;}
+    if(state.liveTimerPausedSlideId===state.liveSlideId){pauseLiveSlideSchedule();return;}
+    clearLiveSlideSchedule();
+    const publishSchedule=(totalMs:number,dueAtMs:number)=>publishLiveSlideSchedule({itemId:state.liveItemId,slideId:state.liveSlideId,revision:state.liveTransitionRevision,startedAtMs:dueAtMs-totalMs,dueAtMs,totalMs});
     const item = state.items.find((entry) => entry.id === state.liveItemId),
       slide = item?.slides.find((entry) => entry.id === state.liveSlideId);
     if(item?.metadata.importMode==='original'&&item.metadata.powerPointSourceHash)return;
@@ -8038,6 +7967,7 @@ function AppShell({
       const duration=Number(slide.elements.find(element=>Number(element.properties.timerDurationSeconds)>0)?.properties.timerDurationSeconds??item.metadata.countdownDurationSeconds??item.metadata.durationSeconds??item.timing.slideDurationSeconds);
       if(Number.isFinite(duration)&&duration>0){
         const started=state.liveTakenAtMs??AppClock.now().getTime();
+        publishSchedule(duration*1000,started+duration*1000);
         const timer=window.setTimeout(()=>finishLiveCountdown(item.id,slide.id),Math.max(0,started+duration*1000-AppClock.now().getTime()));
         return()=>window.clearTimeout(timer);
       }
@@ -8056,6 +7986,7 @@ function AppShell({
       const resolve=(atMs:number)=>nextLiveTarget(usePresentation.getState(),{items:sectionItems.filter(availableForOutput),atMs});
       const continuation=Boolean(isAnnouncementLoop(item)&&slide&&announcementController.current.hasContinuation(item.id));
       const dueAt=AppClock.now().getTime()+duration;
+      publishSchedule(duration,dueAt);
       const forecast=scheduledServiceTarget(state,dueAt)??(continuation&&slide?{itemId:item.id,slideId:slide.id}:resolve(dueAt));
       setLoopForecast({revision:state.liveTransitionRevision,target:forecast,dueAtMs:dueAt});
       const timer=window.setTimeout(() => {
@@ -8068,7 +7999,7 @@ function AppShell({
         const target=scheduled??resolve(now);
         if(target)current.goLive(target.itemId,target.slideId,target.loopRound);
         else current.nextLive();
-      },duration);
+      },Math.max(0,dueAt-AppClock.now().getTime()));
       return ()=>window.clearTimeout(timer);
     }
     if (
@@ -8088,6 +8019,7 @@ function AppShell({
         () => usePresentation.getState().nextLive(),
         seconds * 1000,
       );
+    publishSchedule(seconds*1000,AppClock.now().getTime()+seconds*1000);
     return () => clearTimeout(timer);
   }, [
     state.onAir,

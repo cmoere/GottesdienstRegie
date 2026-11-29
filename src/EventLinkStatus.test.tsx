@@ -17,7 +17,7 @@ it('localizes link controls and unavailable/cancelled warnings without translati
   view.rerender(<EventLinkStatus link={link} event={null} onClick={onClick}/>);
   expect(screen.getByText('Ökumenisches Gemeindefest')).toBeVisible();
   expect(screen.getByText('The linked event is currently unavailable.')).toBeVisible();
-  expect(screen.getByText('CHANGE')).toBeVisible();
+  expect(screen.getByText("Change")).toBeVisible();
   const event:ChurchEvent={eventKey:'-event',titel:'Ökumenisches Gemeindefest',cancelled:true,start_datum:'2026-10-25',start_uhrzeit:'10:30',ende_datum:'2026-10-25',ende_uhrzeit:'12:00'};
   view.rerender(<EventLinkStatus link={link} event={event} onClick={onClick}/>);
   expect(screen.getByText('This event is cancelled.')).toBeVisible();
@@ -34,7 +34,7 @@ it('updates operator copy on language change while keeping German date/24-hour t
   expect(screen.getByText(/25\.10\.2026/)).toHaveTextContent('So., 25.10.2026 · 10:30 Uhr');
   act(()=>usePreferences.setState({language:'en'}));
   expect(screen.getByText(/25\.10\.2026/)).toHaveTextContent('So., 25.10.2026 · 10:30');
-  expect(screen.getByText('CHANGE')).toBeVisible();
+  expect(screen.getByText("Change")).toBeVisible();
   view.rerender(<EventLinkStatus link={{eventKey:'-missing'}} event={null} onClick={()=>{}}/>);
   expect(screen.getByText('Linked event')).toBeVisible();
   expect(JSON.stringify({link,event})).toBe(before);

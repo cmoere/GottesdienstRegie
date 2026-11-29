@@ -7,8 +7,8 @@ it('explains missing cloud permissions and retains selected source for retry',as
  usePreferences.setState({language:'de',germanRegion:null});
  const asset={id:'local',name:'Testbild',fileName:'test.png',kind:'image',extension:'PNG',tags:[],url:'local:test',syncState:'local-only'},api={onlineStatus:vi.fn().mockResolvedValue({online:true,writable:false}),cloudList:vi.fn().mockResolvedValue([]),import:vi.fn().mockResolvedValue([asset]),update:vi.fn().mockResolvedValue(asset),sync:vi.fn().mockRejectedValue(new Error('UPLOAD_PERMISSION_REQUIRED'))};
  Object.defineProperty(window,'desktop',{configurable:true,value:{media:api}});const alert=vi.fn();vi.stubGlobal('alert',alert);
- render(<MediaBrowser/>);await waitFor(()=>expect(api.cloudList).toHaveBeenCalled());fireEvent.click(screen.getByRole('button',{name:'MEDIEN HOCHLADEN'}));await screen.findByRole('button',{name:'JETZT HOCHLADEN'});fireEvent.click(screen.getByRole('button',{name:'JETZT HOCHLADEN'}));
- await waitFor(()=>expect(alert).toHaveBeenCalledWith('Die Anmeldung für die Medien-Cloud fehlt oder besitzt keine Upload-Berechtigung.'));expect(screen.getByRole('button',{name:'JETZT HOCHLADEN'})).toBeEnabled();expect(screen.getByDisplayValue('Testbild')).toBeTruthy();
+ render(<MediaBrowser/>);await waitFor(()=>expect(api.cloudList).toHaveBeenCalled());fireEvent.click(screen.getByRole('button',{name:"Medien hochladen"}));await screen.findByRole('button',{name:"Jetzt hochladen"});fireEvent.click(screen.getByRole('button',{name:"Jetzt hochladen"}));
+ await waitFor(()=>expect(alert).toHaveBeenCalledWith('Die Anmeldung für die Medien-Cloud fehlt oder besitzt keine Upload-Berechtigung.'));expect(screen.getByRole('button',{name:"Jetzt hochladen"})).toBeEnabled();expect(screen.getByDisplayValue('Testbild')).toBeTruthy();
 });
 it('shows a completed library without waiting for an optional permission status',async()=>{
  usePreferences.setState({language:'de',germanRegion:null});const asset={id:'ready',name:'Sofort sichtbar',path:'test.png',kind:'image',size:123,checksum:'test',downloadUrl:'test.png',visibility:'team'};

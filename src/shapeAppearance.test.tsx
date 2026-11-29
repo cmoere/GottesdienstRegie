@@ -20,7 +20,7 @@ it('changes fill, outline and frame thickness through actual operator controls',
  usePresentation.setState({items:[item],selectedItemId:item.id,selectedSlideId:item.slides[0].id,selectedElementIds:['adjustable']});
  render(<FormatToolbar openBackgroundMedia={()=>{}}/>);
  fireEvent.click(screen.getByRole('button',{name:/^Füllung /}));
- fireEvent.change(screen.getByLabelText('FÜLLFARBE'),{target:{value:'#ff7700'}});
+ fireEvent.change(screen.getByLabelText("Füllfarbe"),{target:{value:'#ff7700'}});
  fireEvent.click(screen.getByRole('button',{name:'Übernehmen'}));
  fireEvent.click(screen.getByRole('button',{name:/^Kontur /}));
  fireEvent.change(screen.getByLabelText('Konturfarbe'),{target:{value:'#334455'}});

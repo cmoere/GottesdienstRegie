@@ -10,7 +10,7 @@ describe('MainLivePreview', () => {
     usePreferences.setState({language:'de',germanRegion:null});
     const { container } = render(<MainLivePreview title="Lied · Strophe 1"><div>Folienbild</div></MainLivePreview>);
 
-    expect(screen.getByText('LIVE AUF MAIN')).toBeInTheDocument();
+    expect(screen.getByText("Live auf MAIN")).toBeInTheDocument();
     expect(screen.getByText('Lied · Strophe 1')).toBeInTheDocument();
     expect(screen.queryByText(/^LIVE$/)).not.toBeInTheDocument();
     expect(container.querySelector('.preview-live-badge')).toBeNull();

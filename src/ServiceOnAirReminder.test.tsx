@@ -14,7 +14,7 @@ it('shows the reminder at20minutes, not earlier, and does not repeat after ackno
  expect(screen.queryByRole('status')).toBeNull();
  act(()=>vi.advanceTimersByTime(60000));
  expect(screen.getByRole('status')).toHaveTextContent('20 Minuten');
- fireEvent.click(screen.getByRole('button',{name:'BESTÄTIGEN'}));
+ fireEvent.click(screen.getByRole('button',{name:"Bestätigen"}));
  act(()=>vi.advanceTimersByTime(120000));
  expect(screen.queryByRole('status')).toBeNull();
 });
@@ -42,12 +42,12 @@ it('does not remind after the event has started or without a linked event',()=>{
 it('recalculates the window after a live delay and reminds only once for the new effective start',()=>{
  vi.setSystemTime(start-19*60000);render(<ServiceOnAirReminder/>);
  expect(screen.getByRole('status')).toHaveTextContent('19 Minuten');
- fireEvent.click(screen.getByRole('button',{name:'BESTÄTIGEN'}));
+ fireEvent.click(screen.getByRole('button',{name:"Bestätigen"}));
  act(()=>{community.events=[{...community.events[0],Verspaetungsanfangsuhrzeit:'10:40'}];community.listeners.forEach(listener=>listener())});
  expect(screen.queryByRole('status')).toBeNull();
  act(()=>vi.advanceTimersByTime(9*60000));
  expect(screen.getByRole('status')).toHaveTextContent('20 Minuten');
- fireEvent.click(screen.getByRole('button',{name:'BESTÄTIGEN'}));
+ fireEvent.click(screen.getByRole('button',{name:"Bestätigen"}));
  act(()=>{community.events=[{...community.events[0],titel:'Neuer Titel'}];community.listeners.forEach(listener=>listener());vi.advanceTimersByTime(60000)});
  expect(screen.queryByRole('status')).toBeNull();
 });

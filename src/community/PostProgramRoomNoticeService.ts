@@ -30,7 +30,7 @@ export class PostProgramRoomNoticeService{
   constructor(private readonly events:EventService){}
   compute(presentation:PresentationEventLink,now:Date):PostProgramRoomNotice|null{
     const linkedEventKey=presentation.linkedEventKey??presentation.eventLink?.eventKey,current=this.events.getByKey(linkedEventKey??''),currentLocation=current&&this.events.getEffectiveLocation(current);
-    if(!current||currentLocation?.type!=='room'||!currentLocation.roomId)return null;
+    if(!current||currentLocation?.type!=='room'||!currentLocation.roomId)return{type:'leave-room',text:LEAVE_ROOM_TEXT};
     const nowMs=now.getTime(),endMs=nowMs+61*60_000;
     const candidates=this.events.getAllEvents().flatMap(event=>{
       if(event.eventKey===current.eventKey||this.events.isCancelled(event)||this.events.isTrashed(event))return[];

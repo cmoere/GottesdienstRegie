@@ -24,8 +24,8 @@ it('localizes adding a Quick Screen without translating the entered screen name 
   usePreferences.setState({language:'en',germanRegion:null,quickScreens:[]});
   const prompt=vi.spyOn(window,'prompt').mockReturnValue('Ökumenischer Abend');
   render(<QuickScreenSettings/>);
-  expect(screen.getByText('Quick Screens do not change the order of service. They temporarily overlay the current live state, and LAST SHOWN restores it.')).toBeVisible();
-  fireEvent.click(screen.getByRole('button',{name:'+ QUICK SCREEN'}));
+  expect(screen.getByText("Quick Screens do not change the order of service. They temporarily overlay the current live state, and last shown restores it.")).toBeVisible();
+  fireEvent.click(screen.getByRole('button',{name:"+ Quick screen"}));
   expect(prompt).toHaveBeenCalledWith('Name of the Quick Screen');
   expect(screen.getByText('Active')).toBeVisible();
   expect(screen.getByLabelText('Type')).toHaveValue('custom');
@@ -47,7 +47,7 @@ it('localizes countdown and logo controls while applying only the requested save
   const logo:QuickScreenConfig={id:'logo',type:'logo',name:'Unser Logo',text:'Eigener Gemeindename',imageUrl:'data:image/png;base64,abc',targets:['main'],order:0,enabled:true};
   act(()=>usePreferences.setState({quickScreens:[logo]}));
   expect(screen.getByLabelText('Church logo')).toHaveAttribute('type','file');
-  fireEvent.click(screen.getByRole('button',{name:'REMOVE CUSTOM LOGO'}));
+  fireEvent.click(screen.getByRole('button',{name:"Remove custom logo"}));
   expect(usePreferences.getState().quickScreens).toEqual([{...logo,imageUrl:undefined}]);
 });
 it('offers screen-test preview tiles without a fixed slide-duration setting',()=>{

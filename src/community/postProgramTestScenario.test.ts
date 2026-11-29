@@ -13,7 +13,7 @@ it('generates several clearly marked test rows with delay cancellation and room 
  expect(notice.events.map(e=>e.status)).toEqual(['delayed','cancelled','room-changed']);
  expect(notice.events.every(e=>e.title.includes('Beispieldaten'))).toBe(true);
  controller.prepare({},now,{mode:'normal',scenario:'next-events:3:mixed'});
- expect(controller.beginTransition()).toBeNull();
+ expect(controller.beginTransition()?.notice).toEqual({type:'leave-room',text:'Wir bitten alle Besucher, den Raum zu verlassen.'});
 });
 
 it('prepares either explicit test scenario without inventing a real event link',()=>{
@@ -26,7 +26,7 @@ it('prepares either explicit test scenario without inventing a real event link',
  expect(controller.current()).toEqual(first);
  expect(controller.beginTransition()?.notice).toEqual({type:'leave-room',text:'Wir bitten alle Besucher, den Raum zu verlassen.'});
  controller.prepare({},now,{mode:'normal',scenario:'next-events'});
- expect(controller.beginTransition()).toBeNull();
+ expect(controller.beginTransition()?.notice).toEqual({type:'leave-room',text:'Wir bitten alle Besucher, den Raum zu verlassen.'});
 });
 it('allows unlinked test navigation and clears the choice on stop and document load',()=>{
  usePresentation.getState().newDocument('Test');

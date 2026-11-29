@@ -19,9 +19,12 @@ it('emits a new live transition even when a single loop retakes itself',()=>{
 it('adopts pending data only on a new take and preserves notices on metadata resends',()=>{
  const events=new EventService([{eventKey:'current',titel:'Current',start_datum:'2026-10-04',start_uhrzeit:'10:00',ende_datum:'2026-10-04',ende_uhrzeit:'11:00',raum:'a',veranstaltungsort:'raum'}],new RoomService({a:{name:'Saal'}}));
  const controller=new PostProgramRoomNoticeController(new PostProgramRoomNoticeService(events));
- controller.prepare({linkedEventKey:'current'},new Date());
+ events.upsert({...events.getByKey('current')!,eventKey:'next',titel:'Next',start_uhrzeit:'10:30'});
+ const now=new Date(2026,9,4,10,0);
+ controller.prepare({linkedEventKey:'current'},now);
  const first=controller.outputForTake({id:'slide'},1);
- controller.prepare({linkedEventKey:'missing'},new Date());
+ controller.prepare({linkedEventKey:'missing'},now);
  expect(controller.outputForTake({id:'slide',title:'changed'},1).postProgramRoomNotice).toEqual(first.postProgramRoomNotice);
- expect(controller.outputForTake({id:'slide'},2).postProgramRoomNotice).toBeUndefined();
+ expect(first.postProgramRoomNotice?.notice.type).toBe('next-events');
+ expect(controller.outputForTake({id:'slide'},2).postProgramRoomNotice?.notice).toEqual({type:'leave-room',text:'Wir bitten alle Besucher, den Raum zu verlassen.'});
 });

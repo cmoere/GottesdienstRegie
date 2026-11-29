@@ -155,6 +155,7 @@ export function QuickScreenSettings() {
             )}
             {active.type === "countdown" && (
               <>
+                <label><input type="checkbox" checked={active.screenQuiz===true} onChange={event=>patch(active.id,{screenQuiz:event.target.checked})}/>{tx('Screenquiz beim Countdown anzeigen')}</label>
                 <label>
                   {t('quickScreenDurationSeconds')}
                   <input

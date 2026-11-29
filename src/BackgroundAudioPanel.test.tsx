@@ -34,12 +34,12 @@ it('ignores a second fast add even before its owner unmounts',async()=>{
  const add=await search();fireEvent.click(add);fireEvent.click(add);expect(writes).toHaveLength(1);expect(closes).toBe(1);
 });
 it('removes only the pure radio dialog Done button while keeping its close control',()=>{
- render(<Fixture/>);expect(screen.queryByRole('button',{name:'FERTIG'})).toBeNull();expect(screen.getByRole('button',{name:'Schließen'})).toBeVisible();
+ render(<Fixture/>);expect(screen.queryByRole('button',{name:'Fertig'})).toBeNull();expect(screen.getByRole('button',{name:'Schließen'})).toBeVisible();
 });
 it('collapses an embedded station search but keeps settings and permits a later replacement',async()=>{
- render(<Fixture initialRadio={false}/>);fireEvent.click(screen.getByRole('button',{name:'RADIO'}));fireEvent.click(await search());
- expect(screen.queryByPlaceholderText('Sender, Ort oder Musikrichtung')).toBeNull();expect(screen.getByRole('dialog',{name:'Background Audio'})).toBeVisible();expect(screen.getByRole('button',{name:'FERTIG'})).toBeVisible();expect(closes).toBe(0);
- vi.mocked(searchRadioStations).mockResolvedValue([{...station,id:'later',name:'Später'}]);fireEvent.click(screen.getByRole('button',{name:'RADIO'}));fireEvent.click(await search());
+ render(<Fixture initialRadio={false}/>);fireEvent.click(screen.getByRole('button',{name:'Radio'}));fireEvent.click(await search());
+ expect(screen.queryByPlaceholderText('Sender, Ort oder Musikrichtung')).toBeNull();expect(screen.getByRole('dialog',{name:'Hintergrund-Audio'})).toBeVisible();expect(screen.getByRole('button',{name:'Fertig'})).toBeVisible();expect(closes).toBe(0);
+ vi.mocked(searchRadioStations).mockResolvedValue([{...station,id:'later',name:'Später'}]);fireEvent.click(screen.getByRole('button',{name:'Radio'}));fireEvent.click(await search());
  expect(writes).toHaveLength(2);expect(writes[1].tracks.map(t=>t.assetId)).toEqual(['file:one','radio:later']);
 });
 it('releases only its own preview media and preview metadata subscription on close',async()=>{

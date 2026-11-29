@@ -1,3 +1,5 @@
+import {EventService} from './community/EventService';
+import {PostProgramRoomNoticeController,PostProgramRoomNoticeService} from './community/PostProgramRoomNoticeService';
 import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 import {usePresentation} from './store';
 import {POST_PROGRAM_SYSTEM_ID} from './postProgramSystemSlide';
@@ -63,7 +65,11 @@ it('never releases a stale take or a valid already visible room notice',()=>{
  const state=usePresentation.getState();
  expect(releaseUnavailablePostProgramTake(state.liveItemId,state.liveSlideId,state.liveTransitionRevision-1)).toBe(false);
  const slide=state.items.find(item=>item.id===state.liveItemId)!.slides[0];
- useLiveOutputPreview.setState({slide:{...slide,postProgramRoomNotice:{sessionId:1,headerColor:'#608F9A',page:0,pageCount:1,notice:{type:'leave-room',text:'Wir bitten alle Besucher, den Raum zu verlassen.'}}}});
+ const controller=new PostProgramRoomNoticeController(new PostProgramRoomNoticeService(new EventService()));
+ controller.prepare({},new Date());
+ const fallback=controller.outputForTake(slide,state.liveTransitionRevision);
+ expect(fallback.postProgramRoomNotice?.notice.type).toBe('leave-room');
+ useLiveOutputPreview.setState({slide:fallback});
  expect(releaseUnavailablePostProgramTake(state.liveItemId,state.liveSlideId,state.liveTransitionRevision)).toBe(false);
  state.nextLive();expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_SYSTEM_ID);
 });

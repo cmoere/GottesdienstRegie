@@ -2,7 +2,7 @@ import {useI18n} from '../i18n';
 import {TRANSIT_DESIGNS,TRANSIT_LINES,TRANSIT_STOP_NAME,type TransitSettings} from '../../shared/transit';
 import './transit.css';
 
-export const TRANSIT_DESIGN_LABELS={classic:'Klassisch',board:'Dunkle Abfahrtstafel',clear:'Klar',split:'Zweigeteilt',tiles:'Kacheln',focus:'Großanzeige'} as const;
+export const TRANSIT_DESIGN_LABELS={classic:'Klassisch',board:'Dunkle Abfahrtstafel',clear:'Klar',split:'Zweigeteilt',tiles:'Kacheln',focus:'Großanzeige',matrix:'LED-Punktmatrix'} as const;
 export function TransitDesigner({settings,canEdit,onChange}:{settings:TransitSettings;canEdit:boolean;onChange:(patch:Record<string,string|number|boolean>)=>void}){
  const {tx}=useI18n();
  return <fieldset className="transit-designer" disabled={!canEdit}>

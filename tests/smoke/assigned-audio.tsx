@@ -1,0 +1,13 @@
+import {createRoot} from 'react-dom/client';
+import {AssignedAudioPopover} from '../../src/AssignedAudioPopover';
+import {defaultBackgroundAudio} from '../../src/BackgroundAudioPanel';
+import '@fontsource/inter/400.css';
+import '../../src/styles.css';
+import '../../src/background-audio.css';
+import '../../src/background-audio-fixes.css';
+import '../../src/icons/ui-icons.css';
+import '../../src/operator-design.css';
+const query=new URLSearchParams(location.search);
+document.documentElement.dataset.theme=query.get('theme')??'dark';
+const tracks=Array.from({length:query.has('many')?20:1},(_,i)=>({assetId:'radio:'+i,name:'radio ffn – Radio für Niedersachsen mit einem sehr langen Sendernamen',artist:'Online-Radio',url:'https://player.ffn.de/radioffn.mp3'}));
+createRoot(document.getElementById('root')!).render(<aside className="service"><AssignedAudioPopover position={{x:innerWidth-25,y:innerHeight-25}} config={defaultBackgroundAudio(tracks)} onChange={()=>{}} onClose={()=>{}} onAdd={()=>{}}/></aside>);

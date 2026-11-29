@@ -1,3 +1,4 @@
+import {operatorSectionTitle} from '../shared/operatorTypography';
 import {useLiveViewRevision} from './liveViewRecovery';
 import {UiIcon} from './icons/UiIcon';
 import {SiteMapDesigner} from './SiteMapDesigner';
@@ -90,6 +91,8 @@ import {PowerPointPlaybackPanel,PowerPointStaticPreview} from './PowerPointPlayb
 import { NowPlayingDesigner } from "./NowPlayingDesigner";
 import { EventSlideDesigner } from "./EventSlideDesigner";
 import { AnnouncementSlideDesigner } from './AnnouncementSlideDesigner';
+import {ScreenQuizDesigner} from './screenQuiz/ScreenQuizDesigner';
+import {screenQuizCountdownPatch} from './screenQuiz/model';
 import {ExternalLoopDesigner} from './externalLoop/Designer';
 import {ClockLoopDesigner} from './clockLoop/ClockLoopDesigner';
 import {useLiveOutputPreview} from './liveOutputPreview';
@@ -1520,7 +1523,7 @@ function ContentEditor({
               <small>{tx("Der Inhalt wird zur Laufzeit automatisch aktualisiert.")}</small>
             </div>
           </div>
-          {item.type==="siteMap" ? (
+          {item.type==='screenQuiz'?<ScreenQuizDesigner item={item} canEdit={canEdit}/>:item.type==="siteMap" ? (
             <><SiteMapDesigner key={item.id} item={item} canEdit={canEdit}/><label>{tx("Anzeigedauer (Sekunden)")}<input type="number" min="1" step="1" disabled={!canEdit} value={durationSeconds} onChange={event=>changeDuration(Math.max(1,Number(event.target.value)||1))}/></label></>
           ) : item.type === "nowPlaying" ? (
             <NowPlayingDesigner item={item} canEdit={canEdit} />
@@ -1716,6 +1719,7 @@ function ContentEditor({
   return (
     <>
       <div className="content-context">
+        {item.type==='countdown'&&<label className="screenquiz-countdown-setting"><input type="checkbox" disabled={!canEdit} checked={item.metadata.screenQuiz===true} onChange={event=>state.updateItem(item.id,screenQuizCountdownPatch(item,event.target.checked))}/>{tx('Screenquiz beim Countdown anzeigen')}</label>}
         <header>
           <b>{item.title}</b>
           <span>{item.type.toUpperCase()}</span>
@@ -3792,7 +3796,7 @@ function PreviewCenter({
         return (
           <section key={section.id} className={entries.length ? "" : "empty"}>
             <h2>
-              <span>{section.title}</span>
+              <span>{operatorSectionTitle(section)}</span>
               <small>{formatDuration(duration)}</small>
             </h2>
             {entries.length ? (

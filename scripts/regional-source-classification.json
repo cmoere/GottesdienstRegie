@@ -12077,6 +12077,48 @@
       "context": "property:transit",
       "text": "ÖPNV · Beckhausstraße",
       "reason": "Canonical stored item title or catalog lookup value; the user-facing catalog label resolves through tx. Registered transitTemplates.json resources own its translated operator label; stored presentation titles remain canonical."
+    },
+    "source.f73136b4985ab7f1d292.1": {
+      "source": "src/App.tsx",
+      "context": "property:title",
+      "text": "Screenquiz",
+      "reason": "Canonical default item title or catalog lookup value. The selectable operator label resolves through tx and is owned by screenQuizTemplates.json; saved presentation titles remain canonical."
+    },
+    "source.2903b6cad5d54b16c841.1": {
+      "source": "src/addElementCatalog.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Screenquiz",
+      "reason": "Canonical default item title or catalog lookup value. The selectable operator label resolves through tx and is owned by screenQuizTemplates.json; saved presentation titles remain canonical."
+    },
+    "source.2903b6cad5d54b16c841.2": {
+      "source": "src/addElementCatalog.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Screenquiz",
+      "reason": "Canonical default item title or catalog lookup value. The selectable operator label resolves through tx and is owned by screenQuizTemplates.json; saved presentation titles remain canonical."
+    },
+    "source.9980292aed0419facf02.1": {
+      "source": "src/loopItemFactory.ts",
+      "context": "property:screenQuiz",
+      "text": "Screenquiz",
+      "reason": "Canonical default item title or catalog lookup value. The selectable operator label resolves through tx and is owned by screenQuizTemplates.json; saved presentation titles remain canonical."
+    },
+    "source.0a8c6b2cf44ad00d3eae.1": {
+      "source": "src/store.ts",
+      "context": "property:screenQuiz",
+      "text": "Screenquiz",
+      "reason": "Canonical default item title or catalog lookup value. The selectable operator label resolves through tx and is owned by screenQuizTemplates.json; saved presentation titles remain canonical."
+    },
+    "source.f1433fb8b44716bee2ca.1": {
+      "source": "src/LiveSlideProgress.tsx",
+      "context": "JsxExpression",
+      "text": "{expression1} s",
+      "reason": "Numeric remaining time with SI seconds symbol; the accompanying operator label is independently registered and localized."
+    },
+    "source.7250b2e29773dee0b80d.1": {
+      "source": "src/LiveSlideProgress.tsx",
+      "context": "JsxExpression",
+      "text": "{expression1}: {expression2} s",
+      "reason": "Numeric remaining time with SI seconds symbol; the accompanying operator label is independently registered and localized."
     }
   },
   "reviewedTechnicalFiles": {
@@ -12153,7 +12195,7 @@
       "reason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested."
     },
     "src/CountdownView.tsx": {
-      "sha256": "25f3911b26e7dd9e5ed2457840d287846d92ea337c91cf2bcdf7408defcf091e",
+      "sha256": "adb80f592e8731fe167a7d06373d307db00117cccc0a44d194c24fb6ff7bfc58",
       "reason": "Manually read in full 2026-10-19: Public countdown output with fixed visitor greeting and numeric timer; not operator-interface prose. Any source content change revokes this exact review."
     },
     "src/AnnouncementBanner.tsx": {
@@ -12249,7 +12291,7 @@
       "reason": "Reviewed entire module: visitor announcement scroll composition, supplied public content and geometry only. No settings or other operator controls in this module."
     },
     "src/SlideRenderer.tsx": {
-      "sha256": "269bd37243deef96b2e8f5c3e0e8297aab8f39e78768d23e0823382523e5b7c6",
+      "sha256": "7c1ba6beae23eca8f8789a6565da8bc7ab0aaacea4e5bcb8442befdf3240bee6",
       "reason": "Reviewed stable document shape IDs, canonical catalog names, dimensions, original/projected SVG geometry and visitor paint rendering. Operator labels are separately registered in shapeControlTemplates including generated expandedShapeLabels. These canonical metadata and geometry values must not be translated."
     },
     "src/languageCatalog.ts": {
@@ -12319,6 +12361,10 @@
     "src/externalLoop/TransitView.tsx": {
       "sha256": "3feb4f8f27f6d1ad0844e7646a12254b4549101a54efa13810d3021ed82d5b51",
       "reason": "Public visitor-facing transit slide for the fixed Bielefeld stop, not operator copy. Route and stop names, displayed notices and source times must remain canonical across regional operator interfaces."
+    },
+    "src/screenQuiz/ScreenQuizFrame.tsx": {
+      "sha256": "59e583e23619dc5ac92d7d48819c909ea285e879b5f5a477909005d2ec603327",
+      "reason": "Isolated public visitor-content renderer for the unchanged original Screenquiz page and public countdown chip. iframe sandbox tokens and document/thumbnail descriptions are transport metadata; quiz content and public output copy stay canonical across regional operator interfaces."
     }
   }
 }

@@ -8,7 +8,7 @@ import type {
 } from "./store";
 import { backgroundAudioEngine } from "./BackgroundAudioEngine";
 import { RadioStationBrowser } from "./RadioStationBrowser";
-import {replaceRadioTrack} from './backgroundAudioSelection';
+import {isRadioOnly,isRadioTrack,replaceRadioTrack} from './backgroundAudioSelection';
 
 const Icon = ({ name }: { name: string }) => (
   <UiIcon name={name} aria-hidden="true" />
@@ -129,14 +129,14 @@ export function BackgroundAudioPanel({
     <div
       className="background-audio-panel"
       role="dialog"
-      aria-label="Background Audio"
+      aria-label={tx('Hintergrund-Audio')}
       onClick={(event) => event.stopPropagation()}
     >
       <header>
         <div>
           <Icon name="volume_up" />
           <span>
-            <b>{tx("BACKGROUND AUDIO")}</b>
+            <b>{tx("Hintergrund-Audio")}</b>
             <small>{title}</small>
           </span>
         </div>
@@ -156,7 +156,7 @@ export function BackgroundAudioPanel({
             )
           }
         >
-          <Icon name="library_music" /> {" "}{tx("MEDIENBROWSER")}</button>
+          <Icon name="library_music" /> {" "}{tx("Medienbrowser")}</button>
         <button
           onClick={() =>
             void (window.desktop as any)?.mediaWindow?.open(
@@ -168,7 +168,7 @@ export function BackgroundAudioPanel({
             )
           }
         >
-          <Icon name="schedule" /> {" "}{tx("GERADE VERWENDET")}</button>
+          <Icon name="schedule" /> {" "}{tx("Gerade verwendet")}</button>
         <button
           onClick={() =>
             void (window.desktop as any)?.mediaWindow?.open(
@@ -180,9 +180,9 @@ export function BackgroundAudioPanel({
             )
           }
         >
-          <Icon name="upload_file" /> {" "}{tx("IMPORTIEREN")}</button>
+          <Icon name="upload_file" /> {" "}{tx("Importieren")}</button>
         <button onClick={() => {if(!radioOpen)radioSelectionTaken.current=false;setRadioOpen((value) => !value)}}>
-          <Icon name="radio" /> {" "}{tx("RADIO")}</button>
+          <Icon name="radio" /> {" "}{tx("Radio")}</button>
       </div>
       {radioOpen && (
         <RadioStationBrowser add={addRadio}/>
@@ -192,6 +192,7 @@ export function BackgroundAudioPanel({
           {config.tracks.map((track, index) => (
             <div
               key={`${track.assetId}-${index}`}
+              data-radio={isRadioTrack(track)}
               draggable
               onDragStart={() => setDragIndex(index)}
               onDragOver={(event) => event.preventDefault()}
@@ -211,9 +212,9 @@ export function BackgroundAudioPanel({
                 <b>{track.name}</b>
                 <small>{((track.artist||track.format)||tx("Cloud-Audio"))}</small>
               </span>
-              <small className="audio-track-duration">
+              {!isRadioTrack(track)&&<small className="audio-track-duration">
                 {duration(track.durationSeconds)}
-              </small>
+              </small>}
               <button
                 title={tx("Entfernen")}
                 onClick={() =>
@@ -243,13 +244,13 @@ export function BackgroundAudioPanel({
             onChange={(event) => update({ autoPlay: event.target.checked })}
           />{" "}
           {tx("Automatisch abspielen")}</label>
-        <label>
+        {!isRadioOnly(config.tracks)&&<label>
           <input
             type="checkbox"
             checked={config.shuffle}
             onChange={(event) => update({ shuffle: event.target.checked })}
           />{" "}
-          {tx("Zufällige Reihenfolge")}</label>
+          {tx("Zufällige Reihenfolge")}</label>}
         <label>
           <input
             type="checkbox"
@@ -363,7 +364,7 @@ export function BackgroundAudioPanel({
           </label>
         )}
       </div>
-      <label>
+      <label className="background-audio-max-duration">
         {tx("Maximale Wiedergabedauer")}<input
           type="number"
           min="0"
@@ -383,9 +384,9 @@ export function BackgroundAudioPanel({
           disabled={!value}
           onClick={() => onChange(undefined)}
         >
-          {tx("ALLES ENTFERNEN")}</button>
+          {tx("Alles entfernen")}</button>
         <button className="primary" onClick={onClose}>
-          {tx("FERTIG")}</button>
+          {tx("Fertig")}</button>
       </footer>
     </div>
   );

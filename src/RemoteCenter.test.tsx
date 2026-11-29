@@ -22,7 +22,7 @@ it('creates a separate lighting monitor with MAIN, four previews and its own sta
  expect(screen.getByLabelText('Quelle')).toHaveValue('main');
  expect(screen.getByLabelText('Ansicht')).toHaveValue('lighting');
  fireEvent.change(screen.getByLabelText('Ansicht'), {target: {value: 'lighting-grid'}});
- fireEvent.click(screen.getByRole('button', {name: 'ERSTELLEN'}));
+ fireEvent.click(screen.getByRole('button', {name: "Erstellen"}));
  await waitFor(() => expect(saveMonitor).toHaveBeenCalledWith(expect.objectContaining({
   profile: 'lighting', name: 'Lichtoperator (Lighting Operator)', slug: 'lichtoperator',
   layout: 'lighting-grid', sourceType: 'main', showCurrent: true, showNext: true,

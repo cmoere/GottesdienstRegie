@@ -1,3 +1,4 @@
+import {operatorTypography} from '../shared/operatorTypography';
 import {normalizeRegionalSelection} from '../shared/regional/selection';
 import {nativeBaseTemplates,type NativeRegionalTextKey} from '../shared/regional/nativeBase';
 import {formatRegionalTemplate,validateRegionalPack} from '../shared/regional/validation';
@@ -30,7 +31,7 @@ export function createNativeRegionalText(load:(id:GermanRegionId)=>Promise<unkno
   }
   function text(key:NativeRegionalTextKey,values:Record<string,string|number>={}):string{
     const translated=selection.language==='de'&&selection.germanRegion?cache.get(selection.germanRegion)?.[key]:undefined;
-    return formatRegionalTemplate(translated??nativeBaseTemplates[key],values);
+    return formatRegionalTemplate(operatorTypography(translated??nativeBaseTemplates[key],selection.language),values);
   }
   return {select,text};
 }

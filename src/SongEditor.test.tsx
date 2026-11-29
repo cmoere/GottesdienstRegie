@@ -21,7 +21,7 @@ it('moves and repeats sections, then edits the shared lyric from the running ord
     return <SongEditor item={song} canEdit/>;
   }
   render(<Editor/>);
-  fireEvent.click(screen.getByRole('button',{name:/ABLAUF BEARBEITEN/}));
+  fireEvent.click(screen.getByRole('button',{name:/Ablauf bearbeiten/}));
   fireEvent.click(screen.getAllByRole('button',{name:'Nach rechts verschieben'})[0]);
   fireEvent.click(screen.getAllByRole('button',{name:/^Wiederholen$/})[0]);
   fireEvent.click(screen.getByRole('button',{name:'2. Refrain'}));

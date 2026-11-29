@@ -9,8 +9,8 @@ describe('v75 postprogram session',()=>{
  it('includes all chronological matches through exactly 61 minutes',()=>{
   const {service}=setup();expect(service.compute({linkedEventKey:'current'},now)).toMatchObject({type:'next-events',events:[{id:'first',room:'Saal'},{id:'second'}]});
  });
- it('does not invent a leave-room instruction for an unknown current room',()=>{
-  const {service}=setup();expect(service.compute({linkedEventKey:'missing'},now)).toBeNull();
+ it('shows the requested leave-room fallback when the linked event is missing',()=>{
+  const {service}=setup();expect(service.compute({linkedEventKey:'missing'},now)).toEqual({type:'leave-room',text:'Wir bitten alle Besucher, den Raum zu verlassen.'});
  });
  it('holds color and visible state across updates and resets only on reentry',()=>{
   const {events,service}=setup(),random=vi.fn().mockReturnValueOnce(0).mockReturnValue(1),controller=new PostProgramRoomNoticeController(service,random);
@@ -19,7 +19,7 @@ describe('v75 postprogram session',()=>{
   events.remove('first');events.remove('second');controller.prepare({linkedEventKey:'current'},now);
   expect(controller.current()).toEqual(first);expect(controller.beginTransition()).toMatchObject({headerColor:'#608F9A',notice:{type:'leave-room'}});
   controller.enterPostProgram();expect(random).toHaveBeenCalledTimes(1);
-  controller.prepare({linkedEventKey:'missing'},now);expect(controller.beginTransition()).toBeNull();
+  controller.prepare({linkedEventKey:'missing'},now);expect(controller.beginTransition()).toMatchObject({headerColor:'#608F9A',notice:{type:'leave-room'}});
   controller.leavePostProgram();controller.enterPostProgram();controller.prepare({linkedEventKey:'current'},now);
   expect(controller.beginTransition()?.headerColor).toBe('#699F3E');expect(random).toHaveBeenCalledTimes(2);
  });

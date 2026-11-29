@@ -1,5 +1,13 @@
 /** Radio-browser operator controls; never station, stream or audience metadata. */
 export const radioControlGermanTemplates={
+ liveSlideRemaining:'Verbleibende Folienzeit',
+ audioAssignedHeading:"Hintergrund-Audio",
+ audioMediaBrowser:"Medienbrowser",
+ audioRecent:"Gerade verwendet",
+ audioImport:"Importieren",
+ audioRadio:"Radio",
+ audioRemoveAll:"Alles entfernen",
+ audioDone:"Fertig",
  radioBrowserSuggestions:'Vorgeschlagene Sender',radioBrowserHeading:'Radiosender',radioBrowserIntro:'Sender suchen, anhören und als Hintergrundaudio hinzufügen.',
  radioBrowserQuery:'Sender, Ort oder Musikrichtung',radioBrowserClear:'Suchtext löschen',radioBrowserSearch:'Suchen',radioBrowserSearching:'Suchen …',
  radioBrowserEmpty:'Keine passenden, erreichbaren HTTPS-Radiosender gefunden.',
@@ -8,6 +16,14 @@ export const radioControlGermanTemplates={
  radioBrowserPlaybackFailed:'Wiedergabe nicht möglich',radioBrowserNowLive:'Jetzt live',
 } as const;
 export const radioControlEnglishTemplates:Record<keyof typeof radioControlGermanTemplates,string>={
+ liveSlideRemaining:'Remaining slide time',
+ audioAssignedHeading:"Background audio",
+ audioMediaBrowser:"Media browser",
+ audioRecent:"Recently used",
+ audioImport:"Import",
+ audioRadio:"Radio",
+ audioRemoveAll:"Remove all",
+ audioDone:"Done",
  radioBrowserSuggestions:'Suggested stations',radioBrowserHeading:'Radio stations',radioBrowserIntro:'Find stations, listen and add them as background audio.',
  radioBrowserQuery:'Station, location or genre',radioBrowserClear:'Clear search text',radioBrowserSearch:'Search',radioBrowserSearching:'Searching …',
  radioBrowserEmpty:'No matching, reachable HTTPS radio stations found.',

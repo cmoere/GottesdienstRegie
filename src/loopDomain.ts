@@ -3,7 +3,7 @@ export const WEATHER_SCREEN_DURATION_MS = 20_000;
 export const LOOP_DURATION_PRESETS_MS = [5_000, 10_000, 15_000, 20_000, 30_000, 45_000, 60_000] as const;
 
 export type LoopSectionType = 'preLoop' | 'postLoop' | 'preProgram' | 'warmup' | 'service' | 'custom';
-export type LoopItemType = 'announcement' | 'birthday' | 'event' | 'weather' | 'loopQuiz' | 'loopCountdown' | 'clock' | 'bibleVerse' | 'loopQr' | 'siteMap' | 'infoCard' | 'today' | 'nextEvents' | 'nowPlaying' | 'news' | 'football' | 'transit';
+export type LoopItemType = 'announcement' | 'birthday' | 'event' | 'weather' | 'loopQuiz' | 'loopCountdown' | 'clock' | 'bibleVerse' | 'loopQr' | 'siteMap' | 'infoCard' | 'today' | 'nextEvents' | 'nowPlaying' | 'news' | 'football' | 'transit' | 'screenQuiz';
 export type LoopItemCategory = 'loop' | 'standard';
 export type PlacementPolicy = 'loopOnly' | 'any';
 
@@ -48,7 +48,7 @@ export interface LoopControllerSnapshot {
 const loopSectionIds = new Set(['pre', 'post', 'preLoop', 'postLoop']);
 const loopOnlyTypes = new Set<string>([
   'announcement', 'birthday', 'event', 'weather', 'loopQuiz', 'loopCountdown',
-  'clock', 'bibleVerse', 'loopQr', 'siteMap', 'infoCard', 'today', 'nextEvents', 'nowPlaying', 'news', 'football', 'transit',
+  'clock', 'bibleVerse', 'loopQr', 'siteMap', 'infoCard', 'today', 'nextEvents', 'nowPlaying', 'news', 'football', 'transit', 'screenQuiz',
 ]);
 
 export function isLoopSection(section: LoopSectionLike | null | undefined): boolean {
@@ -75,6 +75,7 @@ export function isLoopOnlyItem(item: LoopItemLike | null | undefined): boolean {
 
 export function canPlaceItem(item: LoopItemLike | null | undefined, targetSection: LoopSectionLike | null | undefined): boolean {
   if (!item || !targetSection) return false;
+  if(item.type==='screenQuiz')return loopSectionIds.has(targetSection.id)||targetSection.type==='preLoop'||targetSection.type==='postLoop';
   if(item.type==="siteMap")return loopSectionIds.has(targetSection.id);
   if (!isLoopOnlyItem(item)) return true;
   return sectionSupportsLoopItems(targetSection);
@@ -83,6 +84,7 @@ export function canPlaceItem(item: LoopItemLike | null | undefined, targetSectio
 export function loopDurationMs(item: LoopItemLike | null | undefined): number {
   if (!item) return 0;
   const value = Number(item.durationMs ?? item.plannedDuration ?? (Number(item.timing?.slideDurationSeconds ?? 0) * 1000));
+  if(item.type==='screenQuiz')return Number.isFinite(value)&&value>0?Math.max(30000,value):60000;
   return Number.isFinite(value) && value > 0 ? value : 15_000;
 }
 
@@ -92,6 +94,7 @@ export function isLoopItemType(type: string): type is LoopItemType {
 
 export function createLoopItemDefaults(type: LoopItemType): Record<string, string | number | boolean> {
   const base = { itemCategory: 'loop' as const, placementPolicy: 'loopOnly' as const, autoAdvance: true };
+  if (type === 'screenQuiz') return { ...base, source: 'original-web', durationMs: 60000 };
   if (type === 'transit') return { ...base, externalKind: 'transit', durationSeconds: 30, durationMs: 30000 };
   if (type === 'weather') return { ...base, refreshMode: 'beforeDisplay', mute: true, durationMs: WEATHER_SCREEN_DURATION_MS };
   if (type === 'announcement') return { ...base, source: 'firebase', rotationMode: 'rotate', durationMs: 15_000 };

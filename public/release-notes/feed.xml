@@ -1,5 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>GottesdienstRegie – Versionshinweise</title><link>https://cmoere.github.io/GottesdienstRegie/release-notes/</link><description>Neue Versionen, Verbesserungen und Fehlerbehebungen für GottesdienstRegie.</description><language>de</language><atom:link href="https://cmoere.github.io/GottesdienstRegie/release-notes/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>GottesdienstRegie 0.99.22</title><link>https://cmoere.github.io/GottesdienstRegie/release-notes/#version-0.99.22</link><guid isPermaLink="true">https://cmoere.github.io/GottesdienstRegie/release-notes/#version-0.99.22</guid><pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate><description>Übersichtliche Radiosteuerung und verbesserte Live-Vorschau
+Dieses Update vereinfacht die Bedienung von Radiosendern, behebt das überlaufende Audio-Fenster und ergänzt eine LED-Punktmatrix für ÖPNV-Abfahrten. Die Live-Vorschau erhält eine kompakte Restzeitanzeige. Bedientexte verwenden reguläre Groß- und Kleinschreibung. Zusätzlich stehen Screenquiz und Korrekturen für Meldungsband, Radiotitel und automatischen Raumhinweis bereit.
+
+ÖPNV im Stil einer LED-Abfahrtstafel
+Das siebte ÖPNV-Design „LED-Punktmatrix“ zeigt Abfahrten in einer bernsteinfarbenen Punktdarstellung. Linien, Ziele, Gleise, Planzeiten, Prognosen, Ausfälle und passende Verkehrsmeldungen verwenden weiterhin denselben zentralen Datenstand. Die Anbindung bleibt auf Bielefeld, Beckhausstraße begrenzt; der bestehende Worker wird nicht verändert.
+
+Screenquiz als optionales Loop-Element
+„Element hinzufügen → Screenquiz“ öffnet die unveränderte Originalanzeige im Vor- oder Nachprogramm. Fragen und Antworten kommen aus der vorhandenen Quiz-Webseite. Eine Originalrunde dauert 30 Sekunden. Die einstellbare Anzeigezeit beträgt mindestens 30 Sekunden. Für die Countdown-Schnellanzeige lässt sich Screenquiz optional zuschalten. Miniaturen verwenden eine statische Vorschau und starten keine zusätzlichen Quiz-Abfragen.
+
+Passende Bedienelemente für Radio und Audiodateien
+Bei reinen Radio-Zuweisungen entfällt die zufällige Reihenfolge. Während ein Radiosender läuft, blendet die untere Audiosteuerung die nicht aussagekräftige Laufzeit und den Titelsprung aus; Pause, Fortsetzen, Stoppen und Lautstärke bleiben verfügbar. Dateiwiedergabe und gemischte Playlists behalten ihre passenden Bedienelemente. Das Audio-Fenster ordnet Schaltflächen und Eingaben responsiv an und lässt vollständige Sendernamen umbrechen.
+
+Normale Schreibweise und kompakte Folienrestzeit
+Bedientexte in der Anwendung, ihren Dialogen und verbundenen Webansichten werden vor dem Einsetzen von Werten in regulärer Groß- und Kleinschreibung dargestellt. Technische Bezeichnungen wie MAIN, ON AIR, PDF, QR und Speichergrößen bleiben erhalten. Eigene Titel, Liedtexte, Bibeltexte und Besucherfolien werden nicht umgeschrieben. Bei zeitgesteuerten Folien zeigt „Live auf MAIN“ einen kleinen Kreis aus derselben Ablaufzeit wie die Live-Steuerung. Pausierte, manuell weitergeschaltete oder bereits überholte Folien erhalten keinen erfundenen Countdown.
+
+Automatischer Raumhinweis wird nicht wegen fehlender Daten übersprungen
+Sind keine passenden Folgeveranstaltungen vorhanden oder lässt sich die verknüpfte Veranstaltung beziehungsweise ihr Raum nicht auflösen, zeigt die geschützte Nachprogrammfolie „Wir bitten alle Besucher, den Raum zu verlassen.“. Sie bleibt im Nachprogramm verfügbar und behält ihre Mindestanzeigedauer. Vorhandene passende Termine werden weiterhin chronologisch über stabile Veranstaltungs- und Raum-IDs innerhalb von 61 Minuten ermittelt.
+
+Titel und Beschreibung im Meldungsband eindeutig trennen
+Bei der Auswahl von Titel und Beschreibung verwendet das Laufband „Titel: Beschreibung“. Auch ältere gespeicherte Meldungen mit einem Zeilenumbruch zwischen beiden Teilen werden berücksichtigt. Individuell gepflegte Bannertexte und die Auswahl „nur Titel“ bleiben erhalten. Die Firebase-Struktur wird nicht verändert.
+
+Radiotitel nach Weiterleitungen und Verbindungsabbrüchen
+Die Titelabfrage folgt unterstützten HTTPS- und HTTP-Weiterleitungen mit dem jeweils passenden Verbindungsweg. Damit werden unter anderem die Metadaten von radio ffn wieder übernommen. Unterbrochene Titelabfragen verbinden sich erneut, ohne die Tonwiedergabe neu zu starten. Beim Stoppen oder Senderwechsel werden ausstehende Neuverbindungen beendet; veraltete Titel und Cover werden weiterhin abgefangen.
+
+Hinweise zum Live-Betrieb
+Der Monitorwechsel ist bei PowerPoint-Originalwiedergabe und aktiver Bildschirmfreigabe gesperrt. KI-Modelle werden bei OFF AIR vorbereitet. Bei knappem Arbeitsspeicher bleibt der Textentwurf verfügbar.
+
+Originalgetreue PowerPoint-Wiedergabe
+Die originalgetreue Wiedergabe benötigt weiterhin Windows und installiertes Microsoft PowerPoint. Die neuen Vorbereitungs- und Diagnosefunktionen ersetzen diesen Wiedergabeweg nicht.
+
+Bildrate im lokalen Netzwerk
+Die tatsächliche Bildrate hängt von Ausgabeleistung, Browser und Netzwerk ab. Die Prüfungen umfassen einen lokalen Browser-Bildstrom und die native Bildaufnahme; sie ersetzen keine Prüfung im jeweiligen Saalnetz.
+
+Erreichbarkeit der Lichtoperator-Ansicht
+Solange der Lichtoperator aktiviert ist, kann jedes Gerät mit Zugriff auf den lokalen Regieserver seine ON-AIR-Inhalte über die feste Adresse sehen. Die Ansicht erlaubt keine Steuerbefehle. Lichtempfehlungen sind Vorschläge und ersetzen keine Prüfung am eingesetzten Scheinwerfer.
+
+Lokales Netzwerk und Vertrauen des Zertifikats
+regie.local benötigt ein gemeinsames lokales Netzwerk, das mDNS zulässt. Die erfolgreiche Anmeldung ist keine Prüfung aller verbundenen Geräte. Beim ersten Öffnen kann es nötig sein, das erneuerte lokale Zertifikat anhand des angezeigten Fingerabdrucks zu bestätigen. Die Anwendung installiert kein Vertrauen automatisch. Ein zweites Gerät im tatsächlichen Saalnetz wurde hier nicht geprüft.
+
+Räumliche Darstellung und lokale Farbpaletten
+Die räumlichen Objekte verwenden projizierte SVG-Geometrie mit Schattierung. Eigene Farben, Favoriten und zuletzt verwendete Einträge werden lokal am jeweiligen Regie-PC beziehungsweise Browser gespeichert. Die Verfügbarkeit der Pipette hängt vom Browser und Betriebssystem ab.
+
+Feste Haltestelle und regionale Fachbegriffe
+Die ÖPNV-Anbindung ist auf Bielefeld, Beckhausstraße und die dort unterstützten Linien begrenzt. Eine freie Haltestellensuche ist nicht enthalten. Neue ÖPNV-Bedientexte verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Der vorhandene Worker und seine Verwaltungsoberfläche werden durch dieses Update nicht verändert.
+
+Originalquiz und fachliche Schreibweisen
+Die unveränderte Quiz-Webseite benötigt eine Internetverbindung und wählt ihre Fragen je geöffnetem Fenster selbst zufällig. Getrennte Ausgaben können deshalb unterschiedliche Fragen zeigen. Neue Bedienbegriffe und Versionshinweise verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Radiotitel können nur angezeigt werden, wenn der Sender passende Metadaten bereitstellt.</description></item>
 <item><title>GottesdienstRegie 0.99.21</title><link>https://cmoere.github.io/GottesdienstRegie/release-notes/#version-0.99.21</link><guid isPermaLink="true">https://cmoere.github.io/GottesdienstRegie/release-notes/#version-0.99.21</guid><pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate><description>ÖPNV-Abfahrten mit sechs wählbaren Designs
 Im Vor- und Nachprogramm steht eine native ÖPNV-Folie für Bielefeld, Beckhausstraße zur Verfügung. Sechs Designs, wählbare Linien und passende Verkehrsmeldungen machen die Anzeige flexibel. Planzeiten, Prognosen und Ausfälle bleiben unterscheidbar; die Daten kommen aus dem vorhandenen öffentlichen ÖPNV-Worker.
 

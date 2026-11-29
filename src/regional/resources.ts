@@ -1,3 +1,4 @@
+import {operatorTypography} from '../../shared/operatorTypography';
 import { normalizeGermanRegion, type GermanRegionId, type RegionalPack, type RegionalSelection } from '../../shared/regional/catalog';
 import { formatRegionalTemplate, validateRegionalPack, type RegionalBaseTemplates } from '../../shared/regional/validation';
 import { germanBaseTemplates, getBaseTemplate, type TranslationKey } from '../i18nBase';
@@ -56,5 +57,5 @@ export const loadRegionalInterfacePack=regionalResourceStore.load;
 
 export function resolveRegionalText(selection:RegionalSelection,key:TranslationKey,values:Record<string,string|number>={}):string{
   const template=regionalResourceStore.getTemplate(selection,key)??getBaseTemplate(selection.language as Language,key);
-  return formatRegionalTemplate(template,values);
+  return formatRegionalTemplate(operatorTypography(template,selection.language),values);
 }

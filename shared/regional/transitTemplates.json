@@ -21,7 +21,8 @@
     "transit_forecast": "Prognose und Verspätung anzeigen",
     "transit_via": "Fahrweg anzeigen",
     "transit_messages": "Verkehrsmeldungen anzeigen",
-    "transit_hint": "Die Gehzeit zur Haltestelle beträgt 6 Minuten. Weitere Abfahrten und Verkehrsmeldungen wechseln automatisch. Die Mindestdauer berücksichtigt alle Seiten und Meldungen. Ausfälle bleiben deutlich gekennzeichnet."
+    "transit_hint": "Die Gehzeit zur Haltestelle beträgt 6 Minuten. Weitere Abfahrten und Verkehrsmeldungen wechseln automatisch. Die Mindestdauer berücksichtigt alle Seiten und Meldungen. Ausfälle bleiben deutlich gekennzeichnet.",
+    "transit_matrix": "LED-Punktmatrix"
   },
   "en": {
     "transit_name": "Public transport",
@@ -45,6 +46,7 @@
     "transit_forecast": "Show forecast and delays",
     "transit_via": "Show route stops",
     "transit_messages": "Show service notices",
-    "transit_hint": "The walk to the stop takes 6 minutes. Additional departures and service notices rotate automatically. The minimum duration includes all pages and notices. Cancellations remain clearly marked."
+    "transit_hint": "The walk to the stop takes 6 minutes. Additional departures and service notices rotate automatically. The minimum duration includes all pages and notices. Cancellations remain clearly marked.",
+    "transit_matrix": "LED dot matrix"
   }
 }

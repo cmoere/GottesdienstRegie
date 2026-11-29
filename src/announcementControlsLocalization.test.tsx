@@ -1,3 +1,4 @@
+import {operatorTypography} from '../shared/operatorTypography';
 import {afterEach,expect,it} from 'vitest';
 import {cleanup,render,screen,waitFor} from '@testing-library/react';
 import {AnnouncementBannerSettings} from './AnnouncementBannerSettings';
@@ -13,7 +14,7 @@ afterEach(()=>{cleanup();usePreferences.setState(savedPreferences,true);usePrese
 it('localizes banner controls independently of the banner message content',()=>{
  usePreferences.setState({language:'en',germanRegion:null});
  render(<AnnouncementBannerSettings/>);
- expect(screen.getByRole('heading',{name:'ANNOUNCEMENT SCREEN BANNER'})).toBeInTheDocument();
+ expect(screen.getByRole('heading',{name:"Announcement screen banner"})).toBeInTheDocument();
  expect(screen.getByRole('option',{name:'Bottom'})).toHaveValue('bottom');
  expect(screen.getByRole('option',{name:'Top'})).toHaveValue('top');
 });
@@ -47,8 +48,8 @@ it.each(releaseRegionalVariants)('loads the authored $id controls without changi
  const item=createServiceItem('announcement',{itemCategory:'loop'});
  usePresentation.setState({items:[item]});
  render(<><AnnouncementBannerSettings/><AnnouncementSlideDesigner item={item} canEdit/></>);
- expect(screen.getByRole('heading',{name:pack.ui.announcementBannerHeading})).toBeInTheDocument();
- expect(screen.getByRole('checkbox',{name:pack.ui.announcementQrEnabled})).toBeInTheDocument();
- expect(screen.getByRole('option',{name:pack.ui.announcementCategoryEvent})).toHaveValue('event');
+ expect(screen.getByRole('heading',{name:operatorTypography(pack.ui.announcementBannerHeading)})).toBeInTheDocument();
+ expect(screen.getByRole('checkbox',{name:operatorTypography(pack.ui.announcementQrEnabled)})).toBeInTheDocument();
+ expect(screen.getByRole('option',{name:operatorTypography(pack.ui.announcementCategoryEvent)})).toHaveValue('event');
  expect(screen.getAllByText('Meldung')).toHaveLength(8);
 });

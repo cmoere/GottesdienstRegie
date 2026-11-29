@@ -31,3 +31,10 @@ it('localizes only reviewed diagnostic templates and preserves captured detail l
  const unrelated='Ein Dokument mit Medienupload: '+detail;
  expect(resolveOperatorCopy({language:'de',germanRegion:'ruhr'},unrelated)).toBe(unrelated);
 });
+it('uses normal operator capitalization globally while retaining technical names and inserted content',()=>{
+ const selection={language:'de' as const,germanRegion:null};
+ expect(resolveOperatorCopy(selection,'NACH UPDATES SUCHEN')).toBe('Nach Updates suchen');
+ expect(resolveOperatorCopy(selection,'NEUE PRÄSENTATION')).toBe('Neue Präsentation');
+ expect(resolveOperatorCopy(selection,'AUF MAIN ANZEIGEN')).toBe('Auf MAIN anzeigen');
+ expect(resolveOperatorCopy(selection,'{value1} entfernen',{value1:'MEIN SONG IN GROSSBUCHSTABEN'})).toBe('MEIN SONG IN GROSSBUCHSTABEN entfernen');
+});

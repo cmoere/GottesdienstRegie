@@ -65,6 +65,20 @@ describe('AnnouncementService',()=>{
 
 describe('independent announcement banner channel',()=>{
   const service=new AnnouncementService(),banner={...base,showMeldungBanner:true,textBanner:'Bannertext'};
+  it('also recognizes the older stored title/newline/description format without changing custom banner copy',()=>{
+    expect(service.getBanners([{...banner,titel:'Willkommen',textBanner:'Willkommen\nBeschreibung'}],now)[0].text).toBe('Willkommen: Beschreibung');
+    expect(service.getBanners([{...banner,titel:'Willkommen',textBanner:'Eigener\nLaufbandtext'}],now)[0].text).toBe('Eigener Laufbandtext');
+  });
+  it('separates materialized title and description with a colon and honors manual/title modes',()=>{
+    const record={...banner,titel:'Ein Hinweis',textBanner:'Ein Hinweis\nBitte beachten!',bannerTextMode:'title_description'};
+    expect(service.getBanners([record],now)[0].text).toBe('Ein Hinweis: Bitte beachten!');
+    record.titel='Ein Hinweis:';record.textBanner='Ein Hinweis:\nBitte beachten!';
+    expect(service.getBanners([record],now)[0].text).toBe('Ein Hinweis: Bitte beachten!');
+    record.bannerTextMode='manual';record.textBanner='Eigener Text ohne Titel';
+    expect(service.getBanners([record],now)[0].text).toBe('Eigener Text ohne Titel');
+    record.bannerTextMode='title';record.textBanner='Ein Hinweis';
+    expect(service.getBanners([record],now)[0].text).toBe('Ein Hinweis');
+  });
   it('accepts banner-only messages without enabling ordinary slides',()=>{
     const record={...banner,messageScreen:false,gottesdienstRegie:{loopTargets:{}}};
     expect(service.getBanners([record],now)).toEqual([expect.objectContaining({text:'Bannertext',id:'-Omsg'})]);

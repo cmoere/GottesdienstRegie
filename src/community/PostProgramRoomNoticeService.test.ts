@@ -9,6 +9,11 @@ const event=(eventKey:string,start:string,extra:Record<string,unknown>={}):Churc
 const service=(events:ChurchEvent[])=>new PostProgramRoomNoticeService(new EventService(events,roomService));
 
 describe('PostProgramRoomNoticeService',()=>{
+ it.each([{}, {linkedEventKey:'deleted'}])('keeps the protected post-program notice available without events (%j)',presentation=>{
+  const controller=new PostProgramRoomNoticeController(service([]));
+  expect(controller.prepare(presentation,now)).toEqual({type:'leave-room',text:'Wir bitten alle Besucher, den Raum zu verlassen.'});
+  expect(controller.outputForTake({},1).postProgramRoomNotice?.notice.type).toBe('leave-room');
+ });
  it('previews the next room notice without changing the active post-program snapshot or session color',()=>{
   const controller=new PostProgramRoomNoticeController(service([event('current','09:00'),event('next','10:30')]),()=>.1);
   controller.prepare({linkedEventKey:'current'},now);const active=controller.beginTransition()!;
@@ -60,7 +65,7 @@ describe('PostProgramRoomNoticeService',()=>{
   it('falls back safely when the current room is unresolved without exposing its id',()=>{
     const result=service([event('current','09:00',{raum:'-secret'})]).compute({linkedEventKey:'current'},now);
     expect(JSON.stringify(result)).not.toContain('-secret');
-    expect(result).toBeNull();
+    expect(result).toEqual({type:'leave-room',text:'Wir bitten alle Besucher, den Raum zu verlassen.'});
   });
 
   it('keeps a visible notice stable until the next safe transition',()=>{

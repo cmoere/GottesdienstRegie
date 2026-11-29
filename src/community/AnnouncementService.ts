@@ -36,12 +36,22 @@ export class AnnouncementService {
   }
   private readonly bannerTextCache=new WeakMap<RawAnnouncement,{values:unknown[];text:string|undefined}>();
   private bannerText(raw:RawAnnouncement):string|undefined{
-    const values=[raw.textBanner,raw.textLaufbanner,raw.textMeldung,raw.beschreibung,raw.titel],cached=this.bannerTextCache.get(raw);
+    const values=[raw.textBanner,raw.textLaufbanner,raw.textMeldung,raw.beschreibung,raw.titel,raw.bannerTextMode,raw.textBannerManual],cached=this.bannerTextCache.get(raw);
     if(cached&&values.every((value,index)=>value===cached.values[index]))return cached.text;
     let text:string|undefined;
     const plain=(value:unknown)=>typeof value==='string'?announcementRunsText(announcementRuns(value)).replace(/\s+/g,' ').trim():'';
     for(const value of values.slice(0,2)){const candidate=plain(value);if(candidate){text=candidate;break}}
-    if(!text){const title=plain(raw.titel),body=plain(raw.textMeldung)||plain(raw.beschreibung);text=title&&body&&title!==body?title.replace(/[:：]\s*$/u,'')+': '+body:title||body||undefined;}
+    const legacyCombined=!raw.bannerTextMode&&typeof raw.textBanner==='string'&&typeof raw.titel==='string'&&raw.textBanner.startsWith(raw.titel.trim()+'\n');
+    if(text&&(raw.bannerTextMode==='title_description'||legacyCombined)&&!plain(raw.textBannerManual)){
+      // The administrator materializes this mode as "title\nbody".
+      // Preserve the selected body, replacing only the boundary after the title.
+      const title=plain(raw.titel).replace(/[:：]\s*$/u,'');
+      if(title&&(text.startsWith(title+' ')||text.startsWith(title+':')||text.startsWith(title+'：'))){
+        const body=text.slice(title.length).replace(/^[:：]?\s*/u,'');
+        text=body?title+': '+body:title;
+      }
+    }
+    if(!text){const title=plain(raw.titel),body=raw.bannerTextMode==='title'?'':plain(raw.textMeldung)||plain(raw.beschreibung);text=title&&body&&title!==body?title.replace(/[:：]\s*$/u,'')+': '+body:title||body||undefined;}
     this.bannerTextCache.set(raw,{values,text});return text;
   }
   private isPublicAndCurrent(raw:RawAnnouncement,now:Date):boolean{

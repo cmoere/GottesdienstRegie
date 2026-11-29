@@ -11,9 +11,9 @@ describe('regional interface resource loading',()=>{
 
   it('does not regionalize other base languages or infer a dialect from the locale',async()=>{
     await loadRegionalInterfacePack('ruhr');
-    expect(resolveRegionalText({language:'en',germanRegion:'ruhr'},'checkUpdates')).toBe('CHECK FOR UPDATES');
-    expect(resolveRegionalText({language:'de',germanRegion:null},'checkUpdates')).toBe('NACH UPDATES SUCHEN');
-    expect(resolveRegionalText({language:'de',germanRegion:'unknown' as never},'checkUpdates')).toBe('NACH UPDATES SUCHEN');
+    expect(resolveRegionalText({language:'en',germanRegion:'ruhr'},'checkUpdates')).toBe('Check for updates');
+    expect(resolveRegionalText({language:'de',germanRegion:null},'checkUpdates')).toBe('Nach Updates suchen');
+    expect(resolveRegionalText({language:'de',germanRegion:'unknown' as never},'checkUpdates')).toBe('Nach Updates suchen');
   });
 
   it('falls back for an absent package without treating it as successfully loaded',async()=>{
