@@ -3,7 +3,7 @@
 > Execute inline using the existing checkout and executing-plans workflow; no programming delegation.
 
 **Goal:** Show a permanent, quiet MAIN notice when a real ON-AIR service is delayed, keeping the normal pre-program/countdown and ticker running.
-**Approved design:** User chose the persistent notice over an inserted slide. Known later time: “Unser Gottesdienst beginnt voraussichtlich um 10:45 Uhr.” Unknown later time after the original planned start: “Unser Gottesdienst beginnt etwas später. Bitte habt noch einen Moment Geduld.” Show a selected public reason underneath. Hide on first actually committed service content, OFF AIR, test operation, post-program and emergency quick screens. A later manual return to pre-program must not re-arm the notice. Returning from an overdue countdown to pre-program must not immediately auto-start the service again.
+**Approved design:** User chose the persistent notice over an inserted slide. Known later time: “Unser Gottesdienst beginnt voraussichtlich um 10:45 Uhr.” Unknown later time after the original planned start: “Unser Gottesdienst beginnt etwas später. Bitte haben Sie noch einen Moment Geduld.” Show a selected public reason underneath. Hide on first actually committed service content, OFF AIR, test operation, post-program and emergency quick screens. A later manual return to pre-program must not re-arm the notice. Returning from an overdue countdown to pre-program must not immediately auto-start the service again.
 **Architecture:** A validated, public-only independent output layer mirrors into MAIN and both previews without resending slides or restarting media/ticker clocks. A small controller derives original/effective time and reason from the existing event service, listens to actual committed output, and keeps an ephemeral service-session latch and explicit overdue return hold. One shared clock renders the due boundary on each display. Existing fixed-format media keep their proportions as the composition reserves space.
 **Tech stack:** TypeScript, React, Zustand, existing Electron output-state IPC, Vitest and headless browser fixtures.
 
@@ -33,3 +33,5 @@
 - Presentation pointer/selection edits do not trigger catalog cloning, event-map construction or native delay transmissions; only relevant session/time/context/data changes do.
 
 - Ruling: An already running countdown must not start service before a confirmed postponed start. Its completion returns to pre-program and suppresses an immediate warmup re-entry until that new deadline, while an explicit manual service take remains available. An older optional countdown badge is hidden while the delay notice is visible to avoid conflicting times.
+
+- User correction: System-authored delay notices exclusively use the formal Sie address. Reasons are displayed verbatim, without any automatically prepended “Grund:”. Existing event/catalog text is not rewritten.

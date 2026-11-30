@@ -8,6 +8,5 @@ export function useVisibleServiceDelay(state:ServiceDelaySnapshot|null|undefined
  const text=hidden?null:serviceDelayText(state,now);return text&&state?{text,reason:state.reason.trim()}:null;
 }
 export function ServiceDelayNotice({notice}:{notice:NonNullable<ReturnType<typeof useVisibleServiceDelay>>}){
- const reasonPrefix=/^(?:(?:Der\s+)?Grund\b|Nähere Informationen\b)/i.test(notice.reason)?'':'Grund: ';
- return <aside className="service-delay-layer" aria-label="Hinweis zum Gottesdienstbeginn" role="status"><UiIcon name="info"/><div><p>{notice.text}</p>{notice.reason&&<p className="service-delay-reason" title={notice.reason}>{reasonPrefix}{notice.reason}</p>}</div></aside>;
+ return <aside className="service-delay-layer" aria-label="Hinweis zum Gottesdienstbeginn" role="status"><UiIcon name="info"/><div><p>{notice.text}</p>{notice.reason&&<p className="service-delay-reason" title={notice.reason}>{notice.reason}</p>}</div></aside>;
 }

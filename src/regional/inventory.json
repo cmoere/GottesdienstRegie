@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "complete": true,
-  "sourceFingerprint": "173f1bca40d0ad3b8834b97a9275821c8486e5dc1dcc00f7909089f6287210f7",
-  "note": "Reviewed visitor delay notice and data protocol; regional operator keys and documentation are unchanged.",
+  "sourceFingerprint": "af63b786544ee61fee0015ae43b4478e8dab4f0651dce3356aa1bc795e7a395c",
+  "note": "Reviewed visitor delay notice: formal Sie address and verbatim reasons without an automatic prefix; regional operator resources unchanged.",
   "preserveLiteral": [
     "TESTBETRIEB",
     "GottesdienstRegie",
@@ -26359,20 +26359,10 @@
       "technicalReviewHash": "aab22104c8fffefba699034e6b73a4548004a7d3638a0819698f6db6410bce8b"
     },
     {
-      "key": "source.a7d67f4008c4cbedca09.1",
-      "text": "Grund:",
-      "source": "src/ServiceDelayNotice.tsx",
-      "line": 11,
-      "context": "ConditionalExpression",
-      "status": "excluded",
-      "exclusionReason": "Reviewed visitor-facing German reason prefix for the requested persistent MAIN notice. Complete catalog sentences retain their own label; this component has no operator controls and visitor content is excluded from regional UI translation.",
-      "technicalReviewHash": "3de06a5de85283da90ac6d4c71ab51fce123dd52cd209e39517a338a9dc7ea8b"
-    },
-    {
       "key": "source.02d05e7b24ab8ed0af40.1",
       "text": "Hinweis zum Gottesdienstbeginn",
       "source": "src/ServiceDelayNotice.tsx",
-      "line": 12,
+      "line": 11,
       "context": "jsx-attribute:aria-label",
       "status": "excluded",
       "exclusionReason": "Reviewed visitor-facing MAIN delay notice label. The user explicitly chose a persistent German visitor notice, independent from regional operator-interface language. No operator controls are present in this component.",
