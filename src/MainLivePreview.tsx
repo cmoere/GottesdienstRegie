@@ -9,7 +9,6 @@ import {useI18n} from './i18n';
 import {useLiveOutputPreview} from './liveOutputPreview';
 import{useWeatherWarnings}from'./weatherWarnings/controller';
 import {PowerPointPlaybackStatus} from './PowerPointPlaybackPanel';
-import {OutputTimingPanel} from './OutputTimingPanel';
 
 export function MainLivePreview({ title, children,hideCountdown=false,suppressWeatherWarnings=false,suppressSectionInfo=false }: { title: string; children: ReactNode;hideCountdown?:boolean;suppressWeatherWarnings?:boolean;suppressSectionInfo?:boolean }) {
   const liveViewRevision=useLiveViewRevision();
@@ -23,6 +22,5 @@ export function MainLivePreview({ title, children,hideCountdown=false,suppressWe
     <div style={{position:'relative',containerType:'size'}}><OutputComposition key={liveViewRevision} sectionInfo={suppressSectionInfo?undefined:info} weatherWarnings={suppressWeatherWarnings?null:warnings} hideCountdown={hideCountdown} serviceCountdownAtMs={serviceCountdownAtMs} banner={banner} testOverlay={<TestModeWatermark role="main"/>}>{children}<ScreenSharingMirror hidden={hideCountdown}/></OutputComposition></div>
     <p>{title}</p>
     <PowerPointPlaybackStatus/>
-    <OutputTimingPanel/>
   </section>;
 }

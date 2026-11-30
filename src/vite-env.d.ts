@@ -89,6 +89,7 @@ interface ImportedSong {
 }
 interface Window {
     desktop?: {
+        community?:{delayReasons?:()=>Promise<import('../shared/delayReasons').DelayCatalog>};
         powerPoint?:{
             thumbnail:(sourceHash:string,slideId:number)=>Promise<string|null>;
             take:(sourceHash:string,slideId:number)=>Promise<import('../electron/PowerPointPlayback').PowerPointTake>;

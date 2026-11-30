@@ -109,3 +109,9 @@ describe('announcement live preparation',()=>{
     expect(JSON.stringify(output)).not.toMatch(/secretScript|onerror|<img/);
   });
 });
+
+it('does not show the same record on adjacent announcement elements when another is eligible',()=>{
+ const c=new AnnouncementLiveController();c.setRecords([raw,{...raw,messageId:'b',titel:'Andere Meldung'}]);const other=createServiceItem('announcement',{sectionId:'pre',itemCategory:'loop'});
+ const first=c.outputForTake(item,item.slides[0],1,now)!.title;expect(c.outputForTake(other,other.slides[0],2,now)!.title).not.toBe(first);
+ c.setRecords([raw]);expect(c.outputForTake(item,item.slides[0],3,now)!.title).toBe(raw.titel);expect(c.outputForTake(other,other.slides[0],4,now)!.title).toBe(raw.titel);
+});

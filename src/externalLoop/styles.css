@@ -136,3 +136,14 @@
  border-top-color:var(--weather-sun);
  background:var(--weather-card);
 }
+/* Soft, separate cloud banks and small droplets replace uniform screen stripes. */
+.weather-effect-layer{color:var(--weather-muted,#608f9a)}
+.weather-effect-clouds{animation:none}.weather-effect-cloud-bank{animation:weather-cloud-bank 37s ease-in-out infinite}
+.weather-effect-night{animation:weather-light 29s ease-in-out infinite}
+.weather-effect-rain{animation:weather-rain-fall var(--particle-speed,3s) linear infinite}
+.weather-effect-snow{animation:weather-snow-fall var(--particle-speed,12s) linear infinite}
+@keyframes weather-cloud-bank{0%,100%{transform:translate(-45px,-6px);opacity:.45}50%{transform:translate(75px,12px);opacity:.85}}
+@keyframes weather-rain-fall{0%{transform:translate(22px,-480px);opacity:0}15%,75%{opacity:.8}100%{transform:translate(-30px,650px);opacity:0}}
+@keyframes weather-snow-fall{0%{transform:translate(-28px,-350px);opacity:0}20%,75%{opacity:.85}50%{transform:translate(36px,130px)}100%{transform:translate(-15px,650px);opacity:0}}
+.weather-effect-layer[data-reduced-motion=true] g{animation:none!important}
+@media(prefers-reduced-motion:reduce){.weather-effect-layer g{animation:none!important}}

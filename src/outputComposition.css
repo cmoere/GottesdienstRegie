@@ -84,3 +84,8 @@
 .output-content-fit>.quick-overlay[data-output-layout=fixed]{position:absolute;inset:auto;left:50%;top:50%;translate:-50% -50%;width:min(100cqw,177.777778cqh);height:min(56.25cqw,100cqh);--output-layout-unit:initial;container-type:size}
 .output-content-fit>.quick-overlay[data-output-layout=fluid]{container-type:size}
 .output-content-fit [data-output-layout=fluid].slide-renderer{aspect-ratio:auto}
+
+/* A hairline separates the ribbon from slide content in either position. */
+.output-banner-layer::before{content:'';position:absolute;left:0;right:0;height:1px;background:#b6bec3;z-index:2;pointer-events:none}
+.output-composition[data-banner-position=bottom]>.output-banner-layer::before{top:0}
+.output-composition[data-banner-position=top]>.output-banner-layer::before{bottom:0}

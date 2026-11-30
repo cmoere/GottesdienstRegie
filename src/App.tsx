@@ -1,3 +1,4 @@
+import {ServiceTimePopover} from './ServiceTimePopover';
 import {publishLiveSlideSchedule,pauseLiveSlideSchedule,clearLiveSlideSchedule} from './LiveSlideProgress';
 import {operatorSectionTitle} from '../shared/operatorTypography';
 import {BackgroundAudioController} from './BackgroundAudioController';
@@ -69,6 +70,7 @@ import {
   defaultTransition,
   usePresentation,
   finishLiveCountdown,
+  extendPostProgramProtection,
   liveProtectionRemainingMs,
   firstServiceContentTarget,
   nextLiveTarget, scheduledServiceTarget, loopEntryItems, type LiveTarget,
@@ -98,7 +100,8 @@ import { consumeInsertionGuard, createLoopItem } from "./loopItemFactory";
 import { EventLinkStatus } from "./EventLinkStatus";
 import { StorageSettings } from "./StorageSettings";
 import { canInsertItem, resolveInsertionSectionId } from "./itemPlacementPolicy";
-import { getAddElementGroups } from './addElementCatalog';
+import {TimeElementDialog} from './TimeElementDialog';
+import { getAddElementGroups,addElementAliases } from './addElementCatalog';
 import {AssignedAudioPopover} from './AssignedAudioPopover';
 import {DEFAULT_OSB_SETTINGS,normalizeOsbSettings} from './osb/settingsModel';
 import type {OsbSettings} from './osb/types';
@@ -1490,6 +1493,7 @@ export function AddPopover({
   targetSectionId?: string;
 }) {
   const [aiOpen,setAiOpen]=useState(false);
+  const [timeOpen,setTimeOpen]=useState(false);
   const [query,setQuery]=useState("");
   const [category,setCategory]=useState<"all"|"standard"|"loop">("all");
   const aiEnabled=usePreferences(state=>state.aiEnabled);
@@ -1544,10 +1548,9 @@ export function AddPopover({
       icon: "language",
     },
     { type: "pdf", label: "PDF", title: "Neues PDF", icon: "picture_as_pdf" },
-    { type: "timer", label: tx("Timer"), title: "Neuer Timer", icon: "timer" },
     {
       type: "countdown",
-      label: tx("Countdown"),
+      label: `${tx("Timer")} / ${tx("Countdown")}`,
       title: "Neuer Countdown",
       icon: "hourglass_bottom",
     },
@@ -1582,13 +1585,10 @@ export function AddPopover({
     { type: "event", label: tx("Veranstaltungen"), title: "Veranstaltungen", icon: "event" },
     { type: "weather", label: tx("Wetter"), title: "Wetter", icon: "cloud" },
     { type: "loopQuiz", label: tx("Quiz"), title: "Loop-Quiz", icon: "quiz" },
-    { type: "loopCountdown", label: tx("Countdown"), title: "Loop-Countdown", icon: "hourglass_bottom" },
     { type: "clock", label: tx("Uhrzeit"), title: "Uhrzeit", icon: "schedule" },
     { type: "bibleVerse", label: tx("Bibelvers"), title: "Bibelvers", icon: "menu_book" },
     { type: "loopQr", label: tx("QR-Code"), title: "QR-Code", icon: "qr_code_2" },
     { type: "siteMap", label: t("siteMapTitle"), title: t("siteMapTitle"), icon: "map" },
-    { type: "today", label: tx("Heute bei uns"), title: "Heute bei uns", icon: "today" },
-    { type: "nextEvents", label: tx("Nächste Termine"), title: "Nächste Termine", icon: "event_upcoming" },
     { type: "nowPlaying", label: tx("Läuft gerade"), title: "Läuft gerade", icon: "graphic_eq" },
     { type: "news", label: tx("Nachrichten"), title: "Nachrichten", icon: "newspaper" },
     { type: "football", label: tx("Fußball"), title: "Fußball", icon: "sports_soccer" },
@@ -1609,59 +1609,6 @@ export function AddPopover({
     close(); */
   }
   function addStructured(option: (typeof options)[number]) {
-    if (option.type === "timer" || option.type === "countdown") {
-      const duration = parseDuration(
-        prompt(tx("Dauer (Sekunden oder MM:SS)"), "05:00") ?? "",
-      );
-      if (duration === null) return;
-      const endText =
-        option.type === "countdown"
-          ? (prompt(tx("Endtext"), "Wir beginnen gleich") ?? "")
-          : "";
-      state.addItem(option.type, {
-        title: option.title,
-        section: "",
-        sectionId,
-        body: formatDuration(duration),
-        metadata: {
-          durationSeconds: duration,
-          endText,
-          mode: "countdown",
-          target: "main",
-          endBehavior: "hold",
-        },
-      });
-      const current = usePresentation.getState(),
-        item = current.items.find(
-          (entry) => entry.id === current.selectedItemId,
-        ),
-        text = item?.slides[0]?.elements.find(
-          (element) => element.type === "text",
-        );
-      if (item)
-        current.updateItem(item.id, {
-          plannedDuration: duration,
-          autoAdvance: true,
-          timing: {
-            ...item.timing,
-            mode: "scheduled",
-            slideDurationSeconds: duration,
-            totalDurationSeconds: duration,
-            autoAdvance: true,
-          },
-        });
-      if (text)
-        current.updateElement(text.id, {
-          properties: {
-            ...text.properties,
-            timerDurationSeconds: duration,
-            timerEndText: endText,
-            timerMode: "countdown",
-          },
-        });
-      close();
-      return;
-    }
     if (option.type === "announcement") {
       const title = prompt(tx("Titel der Ankündigung"), "Veranstaltung");
       if (!title) return;
@@ -1934,15 +1881,16 @@ export function AddPopover({
   const matches=(label:string)=>terms.every(term=>normalizeSearch(label).includes(term));
   const aiLabel=tx("Folien mit KI erstellen");
   const showAi=category!=="loop"&&aiEnabled&&matches(aiLabel);
-  const visibleOptions=category==="loop"?[]:options.filter(option=>matches(option.label));
-  const visibleLoops=category==="standard"?[]:loopOptions.filter(option=>matches(option.label));
+  const optionMatches=(option:(typeof options)[number])=>matches([option.label,...addElementAliases(option.type).map(label=>tx(label))].join(" "));
+  const visibleOptions=category==="loop"?[]:options.filter(option=>catalogGroups[0].entries.some(e=>e.type===option.type)&&optionMatches(option));
+  const visibleLoops=category==="standard"?[]:[...loopOptions.filter(option=>catalogGroups[1].entries.some(e=>e.type===option.type)),...(category==="loop"?options.filter(option=>option.type==="countdown"):[])].filter(optionMatches);
   const loopGroup = (
     <div className="add-popover-loop-group">
       <strong>
         {(targetSectionId?tx("{value1} · LOOP-ELEMENTE",{value1:String((activeSection?.title??tx("Bereich")))}):tx("LOOP-ELEMENTE"))}
       </strong>
       {visibleLoops.map((option) => {const entry=catalogGroups[1].entries.find(item=>item.type===option.type);return (
-        <button key={`loop-${option.type}`} disabled={entry?.disabled} title={entry?.disabledReason} onClick={() => addLoopElement(option)}>
+        <button key={`loop-${option.type}`} disabled={entry?.disabled} title={entry?.disabledReason} onClick={() => option.type==="countdown"?setTimeOpen(true):addLoopElement(option)}>
           <Icon name={option.icon} />
           <span>{option.label}</span>
         </button>
@@ -1961,20 +1909,21 @@ export function AddPopover({
             <Icon name="close" />
           </button>
         </header>
-        <input type="search" autoFocus aria-label={tx("Elemente suchen")} placeholder={tx("Elemente suchen")} value={query} onChange={event=>setQuery(event.target.value)}/>
-        <div className="add-content-filters" role="group" aria-label={tx("Filter")}>
+        {!timeOpen&&<input type="search" autoFocus aria-label={tx("Elemente suchen")} placeholder={tx("Elemente suchen")} value={query} onChange={event=>setQuery(event.target.value)}/>}
+        {!timeOpen&&<div className="add-content-filters" role="group" aria-label={tx("Filter")}>
           {([["all",tx("Alle")],["standard",tx("Gottesdienst & allgemein")],["loop",tx("Loop-Elemente")]] as const).map(([value,label])=>
             <button type="button" key={value} aria-pressed={category===value} onClick={()=>setCategory(value)}>{label}</button>
           )}
+        </div>}
         </div>
-        </div>
+        {timeOpen?<TimeElementDialog sectionId={category==="loop"&&!loopAvailable?(state.sections.find(s=>s.id==="pre"||s.id==="post")?.id??sectionId):sectionId} onAdded={close} onCancel={()=>setTimeOpen(false)}/>:<>
         {(showAi||visibleOptions.length>0)&&<div className="add-popover-loop-group add-popover-standard-group"><strong>{tx("Gottesdienst & allgemein")}</strong>
         {showAi&&<button onClick={()=>setAiOpen(true)}><Icon name="auto_awesome"/><span>{aiLabel}</span></button>}
         {visibleOptions.map((option) => (
           <button
             key={option.type}
             onClick={() =>
-              loopAvailable && isLoopItemType(String(option.type))
+              option.type==="countdown"?setTimeOpen(true):loopAvailable && isLoopItemType(String(option.type))
                 ? addLoopElement(option as (typeof loopOptions)[number])
                 : option.type === "liveQuiz"
                 ? setQuizOpen(true)
@@ -1995,6 +1944,7 @@ export function AddPopover({
         ))}</div>}
         {visibleLoops.length>0&&loopGroup}
         {!showAi&&!visibleOptions.length&&!visibleLoops.length&&<p className="add-content-empty" role="status">{tx("Keine passenden Elemente gefunden.")}</p>}
+        </>}
       </div>}
       {aiOpen&&<LocalSlideDraftDialog sectionId={sectionId} close={close}/>}
       {quizOpen && (
@@ -2007,145 +1957,6 @@ export function AddPopover({
   );
 }
 
-function minutesBetween(planned: string, current: string) {
-  const [ph, pm] = planned.split(":").map(Number),
-    [ch, cm] = current.split(":").map(Number);
-  return ch * 60 + cm - ph * 60 - pm;
-}
-function ServiceTimePopover({
-  time,
-  onCancel,
-  onSave,
-}: {
-  time: string;
-  onCancel: () => void;
-  onSave: (time: string) => void;
-}) {
-  const {tx}=useI18n();
-  const state = usePresentation(),
-    [event, setEvent] = useState<ChurchEvent | null>(null);
-  const [draft, setDraft] = useState(time || "10:30");
-  const valid = /^([01]\d|2[0-3]):[0-5]\d$/.test(draft);
-  useEffect(() => {
-    if (!state.eventLink?.eventKey) {
-      setEvent(null);
-      return;
-    }
-    void getChurchEvent(state.eventLink.eventKey)
-      .then(setEvent)
-      .catch(() => setEvent(null));
-  }, [state.eventLink?.eventKey]);
-  const save = () => {
-    onSave(draft);
-    if (state.eventLink?.eventKey) {
-      state.markSaving();
-      void updateEventDelay(state.eventLink.eventKey, draft)
-        .then(() => state.markSaved())
-        .catch((error) => {
-          state.markSaveError();
-          alert(
-            tx("Die Veranstaltung konnte nicht synchronisiert werden.\n\n{value1}",{value1:(String(error))}),
-          );
-        });
-    }
-  };
-  useEffect(() => {
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        onCancel();
-      }
-    };
-    addEventListener("keydown", escape);
-    return () => removeEventListener("keydown", escape);
-  }, [onCancel]);
-  return (
-    <div
-      className="service-time-popover"
-      role="dialog"
-      aria-label={tx("Servicezeit")}
-      onClick={(event) => event.stopPropagation()}
-      onPointerDown={(event) => event.stopPropagation()}
-    >
-      <header>
-        <Icon name="schedule" />
-        <b>{tx("Servicezeit")}</b>
-        <button
-          className="help-dot"
-          type="button"
-          title={tx("Hilfe: Servicezeit")}
-          onClick={() =>
-            window.dispatchEvent(
-              new CustomEvent("gottesdienstregie:open-help", {
-                detail: "Servicezeit & Verspätung",
-              }),
-            )
-          }
-        >
-          ?
-        </button>
-      </header>
-      {event && (
-        <p>
-          <b>{tx("Planmäßig:")}</b> {event.start_uhrzeit} {tx("Uhr")}</p>
-      )}
-      <label htmlFor="service-time-value">
-        {event ? tx("Neue Servicezeit") : tx("Startzeit")}
-      </label>
-      <div className="service-time-list">
-        <div>
-          <input
-            id="service-time-value"
-            autoFocus
-            type="time"
-            step="60"
-            value={draft}
-            onChange={(event) => setDraft(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" && valid) save();
-            }}
-          />
-        </div>
-      </div>
-      {event && valid && (
-        <div className="service-delay-summary">
-          <span>{tx("Verspätung:")}</span>
-          <b>
-            {minutesBetween(event.start_uhrzeit, draft) >= 0 ? "+" : ""}
-            {minutesBetween(event.start_uhrzeit, draft)} {tx("Min.")}</b>
-          <span>{tx("Voraussichtliches Ende:")}</span>
-          <b>
-            {(() => {
-              const [h, m] = event.ende_uhrzeit.split(":").map(Number),
-                total = h * 60 + m + minutesBetween(event.start_uhrzeit, draft);
-              return `${String(Math.floor(((total + 1440) % 1440) / 60)).padStart(2, "0")}:${String((total + 1440) % 60).padStart(2, "0")} Uhr`;
-            })()}
-          </b>
-        </div>
-      )}
-      <footer>
-        <button
-          type="button"
-          onClick={(event) => {
-            event.preventDefault();
-            event.stopPropagation();
-            onCancel();
-          }}
-        >{tx("ABBRECHEN")}</button>
-        <button
-          className="primary"
-          type="button"
-          disabled={!valid}
-          onClick={(event) => {
-            event.preventDefault();
-            event.stopPropagation();
-            save();
-          }}
-        >{tx("ÜBERNEHMEN")}</button>
-      </footer>
-    </div>
-  );
-}
 
 function formatServiceTime(value: string, copy:(source:string)=>string) {
   if (!value) return copy("ZEIT FESTLEGEN");
@@ -3743,7 +3554,7 @@ function Inspector({ canEdit }: { canEdit: boolean }) {
               )}
               {item.type === "loopQr" && <label>{tx("QR-Code-URL")}<input disabled={!canEdit} value={String(item.metadata.url ?? "")} onChange={(event) => state.updateItem(item.id, { metadata: { ...item.metadata, url: event.target.value } })} /></label>}
               {item.type === "nowPlaying" && <NowPlayingDesigner item={item} canEdit={canEdit}/>}
-              {(item.type === "event" || item.type === "nextEvents") && <EventSlideDesigner item={item} canEdit={canEdit}/>}
+              {(item.type === "event" || item.type === "nextEvents" || item.type === "today") && <EventSlideDesigner item={item} canEdit={canEdit}/>}
               {item.type==='announcement'&&<AnnouncementSlideDesigner item={item} canEdit={canEdit}/>}
             </div>
           )}
@@ -7255,7 +7066,7 @@ function AppShell({
   const communityEventService=useRef(new EventService());
   const postProgramNoticeController=useRef(new PostProgramRoomNoticeController(new PostProgramRoomNoticeService(communityEventService.current)));
   useEffect(()=>{
-    const refresh=()=>{const current=usePresentation.getState(),item=current.items.find(entry=>entry.id===current.liveItemId);if(item?.sectionId==='post'){postProgramNoticeController.current.prepare({eventLink:current.eventLink},AppClock.now(),{mode:current.testPostProgramScenario?'test':'normal',scenario:current.testPostProgramScenario??'automatic'})}else if(current.onAir)postProgramNoticeController.current.leavePostProgram()};
+    const refresh=()=>{const current=usePresentation.getState(),item=current.items.find(entry=>entry.id===current.liveItemId);if(item?.sectionId==='post'){postProgramNoticeController.current.prepare({presentationId:current.presentationId,eventLink:current.eventLink},AppClock.now(),{mode:current.testPostProgramScenario?'test':'normal',scenario:current.testPostProgramScenario??'automatic'})}else if(current.onAir)postProgramNoticeController.current.leavePostProgram()};
     refresh();const timer=setInterval(refresh,10000);return()=>clearInterval(timer);
   },[state.liveItemId]);
   const airBusy = useRef(false);
@@ -7297,10 +7108,6 @@ function AppShell({
     [menuOpen, setMenuOpen] = useState<string | null>(null),
     [displays, setDisplays] = useState<DesktopDisplay[]>([]),
     [outputState, setOutputState] = useState<Record<string, string>>({}),
-    [mainOutputOverride, setMainOutputOverride] = useState<number>(),
-    [replacementDisplay, setReplacementDisplay] = useState(""),
-    [switchingMain, setSwitchingMain] = useState(false),
-    [switchMainFailed, setSwitchMainFailed] = useState(false),
     [mediaStorage, setMediaStorage] = useState<MediaStorageStatus | null>(null),
     [communityConnection,setCommunityConnection]=useState<{connected:boolean;mode:string;updatedAt:number}|null>(null),
     [syncProgress, setSyncProgress] = useState<{
@@ -7309,31 +7116,6 @@ function AppShell({
       text: string;
     }>({ state: "idle", step: 0, text: "" });
   const openUpdateSettings=useCallback(()=>{setSettingsUpdatesRequest(value=>value+1);setSettingsOpen(true)},[]);
-  useEffect(()=>{
-    if(state.onAir)return;
-    setMainOutputOverride(undefined);
-    setReplacementDisplay("");
-    setSwitchMainFailed(false);
-  },[state.onAir]);
-  const mainOutputUnavailable=outputState.main==="missing"||outputState.main==="closed";
-  const replacementDisplays=displays.filter(display=>{
-    const role=state.displayRoles[String(display.id)];
-    return !display.primary&&(!role||role==="unused"||role==="main")
-      &&(mainOutputUnavailable||display.id!==(mainOutputOverride??state.mainDisplayId));
-  });
-  const switchMainOutput=async()=>{
-    const target=replacementDisplays.find(display=>String(display.id)===replacementDisplay);
-    if(!target||switchingMain||!state.onAir||!can("presentationLive"))return;
-    setSwitchingMain(true);
-    setSwitchMainFailed(false);
-    try{
-      if(await window.desktop?.switchMainOutput?.(target.id)){
-        setMainOutputOverride(target.id);
-        setReplacementDisplay("");
-      }else setSwitchMainFailed(true);
-    }catch{setSwitchMainFailed(true)}
-    finally{setSwitchingMain(false)}
-  };
   useUpdateSettingsRequest(openUpdateSettings);
   useEffect(()=>{if(!settingsOpen)setSettingsUpdatesRequest(0)},[settingsOpen]);
   const screenTestBridge=useMemo<ScreenTestBridge|undefined>(()=>{const bridge=window.desktop as any;return bridge?.screenTest?.onResult&&bridge.screenTest.restore?{sendQuick:(roles,quick)=>bridge.sendQuick(roles,quick),restore:(runId,quick)=>bridge.screenTest.restore(runId,quick),onResult:callback=>bridge.screenTest.onResult(callback)}:undefined},[]);
@@ -7346,7 +7128,7 @@ function AppShell({
     return startRecoveryCheckpoints(usePresentation.subscribe,usePresentation.getState,snapshot=>save(presentationDocument(snapshot)).then(()=>setCheckpointError(false)),()=>setCheckpointError(true));
   },[]);
   useEffect(()=>{const bridge=(window.desktop as any)?.community;if(!bridge)return;const stop=bridge.onConnection((value:{connected:boolean;mode:string;updatedAt:number})=>setCommunityConnection(value));void bridge.start();return stop},[]);
-  useEffect(()=>{const bridge=(window.desktop as any)?.community;if(!bridge?.onEvents)return;let rows:CommunityChurchEvent[]=[],rooms:RawRoom[]=[];const publish=()=>{const service=communityEventService.current;service.setEvents(rows);service.setRooms(new RoomService(rooms));const publicEvents=service.getUpcomingEvents().slice(0,8).map(event=>service.toPublicEvent(event));setLatestPublicEvents(publicEvents);postProgramNoticeController.current.prepare({eventLink:usePresentation.getState().eventLink},AppClock.now(),{mode:usePresentation.getState().testPostProgramScenario?'test':'normal',scenario:usePresentation.getState().testPostProgramScenario??'automatic'});setPostProgramPrepared(true);window.dispatchEvent(new CustomEvent('gottesdienstregie:community-events',{detail:publicEvents}))};const stopEvents=bridge.onEvents((value:CommunityChurchEvent[])=>{rows=Array.isArray(value)?value:[];publish()}),stopRooms=bridge.onRooms?.((value:RawRoom[])=>{rooms=Array.isArray(value)?value:[];publish()});return()=>{stopEvents?.();stopRooms?.()}},[]);
+  useEffect(()=>{const bridge=(window.desktop as any)?.community;if(!bridge?.onEvents)return;let rows:CommunityChurchEvent[]=[],rooms:RawRoom[]=[];const publish=()=>{const service=communityEventService.current;service.setEvents(rows);service.setRooms(new RoomService(rooms));const publicEvents=service.getUpcomingEvents().slice(0,8).map(event=>service.toPublicEvent(event));setLatestPublicEvents(publicEvents);postProgramNoticeController.current.prepare({presentationId:usePresentation.getState().presentationId,eventLink:usePresentation.getState().eventLink},AppClock.now(),{mode:usePresentation.getState().testPostProgramScenario?'test':'normal',scenario:usePresentation.getState().testPostProgramScenario??'automatic'});setPostProgramPrepared(true);window.dispatchEvent(new CustomEvent('gottesdienstregie:community-events',{detail:publicEvents}))};const stopEvents=bridge.onEvents((value:CommunityChurchEvent[])=>{rows=Array.isArray(value)?value:[];publish()}),stopRooms=bridge.onRooms?.((value:RawRoom[])=>{rooms=Array.isArray(value)?value:[];publish()});return()=>{stopEvents?.();stopRooms?.()}},[]);
   const audioSessionRef = useRef<{
     onAir: boolean;
     mode: "edit" | "preview";
@@ -7832,7 +7614,7 @@ function AppShell({
       if(item&&(isAnnouncementLoop(item)||isExternalLoop(item))){
         const prepared=isExternalLoop(item)?externalController.current.outputForTake(item,base,state.liveTransitionRevision,AppClock.now().getTime()):announcementController.current.outputForTake(item,base,state.liveTransitionRevision,AppClock.now());
         if(!prepared){
-          const noticeReady=Boolean(postProgramNoticeController.current.prepare({eventLink:state.eventLink},AppClock.now(),{mode:state.testPostProgramScenario?'test':'normal',scenario:state.testPostProgramScenario??'automatic'}));
+          const noticeReady=Boolean(postProgramNoticeController.current.prepare({presentationId:state.presentationId,eventLink:state.eventLink},AppClock.now(),{mode:state.testPostProgramScenario?'test':'normal',scenario:state.testPostProgramScenario??'automatic'}));
           const candidates=state.items.filter(entry=>entry.id!==item.id&&availableForOutput(entry)&&(!isPostProgramSystemItem(entry)||noticeReady)&&entry.slides.some(slide=>slide.enabled));
           const next=candidates.find(entry=>entry.sectionId===item.sectionId&&entry.order>item.order)??candidates.find(entry=>entry.sectionId===item.sectionId)??candidates[0];
           const slide=next?.slides.find(entry=>entry.enabled);
@@ -7844,7 +7626,7 @@ function AppShell({
       }
       if(item?.sectionId==='post'){
         postProgramNoticeController.current.enterPostProgram();
-        const notice=postProgramNoticeController.current.prepare({eventLink:state.eventLink},AppClock.now(),{mode:state.testPostProgramScenario?'test':'normal',scenario:state.testPostProgramScenario??'automatic'});
+        const notice=postProgramNoticeController.current.prepare({presentationId:state.presentationId,eventLink:state.eventLink},AppClock.now(),{mode:state.testPostProgramScenario?'test':'normal',scenario:state.testPostProgramScenario??'automatic'});
         if(isPostProgramSystemItem(item)&&!notice){
           releaseUnavailablePostProgramTake(item.id,liveSlide.id,state.liveTransitionRevision);
           const target=unavailablePostProgramTarget(state.items,availableForOutput);
@@ -7854,6 +7636,7 @@ function AppShell({
         }
       }
       const output=item&&isAdvertising(item)?advertisingRuntime.take(item,base,state.liveTransitionRevision,AppClock.now().getTime()):isPostProgramSystemItem(item)?postProgramNoticeController.current.outputForTake(base,state.liveTransitionRevision):base;
+      if(isPostProgramSystemItem(item))extendPostProgramProtection((output as import('./store').Slide&{postProgramRoomNotice?:{minDurationMs?:number}}).postProgramRoomNotice?.minDurationMs??60000);
       if(item?.sectionId!=='post')postProgramNoticeController.current.leavePostProgram();
       if(output)void liveEngine.show(output);
     }
@@ -7878,7 +7661,8 @@ function AppShell({
     if (state.onAir) {
       const item = state.items.find((entry) => entry.id === state.liveItemId),
         section = state.sections.find((entry) => entry.id === item?.sectionId);
-      void backgroundAudioEngine.sync(item, section);
+      const audioItem=isPostProgramSystemItem(item)&&state.postProgramPendingTarget?state.items.find(entry=>entry.id===state.postProgramPendingTarget!.itemId)??item:item;
+      void backgroundAudioEngine.sync(audioItem, section);
       const slide = item?.slides.find(
           (entry) => entry.id === state.liveSlideId,
         ),
@@ -7972,7 +7756,7 @@ function AppShell({
       }
     }
     if (item?.itemCategory === "loop") {
-      const sectionItems = item.sectionId==='post'?postProgramCandidates(state.items.filter(availableForOutput),Boolean(postProgramNoticeController.current.prepare({eventLink:state.eventLink},AppClock.now(),{mode:state.testPostProgramScenario?'test':'normal',scenario:state.testPostProgramScenario??'automatic'}))):state.items
+      const sectionItems = item.sectionId==='post'?postProgramCandidates(state.items.filter(availableForOutput),Boolean(postProgramNoticeController.current.prepare({presentationId:state.presentationId,eventLink:state.eventLink},AppClock.now(),{mode:state.testPostProgramScenario?'test':'normal',scenario:state.testPostProgramScenario??'automatic'}))):state.items
         .filter((entry) => entry.sectionId === item.sectionId && entry.itemCategory === "loop" && availableForOutput(entry)&&!shouldSkipNowPlaying(entry))
         .sort((a, b) => a.order - b.order);
       const duration=item&&isAdvertising(item)&&slide
@@ -8190,7 +7974,7 @@ function AppShell({
         const revision=state.liveTransitionRevision+index+1;
         let output=isAnnouncementLoop(item)?announcements.outputForTake(item,slide,revision,new Date(atMs)):isExternalLoop(item)?external.outputForTake(item,slide,revision,atMs):slide;
         if(!output)return null;
-        if(isPostProgramSystemItem(item)){post.prepare({eventLink:state.eventLink},new Date(atMs),{mode:state.testPostProgramScenario?'test':'normal',scenario:state.testPostProgramScenario??'automatic'});output=post.outputForTake(output,revision)}
+        if(isPostProgramSystemItem(item)){post.prepare({presentationId:state.presentationId,eventLink:state.eventLink},new Date(atMs),{mode:state.testPostProgramScenario?'test':'normal',scenario:state.testPostProgramScenario??'automatic'});output=post.outputForTake(output,revision)}
         const prepared=hydrateDynamicEventData(hydrateNowPlayingData(output));
         if(item.itemCategory==='loop'&&!isAnnouncementLoop(item)&&!isExternalLoop(item))prepared.timing={...prepared.timing,durationSeconds:Math.ceil(Math.max(loopDurationMs(item),eventOverviewMinimumDuration(prepared),isPostProgramSystemItem(item)?post.current()?.minDurationMs??60000:0)/1000)};
         return prepared;
@@ -9106,7 +8890,7 @@ function AppShell({
       start: async assignments => {
         const current=usePresentation.getState(),selectedItem=current.items.find(entry=>entry.id===itemId);
         let fallback=availableForOutput(selectedItem)?{itemId,slideId}:firstActiveTarget(loopEntryItems(current.items.filter(availableForOutput)));
-        if(isPostProgramSystemItem(current.items.find(entry=>entry.id===fallback?.itemId))&&!postProgramNoticeController.current.prepare({eventLink:current.eventLink},AppClock.now(),{mode:sessionMode==='test'?'test':'normal',scenario:testScenario})){
+        if(isPostProgramSystemItem(current.items.find(entry=>entry.id===fallback?.itemId))&&!postProgramNoticeController.current.prepare({presentationId:current.presentationId,eventLink:current.eventLink},AppClock.now(),{mode:sessionMode==='test'?'test':'normal',scenario:testScenario})){
           fallback=unavailablePostProgramTarget(current.items,availableForOutput)??null;
         }
         if(!fallback){
@@ -9123,13 +8907,22 @@ function AppShell({
           }
           const nextMode:AppModeState={mode:sessionMode==='test'?'test':'normal',onAir:true};
           await (window.desktop as any)?.setOutputAppMode?.(nextMode);
-          const preparedStart=item&&isAdvertising(item)?advertisingRuntime.take(item,startSlide,(current.liveTransitionRevision??0)+1,AppClock.now().getTime()):item&&isExternalLoop(item)?externalController.current.outputForTake(item,startSlide,(current.liveTransitionRevision??0)+1,AppClock.now().getTime()):isAnnouncementLoop(item)?announcementController.current.outputForTake(item,startSlide,(current.liveTransitionRevision??0)+1,AppClock.now()):startSlide;
+          // The first physical packet must already be the mandatory room notice;
+          // redirecting store navigation afterwards would briefly expose the requested item.
+          const startingNotice=sessionMode==='live'&&item?.sectionId==='post'?current.items.find(isPostProgramSystemItem):undefined;
+          const firstItem=startingNotice??item,firstSlide=startingNotice?.slides.find(entry=>entry.enabled)??startSlide;
+          const firstRevision=(current.liveTransitionRevision??0)+(startingNotice&&!isPostProgramSystemItem(item)?2:1);
+          let preparedStart=firstItem&&isAdvertising(firstItem)?advertisingRuntime.take(firstItem,firstSlide,firstRevision,AppClock.now().getTime()):firstItem&&isExternalLoop(firstItem)?externalController.current.outputForTake(firstItem,firstSlide,firstRevision,AppClock.now().getTime()):isAnnouncementLoop(firstItem)?announcementController.current.outputForTake(firstItem,firstSlide,firstRevision,AppClock.now()):firstSlide;
+          if(isPostProgramSystemItem(firstItem)){
+            postProgramNoticeController.current.prepare({presentationId:current.presentationId,eventLink:current.eventLink},AppClock.now(),{mode:sessionMode==='test'?'test':'normal',scenario:testScenario});
+            preparedStart=postProgramNoticeController.current.outputForTake(firstSlide,firstRevision);
+          }
           if(!preparedStart)throw new Error(tx("Zurzeit sind keine freigegebenen dynamischen Inhalte verfügbar."));
           const started = await liveEngine.start(assignments, {
-            ...preparedStart, transitionOverride: resolveTransition(startSlide, item, 'main', current.transitionDefault),
+            ...preparedStart, transitionOverride: resolveTransition(firstSlide, firstItem, 'main', current.transitionDefault),
           });
           if (!started) throw new Error(tx("Die Ausgabe konnte nicht gestartet werden."));
-          state.setTestPostProgramScenario(sessionMode==='test'&&testScenario!=='automatic'?testScenario:undefined);
+          state.setTestPostProgramScenario(sessionMode==='test'?testScenario:undefined);
           setAppMode(nextMode);
           state.goLive(startItemId, startSlideId);
           state.setMode('preview');
@@ -9370,16 +9163,6 @@ function AppShell({
         <EditorModeControl />
         {testStartOpen&&<TestStartDialog onClose={()=>setTestStartOpen(false)} onStart={scenario=>{setTestStartOpen(false);void air(false,undefined,'test',scenario)}}/>}
         <div className="live-session-controls">
-        {state.onAir&&can("presentationLive")&&window.desktop?.switchMainOutput&&
-          <div className="main-output-switch">
-            {mainOutputUnavailable&&<small role="status">{tx("MAIN ist keinem aktuell vorhandenen Bildschirm zugeordnet.")}</small>}
-            <select aria-label={tx("Ersatzmonitor für MAIN")} value={replacementDisplay} disabled={switchingMain} onChange={event=>setReplacementDisplay(event.target.value)}>
-              <option value="">{tx("Ersatzmonitor für MAIN")}</option>
-              {replacementDisplays.map(display=><option key={display.id} value={display.id}>{display.label} · {display.bounds.width} × {display.bounds.height}</option>)}
-            </select>
-            <button type="button" disabled={switchingMain||!replacementDisplays.some(display=>String(display.id)===replacementDisplay)} onClick={()=>void switchMainOutput()}>{tx("MAIN umschalten")}</button>
-            {switchMainFailed&&<small role="alert">{tx("MAIN konnte nicht umgeschaltet werden.")}</small>}
-          </div>}
         <button type="button" className={`test-session-button ${appMode.mode==='test' ? 'active' : ''}`}
           disabled={airStarting || !can('presentationLive') || !window.desktop || (state.onAir&&appMode.mode==='normal')}
           title={t("operatorTestHint")}

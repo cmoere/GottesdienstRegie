@@ -2757,7 +2757,10 @@
     "audioRemoveAll": "Alles wegdoon",
     "audioDone": "Fardig",
     "liveSlideRemaining": "Verbleibende Folienzeit",
-    "transit_matrix": "LED-Punktmatrix"
+    "transit_matrix": "LED-Punktmatrix",
+    "delayReasonLabel": "Verspätungsgrund",
+    "delayReasonNone": "Keinen Grund angeben",
+    "delayReasonSearch": "Verspätungsgrund suchen"
   },
   "native": {
     "updateAvailableTitle": "Nüje Version teo krüigen",

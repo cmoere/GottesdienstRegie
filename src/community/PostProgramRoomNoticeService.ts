@@ -19,7 +19,7 @@ export function preparePostEventPresentation(events:PostProgramEventRow[]){
  if(page.length)reducedMotionPages.push(page);
  return {scrollPlan,reducedMotionPages,minDurationMs:Math.max(scrollPlan.minDurationMs,reducedMotionPages.length*12000)};
 }
-export type PresentationEventLink={linkedEventKey?:string;eventLink?:{eventKey?:string}};
+export type PresentationEventLink={presentationId?:string;linkedEventKey?:string;eventLink?:{eventKey?:string}};
 export type PostProgramTestScenario=TestEventScenario;
 export type PostProgramTestOptions={mode:'normal'|'test';scenario:PostProgramTestScenario};
 
@@ -45,21 +45,25 @@ export class PostProgramRoomNoticeService{
 
 export function postProgramNoticeText(notice:PostProgramRoomNotice){return notice.type==='next-events'?['Ihre nächsten Veranstaltungen',...notice.events.map(event=>[event.title,clock(new Date(event.start)),event.room].join(' · '))].join('\n'):notice.text}
 
+/** The presentation UUID supplies a stable, automatic two-color draw; no setting controls it. */
+export function postProgramHeaderColor(presentationId:string):'#608F9A'|'#699F3E'{let hash=2166136261;for(const char of presentationId){hash^=char.charCodeAt(0);hash=Math.imul(hash,16777619)}return(hash>>>0)%2?'#608F9A':'#699F3E'}
 export class PostProgramRoomNoticeController{
   private active:PostProgramRoomNoticeSnapshot|null=null;
   private pending:PostProgramRoomNotice|null=null;
   private session:{id:number;headerColor:'#608F9A'|'#699F3E'}|null=null;
+  private presentationId='';
   private serial=0;private page=-1;private lastTake:number|undefined;
   constructor(private readonly service:PostProgramRoomNoticeService,private readonly random:()=>number=Math.random){}
-  enterPostProgram(){if(!this.session){this.session={id:++this.serial,headerColor:this.random()<.5?'#608F9A':'#699F3E'};this.page=-1}}
+  enterPostProgram(){if(!this.session){this.session={id:++this.serial,headerColor:this.presentationId?postProgramHeaderColor(this.presentationId):this.random()<.5?'#608F9A':'#699F3E'};this.page=-1}}
   prepare(presentation:PresentationEventLink,now:Date,test?:PostProgramTestOptions){
+    if(presentation.presentationId){this.presentationId=presentation.presentationId;if(this.session)this.session.headerColor=postProgramHeaderColor(this.presentationId)}
     if(test?.mode==='test'&&test.scenario==='leave-room')this.pending={type:'leave-room',text:LEAVE_ROOM_TEXT};
     else if(test?.mode==='test'&&test.scenario.startsWith('next-events'))this.pending={type:'next-events',events:createTestEvents(test.scenario,now)};
     else this.pending=this.service.compute(presentation,now);
     return this.pending;
   }
   current(){return this.active}
-  forkPreview(){const copy=new PostProgramRoomNoticeController(this.service,this.random);copy.active=structuredClone(this.active);copy.pending=structuredClone(this.pending);copy.session=this.session?{...this.session}:null;copy.serial=this.serial;copy.page=this.page;return copy}
+  forkPreview(){const copy=new PostProgramRoomNoticeController(this.service,this.random);copy.active=structuredClone(this.active);copy.pending=structuredClone(this.pending);copy.session=this.session?{...this.session}:null;copy.serial=this.serial;copy.presentationId=this.presentationId;copy.page=this.page;return copy}
   beginTransition(){this.enterPostProgram();if(!this.pending){this.active=null;return null}const pages=this.pending.type==='next-events'?paginatePostEvents(this.pending.events):undefined;const prepared=this.pending.type==='next-events'?preparePostEventPresentation(this.pending.events):undefined;const pageCount=pages?.length||1;this.page=(this.page+1)%pageCount;this.active={sessionId:this.session!.id,headerColor:this.session!.headerColor,notice:structuredClone(this.pending),page:this.page,pageCount,pages,...prepared,startedAtMs:Date.now()};return this.active}
   outputForTake<T extends object>(output:T,take:number):T&{postProgramRoomNotice?:PostProgramRoomNoticeSnapshot}{if(this.lastTake!==take){this.lastTake=take;this.beginTransition()}return this.active?withPostProgramRoomNotice(output,this.active):output}
   leavePostProgram(){this.lastTake=undefined;this.session=null;this.active=null;this.pending=null;this.page=-1}

@@ -65,16 +65,11 @@ describe('readable announcement layouts',()=>{
   const pages=['classic','light','accent','split'].map(design=>prepareAnnouncementPages({title:'Aktuelle Information',body:'Herzlich willkommen!',qrCode:false,design})[0]);
   expect(new Set(pages.map(page=>JSON.stringify({background:page.background,decorations:page.decorations,body:page.bodyElement}))).size).toBe(4);
  });
- it('places a small thin separator between title and body in every design',()=>{
-  for(const design of ANNOUNCEMENT_DESIGNS){
-   const page=prepareAnnouncementPages({title:'Information',body:'Ein Text',qrCode:true,design})[0];
-   expect(page.decorations.some(box=>design==='classic'
-    ?box.height===2&&box.width===1800&&box.fill==='#000000'&&box.y>=page.titleElement.y+page.titleElement.height&&box.y<page.bodyElement.y
-    :design==='split'
-    ?box.width===3&&box.x>=page.titleElement.x+page.titleElement.width&&box.x<page.bodyElement.x
-    :box.height===3&&box.width<=200&&box.y>=page.titleElement.y+page.titleElement.height&&box.y<page.bodyElement.y)).toBe(true);
-  }
+ it('uses a full-width neutral separator and slightly larger readable type',()=>{
+  for(const design of ANNOUNCEMENT_DESIGNS){const page=prepareAnnouncementPages({title:'Information',body:'Ein Text',qrCode:true,design})[0],line=page.decorations.at(-1)!;expect(line.width).toBe(1920-2*line.x);expect(line.height).toBeGreaterThanOrEqual(3);expect(['#18232f','#b6bec3']).toContain(line.fill);if(design!=='split'){expect(line.y).toBeGreaterThanOrEqual(page.titleElement.y+page.titleElement.height);expect(line.y+line.height).toBeLessThan(page.bodyElement.y)}}
+  const page=prepareAnnouncementPages({title:'Information',body:'Ein Text',qrCode:true,design:'classic'})[0];expect(page.titleFontSize).toBe(84);expect(page.bodyFontSize).toBe(64);
  });
+
  it('scrolls all styled text inside the body viewport without losing formatting',()=>{
   const body='<p><strong>'+('UnunterbrocheneZeichenfolge'.repeat(110))+'</strong></p><ul><li><em>Ende</em></li></ul>';
   for(const design of ANNOUNCEMENT_DESIGNS){

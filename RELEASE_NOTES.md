@@ -1,3 +1,73 @@
+# GottesdienstRegie 0.99.24
+
+Der automatische Raumhinweis erhält im echten ON-AIR-Betrieb Vorrang vor allen weiteren Nachprogrammfolien. Verspätungsgründe lassen sich durchsuchen, zweisprachig prüfen und zusammen mit den geänderten Zeiten speichern. Zusammengefasste Elementauswahl und überarbeitete Meldungs- und Wetterdarstellungen sorgen für mehr Übersicht.
+
+## Neu
+
+### Verspätungsgründe mit sicherer Speicherung
+
+Der Servicezeit-Dialog bietet die aktiven Gründe des bereitgestellten Katalogs, eine Suche und eigene deutsche und englische Angaben. Eine Vorschau zeigt die zugehörigen Meldungstexte. Grund, Kennung, Meldungstexte und effektive Anfangs- und Endzeit werden gemeinsam direkt im Veranstaltungsobjekt gespeichert. Die geplanten Zeiten bleiben erhalten. Ohne Verbindung stehen der mitgelieferte oder zuletzt bestätigte Katalog zur Verfügung; Speicherfehler bleiben sichtbar und können erneut versucht werden.
+
+## Verbessert
+
+### Ein gemeinsamer Einstieg für verwandte Elemente
+
+Veranstaltungen, Nächste Termine und Heute bei uns sind unter einer Veranstaltungsanzeige mit auswählbarer Ansicht erreichbar. Timer und Countdown verwenden einen gemeinsamen Dialog mit Dauer und optionalem Endtext. Die bisherigen Suchbegriffe funktionieren weiter. Bestehende Präsentationen, Elementtypen und gespeicherte Anzeigezeiten bleiben kompatibel.
+
+### Lesbarere Meldungen und ruhigere Wettereffekte
+
+Titel und Beschreibung der Meldungsfolie sind größer. Eine etwas stärkere neutrale Linie trennt sie über die Inhaltsbreite. Meldungsbänder oben und unten erhalten eine dünne Kante zum Folieninhalt. Weiche Wolken, differenzierte Niederschlagspartikel und eine eigene nächtliche Lichtstimmung ersetzen gleichförmige Wetterstreifen. Die Einstellung für reduzierte Bewegung wird berücksichtigt.
+
+### Aufgeräumte Ausgabebedienung
+
+Die zusätzliche MAIN-Ersatzmonitor-Auswahl und die Ausgabediagnose in der Live-Vorschau entfallen. Die bestehende reguläre Anzeigezuordnung und Notfallaktionen bleiben verfügbar.
+
+## Behoben
+
+### Raumhinweis vor jedem echten Nachprogrammstart
+
+Auch ein direkter Klick auf ein anderes Nachprogrammelement führt zuerst zum automatischen Raumhinweis. Er bleibt mindestens 60 Sekunden beziehungsweise für seine längere erforderliche Anzeigedauer geschützt. Anschließend wird das vorgemerkte Element übernommen. Testbetrieb und OFF AIR behalten ihre freie Navigation; Notfallaktionen bleiben erreichbar. Hintergrundmusik darf bereits während des Hinweises laufen. Die blaue oder grüne Kopfzeile wird automatisch aus der Präsentationskennung bestimmt und bleibt für diese Präsentation gleich.
+
+### Keine unmittelbaren Meldungswiederholungen
+
+Die Auswahl berücksichtigt die zuletzt tatsächlich gezeigte Meldungskennung auch zwischen verschiedenen Meldungselementen. Bei mehreren verfügbaren Meldungen folgt eine andere Meldung; eine einzelne Meldung darf weiterhin wiederholt werden. Vorschauen verändern die tatsächliche Reihenfolge nicht.
+
+## Bekannte Einschränkungen
+
+### Hinweise zum Live-Betrieb
+
+Der Monitorwechsel ist bei PowerPoint-Originalwiedergabe und aktiver Bildschirmfreigabe gesperrt. KI-Modelle werden bei OFF AIR vorbereitet. Bei knappem Arbeitsspeicher bleibt der Textentwurf verfügbar.
+
+### Originalgetreue PowerPoint-Wiedergabe
+
+Die originalgetreue Wiedergabe benötigt weiterhin Windows und installiertes Microsoft PowerPoint. Die neuen Vorbereitungs- und Diagnosefunktionen ersetzen diesen Wiedergabeweg nicht.
+
+### Bildrate im lokalen Netzwerk
+
+Die tatsächliche Bildrate hängt von Ausgabeleistung, Browser und Netzwerk ab. Die Prüfungen umfassen einen lokalen Browser-Bildstrom und die native Bildaufnahme; sie ersetzen keine Prüfung im jeweiligen Saalnetz.
+
+### Erreichbarkeit der Lichtoperator-Ansicht
+
+Solange der Lichtoperator aktiviert ist, kann jedes Gerät mit Zugriff auf den lokalen Regieserver seine ON-AIR-Inhalte über die feste Adresse sehen. Die Ansicht erlaubt keine Steuerbefehle. Lichtempfehlungen sind Vorschläge und ersetzen keine Prüfung am eingesetzten Scheinwerfer.
+
+### Lokales Netzwerk und Vertrauen des Zertifikats
+
+regie.local benötigt ein gemeinsames lokales Netzwerk, das mDNS zulässt. Die erfolgreiche Anmeldung ist keine Prüfung aller verbundenen Geräte. Beim ersten Öffnen kann es nötig sein, das erneuerte lokale Zertifikat anhand des angezeigten Fingerabdrucks zu bestätigen. Die Anwendung installiert kein Vertrauen automatisch. Ein zweites Gerät im tatsächlichen Saalnetz wurde hier nicht geprüft.
+
+### Räumliche Darstellung und lokale Farbpaletten
+
+Die räumlichen Objekte verwenden projizierte SVG-Geometrie mit Schattierung. Eigene Farben, Favoriten und zuletzt verwendete Einträge werden lokal am jeweiligen Regie-PC beziehungsweise Browser gespeichert. Die Verfügbarkeit der Pipette hängt vom Browser und Betriebssystem ab.
+
+### Feste Haltestelle und regionale Fachbegriffe
+
+Die ÖPNV-Anbindung ist auf Bielefeld, Beckhausstraße und die dort unterstützten Linien begrenzt. Eine freie Haltestellensuche ist nicht enthalten. Neue ÖPNV-Bedientexte verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Der vorhandene Worker und seine Verwaltungsoberfläche werden durch dieses Update nicht verändert.
+
+### Originalquiz und fachliche Schreibweisen
+
+Die unveränderte Quiz-Webseite benötigt eine Internetverbindung und wählt ihre Fragen je geöffnetem Fenster selbst zufällig. Getrennte Ausgaben können deshalb unterschiedliche Fragen zeigen. Neue Bedienbegriffe und Versionshinweise verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Radiotitel können nur angezeigt werden, wenn der Sender passende Metadaten bereitstellt.
+
+---
+
 # GottesdienstRegie 0.99.23
 
 Informationsfolien nutzen die verfügbare Bildschirmbreite auch bei eingeblendeten Meldungen und Warnungen. Screenquiz schlägt eine vollständige 30-Sekunden-Runde vor. Die ÖPNV-Punktmatrix orientiert sich mit orangefarbenen Leuchtpunkten und klaren Spalten an echten Abfahrtstafeln.

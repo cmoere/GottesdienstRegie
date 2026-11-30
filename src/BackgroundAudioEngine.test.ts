@@ -154,3 +154,9 @@ describe('announcement ducking in the real background engine',()=>{
   } finally {await engine.stop(0);usePreferences.setState({theme,audioRouting});}
  });
 });
+
+it('starts configured post-program background music while the protected room notice is current',async()=>{
+ vi.useFakeTimers();const media:Media[]=[];vi.stubGlobal('Audio',class extends Media{constructor(){super();media.push(this)}});const {backgroundAudioEngine:engine}=await import('./BackgroundAudioEngine');
+ const config:BackgroundAudioConfig={tracks:[{assetId:'radio:post',name:'Radio',url:'https://example.test/post'}],autoPlay:true,volume:70,muted:false,shuffle:false,repeat:true,continueUntil:'stopCue',fadeInSeconds:0,fadeOutSeconds:0,crossfadeSeconds:0,ducking:{enabled:false,level:25,attackMs:0,releaseMs:0}};
+ await engine.sync({id:'system-post-program-room-notice',type:'infoCard',sectionId:'post',metadata:{automaticRoomNotice:true}} as any,{id:'post',backgroundAudio:config} as any);expect(media.some(audio=>audio.src==='https://example.test/post'&&!audio.paused&&!audio.muted)).toBe(true);await engine.stop(0);
+});

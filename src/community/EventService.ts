@@ -1,3 +1,4 @@
+import {readDelayReason} from '../../shared/delayReasons';
 import {RoomService,type NormalizedRoom} from './RoomService';
 export type ChurchEvent=Record<string,any>&{eventKey:string;titel:string;start_datum:string;start_uhrzeit:string;ende_datum:string;ende_uhrzeit:string};
 export type EventLocation=NormalizedRoom|{type:'external';name:string}|{type:'online';name:'Online'}|null;
@@ -32,6 +33,7 @@ export class EventService{
   getByKey(eventKey:string){return this.eventsByKey.get(eventKey)??null}
   getPlannedStart(event:ChurchEvent){return dateTime(event.start_datum,event.start_uhrzeit)}
   getPlannedEnd(event:ChurchEvent){return text(event.ende_uhrzeit)?dateTime(event.ende_datum||event.start_datum,event.ende_uhrzeit):null}
+  getDelayReason(event:ChurchEvent){return readDelayReason(event)}
   getEffectiveStart(event:ChurchEvent){return effectiveDate(event.Verspaetungsanfangsdatum,event.Verspaetungsanfangsuhrzeit,event.start_datum,event.start_uhrzeit)??delayedDate(event.delay?.start,event.start_datum,event.start_uhrzeit)??this.getPlannedStart(event)}
   getEffectiveEnd(event:ChurchEvent){return effectiveDate(event.Verspaetungsenddatum,event.Verspaetungsenduhrzeit,event.ende_datum||event.start_datum,event.ende_uhrzeit)??delayedDate(event.delay?.end,event.ende_datum||event.start_datum,event.ende_uhrzeit)??this.getPlannedEnd(event)}
   isCancelled(event:ChurchEvent){return bool(event.cancelled)||bool(event.cancel?.enabled)}

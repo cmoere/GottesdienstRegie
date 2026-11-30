@@ -24,9 +24,175 @@
       "line": "0.99",
       "builds": [
         {
+          "version": "0.99.24",
+          "releaseDate": "2026-11-30",
+          "current": true,
+          "overview": {
+            "label": {
+              "de": "Verlässlicher Nachprogrammstart und verständliche Verspätungen",
+              "en": "Reliable post-program entry and clear delay reasons"
+            },
+            "text": {
+              "de": "Der automatische Raumhinweis erhält im echten ON-AIR-Betrieb Vorrang vor allen weiteren Nachprogrammfolien. Verspätungsgründe lassen sich durchsuchen, zweisprachig prüfen und zusammen mit den geänderten Zeiten speichern. Zusammengefasste Elementauswahl und überarbeitete Meldungs- und Wetterdarstellungen sorgen für mehr Übersicht.",
+              "en": "In real ON-AIR operation, the automatic room notice takes priority over subsequent post-program slides. Delay reasons can be searched, reviewed in both languages and saved together with effective times. Consolidated element choices and refined announcement and weather displays improve clarity."
+            }
+          },
+          "sections": {
+            "new": [
+              {
+                "label": {
+                  "de": "Verspätungsgründe mit sicherer Speicherung",
+                  "en": "Delay reasons with reliable saving"
+                },
+                "text": {
+                  "de": "Der Servicezeit-Dialog bietet die aktiven Gründe des bereitgestellten Katalogs, eine Suche und eigene deutsche und englische Angaben. Eine Vorschau zeigt die zugehörigen Meldungstexte. Grund, Kennung, Meldungstexte und effektive Anfangs- und Endzeit werden gemeinsam direkt im Veranstaltungsobjekt gespeichert. Die geplanten Zeiten bleiben erhalten. Ohne Verbindung stehen der mitgelieferte oder zuletzt bestätigte Katalog zur Verfügung; Speicherfehler bleiben sichtbar und können erneut versucht werden.",
+                  "en": "The service-time dialog offers active reasons from the supplied catalog, search and custom German and English entries. A preview shows the associated announcement texts. Reason, identifier, announcement texts and effective start and end times are saved together directly in the event record. Planned times are retained. The bundled or last confirmed catalog remains available offline; saving failures stay visible and can be retried."
+                }
+              }
+            ],
+            "improved": [
+              {
+                "label": {
+                  "de": "Ein gemeinsamer Einstieg für verwandte Elemente",
+                  "en": "A shared entry for related elements"
+                },
+                "text": {
+                  "de": "Veranstaltungen, Nächste Termine und Heute bei uns sind unter einer Veranstaltungsanzeige mit auswählbarer Ansicht erreichbar. Timer und Countdown verwenden einen gemeinsamen Dialog mit Dauer und optionalem Endtext. Die bisherigen Suchbegriffe funktionieren weiter. Bestehende Präsentationen, Elementtypen und gespeicherte Anzeigezeiten bleiben kompatibel.",
+                  "en": "Events, upcoming dates and today’s events are available through a single event display with selectable scope. Timer and countdown use a shared dialog for duration and optional end text. Existing search terms remain available. Saved presentations, element types and durations stay compatible."
+                }
+              },
+              {
+                "label": {
+                  "de": "Lesbarere Meldungen und ruhigere Wettereffekte",
+                  "en": "Clearer announcements and calmer weather effects"
+                },
+                "text": {
+                  "de": "Titel und Beschreibung der Meldungsfolie sind größer. Eine etwas stärkere neutrale Linie trennt sie über die Inhaltsbreite. Meldungsbänder oben und unten erhalten eine dünne Kante zum Folieninhalt. Weiche Wolken, differenzierte Niederschlagspartikel und eine eigene nächtliche Lichtstimmung ersetzen gleichförmige Wetterstreifen. Die Einstellung für reduzierte Bewegung wird berücksichtigt.",
+                  "en": "Announcement titles and descriptions are larger, separated by a slightly stronger neutral divider across the content width. Top and bottom tickers gain a thin content-side border. Soft cloud banks, varied precipitation particles and a distinct nighttime glow replace uniform weather streaks. Reduced-motion preferences are respected."
+                }
+              },
+              {
+                "label": {
+                  "de": "Aufgeräumte Ausgabebedienung",
+                  "en": "Simplified output controls"
+                },
+                "text": {
+                  "de": "Die zusätzliche MAIN-Ersatzmonitor-Auswahl und die Ausgabediagnose in der Live-Vorschau entfallen. Die bestehende reguläre Anzeigezuordnung und Notfallaktionen bleiben verfügbar.",
+                  "en": "The additional MAIN replacement-monitor selector and output diagnostics in the live preview are removed. Standard display assignment and emergency actions remain available."
+                }
+              }
+            ],
+            "fixed": [
+              {
+                "label": {
+                  "de": "Raumhinweis vor jedem echten Nachprogrammstart",
+                  "en": "Room notice before every real post-program entry"
+                },
+                "text": {
+                  "de": "Auch ein direkter Klick auf ein anderes Nachprogrammelement führt zuerst zum automatischen Raumhinweis. Er bleibt mindestens 60 Sekunden beziehungsweise für seine längere erforderliche Anzeigedauer geschützt. Anschließend wird das vorgemerkte Element übernommen. Testbetrieb und OFF AIR behalten ihre freie Navigation; Notfallaktionen bleiben erreichbar. Hintergrundmusik darf bereits während des Hinweises laufen. Die blaue oder grüne Kopfzeile wird automatisch aus der Präsentationskennung bestimmt und bleibt für diese Präsentation gleich.",
+                  "en": "A direct click on any other post-program item first takes the automatic room notice. It is protected for at least 60 seconds or its longer required display duration. The requested item follows afterwards. Test operation and OFF AIR retain free navigation, while emergency actions remain available. Background music may play during the notice. Its blue or green header is determined automatically from the presentation identifier and remains stable for that presentation."
+                }
+              },
+              {
+                "label": {
+                  "de": "Keine unmittelbaren Meldungswiederholungen",
+                  "en": "No immediate repeated announcements"
+                },
+                "text": {
+                  "de": "Die Auswahl berücksichtigt die zuletzt tatsächlich gezeigte Meldungskennung auch zwischen verschiedenen Meldungselementen. Bei mehreren verfügbaren Meldungen folgt eine andere Meldung; eine einzelne Meldung darf weiterhin wiederholt werden. Vorschauen verändern die tatsächliche Reihenfolge nicht.",
+                  "en": "Selection tracks the last message actually shown, including across different announcement elements. With multiple eligible messages, a different message follows; a single message may still repeat. Preview calculations do not alter the actual sequence."
+                }
+              }
+            ],
+            "known": [
+              {
+                "label": {
+                  "de": "Hinweise zum Live-Betrieb",
+                  "en": "Live operation notes"
+                },
+                "text": {
+                  "de": "Der Monitorwechsel ist bei PowerPoint-Originalwiedergabe und aktiver Bildschirmfreigabe gesperrt. KI-Modelle werden bei OFF AIR vorbereitet. Bei knappem Arbeitsspeicher bleibt der Textentwurf verfügbar.",
+                  "en": "Monitor switching is disabled during original PowerPoint playback and active screen sharing. AI models are prepared OFF AIR. If memory runs low, the text draft remains available."
+                }
+              },
+              {
+                "label": {
+                  "de": "Originalgetreue PowerPoint-Wiedergabe",
+                  "en": "Original PowerPoint playback"
+                },
+                "text": {
+                  "de": "Die originalgetreue Wiedergabe benötigt weiterhin Windows und installiertes Microsoft PowerPoint. Die neuen Vorbereitungs- und Diagnosefunktionen ersetzen diesen Wiedergabeweg nicht.",
+                  "en": "Original playback still requires Windows and installed Microsoft PowerPoint. The new preparation and diagnostics features do not replace this playback path."
+                }
+              },
+              {
+                "label": {
+                  "de": "Bildrate im lokalen Netzwerk",
+                  "en": "Frame rate on the local network"
+                },
+                "text": {
+                  "de": "Die tatsächliche Bildrate hängt von Ausgabeleistung, Browser und Netzwerk ab. Die Prüfungen umfassen einen lokalen Browser-Bildstrom und die native Bildaufnahme; sie ersetzen keine Prüfung im jeweiligen Saalnetz.",
+                  "en": "Actual frame rate depends on output performance, browser and network. Checks cover a local browser image stream and native capture; they do not replace testing on the venue’s own network."
+                }
+              },
+              {
+                "label": {
+                  "de": "Erreichbarkeit der Lichtoperator-Ansicht",
+                  "en": "Lighting Operator view access"
+                },
+                "text": {
+                  "de": "Solange der Lichtoperator aktiviert ist, kann jedes Gerät mit Zugriff auf den lokalen Regieserver seine ON-AIR-Inhalte über die feste Adresse sehen. Die Ansicht erlaubt keine Steuerbefehle. Lichtempfehlungen sind Vorschläge und ersetzen keine Prüfung am eingesetzten Scheinwerfer.",
+                  "en": "While the Lighting Operator is enabled, any device with access to the local control server can view its ON-AIR content at the fixed address. The view does not allow control commands. Lighting recommendations are suggestions and do not replace checking the actual fixture."
+                }
+              },
+              {
+                "label": {
+                  "de": "Lokales Netzwerk und Vertrauen des Zertifikats",
+                  "en": "Local network and certificate trust"
+                },
+                "text": {
+                  "de": "regie.local benötigt ein gemeinsames lokales Netzwerk, das mDNS zulässt. Die erfolgreiche Anmeldung ist keine Prüfung aller verbundenen Geräte. Beim ersten Öffnen kann es nötig sein, das erneuerte lokale Zertifikat anhand des angezeigten Fingerabdrucks zu bestätigen. Die Anwendung installiert kein Vertrauen automatisch. Ein zweites Gerät im tatsächlichen Saalnetz wurde hier nicht geprüft.",
+                  "en": "regie.local requires a shared local network that permits mDNS. Successful registration does not verify every connected device. When first opening the page, the renewed local certificate may need to be confirmed against the displayed fingerprint. The application does not install certificate trust automatically. A second device on the actual venue network was not tested here."
+                }
+              },
+              {
+                "label": {
+                  "de": "Räumliche Darstellung und lokale Farbpaletten",
+                  "en": "Spatial rendering and local palettes"
+                },
+                "text": {
+                  "de": "Die räumlichen Objekte verwenden projizierte SVG-Geometrie mit Schattierung. Eigene Farben, Favoriten und zuletzt verwendete Einträge werden lokal am jeweiligen Regie-PC beziehungsweise Browser gespeichert. Die Verfügbarkeit der Pipette hängt vom Browser und Betriebssystem ab.",
+                  "en": "Spatial objects use projected SVG geometry with shading. Custom colors, favorites and recently used entries are stored locally on each control PC or browser. Eyedropper availability depends on the browser and operating system."
+                }
+              },
+              {
+                "label": {
+                  "de": "Feste Haltestelle und regionale Fachbegriffe",
+                  "en": "Fixed stop and regional terminology"
+                },
+                "text": {
+                  "de": "Die ÖPNV-Anbindung ist auf Bielefeld, Beckhausstraße und die dort unterstützten Linien begrenzt. Eine freie Haltestellensuche ist nicht enthalten. Neue ÖPNV-Bedientexte verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Der vorhandene Worker und seine Verwaltungsoberfläche werden durch dieses Update nicht verändert.",
+                  "en": "The public transport integration is limited to Bielefeld, Beckhausstraße and its supported routes. Arbitrary stop search is not included. New public transport controls initially use standard German terminology in German regional variants. This update does not change the existing worker or its administration interface."
+                }
+              },
+              {
+                "label": {
+                  "de": "Originalquiz und fachliche Schreibweisen",
+                  "en": "Original quiz and technical wording"
+                },
+                "text": {
+                  "de": "Die unveränderte Quiz-Webseite benötigt eine Internetverbindung und wählt ihre Fragen je geöffnetem Fenster selbst zufällig. Getrennte Ausgaben können deshalb unterschiedliche Fragen zeigen. Neue Bedienbegriffe und Versionshinweise verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Radiotitel können nur angezeigt werden, wenn der Sender passende Metadaten bereitstellt.",
+                  "en": "The unchanged original quiz website requires internet and selects questions randomly in each open window, so separate outputs can show different questions. New controls and release additions initially use standard German terminology in German regional variants. Radio titles can only be displayed when the station supplies suitable metadata."
+                }
+              }
+            ],
+            "notes": []
+          }
+        },
+        {
           "version": "0.99.23",
           "releaseDate": "2026-11-29",
-          "current": true,
+          "current": false,
           "overview": {
             "label": {
               "de": "Flexible Ausgabe und präzisere Loop-Anzeigen",

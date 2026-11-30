@@ -46,3 +46,7 @@ describe("live dynamic event hydration", () => {
     expect(hydrated).not.toBe(slide);
   });
 });
+
+it('hydrates legacy today elements from the same prepared event snapshot',()=>{
+ setLatestPublicEvents([{title:'Gebet',effectiveStart:'2026-11-30T10:00:00+01:00'}]);const old=structuredClone(slide);old.elements[0].properties.loopType='today';const hydrated=hydrateDynamicEventData(old);expect(JSON.parse(String(hydrated.elements[0].properties.eventItemsJson))).toHaveLength(1);expect(hydrated.elements[0].properties.eventStartedAtMs).toBeTypeOf('number');expect(old.elements[0].properties.eventItemsJson).toBeUndefined();
+});

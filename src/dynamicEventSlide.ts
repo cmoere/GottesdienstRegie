@@ -102,6 +102,11 @@ export function eventSlideItems(properties: Record<string, unknown>) {
       ];
   }
   const { limit } = normalizeEventSlideSettings(properties);
+  if(properties.eventScope==='today'||properties.eventScope===undefined&&properties.loopType==='today'){
+    const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}),at=Number(properties.eventStartedAtMs),now=new Date(Number.isFinite(at)&&at>0?at:Date.now());
+    const today=day.format(now);
+    events=events.filter(event=>{const start=new Date(event.effectiveStart),end=new Date(event.effectiveEnd??event.effectiveStart);if(Number.isNaN(start.getTime()))return false;const endDay=day.format(!Number.isNaN(end.getTime())&&end>=start?end:start);return day.format(start)<=today&&endDay>=today});
+  }
   return events
     .slice(0, limit)
     .map(formatted)

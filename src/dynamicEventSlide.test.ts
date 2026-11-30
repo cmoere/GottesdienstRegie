@@ -24,3 +24,13 @@ describe('dynamic event slide',()=>{
     expect(eventSlideItems({eventTitle:'Gebet',eventStart:'2020-01-01T18:00:00+01:00',eventEnd:'2020-01-01T19:00:00+01:00'})[0]).toMatchObject({date:'Mi., 01.01.2020',time:'18:00–19:00'});
   });
 });
+
+it('filters today before the limit using the prepared Berlin day rather than the device day',()=>{
+ const events=[{title:'Anderer Tag',effectiveStart:'2026-01-03T08:00:00Z'},{title:'Morgen',effectiveStart:'2026-01-02T08:00:00Z'},{title:'Heute',effectiveStart:'2026-01-01T23:30:00Z'}];
+ expect(eventSlideItems({eventScope:'today',eventLimit:2,eventStartedAtMs:Date.parse('2026-01-01T23:15:00Z'),eventItemsJson:JSON.stringify(events)}).map(e=>e.title)).toEqual(['Morgen','Heute']);
+ expect(eventSlideItems({eventScope:'today',eventStartedAtMs:Date.parse('2026-01-01T20:00:00Z'),eventItemsJson:JSON.stringify(events)})).toEqual([]);
+});
+
+it('keeps an overnight event in the today view until its final local day',()=>{
+ expect(eventSlideItems({eventScope:'today',eventStartedAtMs:Date.parse('2026-01-01T23:15:00Z'),eventItemsJson:JSON.stringify([{title:'Nachtgebet',effectiveStart:'2026-01-01T19:00:00Z',effectiveEnd:'2026-01-02T01:00:00Z'}])})).toMatchObject([{title:'Nachtgebet'}]);
+});

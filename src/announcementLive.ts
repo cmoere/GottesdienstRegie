@@ -36,9 +36,10 @@ export class AnnouncementLiveController {
   private readonly nextIndex=new Map<string,number>();
   private readonly continuation=new Map<string,{messageId:string;signature:string;page:number}>();
   private takeKey='';
+  private lastMessageId:string|undefined;
   private output:Slide|null=null;
   setRecords(records:RawAnnouncement[]){this.records=structuredClone(records)}
-  forkPreview(){const copy=new AnnouncementLiveController();copy.records=structuredClone(this.records);for(const [id,index]of this.nextIndex)copy.nextIndex.set(id,index);for(const [id,pending]of this.continuation)copy.continuation.set(id,{...pending});return copy}
+  forkPreview(){const copy=new AnnouncementLiveController();copy.records=structuredClone(this.records);copy.lastMessageId=this.lastMessageId;for(const [id,index]of this.nextIndex)copy.nextIndex.set(id,index);for(const [id,pending]of this.continuation)copy.continuation.set(id,{...pending});return copy}
   hasEligible(item:ServiceItem,now=new Date()){return configuredAnnouncements(this.service.getForPlacement(this.records,now,announcementPlacement(item.sectionId)),item.metadata).length>0}
   hasContinuation(itemId:string){return this.continuation.has(itemId)}
   outputForTake(item:ServiceItem,slide:Slide,revision:number,now=new Date()):Slide|null{
@@ -48,7 +49,9 @@ export class AnnouncementLiveController {
     const settings=announcementSettings(item.metadata),rows=configuredAnnouncements(this.service.getForPlacement(this.records,now,announcementPlacement(item.sectionId)),item.metadata);
     if(!rows.length){this.output=null;this.continuation.delete(item.id);return null}
     const pending=this.continuation.get(item.id),continuedIndex=pending?rows.findIndex(row=>row.id===pending.messageId):-1;
-    const index=continuedIndex>=0?continuedIndex:(this.nextIndex.get(item.id)??0)%rows.length,message=rows[index];
+    let index=continuedIndex>=0?continuedIndex:(this.nextIndex.get(item.id)??0)%rows.length;
+    if(continuedIndex<0&&rows.length>1&&rows[index].id===this.lastMessageId)index=(index+1)%rows.length;
+    const message=rows[index];this.lastMessageId=message.id;
     const title=message.title.trim(),body=message.text.trim(),qrCode=message.qrCode&&settings.qrEnabled,signature=JSON.stringify([title,body,qrCode,item.metadata.announcementDesign]);
     const pages=prepareAnnouncementPages({title,body,qrCode,qrSize:settings.qrSize,design:item.metadata.announcementDesign});
     const page=pending?.signature===signature?Math.min(pending.page,pages.length-1):0;

@@ -2757,7 +2757,10 @@
     "audioRemoveAll": "Alles entferne",
     "audioDone": "Fertig",
     "liveSlideRemaining": "Verbleibende Folienzeit",
-    "transit_matrix": "LED-Punktmatrix"
+    "transit_matrix": "LED-Punktmatrix",
+    "delayReasonLabel": "Verspätungsgrund",
+    "delayReasonNone": "Keinen Grund angeben",
+    "delayReasonSearch": "Verspätungsgrund suchen"
   },
   "native": {
     "updateAvailableTitle": "Neie Version is do",

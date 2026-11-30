@@ -23,7 +23,7 @@ export function hydrateDynamicEventData(slide: Slide): Slide {
       const loopType = String(element.properties.loopType ?? "");
       if (
         element.type !== "loop" ||
-        (loopType !== "event" && loopType !== "nextEvents")
+        (!["event","nextEvents","today"].includes(loopType))
       )
         return structuredClone(element);
       return {
@@ -40,5 +40,5 @@ export function hydrateDynamicEventData(slide: Slide): Slide {
 
 export function eventOverviewMinimumDuration(slide:Slide|undefined){
  if(!slide)return 0;
- return Math.max(0,...hydrateDynamicEventData(slide).elements.filter(element=>element.type==='loop'&&['event','nextEvents'].includes(String(element.properties.loopType))).map(element=>prepareEventOverview(element.properties).minDurationMs));
+ return Math.max(0,...hydrateDynamicEventData(slide).elements.filter(element=>element.type==='loop'&&['event','nextEvents','today'].includes(String(element.properties.loopType))).map(element=>prepareEventOverview(element.properties).minDurationMs));
 }

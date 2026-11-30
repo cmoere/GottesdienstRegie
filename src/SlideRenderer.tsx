@@ -334,7 +334,7 @@ function RenderElement({
     if(loopType==='announcement')return mode==='live'||mode==='mirror'?<div className="slide-renderer-element" style={style}/>:<AnnouncementLoopPreview style={style} properties={properties}/>;
     if (loopType === "nowPlaying")
       return <NowPlayingLoopElement style={style} properties={properties} />;
-    if (loopType === "event" || loopType === "nextEvents")
+    if (loopType === "event" || loopType === "nextEvents" || loopType === "today")
       return <EventLoopElement style={style} properties={properties} live={mode==='live'||mode==='mirror'} />;
     return (
       <div

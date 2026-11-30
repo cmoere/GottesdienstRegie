@@ -48,8 +48,8 @@ export function prepareAnnouncementPages(input:{title:string;body:string;qrCode:
  const x=split?610:edge,bodyWidth=(input.qrCode&&!qrBelow?qrElement.x-32:1920-edge)-x;
  const titleWidth=reference?1800:split?528:AUTO_SLIDE_WIDTH;
  const titleRuns=announcementRuns(input.title),bodyRuns=announcementRuns(input.body);
- let titleFontSize=reference?80:56,titleLines=lines(titleRuns,titleWidth-24,titleFontSize,600);
- while(titleLines.length>3&&titleFontSize>(reference?72:44)){titleFontSize-=4;titleLines=lines(titleRuns,titleWidth-24,titleFontSize,600)}
+ let titleFontSize=reference?84:60,titleLines=lines(titleRuns,titleWidth-24,titleFontSize,600);
+ while(titleLines.length>3&&titleFontSize>(reference?76:48)){titleFontSize-=4;titleLines=lines(titleRuns,titleWidth-24,titleFontSize,600)}
  const oversizedTitle=titleLines.length>4;
  if(oversizedTitle)titleLines=lines([{text:'Information'}],titleWidth-24,titleFontSize,600);
  const titleHeight=Math.max(titleFontSize*1.25,titleLines.length*titleFontSize*1.25);
@@ -57,7 +57,7 @@ export function prepareAnnouncementPages(input:{title:string;body:string;qrCode:
  const bodyY=split?164:titleElement.y+titleElement.height+(reference?24:44);
  const bodyBottom=qrBelow&&input.qrCode?qrElement.y-24:design==='frame'?1011:design==='footer'?1024:1080-AUTO_SLIDE_EDGE;
  const bodyElement={x,y:bodyY,width:bodyWidth,height:bodyBottom-bodyY};
- const bodyFontSize=reference?58:44,lineHeight=bodyFontSize*1.3;
+ const bodyFontSize=reference?64:48,lineHeight=bodyFontSize*1.3;
  const fullBody=oversizedTitle?[...titleRuns,{text:'\n\n'},...bodyRuns]:bodyRuns;
  const bodyLines=lines(fullBody,bodyWidth-24,bodyFontSize,400);
  const decorations:Array<Box&{fill:string}>=[];
@@ -67,7 +67,7 @@ export function prepareAnnouncementPages(input:{title:string;body:string;qrCode:
  if(design==='frame')decorations.push({x:12,y:45,width:1896,height:8,fill:'#b6bec3'},{x:12,y:1027,width:1896,height:8,fill:'#b6bec3'},{x:12,y:45,width:8,height:990,fill:'#699f3e'},{x:1900,y:45,width:8,height:990,fill:'#699f3e'});
  if(design==='footer')decorations.push({x:0,y:1040,width:1920,height:40,fill:'#608f9a'});
  if(split)decorations.push({x:0,y:0,width:560,height:1080,fill:'#608f9a'});
- decorations.push(reference?{x:60,y:titleElement.y+titleElement.height+10,width:1800,height:2,fill:'#000000'}:split?{x:585,y:110,width:3,height:160,fill:'#608f9a'}:{x:AUTO_SLIDE_EDGE,y:titleElement.y+titleElement.height+20,width:160,height:3,fill:light?'#699f3e':'#608f9a'});
+ decorations.push({x:edge,y:split?142:titleElement.y+titleElement.height+(reference?10:20),width:1920-edge*2,height:reference?3:4,fill:reference||light?'#18232f':'#b6bec3'});
  const bodyHeight=bodyLines.length*lineHeight,scrollPlan=prepareEventScrollPlan({contentHeight:bodyHeight,viewportHeight:bodyElement.height,roundTrip:true});
  return [{referenceLayout:reference,background,color,titleElement,bodyElement,qrElement:input.qrCode?qrElement:undefined,titleFontSize,bodyFontSize,titleHeight,bodyHeight,titleText:titleLines.map(line=>line.text).join('\n'),bodyText:bodyLines.map(line=>line.source).join(''),bodyLines:bodyLines.map(line=>line.text),titleRichLines:titleLines.map(line=>line.runs),bodyRichLines:bodyLines.map(line=>line.runs),scrollPlan,decorations}];
 }

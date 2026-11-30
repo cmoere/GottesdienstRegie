@@ -1,6 +1,7 @@
 /** Operator chrome only. These labels never replace presentation/output text. */
 export const operatorShellGermanTemplates={
   operatorAddElement:'Element hinzufügen',
+  delayReasonLabel:'Verspätungsgrund',delayReasonNone:'Keinen Grund angeben',delayReasonSearch:'Verspätungsgrund suchen',
   operatorSongLibrary:'Songbibliothek',
   operatorTestStart:'Testbetrieb starten',
   operatorTestEnd:'Testbetrieb beenden',
@@ -11,6 +12,7 @@ export const operatorShellGermanTemplates={
   operatorSaved:'Gespeichert ✓',
 } as const;
 export const operatorShellEnglishTemplates:Record<keyof typeof operatorShellGermanTemplates,string>={
+  delayReasonLabel:'Reason for delay',delayReasonNone:'Do not specify a reason',delayReasonSearch:'Search delay reasons',
   operatorAddElement:'Add element',operatorSongLibrary:'Song library',operatorTestStart:'Start test mode',operatorTestEnd:'End test mode',
   operatorTestHint:'Test MAIN and STAGE without linking an event. Real picture and sound output starts after confirmation.',
   operatorLinkEventFirst:'Please link an event first',operatorSaving:'Saving …',operatorSaveError:'Save error',operatorSaved:'Saved ✓',

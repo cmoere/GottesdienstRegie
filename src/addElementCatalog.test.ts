@@ -11,3 +11,10 @@ describe('add element catalog',()=>{
  it('always exposes enabled loop elements even when the selected section cannot receive them',()=>{const groups=getAddElementGroups(section('service'));expect(groups.map(g=>g.id)).toEqual(['service','loop']);expect(groups[1].entries.find(e=>e.type==='nowPlaying')).toMatchObject({label:'Läuft gerade',disabled:false})});
  it('enables loop elements in mandatory loop sections',()=>{const groups=getAddElementGroups(section('pre',true));expect(groups[1].entries.every(e=>!e.disabled)).toBe(true)});
 });
+
+it('exposes one event entry and one shared time entry, keeping the original quiz options',()=>{
+ const entries=getAddElementGroups(section('pre',true)).flatMap(g=>g.entries),types=entries.map(e=>e.type);
+ expect(types.filter(type=>['event','today','nextEvents'].includes(type))).toEqual(['event']);
+ expect(types.filter(type=>['timer','countdown','loopCountdown'].includes(type))).toEqual(['countdown']);
+ expect(types).toContain('loopQuiz');expect(types).toContain('screenQuiz');
+});

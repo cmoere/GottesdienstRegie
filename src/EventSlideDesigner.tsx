@@ -22,8 +22,9 @@ export function EventSlideDesigner({
     settings = normalizeEventSlideSettings(item.metadata);
   const [events,setEvents]=useState(getLatestPublicEvents);
   useEffect(()=>{const update=()=>setEvents(getLatestPublicEvents());window.addEventListener('gottesdienstregie:community-events',update);return()=>window.removeEventListener('gottesdienstregie:community-events',update)},[]);
-  const minimum=prepareEventOverview({...item.metadata,eventItemsJson:JSON.stringify(events)}).minDurationMs;
-  const change = (patch: { eventDesign?: string; eventLimit?: number; eventHeaderVisible?: boolean }) => {
+  const scope=item.metadata.eventScope??(item.type==='today'?'today':'upcoming');
+  const minimum=prepareEventOverview({...item.metadata,eventScope:scope,eventItemsJson:JSON.stringify(events)}).minDurationMs;
+  const change = (patch: { eventDesign?: string; eventLimit?: number; eventHeaderVisible?: boolean; eventScope?: string }) => {
     state.updateItem(item.id, {
       metadata: { ...item.metadata, ...patch },
       slides:item.slides.map(slide=>({...slide,elements:slide.elements.map(element=>element.type==='loop'?{...element,properties:{...element.properties,...patch}}:element)})),
@@ -31,6 +32,7 @@ export function EventSlideDesigner({
   };
   return (
     <section className="event-slide-designer">
+      <label>{tx('Ansicht')}<select disabled={!canEdit} value={String(scope)} onChange={event=>change({eventScope:event.target.value})}><option value="upcoming">{tx('Nächste Termine')}</option><option value="today">{tx('Heute bei uns')}</option></select></label>
       <h4>{tx("DESIGN")}</h4>
       <p className="field-hint">{tx("Tabelle ist die empfohlene Übersicht. Gespeicherte Layouts bleiben auswählbar.")}</p>
       <div className="event-design-cards">

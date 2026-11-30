@@ -21,3 +21,9 @@ it('persists the header choice with the slide output properties',()=>{
  expect(saved.slides[0].elements[0].properties.eventHeaderVisible).toBe(false);
  expect(toggle).not.toBeChecked();
 });
+
+it('changes the shared day view in metadata and output properties in one undo step',()=>{
+ usePreferences.setState({language:'de',germanRegion:null});const item=createServiceItem('today',{id:'today-view',sectionId:'pre'});item.slides[0].elements[0].type='loop';item.slides[0].elements[0].properties.loopType='today';usePresentation.setState({items:[item],selectedItemId:item.id,selectedSlideId:item.slides[0].id,history:[],editHistory:[]});
+ function Editor(){const current=usePresentation(state=>state.items[0]);return <EventSlideDesigner item={current} canEdit/>}render(<Editor/>);
+ expect(screen.getByRole('combobox',{name:'Ansicht'})).toHaveValue('today');fireEvent.change(screen.getByRole('combobox',{name:'Ansicht'}),{target:{value:'upcoming'}});const state=usePresentation.getState();expect(state.items[0].type).toBe('today');expect(state.items[0].metadata.eventScope).toBe('upcoming');expect(state.items[0].slides[0].elements[0].properties.eventScope).toBe('upcoming');expect(state.history).toHaveLength(1);
+});

@@ -85,3 +85,8 @@ describe('PostProgramRoomNoticeService',()=>{
     expect(slide).not.toHaveProperty('postProgramRoomNotice');
   });
 });
+
+it('keeps the automatic header color for a presentation across sessions and controller restarts',()=>{
+ const service=new PostProgramRoomNoticeService(new EventService()),first=new PostProgramRoomNoticeController(service,()=>0),second=new PostProgramRoomNoticeController(service,()=>.99);
+ first.prepare({presentationId:'random-presentation-123'},new Date());const color=first.beginTransition()!.headerColor;first.leavePostProgram();first.prepare({presentationId:'random-presentation-123'},new Date());expect(first.beginTransition()!.headerColor).toBe(color);second.prepare({presentationId:'random-presentation-123'},new Date());expect(second.beginTransition()!.headerColor).toBe(color);expect(['#608F9A','#699F3E']).toContain(color);
+});

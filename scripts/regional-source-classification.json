@@ -12167,6 +12167,144 @@
       "context": "jsx-text:button",
       "text": "s",
       "reason": "Standard SI seconds unit beside the numeric suggested duration, identical in all supported interface locales."
+    },
+    "source.0cd68fec92b2db93ba8d.1": {
+      "source": "src/App.tsx",
+      "context": "property:label",
+      "text": "{expression1} / {expression2}",
+      "reason": "Composes the independently localized existing Timer and Countdown labels with a neutral separator."
+    },
+    "source.b40b8f8db65c34b21873.1": {
+      "source": "src/TimeElementDialog.tsx",
+      "context": "JsxExpression",
+      "text": "{expression1} / {expression2}",
+      "reason": "Composes the independently localized existing Timer and Countdown labels with a neutral separator."
+    },
+    "source.f37ecb372304749e0b41.1": {
+      "source": "src/TimeElementDialog.tsx",
+      "context": "jsx-attribute:placeholder",
+      "text": "MM:SS",
+      "reason": "Technical minutes:seconds input format; case and colon must remain literal in every locale."
+    },
+    "source.4283b2984d7f4ec72328.3": {
+      "source": "src/addElementCatalog.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Veranstaltungen",
+      "reason": "Canonical legacy search aliases; the actual add menu resolves existing localized labels and never exposes a new untranslated control."
+    },
+    "source.a3e10fc2fee98df6f4de.1": {
+      "source": "src/timeElementInsertion.ts",
+      "context": "ConditionalExpression",
+      "text": "Timer",
+      "reason": "Default persisted model titles for callers without an explicit title. The actual creation dialog passes the existing localized operator label."
+    },
+    "source.dd065c2d159a5afd0f3b.1": {
+      "source": "src/timeElementInsertion.ts",
+      "context": "ConditionalExpression",
+      "text": "Countdown",
+      "reason": "Default persisted model titles for callers without an explicit title. The actual creation dialog passes the existing localized operator label."
+    },
+    "source.ebb2ed2027215214a6a5.1": {
+      "source": "src/DelayReasonPicker.tsx",
+      "context": "jsx-text:label",
+      "text": "(DE)",
+      "reason": "Reviewed ISO language labels DE/EN identify which source language is saved in the external bilingual event schema; surrounding controls use explicit localized resources."
+    },
+    "source.c135d533183f3c875bb3.1": {
+      "source": "src/DelayReasonPicker.tsx",
+      "context": "jsx-text:label",
+      "text": "(EN)",
+      "reason": "Reviewed ISO language labels DE/EN identify which source language is saved in the external bilingual event schema; surrounding controls use explicit localized resources."
+    },
+    "source.b2b3824acd9a18f9e5c3.1": {
+      "source": "src/ServiceTimePopover.tsx",
+      "context": "BinaryExpression",
+      "text": "Escape",
+      "reason": "KeyboardEvent.key protocol value, never a displayed control label."
+    },
+    "source.136ad22cd1f402c50e62.1": {
+      "source": "src/ServiceTimePopover.tsx",
+      "context": "property:detail",
+      "text": "Servicezeit & Verspätung",
+      "reason": "Stable help-article identifier preserved when extracting the existing dialog; displayed copy is localized separately."
+    },
+    "source.61b6237cca944822f793.1": {
+      "source": "src/ServiceTimePopover.tsx",
+      "context": "BinaryExpression",
+      "text": "Enter",
+      "reason": "KeyboardEvent.key protocol value, never a displayed control label."
+    },
+    "source.6accf5425275507895bb.1": {
+      "source": "src/ServiceTimePopover.tsx",
+      "context": "ReturnStatement",
+      "text": "{expression1}:{expression2} {expression3}",
+      "reason": "KeyboardEvent.key protocol value, never a displayed control label."
+    },
+    "source.bf3c5e670d24be879d15.1": {
+      "source": "src/community/EventCommandService.ts",
+      "context": "NewExpression",
+      "text": "EVENT_KEY_REQUIRED",
+      "reason": "Reviewed fixed internal error code in the bounded catalog loader or event validation; no untranslated operator action caption. User-visible errors are wrapped in existing localized dialog copy."
+    },
+    "source.3f950c7975b5da74e3d6.1": {
+      "source": "src/community/EventCommandService.ts",
+      "context": "NewExpression",
+      "text": "EVENT_TIME_INVALID",
+      "reason": "Reviewed fixed internal error code in the bounded catalog loader or event validation; no untranslated operator action caption. User-visible errors are wrapped in existing localized dialog copy."
+    },
+    "source.28b633930ac2b16fb890.1": {
+      "source": "src/delayReasons.ts",
+      "context": "CallExpression",
+      "text": "INVALID_DELAY_CATALOG",
+      "reason": "Reviewed fixed internal error code in the bounded catalog loader or event validation; no untranslated operator action caption. User-visible errors are wrapped in existing localized dialog copy."
+    },
+    "source.9a44409b335f46893fd2.1": {
+      "source": "src/delayReasons.ts",
+      "context": "CallExpression",
+      "text": "CATALOG_HTTP",
+      "reason": "Reviewed fixed internal error code in the bounded catalog loader or event validation; no untranslated operator action caption. User-visible errors are wrapped in existing localized dialog copy."
+    },
+    "source.77438d48d5f167ce4876.1": {
+      "source": "src/delayReasons.ts",
+      "context": "CallExpression",
+      "text": "CATALOG_SIZE",
+      "reason": "Reviewed fixed internal error code in the bounded catalog loader or event validation; no untranslated operator action caption. User-visible errors are wrapped in existing localized dialog copy."
+    },
+    "source.689e56c2dbc905472531.1": {
+      "source": "src/events.ts",
+      "context": "NewExpression",
+      "text": "EVENT_TIME_INVALID",
+      "reason": "Reviewed fixed internal error code in the bounded catalog loader or event validation; no untranslated operator action caption. User-visible errors are wrapped in existing localized dialog copy."
+    },
+    "source.18fb076514214adccc9d.1": {
+      "source": "src/externalLoop/WeatherEffects.tsx",
+      "context": "JsxAttribute",
+      "text": "M1612 42a58 58 0 1 0 72 80a56 56 0 0 1-72-80",
+      "reason": "Reviewed complete deterministic visitor-weather SVG renderer: path drawing data, not operator prose. No settings captions are present."
+    },
+    "source.927f2c49633cd03cbf48.1": {
+      "source": "src/externalLoop/WeatherEffects.tsx",
+      "context": "JsxExpression",
+      "text": "M{expression1} {expression2}l{expression3} {expression4}",
+      "reason": "Reviewed complete deterministic visitor-weather SVG renderer: path drawing data, not operator prose. No settings captions are present."
+    },
+    "source.9b3b7b59a69179dd69e0.1": {
+      "source": "electron/DelayReasons.ts",
+      "context": "CallExpression",
+      "text": "DELAY_CATALOG_HTTP",
+      "reason": "Reviewed fixed internal error code in the bounded catalog loader or event validation; no untranslated operator action caption. User-visible errors are wrapped in existing localized dialog copy."
+    },
+    "source.b6c18c3937fec80836d3.1": {
+      "source": "electron/DelayReasons.ts",
+      "context": "CallExpression",
+      "text": "DELAY_CATALOG_SIZE",
+      "reason": "Reviewed fixed internal error code in the bounded catalog loader or event validation; no untranslated operator action caption. User-visible errors are wrapped in existing localized dialog copy."
+    },
+    "source.b6c18c3937fec80836d3.2": {
+      "source": "electron/DelayReasons.ts",
+      "context": "CallExpression",
+      "text": "DELAY_CATALOG_SIZE",
+      "reason": "Reviewed fixed internal error code in the bounded catalog loader or event validation; no untranslated operator action caption. User-visible errors are wrapped in existing localized dialog copy."
     }
   },
   "reviewedTechnicalFiles": {
@@ -12339,8 +12477,8 @@
       "reason": "Reviewed entire module: visitor announcement scroll composition, supplied public content and geometry only. No settings or other operator controls in this module. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/SlideRenderer.tsx": {
-      "sha256": "497fbbd531c6dae6a57c8febfe9dc49262334299a7e0f0ee02713d045d2fff68",
-      "reason": "Reviewed stable document shape IDs, canonical catalog names, dimensions, original/projected SVG geometry and visitor paint rendering. Operator labels are separately registered in shapeControlTemplates including generated expandedShapeLabels. These canonical metadata and geometry values must not be translated. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
+      "sha256": "46e45365fcb3bdf9ee5d4195d6ffc246db41d2b62c85cdb3e7170ae0276eccee",
+      "reason": "Reviewed stable document shape IDs, canonical catalog names, dimensions, original/projected SVG geometry and visitor paint rendering. Operator labels are separately registered in shapeControlTemplates including generated expandedShapeLabels. These canonical metadata and geometry values must not be translated. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. Re-reviewed 2026-11-30: shared event scope and Berlin day filtering; saved public content and operator resource bindings preserved."
     },
     "src/languageCatalog.ts": {
       "sha256": "f01c17273e48b2e62eabca71cd1a3f7b5c7d7fe69cc0c8a042f5df36006e7a31",

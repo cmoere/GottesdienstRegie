@@ -3,7 +3,7 @@ import {PostProgramRoomNoticeController,PostProgramRoomNoticeService} from './co
 import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 import {usePresentation} from './store';
 import {POST_PROGRAM_SYSTEM_ID} from './postProgramSystemSlide';
-import {liveProtectionRemainingMs} from './store';
+import {liveProtectionRemainingMs,extendPostProgramProtection} from './store';
 import {releaseUnavailablePostProgramTake} from './store';
 import {useLiveOutputPreview} from './liveOutputPreview';
 
@@ -56,10 +56,10 @@ it('also protects a post-program page chosen before starting ON AIR',()=>{
  const next=target();usePresentation.getState().goLive(next.id,next.slides[0].id);
  expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_SYSTEM_ID);
 });
-it('allows unavailable-content reconciliation instead of locking a blank output',()=>{
+it('does not bypass the mandatory real take through unavailable-content reconciliation',()=>{
  const state=usePresentation.getState();
- expect(releaseUnavailablePostProgramTake(state.liveItemId,state.liveSlideId,state.liveTransitionRevision)).toBe(true);
- state.nextLive();expect(usePresentation.getState().liveItemId).toBe(target().id);
+ expect(releaseUnavailablePostProgramTake(state.liveItemId,state.liveSlideId,state.liveTransitionRevision)).toBe(false);
+ state.nextLive();expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_SYSTEM_ID);
 });
 it('never releases a stale take or a valid already visible room notice',()=>{
  const state=usePresentation.getState();
@@ -73,3 +73,20 @@ it('never releases a stale take or a valid already visible room notice',()=>{
  expect(releaseUnavailablePostProgramTake(state.liveItemId,state.liveSlideId,state.liveTransitionRevision)).toBe(false);
  state.nextLive();expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_SYSTEM_ID);
 });
+
+it('redirects any direct entry into a post-program element to the mandatory room notice',()=>{
+ usePresentation.getState().setOnAir(false);const next=target();usePresentation.getState().goLive(next.id,next.slides[0].id);usePresentation.getState().setOnAir(true);expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_SYSTEM_ID);
+ vi.advanceTimersByTime(60100);usePresentation.getState().goLive(next.id,next.slides[0].id);expect(usePresentation.getState().liveItemId).toBe(next.id);
+ usePresentation.getState().addItem('content',{sectionId:'service',title:'Service',section:'GOTTESDIENST',body:''});const service=usePresentation.getState().items.find(i=>i.title==='Service')!;usePresentation.getState().goLive(service.id,service.slides[0].id);usePresentation.getState().goLive(next.id,next.slides[0].id);expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_SYSTEM_ID);
+});
+it('does not enforce the mandatory take during a test session',()=>{
+ usePresentation.getState().setOnAir(false);usePresentation.getState().setTestPostProgramScenario('automatic');usePresentation.getState().setOnAir(true);const next=target();usePresentation.getState().goLive(next.id,next.slides[0].id);expect(usePresentation.getState().liveItemId).toBe(next.id);
+});
+
+it('continues with the requested post-program element after the mandatory notice',()=>{
+ usePresentation.getState().setOnAir(false);usePresentation.getState().addItem('content',{title:'Gewünschtes Ziel',sectionId:'post',section:'NACHPROGRAMM',body:''});const selected=usePresentation.getState().items.find(i=>i.title==='Gewünschtes Ziel')!;usePresentation.getState().goLive(selected.id,selected.slides[0].id);usePresentation.getState().setOnAir(true);expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_SYSTEM_ID);vi.advanceTimersByTime(60100);usePresentation.getState().nextLive();expect(usePresentation.getState().liveItemId).toBe(selected.id);expect(usePresentation.getState().postProgramPendingTarget).toBeUndefined();
+});
+
+it('extends the mandatory take when the complete event notice requires more than sixty seconds',()=>{extendPostProgramProtection(120000);vi.advanceTimersByTime(60100);const next=target();usePresentation.getState().goLive(next.id,next.slides[0].id);expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_SYSTEM_ID);vi.advanceTimersByTime(60000);usePresentation.getState().goLive(next.id,next.slides[0].id);expect(usePresentation.getState().liveItemId).toBe(next.id)});
+
+it('clears deferred takes and the session epoch on OFF AIR or document replacement',()=>{const state=usePresentation.getState();expect(state.liveSessionStartedAtMs).toBeDefined();state.setOnAir(false);expect(usePresentation.getState().liveSessionStartedAtMs).toBeUndefined();const item=target();usePresentation.getState().goLive(item.id,item.slides[0].id);usePresentation.getState().setOnAir(true);expect(usePresentation.getState().postProgramPendingTarget).toBeDefined();usePresentation.getState().newDocument('Neu');expect(usePresentation.getState().postProgramPendingTarget).toBeUndefined();expect(usePresentation.getState().liveProtectedUntilMs).toBeUndefined()});
