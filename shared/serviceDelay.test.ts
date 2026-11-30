@@ -1,0 +1,6 @@
+import {expect,it} from 'vitest';
+import {readServiceDelaySnapshot,serviceDelayText} from './serviceDelay';
+const state={revision:1,plannedAtMs:Date.parse('2026-11-30T09:30:00Z'),effectiveAtMs:Date.parse('2026-11-30T09:45:00Z'),reason:'Technische Störung'};
+it('announces an explicitly later time and changes to a calm unknown-time notice when it is also overdue',()=>{expect(serviceDelayText(state,Date.parse('2026-11-30T09:20:00Z'))).toContain('10:45 Uhr');expect(serviceDelayText(state,state.effectiveAtMs)).toBe('Unser Gottesdienst beginnt etwas später. Bitte habt noch einen Moment Geduld.')});
+it('shows an unplanned delay only at the original deadline and never invents a future time',()=>{expect(serviceDelayText({...state,effectiveAtMs:state.plannedAtMs},state.plannedAtMs-1)).toBeNull();expect(serviceDelayText({...state,effectiveAtMs:state.plannedAtMs},state.plannedAtMs)).toContain('etwas später')});
+it('validates public-only protocol state and rejects private records or invalid times',()=>{expect(readServiceDelaySnapshot(state)).toEqual(state);expect(readServiceDelaySnapshot(null)).toBeNull();for(const value of [{...state,createdBy:'private'},{...state,plannedAtMs:NaN},{...state,plannedAtMs:1e19},{...state,reason:{}},{...state,revision:-1}])expect(readServiceDelaySnapshot(value)).toBeUndefined()});

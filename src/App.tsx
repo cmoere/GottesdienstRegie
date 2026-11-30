@@ -1,3 +1,4 @@
+import {ServiceDelayController} from './ServiceDelayController';
 import {ServiceTimePopover} from './ServiceTimePopover';
 import {publishLiveSlideSchedule,pauseLiveSlideSchedule,clearLiveSlideSchedule} from './LiveSlideProgress';
 import {operatorSectionTitle} from '../shared/operatorTypography';
@@ -69,7 +70,7 @@ import { CSS } from "@dnd-kit/utilities";
 import {
   defaultTransition,
   usePresentation,
-  finishLiveCountdown,
+  finishLiveCountdown,isServiceStartPostponed,
   extendPostProgramProtection,
   liveProtectionRemainingMs,
   firstServiceContentTarget,
@@ -7821,8 +7822,9 @@ function AppShell({
     const timer=window.setTimeout(()=>{
       const current=usePresentation.getState();if(!current.onAir)return;
       setPreviewQuick(null);void(window.desktop as any)?.sendQuick(quick.targets,null);
-      const live=current.items.find(item=>item.id===current.liveItemId);
-      if(live?.sectionId==='pre'||live?.sectionId==='warmup'){
+      const live=current.items.find(item=>item.id===current.liveItemId),postponed=isServiceStartPostponed(current);
+      if(postponed)usePresentation.setState({serviceSession:{...current.serviceSession,countdownComplete:true}});
+      if(!postponed&&!current.serviceSession?.deferred&&(live?.sectionId==='pre'||live?.sectionId==='warmup')){
         const target=firstServiceContentTarget(current);if(target)current.goLive(target.itemId,target.slideId);
       }
     },Math.max(0,quick.startedAtMs!+duration*1000-AppClock.now().getTime()));
@@ -8990,6 +8992,7 @@ function AppShell({
       <AnnouncementBannerController quick={previewQuick}/>
       <AutomaticAnnouncements quick={previewQuick}/>
       <WeatherWarningsController quick={previewQuick}/>
+      <ServiceDelayController/>
       <ScreenSharingController/><LiveAnnotationsController quickActive={Boolean(previewQuick)}/><AdvertisingController/>
       {screenTest.dialog}
       <ServiceOnAirReminder/>
@@ -9344,6 +9347,7 @@ function Output() {
   const previousStateRef=useRef<OutputStateSnapshot|null>(null);
   const [outputBanner,setOutputBanner]=useState<BannerOutputState|null>(null);
   const [outputAnnotations,setOutputAnnotations]=useState<import('../shared/liveAnnotations').AnnotationState|null>(null);
+  const [outputServiceDelay,setOutputServiceDelay]=useState<import('../shared/serviceDelay').ServiceDelaySnapshot|null>(null);
   const [outputWeatherWarnings,setOutputWeatherWarnings]=useState<import('../shared/weatherWarnings').WeatherWarningState|null>(null);
   const stateRevisionRef=useRef(-1);
   const outputRevisionRef=useRef(0);
@@ -9373,6 +9377,7 @@ function Output() {
         }
         if(changed.quick)setQuick(state.quick as QuickScreenConfig|null);
         if(changed.banner)setOutputBanner(state.banner??null);
+        if(changed.serviceDelay)setOutputServiceDelay(state.serviceDelay??null);
         if(changed.weatherWarnings)setOutputWeatherWarnings(state.weatherWarnings??null);
         if(changed.appMode)setOutputAppMode(state.appMode);
       };
@@ -9401,7 +9406,7 @@ function Output() {
     <div
       className={`output ${quick?.type === "noText" ? "quick-no-text" : ""}`}
     >
-      <OutputComposition sectionInfo={role==="main"&&(!quick||quick.type==="countdown")?(slide as import("./liveOutputPreview").LiveOutputSlide|null)?.sectionInfo:undefined} annotations={quick?null:outputAnnotations} announcementActive={announcementActive} weatherWarnings={role==='main'&&(!quick||quick.type==='countdown')?outputWeatherWarnings:null} hideCountdown={Boolean(quick)} serviceCountdownAtMs={role==='main'?(slide as import('./liveOutputPreview').LiveOutputSlide|null)?._serviceCountdownAtMs:undefined} banner={role==='main'&&quick?.type!=='screenTest'?outputBanner:null} testOverlay={<TestModeWatermark role={role} visible={outputAppMode.mode==='test'}/> }>
+      <OutputComposition serviceDelay={role==='main'&&outputAppMode.mode==='normal'&&outputAppMode.onAir?outputServiceDelay:null} hideServiceDelay={Boolean(quick&&quick.type!=='countdown')} sectionInfo={role==="main"&&(!quick||quick.type==="countdown")?(slide as import("./liveOutputPreview").LiveOutputSlide|null)?.sectionInfo:undefined} annotations={quick?null:outputAnnotations} announcementActive={announcementActive} weatherWarnings={role==='main'&&(!quick||quick.type==='countdown')?outputWeatherWarnings:null} hideCountdown={Boolean(quick)} serviceCountdownAtMs={role==='main'?(slide as import('./liveOutputPreview').LiveOutputSlide|null)?._serviceCountdownAtMs:undefined} banner={role==='main'&&quick?.type!=='screenTest'?outputBanner:null} testOverlay={<TestModeWatermark role={role} visible={outputAppMode.mode==='test'}/> }>
       {slide && role==='stage' && songOutput ? <div className="stage-song-shell"><header className="stage-song-header"><span>STAGE</span><strong>{slide.title}</strong></header><section className="stage-song-current"><small>JETZT</small>{songOutput.showChords && songOutput.stageRows?.length ? <div className="stage-song-rows">{songOutput.stageRows.map((row,index)=><div className="stage-song-row" key={`${index}-${row.lyrics}`}><span className="stage-song-chords">{row.chords}</span><span>{row.lyrics}</span></div>)}</div> : <div className="stage-song-lyrics">{slide.body}</div>}</section>{songOutput.currentNext && <section className="stage-song-next"><small>ALS NÄCHSTES</small><div>{songOutput.next || '—'}</div></section>}</div> : renderedSlide && (
         lyricScroll && role==='main' ? <LyricScrollRenderer packet={lyricScroll} live/> : <TransitionStage
           slide={renderedSlide}

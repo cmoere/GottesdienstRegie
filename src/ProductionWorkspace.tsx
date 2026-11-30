@@ -1,3 +1,4 @@
+import {useServiceDelay} from './ServiceDelayController';
 import {operatorSectionTitle} from '../shared/operatorTypography';
 import {useLiveViewRevision} from './liveViewRecovery';
 import {UiIcon} from './icons/UiIcon';
@@ -3561,6 +3562,7 @@ function PreviewCenter({
   const output = useLiveOutputPreview(s=>s.slide);
   const banner=useAnnouncementBanner(s=>s.banner);
   const weatherWarnings=useWeatherWarnings(s=>s.state);
+  const serviceDelay=useServiceDelay(state=>state.state);
   const state = usePresentation(),
     root = useRef<HTMLDivElement>(null),
     deadline = useRef(0),
@@ -3702,7 +3704,7 @@ function PreviewCenter({
         <div className="main-preview-with-title">
         <h2 className="single-preview-title">{(state.onAir&&output?output.title:slide.title)?.trim()||slideLabel(slide,item.slides.indexOf(slide),tx)}</h2>
         <div className="main-preview-surface">
-          <OutputComposition sectionInfo={state.onAir&&(!activeQuick||activeQuick.type==="countdown")?output?.sectionInfo:undefined} weatherWarnings={state.onAir&&(!activeQuick||activeQuick.type==='countdown')?weatherWarnings:null} hideCountdown={Boolean(activeQuick)} serviceCountdownAtMs={state.onAir?output?._serviceCountdownAtMs:undefined} banner={state.onAir?banner:null} testOverlay={<TestModeWatermark role="main"/>}>
+          <OutputComposition serviceDelay={state.onAir?serviceDelay:null} hideServiceDelay={Boolean(activeQuick&&activeQuick.type!=='countdown')} sectionInfo={state.onAir&&(!activeQuick||activeQuick.type==="countdown")?output?.sectionInfo:undefined} weatherWarnings={state.onAir&&(!activeQuick||activeQuick.type==='countdown')?weatherWarnings:null} hideCountdown={Boolean(activeQuick)} serviceCountdownAtMs={state.onAir?output?._serviceCountdownAtMs:undefined} banner={state.onAir?banner:null} testOverlay={<TestModeWatermark role="main"/>}>
           {!state.onAir&&item.metadata.importMode==='original'?<PowerPointStaticPreview sourceHash={String(item.metadata.powerPointSourceHash)} slideId={slide.sourceSlideId}/>:state.onAir&&output?.lyricScroll?<LyricScrollRenderer packet={output.lyricScroll} live mirror/>:<TransitionStage
             slide={previewSlide(state.onAir&&output?output:slide)}
             transition={state.onAir&&output?output.transitionOverride??resolveTransition(output,undefined,'main'):resolveTransition(
@@ -3929,6 +3931,7 @@ function PreviewRightSidebar({
       </header>
       {live ? (
         <MainLivePreview
+          hideServiceDelay={Boolean(activeQuick&&activeQuick.type!=='countdown')}
           hideCountdown={Boolean(activeQuick)}
           suppressSectionInfo={Boolean(activeQuick&&activeQuick.type!=="countdown")}
           suppressWeatherWarnings={Boolean(activeQuick&&activeQuick.type!=='countdown')}

@@ -12305,6 +12305,24 @@
       "context": "CallExpression",
       "text": "DELAY_CATALOG_SIZE",
       "reason": "Reviewed fixed internal error code in the bounded catalog loader or event validation; no untranslated operator action caption. User-visible errors are wrapped in existing localized dialog copy."
+    },
+    "source.02d05e7b24ab8ed0af40.1": {
+      "source": "src/ServiceDelayNotice.tsx",
+      "context": "jsx-attribute:aria-label",
+      "text": "Hinweis zum Gottesdienstbeginn",
+      "reason": "Reviewed visitor-facing MAIN delay notice label. The user explicitly chose a persistent German visitor notice, independent from regional operator-interface language. No operator controls are present in this component."
+    },
+    "source.6f0a384121533b50157a.1": {
+      "source": "src/ServiceDelayNotice.tsx",
+      "context": "jsx-text:p",
+      "text": "Grund:",
+      "reason": "Reviewed visitor-facing MAIN delay notice label. The user explicitly chose a persistent German visitor notice, independent from regional operator-interface language. No operator controls are present in this component."
+    },
+    "source.a7d67f4008c4cbedca09.1": {
+      "source": "src/ServiceDelayNotice.tsx",
+      "context": "ConditionalExpression",
+      "text": "Grund:",
+      "reason": "Reviewed visitor-facing German reason prefix for the requested persistent MAIN notice. Complete catalog sentences retain their own label; this component has no operator controls and visitor content is excluded from regional UI translation."
     }
   },
   "reviewedTechnicalFiles": {

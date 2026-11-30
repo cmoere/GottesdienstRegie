@@ -99,6 +99,7 @@ interface Window {
             onFault:(callback:(code:string)=>void)=>()=>void;
         };
         weatherWarnings?:{read:(location:import('../shared/externalLoop').WeatherLocation)=>Promise<import('../shared/weatherWarnings').WeatherWarningReply>};
+        sendServiceDelay?:(state:import('../shared/serviceDelay').ServiceDelaySnapshot|null)=>Promise<boolean>;
         sendWeatherWarnings?:(state:import('../shared/weatherWarnings').WeatherWarningState|null)=>Promise<boolean>;
         sendAnnotations?:(state:import('../shared/liveAnnotations').AnnotationState|null)=>Promise<boolean>;
         externalLoop?: {read: (request: import('../shared/externalLoop').ExternalRequest) => Promise<import('../shared/externalLoop').ExternalReply>;searchLocations?:(query:string)=>Promise<import('../shared/externalLoop').WeatherLocation[]>};

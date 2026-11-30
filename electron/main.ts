@@ -1,3 +1,4 @@
+import {readServiceDelaySnapshot} from '../shared/serviceDelay';
 import {fetchDelayReasons} from './DelayReasons';
 import {LocalMonitorAddress} from './LocalMonitorAddress';
 import {LOCAL_MONITOR_HOSTNAME} from '../shared/localMonitorAddress';
@@ -692,6 +693,7 @@ app.whenReady().then(async() => {
   ipcMain.handle('outputs:screen-test-report',(event,value:unknown)=>{if(event.senderFrame!==event.sender.mainFrame)return false;const result=outputManager.acceptScreenTestResult(event.sender.id,value);if(!result)return false;sendToLiveWindow(controlWindow,'outputs:screen-test-result',result);return true});
   ipcMain.handle('outputs:screen-test-restore',(event,runId:string,previous:unknown)=>{if(!controlWindow||controlWindow.isDestroyed()||event.sender.id!==controlWindow.webContents.id||event.senderFrame!==event.sender.mainFrame)return false;return outputManager.restoreScreenTest(runId,previous)});
   ipcMain.handle('outputs:send-banner',(event,payload:unknown)=>{if(!controlWindow||controlWindow.isDestroyed()||event.sender.id!==controlWindow.webContents.id)return false;const banner=readBannerOutputState(payload);return banner!==undefined?outputManager.setBanner(banner):false});
+  ipcMain.handle('outputs:send-service-delay',(event,payload:unknown)=>{if(!controlWindow||controlWindow.isDestroyed()||event.sender.id!==controlWindow.webContents.id||event.senderFrame!==event.sender.mainFrame)return false;const state=readServiceDelaySnapshot(payload);return state===undefined?false:outputManager.setServiceDelay(state)});
   ipcMain.handle('outputs:send-weather-warnings',(event,payload:unknown)=>{if(!controlWindow||controlWindow.isDestroyed()||event.sender.id!==controlWindow.webContents.id||event.senderFrame!==event.sender.mainFrame)return false;const state=payload===null?null:readWeatherWarningState(payload);return payload!==null&&!state?false:outputManager.setWeatherWarnings(state)});
   ipcMain.handle('outputs:send-annotations',(event,payload:unknown)=>{if(!controlWindow||controlWindow.isDestroyed()||event.sender.id!==controlWindow.webContents.id||event.senderFrame!==event.sender.mainFrame)return false;const state=readAnnotationState(payload);return state===undefined?false:outputManager.setAnnotations(state)});
   ipcMain.handle('outputs:set-app-mode',(_event,state:{mode:'normal'|'test';onAir:boolean})=>{if(state.onAir){if(!outputManager.getAppMode().onAir){localSlideService.cancel();localImageService.cancel()}localModels.pause()}else localModels.resume();return outputManager.setAppMode(state)});

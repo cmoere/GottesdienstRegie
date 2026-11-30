@@ -84,6 +84,7 @@ contextBridge.exposeInMainWorld("desktop", {
   localImages:{status:()=>ipcRenderer.invoke('local-images:status'),generate:(prompt:string)=>ipcRenderer.invoke('local-images:generate',prompt),accept:(ids:string[])=>ipcRenderer.invoke('local-images:accept',ids),discard:()=>ipcRenderer.invoke('local-images:discard')},
   sendAnnouncementBanner:(banner:import('../src/outputState').BannerOutputState|null)=>ipcRenderer.invoke('outputs:send-banner',banner),
   weatherWarnings:{read:(location:import('../shared/externalLoop').WeatherLocation)=>ipcRenderer.invoke('weather-warnings:read',location)},
+  sendServiceDelay:(state:import('../shared/serviceDelay').ServiceDelaySnapshot|null)=>ipcRenderer.invoke('outputs:send-service-delay',state),
   sendWeatherWarnings:(state:import('../shared/weatherWarnings').WeatherWarningState|null)=>ipcRenderer.invoke('outputs:send-weather-warnings',state),
   advertising:{read:(source:import('../shared/advertising').AdSource)=>ipcRenderer.invoke('advertising:read',source)},
   sendAnnotations:(state:import('../shared/liveAnnotations').AnnotationState|null)=>ipcRenderer.invoke('outputs:send-annotations',state),
