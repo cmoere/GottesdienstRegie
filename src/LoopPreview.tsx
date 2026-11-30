@@ -1,3 +1,4 @@
+import {SermonElement} from './sermons/SermonElement';
 import {useI18n} from './i18n';
 import { useEffect, useState } from 'react';
 import {ActiveClockLoopView} from './clockLoop/ClockLoopView';
@@ -17,6 +18,7 @@ export function LoopPreview({ item }: { item: ServiceItem }) {
     const service = new AnnouncementService();
     return service.subscribe(placement, (items) => setAnnouncements(items), () => setAnnouncements([]));
   }, [item.type, item.sectionId]);
+  if(item.type==='sermons')return <SermonElement properties={item.metadata} staticPreview/>;
   if (item.type === 'weather') return <div className="loop-preview loop-preview-weather"><ExternalLoopElement properties={{...item.metadata,loopType:'weather'}} style={{width:'100%',height:'100%'}} mode="editor"/></div>;
   if (item.type === 'clock') return <ActiveClockLoopView settings={normalizeClockSettings(item.metadata)}/>;
   const announcement = announcements[0];

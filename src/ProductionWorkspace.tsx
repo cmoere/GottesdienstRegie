@@ -92,6 +92,7 @@ import {PowerPointPlaybackPanel,PowerPointStaticPreview} from './PowerPointPlayb
 import { NowPlayingDesigner } from "./NowPlayingDesigner";
 import { EventSlideDesigner } from "./EventSlideDesigner";
 import { AnnouncementSlideDesigner } from './AnnouncementSlideDesigner';
+import {SermonDesigner} from './sermons/SermonDesigner';
 import {ScreenQuizDesigner} from './screenQuiz/ScreenQuizDesigner';
 import {screenQuizCountdownPatch} from './screenQuiz/model';
 import {ExternalLoopDesigner} from './externalLoop/Designer';
@@ -1524,7 +1525,7 @@ function ContentEditor({
               <small>{tx("Der Inhalt wird zur Laufzeit automatisch aktualisiert.")}</small>
             </div>
           </div>
-          {item.type==='screenQuiz'?<ScreenQuizDesigner item={item} canEdit={canEdit}/>:item.type==="siteMap" ? (
+          {item.type==='sermons'?<SermonDesigner item={item} canEdit={canEdit}/>:item.type==='screenQuiz'?<ScreenQuizDesigner item={item} canEdit={canEdit}/>:item.type==="siteMap" ? (
             <><SiteMapDesigner key={item.id} item={item} canEdit={canEdit}/><label>{tx("Anzeigedauer (Sekunden)")}<input type="number" min="1" step="1" disabled={!canEdit} value={durationSeconds} onChange={event=>changeDuration(Math.max(1,Number(event.target.value)||1))}/></label></>
           ) : item.type === "nowPlaying" ? (
             <NowPlayingDesigner item={item} canEdit={canEdit} />

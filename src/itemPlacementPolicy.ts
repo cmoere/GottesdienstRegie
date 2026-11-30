@@ -3,7 +3,7 @@ import type { ItemType, ServiceItem, ServiceSection } from './store';
 
 export const loopOnlyItemTypes = [
   'announcement', 'birthday', 'event', 'weather', 'loopQuiz', 'loopCountdown',
-  'clock', 'bibleVerse', 'loopQr', 'siteMap', 'infoCard', 'today', 'nextEvents', 'nowPlaying', 'news', 'football', 'transit', 'screenQuiz',
+  'clock', 'bibleVerse', 'loopQr', 'siteMap', 'infoCard', 'today', 'nextEvents', 'nowPlaying', 'news', 'football', 'transit', 'screenQuiz', 'sermons',
 ] as const satisfies readonly ItemType[];
 
 export const standardItemTypes = [

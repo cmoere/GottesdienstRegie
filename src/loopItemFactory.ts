@@ -35,6 +35,7 @@ const titles: Record<LoopItemType, string> = {
   football: 'Fußball',
   transit: 'ÖPNV · Beckhausstraße',
   screenQuiz: 'Screenquiz',
+  sermons: 'Predigten',
 };
 
 export function createLoopItem(
@@ -43,12 +44,14 @@ export function createLoopItem(
   _now = Date.now(),
   input: { body?: string; url?: string } = {},
 ): LoopItemDraft {
-  const durationMs = type === 'weather' ? WEATHER_SCREEN_DURATION_MS : type==='transit'?30000:type==='screenQuiz'?SCREEN_QUIZ_ROUND_SECONDS*1000:15_000;
+  const durationMs = type==='sermons'?60000:type === 'weather' ? WEATHER_SCREEN_DURATION_MS : type==='transit'?30000:type==='screenQuiz'?SCREEN_QUIZ_ROUND_SECONDS*1000:15_000;
   let body = input.body ?? '';
   const metadata: Record<string, string | number | boolean> = {
     source: ['announcement', 'birthday', 'event'].includes(type) ? 'firebase' : 'local',
   };
-  if(type==='screenQuiz'){
+  if(type==='sermons'){
+    Object.assign(metadata,{source:'firebase',sermonLayout:'single',sermonCount:4});
+  } else if(type==='screenQuiz'){
     metadata.source='original-web';
   } else if(type==='transit'){
     Object.assign(metadata,{source:'external',externalKind:'transit',durationSeconds:30});

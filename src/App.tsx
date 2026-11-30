@@ -1196,6 +1196,7 @@ function SortableItem({
     football: "sports_soccer",
     transit: "directions_bus",
     screenQuiz: "quiz",
+    sermons: "menu_book",
   };
   const commit = () => {
     const seconds = parseDuration(durationValue);
@@ -1595,6 +1596,7 @@ export function AddPopover({
     { type: "football", label: tx("Fußball"), title: "Fußball", icon: "sports_soccer" },
     { type: "transit", label: tx("ÖPNV"), title: "ÖPNV · Beckhausstraße", icon: "directions_bus" },
     { type: "screenQuiz", label: tx("Screenquiz"), title: "Screenquiz", icon: "quiz" },
+    { type: "sermons", label: tx("Predigten"), title: "Predigten", icon: "menu_book" },
   ];
   async function addImported(option: (typeof options)[number]) {
     void option;
@@ -1694,7 +1696,7 @@ export function AddPopover({
   function addLoopElement(option: (typeof loopOptions)[number]) {
     if (!isLoopItemType(String(option.type))) return;
     const type = option.type as LoopItemType;
-    const loopSectionId=loopAvailable&&(!['siteMap','screenQuiz'].includes(type)||canPlaceItem({id:'',type,itemCategory:'loop'},state.sections.find(section=>section.id===sectionId)))?sectionId:(state.sections.find(section=>section.id==='pre')?.id??state.sections.find(section=>section.id==='post')?.id);
+    const loopSectionId=loopAvailable&&(!['siteMap','screenQuiz','sermons'].includes(type)||canPlaceItem({id:'',type,itemCategory:'loop'},state.sections.find(section=>section.id===sectionId)))?sectionId:(state.sections.find(section=>section.id==='pre')?.id??state.sections.find(section=>section.id==='post')?.id);
     if(!loopSectionId)return;
     let body = "";
     let url = "";

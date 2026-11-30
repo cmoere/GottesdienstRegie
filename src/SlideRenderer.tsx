@@ -18,6 +18,7 @@ import {announcementSettings} from './announcementSettings';
 import {AnnouncementRichText} from './AnnouncementRichTextRenderer';
 import {AnnouncementScrollingText} from './AnnouncementScrollingText';
 import { memo, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import {SermonElement} from './sermons/SermonElement';
 import {ScreenQuizFrame} from './screenQuiz/ScreenQuizFrame';
 import {CountdownView} from './CountdownView';
 import {remainingCountdownMs} from './countdownClock';
@@ -329,6 +330,7 @@ function RenderElement({
   if (element.type === "loop") {
     const loopType = String(properties.loopType ?? "announcement");
     if(loopType==='news'||loopType==='football'||loopType==='weather'||loopType==='transit')return <ExternalLoopElement properties={properties} style={style} mode={mode}/>;
+    if(loopType==='sermons')return <div className="slide-renderer-element" style={style}><SermonElement properties={properties} startedAtMs={startedAtMs} staticPreview={mode==='thumbnail'||mode==='editor'}/></div>;
     if(loopType==='screenQuiz')return <div className="slide-renderer-element" style={style}><ScreenQuizFrame staticPreview={mode==='thumbnail'||mode==='editor'}/></div>;
     if (loopType === "clock") return <div className="slide-renderer-element" style={style}><ActiveClockLoopView settings={normalizeClockSettings(properties)} staticPreview={mode==='thumbnail'||mode==='editor'}/></div>;
     if(loopType==='announcement')return mode==='live'||mode==='mirror'?<div className="slide-renderer-element" style={style}/>:<AnnouncementLoopPreview style={style} properties={properties}/>;

@@ -89,7 +89,7 @@ interface ImportedSong {
 }
 interface Window {
     desktop?: {
-        community?:{delayReasons?:()=>Promise<import('../shared/delayReasons').DelayCatalog>};
+        community?:{delayReasons?:()=>Promise<import('../shared/delayReasons').DelayCatalog>;sermons?:()=>Promise<import('../shared/sermons').SermonSnapshot>;onSermons?:(callback:(snapshot:import('../shared/sermons').SermonSnapshot)=>void)=>()=>void};
         powerPoint?:{
             thumbnail:(sourceHash:string,slideId:number)=>Promise<string|null>;
             take:(sourceHash:string,slideId:number)=>Promise<import('../electron/PowerPointPlayback').PowerPointTake>;

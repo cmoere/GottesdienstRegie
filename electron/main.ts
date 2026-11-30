@@ -71,6 +71,8 @@ import {createCommunityRealtimeAdapter,FirebaseGemeindeService} from './Firebase
 import {ExternalLoopService} from './externalLoop/service';
 import {handleExternalLoopRead,handleWeatherLocationSearch} from './externalLoop/ipc';
 import {CommunitySnapshotCache} from './CommunitySnapshotCache';
+import {SermonCatalog} from '../shared/SermonCatalog';
+import {createSermonSource} from './SermonSource';
 import {sendToLiveWindow} from './windowSafety';
 import {updatePromptAction} from './updatePromptModel';
 import {loginItemSettings,resolveLoginStartup,runBackgroundUpdateCheck,validateLoginPreferences,shouldCheckAfterWorkspace} from './loginStartup';
@@ -291,6 +293,10 @@ app.whenReady().then(async() => {
     backgroundUpdateOnly=false;
   }
   const communityService=new FirebaseGemeindeService(await createCommunityRealtimeAdapter(),new CommunitySnapshotCache(path.join(app.getPath('userData'),'community-snapshot.json')));
+  const sermonCatalog=new SermonCatalog(await createSermonSource());
+  sermonCatalog.subscribe(snapshot=>{for(const window of BrowserWindow.getAllWindows())sendToLiveWindow(window,'community:sermons',snapshot)});
+  ipcMain.handle('community:sermons-read',()=>{sermonCatalog.start();return sermonCatalog.read()});
+  app.once('will-quit',()=>sermonCatalog.dispose());
   const communityStops=new Map<number,Array<()=>void>>();
   const externalLoopService=new ExternalLoopService({cacheDirectory:path.join(app.getPath('userData'),'cache','external-loop')});
   const weatherWarningAdapter=new WeatherWarningAdapter();app.once('will-quit',()=>weatherWarningAdapter.dispose());
