@@ -24,9 +24,155 @@
       "line": "0.99",
       "builds": [
         {
-          "version": "0.99.24",
+          "version": "0.99.25",
           "releaseDate": "2026-11-30",
           "current": true,
+          "overview": {
+            "label": {
+              "de": "Automatischer Hinweis bei späterem Gottesdienstbeginn",
+              "en": "Automatic notice for a delayed service start"
+            },
+            "text": {
+              "de": "Eine dauerhafte Leiste informiert Besucherinnen und Besucher automatisch über einen späteren Beginn. Sie nennt eine bestätigte neue Anfangszeit oder einen allgemeinen Hinweis in der Sie-Anrede. Vorprogramm, Hintergrundmusik und vorhandene Meldungsbänder können weiterlaufen.",
+              "en": "A persistent strip automatically informs visitors when the service is delayed. It shows a confirmed revised start time or a general notice using formal German address. The pre-program, background music and existing announcement tickers can continue."
+            }
+          },
+          "sections": {
+            "new": [
+              {
+                "label": {
+                  "de": "Dauerhafter Verspätungshinweis auf MAIN",
+                  "en": "Persistent delay notice on MAIN"
+                },
+                "text": {
+                  "de": "Im echten ON-AIR-Betrieb erscheint der Hinweis im Vorprogramm und während eines Countdowns. Eine bekannte spätere Anfangszeit wird ausdrücklich genannt. Ist der ursprünglich geplante Beginn überschritten und keine zukünftige Anfangszeit bestätigt, lautet der Text: „Unser Gottesdienst beginnt etwas später. Bitte haben Sie noch einen Moment Geduld.“ Ein ausgewählter Grund wird unverändert und ohne zusätzliches „Grund:“ darunter angezeigt. Sobald tatsächlich Gottesdienstinhalt auf MAIN ausgegeben wird, verschwindet die Leiste; ein späterer Rücksprung ins Vorprogramm aktiviert sie nicht erneut. Testbetrieb und Notfallschnellanzeigen bleiben frei von diesem Hinweis.",
+                  "en": "In real ON-AIR operation, the notice appears in the pre-program and during a countdown. A confirmed later start is stated explicitly. If the original start has passed and no future start time is confirmed, a general German notice asks visitors to wait using formal address. A selected reason is shown unchanged underneath, without an additional reason prefix. The strip disappears when service content is actually output on MAIN; a later return to the pre-program does not reactivate it. Test operation and emergency quick screens remain free of this notice."
+                }
+              }
+            ],
+            "improved": [
+              {
+                "label": {
+                  "de": "Eigenständige Leiste ohne Medienneustart",
+                  "en": "Independent strip without restarting media"
+                },
+                "text": {
+                  "de": "Änderungen an Uhrzeit oder Grund werden unabhängig von der laufenden Folie an MAIN und seine Vorschauen übertragen. Videos, Musik, Meldungsband und Folienuhren werden dafür nicht neu gestartet. Die Leiste reserviert ihren Platz gemeinsam mit Wetterwarnungen und Abschnittsinformationen. Flexible Informationsfolien nutzen weiterhin die verfügbare Breite; formatgebundene Medien behalten ihr Seitenverhältnis. Ein älterer optionaler Beginn-Countdown wird ausgeblendet, solange der Verspätungshinweis sichtbar ist.",
+                  "en": "Time and reason changes are delivered to MAIN and its previews independently of the current slide. Videos, music, tickers and slide clocks are not restarted. The strip reserves space alongside weather warnings and section information. Flexible information slides continue to use the available width, while aspect-bound media retain their proportions. An older optional start-countdown badge is hidden while the delay notice is visible."
+                }
+              }
+            ],
+            "fixed": [
+              {
+                "label": {
+                  "de": "Bewusster Rücksprung bleibt im Vorprogramm",
+                  "en": "A deliberate return stays in the pre-program"
+                },
+                "text": {
+                  "de": "Wird nach einem bereits fälligen Countdown zurück ins Vorprogramm geschaltet, erzwingt die Zeitsteuerung keinen unmittelbaren Rücksprung zum Gottesdienst. Wird eine neue zukünftige Anfangszeit bestätigt, kann die normale Zeitsteuerung wieder übernehmen. Manuelle Folienwechsel und Notfallaktionen bleiben erreichbar.",
+                  "en": "After an overdue countdown is deliberately returned to the pre-program, scheduling no longer immediately forces the service to start. Confirming a new future start time allows normal scheduling to resume. Manual slide takes and emergency actions remain available."
+                }
+              },
+              {
+                "label": {
+                  "de": "Verschobenen Beginn auch beim Countdown beachten",
+                  "en": "Respect revised start times when a countdown ends"
+                },
+                "text": {
+                  "de": "Ein bereits laufender Countdown startet den Gottesdienst nicht vor einer bestätigten späteren Anfangszeit. Bis zum neuen Zeitpunkt wird das Vorprogramm weitergeführt. Bereits vollständig formulierte Kataloggründe erhalten keine doppelte Beschriftung. Fehlende oder abgesagte verknüpfte Veranstaltungen werden nicht in erfundene Verspätungsangaben umgewandelt. Geplante Veranstaltungszeiten und die bestehende Firebase-Struktur bleiben erhalten.",
+                  "en": "An already running countdown does not start the service before a confirmed later start time. The pre-program continues until that time. Fully worded catalog reasons do not receive duplicate labels. Missing or cancelled linked events are not converted into invented delay claims. Planned event times and the existing Firebase structure are preserved."
+                }
+              }
+            ],
+            "known": [
+              {
+                "label": {
+                  "de": "Hinweise zum Live-Betrieb",
+                  "en": "Live operation notes"
+                },
+                "text": {
+                  "de": "Der Monitorwechsel ist bei PowerPoint-Originalwiedergabe und aktiver Bildschirmfreigabe gesperrt. KI-Modelle werden bei OFF AIR vorbereitet. Bei knappem Arbeitsspeicher bleibt der Textentwurf verfügbar.",
+                  "en": "Monitor switching is disabled during original PowerPoint playback and active screen sharing. AI models are prepared OFF AIR. If memory runs low, the text draft remains available."
+                }
+              },
+              {
+                "label": {
+                  "de": "Originalgetreue PowerPoint-Wiedergabe",
+                  "en": "Original PowerPoint playback"
+                },
+                "text": {
+                  "de": "Die originalgetreue Wiedergabe benötigt weiterhin Windows und installiertes Microsoft PowerPoint. Die neuen Vorbereitungs- und Diagnosefunktionen ersetzen diesen Wiedergabeweg nicht.",
+                  "en": "Original playback still requires Windows and installed Microsoft PowerPoint. The new preparation and diagnostics features do not replace this playback path."
+                }
+              },
+              {
+                "label": {
+                  "de": "Bildrate im lokalen Netzwerk",
+                  "en": "Frame rate on the local network"
+                },
+                "text": {
+                  "de": "Die tatsächliche Bildrate hängt von Ausgabeleistung, Browser und Netzwerk ab. Die Prüfungen umfassen einen lokalen Browser-Bildstrom und die native Bildaufnahme; sie ersetzen keine Prüfung im jeweiligen Saalnetz.",
+                  "en": "Actual frame rate depends on output performance, browser and network. Checks cover a local browser image stream and native capture; they do not replace testing on the venue’s own network."
+                }
+              },
+              {
+                "label": {
+                  "de": "Erreichbarkeit der Lichtoperator-Ansicht",
+                  "en": "Lighting Operator view access"
+                },
+                "text": {
+                  "de": "Solange der Lichtoperator aktiviert ist, kann jedes Gerät mit Zugriff auf den lokalen Regieserver seine ON-AIR-Inhalte über die feste Adresse sehen. Die Ansicht erlaubt keine Steuerbefehle. Lichtempfehlungen sind Vorschläge und ersetzen keine Prüfung am eingesetzten Scheinwerfer.",
+                  "en": "While the Lighting Operator is enabled, any device with access to the local control server can view its ON-AIR content at the fixed address. The view does not allow control commands. Lighting recommendations are suggestions and do not replace checking the actual fixture."
+                }
+              },
+              {
+                "label": {
+                  "de": "Lokales Netzwerk und Vertrauen des Zertifikats",
+                  "en": "Local network and certificate trust"
+                },
+                "text": {
+                  "de": "regie.local benötigt ein gemeinsames lokales Netzwerk, das mDNS zulässt. Die erfolgreiche Anmeldung ist keine Prüfung aller verbundenen Geräte. Beim ersten Öffnen kann es nötig sein, das erneuerte lokale Zertifikat anhand des angezeigten Fingerabdrucks zu bestätigen. Die Anwendung installiert kein Vertrauen automatisch. Ein zweites Gerät im tatsächlichen Saalnetz wurde hier nicht geprüft.",
+                  "en": "regie.local requires a shared local network that permits mDNS. Successful registration does not verify every connected device. When first opening the page, the renewed local certificate may need to be confirmed against the displayed fingerprint. The application does not install certificate trust automatically. A second device on the actual venue network was not tested here."
+                }
+              },
+              {
+                "label": {
+                  "de": "Räumliche Darstellung und lokale Farbpaletten",
+                  "en": "Spatial rendering and local palettes"
+                },
+                "text": {
+                  "de": "Die räumlichen Objekte verwenden projizierte SVG-Geometrie mit Schattierung. Eigene Farben, Favoriten und zuletzt verwendete Einträge werden lokal am jeweiligen Regie-PC beziehungsweise Browser gespeichert. Die Verfügbarkeit der Pipette hängt vom Browser und Betriebssystem ab.",
+                  "en": "Spatial objects use projected SVG geometry with shading. Custom colors, favorites and recently used entries are stored locally on each control PC or browser. Eyedropper availability depends on the browser and operating system."
+                }
+              },
+              {
+                "label": {
+                  "de": "Feste Haltestelle und regionale Fachbegriffe",
+                  "en": "Fixed stop and regional terminology"
+                },
+                "text": {
+                  "de": "Die ÖPNV-Anbindung ist auf Bielefeld, Beckhausstraße und die dort unterstützten Linien begrenzt. Eine freie Haltestellensuche ist nicht enthalten. Neue ÖPNV-Bedientexte verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Der vorhandene Worker und seine Verwaltungsoberfläche werden durch dieses Update nicht verändert.",
+                  "en": "The public transport integration is limited to Bielefeld, Beckhausstraße and its supported routes. Arbitrary stop search is not included. New public transport controls initially use standard German terminology in German regional variants. This update does not change the existing worker or its administration interface."
+                }
+              },
+              {
+                "label": {
+                  "de": "Originalquiz und fachliche Schreibweisen",
+                  "en": "Original quiz and technical wording"
+                },
+                "text": {
+                  "de": "Die unveränderte Quiz-Webseite benötigt eine Internetverbindung und wählt ihre Fragen je geöffnetem Fenster selbst zufällig. Getrennte Ausgaben können deshalb unterschiedliche Fragen zeigen. Neue Bedienbegriffe und Versionshinweise verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Radiotitel können nur angezeigt werden, wenn der Sender passende Metadaten bereitstellt.",
+                  "en": "The unchanged original quiz website requires internet and selects questions randomly in each open window, so separate outputs can show different questions. New controls and release additions initially use standard German terminology in German regional variants. Radio titles can only be displayed when the station supplies suitable metadata."
+                }
+              }
+            ],
+            "notes": []
+          }
+        },
+        {
+          "version": "0.99.24",
+          "releaseDate": "2026-11-30",
+          "current": false,
           "overview": {
             "label": {
               "de": "Verlässlicher Nachprogrammstart und verständliche Verspätungen",

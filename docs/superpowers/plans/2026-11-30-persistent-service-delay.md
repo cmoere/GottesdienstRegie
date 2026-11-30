@@ -35,3 +35,6 @@
 - Ruling: An already running countdown must not start service before a confirmed postponed start. Its completion returns to pre-program and suppresses an immediate warmup re-entry until that new deadline, while an explicit manual service take remains available. An older optional countdown badge is hidden while the delay notice is visible to avoid conflicting times.
 
 - User correction: System-authored delay notices exclusively use the formal Sie address. Reasons are displayed verbatim, without any automatically prepended “Grund:”. Existing event/catalog text is not rewritten.
+
+## Normal release 0.99.25
+The user explicitly requested publication after the implementation and formal-address correction. Publish the reviewed feature as a normal update; verify all platform artifacts, Latest, updater manifests and RSS. This supersedes the earlier implementation-only publication boundary.
