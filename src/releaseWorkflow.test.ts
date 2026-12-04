@@ -1,7 +1,14 @@
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {expect,it} from 'vitest';
-const yaml=createRequire(import.meta.url)('js-yaml') as {load:(text:string)=>{jobs:Record<string,{needs?:string[];if?:string;steps:Array<{uses?:string;with?:{draft?:boolean};run?:string}>}>}};
+const yaml=createRequire(import.meta.url)('js-yaml') as {load:(text:string)=>{jobs:Record<string,{'runs-on'?:string;needs?:string[];if?:string;steps:Array<{uses?:string;with?:{draft?:boolean;name?:string};run?:string}>}>}};
+it('pins the Windows build environment and checks any reused platform artifacts before publication',()=>{
+ const source=readFileSync('.github/workflows/release.yml','utf8'),workflow=yaml.load(source);
+ expect(workflow.jobs.windows['runs-on']).toBe('windows-2022');
+ expect(source).toContain('actions: read');
+ expect(workflow.jobs.prepare.steps.some(step=>step.run?.includes('check-reusable-release.cjs'))).toBe(true);
+ for(const name of ['release-macos','release-linux'])expect(workflow.jobs.publish.steps.some(step=>step.uses?.startsWith('actions/download-artifact@')&&step.with?.name===name)).toBe(true);
+});
 it('keeps assets in a draft until every requested platform has succeeded',()=>{
  const workflow=yaml.load(readFileSync('.github/workflows/release.yml','utf8'));
  for(const platform of ['windows','macos','linux']){

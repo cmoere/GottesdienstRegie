@@ -7,12 +7,17 @@ on:
         description: 'Nur fehlende Windows-Dateien eines bestehenden Releases ergänzen'
         type: boolean
         default: false
+      reuse_run_id:
+        description: 'Optional: geprüfte macOS-/Linux-Pakete eines unveränderten App-Quellstands übernehmen'
+        type: string
+        default: ''
   push:
     branches: [main]
     paths: ['package.json']
 
 permissions:
   contents: write
+  actions: read
 
 # CI has no NVIDIA device. CPU binaries are already included in the npm package;
 # the optional CUDA archive for this ONNX version is no longer available upstream.
@@ -38,6 +43,12 @@ jobs:
           if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then exit 1; fi
           if [[ "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" != "v$version" ]]; then exit 1; fi
           echo "tag=v$version" >> "$GITHUB_OUTPUT"
+      - name: Wiederverwendbare Plattformpakete prüfen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REUSE_RELEASE_RUN_ID: ${{ github.event.inputs.reuse_run_id }}
+          WINDOWS_ONLY: ${{ github.event.inputs.windows_only }}
+        run: node scripts/check-reusable-release.cjs
   verify:
     needs: prepare
     runs-on: ubuntu-latest
@@ -52,7 +63,8 @@ jobs:
         run: npm run test:unit -- --maxWorkers=2
   windows:
     needs: prepare
-    runs-on: windows-latest
+    # Pin the tested VS2022 toolchain; the moving latest image stalled in vswhere.
+    runs-on: windows-2022
     steps:
       - name: Quellcode laden
         uses: actions/checkout@v4
@@ -164,6 +176,22 @@ jobs:
           pattern: release-*
           path: release
           merge-multiple: true
+      - name: Geprüfte macOS-Pakete übernehmen
+        if: ${{ github.event.inputs.windows_only == 'true' && github.event.inputs.reuse_run_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: release-macos
+          run-id: ${{ github.event.inputs.reuse_run_id }}
+          github-token: ${{ github.token }}
+          path: release
+      - name: Geprüfte Linux-Pakete übernehmen
+        if: ${{ github.event.inputs.windows_only == 'true' && github.event.inputs.reuse_run_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: release-linux
+          run-id: ${{ github.event.inputs.reuse_run_id }}
+          github-token: ${{ github.token }}
+          path: release
       - name: Vollständiges normales Update freigeben
         env:
           GH_TOKEN: ${{ github.token }}
