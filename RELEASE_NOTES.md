@@ -1,3 +1,73 @@
+# GottesdienstRegie 0.99.26
+
+Zwei neue optionale Loop-Elemente ergänzen die Besucherinformation: öffentliche Predigtinformationen aus den bestehenden Gemeindedaten und Losungen aus der PGB Losungs-API. Ansichten, Auswahl und Dauer werden je Element gespeichert. Vorbereitete Losungen werden gemeinsam an MAIN und seine Live-Vorschau übertragen.
+
+## Neu
+
+### Predigtinformationen mit wählbarer Ansicht
+
+Das Element „Predigten“ ist über „Element hinzufügen“ ausschließlich im Vor- und Nachprogramm verfügbar. Pro Element lassen sich eine große Einzelpredigt oder eine Terminübersicht, die letzten ein bis zwölf erwarteten Predigttermine und die Anzeigedauer auswählen. Öffentliche Titel, Prediger mit optionalen Fotos, Bibelstellen und mehrere Predigtreihen einschließlich Folgenangaben werden automatisch vorbereitet. Für erwartete Sonntage und Heiligabend ohne öffentliche Predigt erscheint ausschließlich der Verfügbarkeitshinweis. Der heutige Termin wird ab 13:30 Uhr in Europe/Berlin berücksichtigt. Die neueste öffentliche Predigt erhält bis zu einem Alter von 14 Tagen die Kennzeichnung „NEU“.
+
+### Losungsfolie mit fünf Abrufarten
+
+Das neue Element „Losung“ bietet Tageslosung, Monatsspruch, Jahreslosung, Zufall und alle aktuellen Losungen nacheinander. Für Jahreslosungen kann ein bestimmtes Jahr gewählt werden; der Zufallsmodus kann die Tageslosung nach Möglichkeit ausschließen. Die Überschrift folgt der tatsächlich gelieferten Losungsart. Bibelvers, Bibelstelle, optionale Übersetzung und vorhandener Lehrtext werden ohne leere Zusatzzeilen angezeigt. Firebase wird dafür nicht verwendet.
+
+## Verbessert
+
+### Gemeinsame Inhalte und lesbare Textflächen
+
+Losungen werden vor der Ausgabe vorbereitet und für einen Folienaufruf unverändert übernommen. Eine Hintergrundaktualisierung tauscht den laufenden Zufallsvers nicht nur in einer der Ausgaben aus. Flexible Textflächen nutzen die verfügbare Breite; längere Texte werden an den Platz angepasst. Die Mindestdauer berücksichtigt den Bibelvers, einen Lehrtext und den Wechsel zwischen mehreren Losungen. Quellenangaben, technische Statusfelder und Fehlermeldungen erscheinen nicht auf der Losungsfolie.
+
+## Behoben
+
+### Verfügbarkeit und Berliner Datumsgrenzen beachten
+
+Predigtinformationen werden vor der nativen Ausgabe auf öffentliche Inhalte begrenzt. Zurückgehaltene, nicht veröffentlichte, private, abgelaufene oder noch nicht freigegebene Predigten geben keine internen Details auf Besucherfolien preis. Losungen werden regelmäßig und zum Berliner Tageswechsel aktualisiert; eine veraltete Tageslosung wird nicht als aktuelle angezeigt. Fehlende oder fehlerhafte Abrufe werden übersprungen und nur in der Entwicklerkonsole protokolliert.
+
+### Bestehende Gemeindedaten kompatibel auswerten
+
+Alternative Titel- und Datumsfelder, mehrere Prediger und Predigtreihen sowie vorhandene strukturierte Bibelstellen bleiben unterstützt. Der bestehende Zeitstempelwert 0 wird bei Predigten als nicht gesetzte Veröffentlichung bzw. fehlendes Ablaufdatum erkannt. Änderungen der Anzeigedauer werden mit dem tatsächlichen Seitenwechsel synchronisiert. Die vorhandene Firebase-Struktur und die angebundenen Worker werden nicht verändert.
+
+## Bekannte Einschränkungen
+
+### Hinweise zum Live-Betrieb
+
+Der Monitorwechsel ist bei PowerPoint-Originalwiedergabe und aktiver Bildschirmfreigabe gesperrt. KI-Modelle werden bei OFF AIR vorbereitet. Bei knappem Arbeitsspeicher bleibt der Textentwurf verfügbar.
+
+### Originalgetreue PowerPoint-Wiedergabe
+
+Die originalgetreue Wiedergabe benötigt weiterhin Windows und installiertes Microsoft PowerPoint. Die neuen Vorbereitungs- und Diagnosefunktionen ersetzen diesen Wiedergabeweg nicht.
+
+### Bildrate im lokalen Netzwerk
+
+Die tatsächliche Bildrate hängt von Ausgabeleistung, Browser und Netzwerk ab. Die Prüfungen umfassen einen lokalen Browser-Bildstrom und die native Bildaufnahme; sie ersetzen keine Prüfung im jeweiligen Saalnetz.
+
+### Erreichbarkeit der Lichtoperator-Ansicht
+
+Solange der Lichtoperator aktiviert ist, kann jedes Gerät mit Zugriff auf den lokalen Regieserver seine ON-AIR-Inhalte über die feste Adresse sehen. Die Ansicht erlaubt keine Steuerbefehle. Lichtempfehlungen sind Vorschläge und ersetzen keine Prüfung am eingesetzten Scheinwerfer.
+
+### Lokales Netzwerk und Vertrauen des Zertifikats
+
+regie.local benötigt ein gemeinsames lokales Netzwerk, das mDNS zulässt. Die erfolgreiche Anmeldung ist keine Prüfung aller verbundenen Geräte. Beim ersten Öffnen kann es nötig sein, das erneuerte lokale Zertifikat anhand des angezeigten Fingerabdrucks zu bestätigen. Die Anwendung installiert kein Vertrauen automatisch. Ein zweites Gerät im tatsächlichen Saalnetz wurde hier nicht geprüft.
+
+### Räumliche Darstellung und lokale Farbpaletten
+
+Die räumlichen Objekte verwenden projizierte SVG-Geometrie mit Schattierung. Eigene Farben, Favoriten und zuletzt verwendete Einträge werden lokal am jeweiligen Regie-PC beziehungsweise Browser gespeichert. Die Verfügbarkeit der Pipette hängt vom Browser und Betriebssystem ab.
+
+### Feste Haltestelle und regionale Fachbegriffe
+
+Die ÖPNV-Anbindung ist auf Bielefeld, Beckhausstraße und die dort unterstützten Linien begrenzt. Eine freie Haltestellensuche ist nicht enthalten. Neue ÖPNV-Bedientexte verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Der vorhandene Worker und seine Verwaltungsoberfläche werden durch dieses Update nicht verändert.
+
+### Originalquiz und fachliche Schreibweisen
+
+Die unveränderte Quiz-Webseite benötigt eine Internetverbindung und wählt ihre Fragen je geöffnetem Fenster selbst zufällig. Getrennte Ausgaben können deshalb unterschiedliche Fragen zeigen. Neue Bedienbegriffe und Versionshinweise verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Radiotitel können nur angezeigt werden, wenn der Sender passende Metadaten bereitstellt.
+
+### Verfügbarkeit und Textqualität der Losungs-API
+
+Die Losungsfolie benötigt eine erreichbare PGB Losungs-API und gültige aktuelle Daten. Beim Veröffentlichungstest war der Tageslosungs-Endpunkt vorübergehend nicht verfügbar und wurde korrekt übersprungen. Einzelne Monatssprüche können bereits in der API einen Satzteil in der Bibelstellenzeile enthalten. Die Software übernimmt diese Quelldaten, ohne den Worker oder den Bibeltext stillschweigend zu verändern.
+
+---
+
 # GottesdienstRegie 0.99.25
 
 Eine dauerhafte Leiste informiert Besucherinnen und Besucher automatisch über einen späteren Beginn. Sie nennt eine bestätigte neue Anfangszeit oder einen allgemeinen Hinweis in der Sie-Anrede. Vorprogramm, Hintergrundmusik und vorhandene Meldungsbänder können weiterlaufen.

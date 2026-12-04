@@ -19,6 +19,7 @@ export function LoopPreview({ item }: { item: ServiceItem }) {
     return service.subscribe(placement, (items) => setAnnouncements(items), () => setAnnouncements([]));
   }, [item.type, item.sectionId]);
   if(item.type==='sermons')return <SermonElement properties={item.metadata} staticPreview/>;
+  if(item.type==='losung')return <ExternalLoopElement properties={{...item.metadata,loopType:'losung'}} style={{width:'100%',height:'100%'}} mode="editor"/>;
   if (item.type === 'weather') return <div className="loop-preview loop-preview-weather"><ExternalLoopElement properties={{...item.metadata,loopType:'weather'}} style={{width:'100%',height:'100%'}} mode="editor"/></div>;
   if (item.type === 'clock') return <ActiveClockLoopView settings={normalizeClockSettings(item.metadata)}/>;
   const announcement = announcements[0];

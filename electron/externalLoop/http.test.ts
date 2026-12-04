@@ -3,6 +3,11 @@ import {createBoundedFetcher} from './http';
 
 afterEach(()=>vi.useRealTimers());
 describe('external loop bounded HTTP',()=>{
+ it('loads the fixed Losung worker without an HTTP cache and blocks lookalike hosts',async()=>{
+  const fetcher=vi.fn(async(_url:URL|string|Request,_options?:RequestInit)=>new Response('{}')),read=createBoundedFetcher(fetcher);
+  expect(await read('https://jahreslosung-pg.social-1a3.workers.dev/api/tag',new AbortController().signal)).toBe('{}');expect(fetcher.mock.calls[0][1]?.cache).toBe('no-store');
+  await expect(read('https://jahreslosung-pg.social-1a3.workers.dev.evil.test/api/tag',new AbortController().signal)).rejects.toThrow('blocked-url');
+ });
  it('accepts approved HTTPS sources and rejects hostile URLs before transport',async()=>{
   const read=createBoundedFetcher(async()=>new Response('news'));
   expect(await read('https://www1.wdr.de/test',new AbortController().signal)).toBe('news');

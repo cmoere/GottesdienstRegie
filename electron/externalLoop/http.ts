@@ -1,5 +1,5 @@
 export const EXTERNAL_RESPONSE_LIMIT=2*1024*1024;
-const hosts=new Set(['www.westfalen-blatt.de','www1.wdr.de','api.openligadb.de','api.open-meteo.com','geocoding-api.open-meteo.com','maps.dwd.de','vrr-proxy.crbnm06.workers.dev']);
+const hosts=new Set(['www.westfalen-blatt.de','www1.wdr.de','api.openligadb.de','api.open-meteo.com','geocoding-api.open-meteo.com','maps.dwd.de','vrr-proxy.crbnm06.workers.dev','jahreslosung-pg.social-1a3.workers.dev']);
 function approved(value:string):URL{
  const url=new URL(value);
  if(url.protocol!=='https:'||!hosts.has(url.hostname)||url.username||url.password||url.port)throw Error('blocked-url');
@@ -19,7 +19,7 @@ export function createBoundedFetcher(fetchImpl:typeof fetch=fetch){
   const operation=async()=>{
    let url=initial;
    for(let redirects=0;redirects<=3;redirects++){
-    const response=await fetchImpl(url.href,{signal:controller.signal,redirect:'manual',headers:{Accept:'application/rss+xml, application/atom+xml, application/xml, application/json, text/xml','User-Agent':'GottesdienstRegie/ExternalLoop'}});
+    const response=await fetchImpl(url.href,{signal:controller.signal,redirect:'manual',...(url.hostname==='jahreslosung-pg.social-1a3.workers.dev'?{cache:'no-store' as const}:{}),headers:{Accept:'application/rss+xml, application/atom+xml, application/xml, application/json, text/xml','User-Agent':'GottesdienstRegie/ExternalLoop'}});
     if(controller.signal.aborted){await response.body?.cancel();throw Error('cancelled')}
     if([301,302,303,307,308].includes(response.status)){
      await response.body?.cancel();

@@ -6,6 +6,7 @@ import {externalSettingsForItem,requestForExternalItem,externalLoopMinimumDurati
 import './styles.css';
 import {TransitDesigner} from './TransitDesigner';
 import {WeatherDesigner} from './WeatherDesigner';
+import {LosungDesigner} from '../losung/LosungDesigner';
 
 export function ExternalLoopDesigner({item,canEdit=true}:{item:ServiceItem;canEdit?:boolean}){
  const {tx}=useI18n();
@@ -19,6 +20,7 @@ export function ExternalLoopDesigner({item,canEdit=true}:{item:ServiceItem;canEd
   const duration=Math.ceil((snapshot?externalLoopMinimumDuration(snapshot,next):next.durationSeconds*1000)/1000);
   usePresentation.getState().updateItem(item.id,{metadata,plannedDuration:duration*1000,autoAdvance:true,timing:{...item.timing,slideDurationSeconds:duration,totalDurationSeconds:duration,autoAdvance:true},slides:item.slides.map(slide=>({...slide,elements:slide.elements.map(element=>element.type==='loop'?{...element,properties:{...element.properties,...metadata}}:element)}))});
  };
+ if(settings.kind==='losung')return <LosungDesigner item={item} canEdit={canEdit}/>;
  const teams=snapshot?.payload.kind==='football'?snapshot.payload.teams:[];
  return <section className="external-loop-designer">
   {settings.kind==='transit'?<TransitDesigner settings={settings} canEdit={canEdit} onChange={change}/>:settings.kind==='weather'?<WeatherDesigner settings={settings} canEdit={canEdit} onChange={change}/>:settings.kind==='news'?<fieldset disabled={!canEdit}><legend>{tx("Nachrichtenquellen")}</legend>

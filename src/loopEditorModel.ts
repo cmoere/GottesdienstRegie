@@ -15,6 +15,7 @@ const automaticLoopTypes=new Set<ItemType>([
   'transit',
   'screenQuiz',
   'sermons',
+  'losung',
 ]);
 
 export function usesAutomaticLoopEditor(type:ItemType|string):boolean{

@@ -12323,6 +12323,72 @@
       "context": "ConditionalExpression",
       "text": "Grund:",
       "reason": "Reviewed visitor-facing German reason prefix for the requested persistent MAIN notice. Complete catalog sentences retain their own label; this component has no operator controls and visitor content is excluded from regional UI translation."
+    },
+    "source.d3283f73c966448f7df5.1": {
+      "source": "src/App.tsx",
+      "context": "property:title",
+      "text": "Predigten",
+      "reason": "Canonical default presentation item title or catalog lookup value. The selectable operator label resolves through tx using the registered v9926 resources; saved/user-authored presentation titles remain canonical."
+    },
+    "source.ec8498f11320b730d5be.1": {
+      "source": "src/App.tsx",
+      "context": "property:title",
+      "text": "Losung",
+      "reason": "Canonical default presentation item title or catalog lookup value. The selectable operator label resolves through tx using the registered v9926 resources; saved/user-authored presentation titles remain canonical."
+    },
+    "source.e08cda3235788392f860.1": {
+      "source": "src/addElementCatalog.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Predigten",
+      "reason": "Canonical default presentation item title or catalog lookup value. The selectable operator label resolves through tx using the registered v9926 resources; saved/user-authored presentation titles remain canonical."
+    },
+    "source.e08cda3235788392f860.2": {
+      "source": "src/addElementCatalog.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Predigten",
+      "reason": "Canonical default presentation item title or catalog lookup value. The selectable operator label resolves through tx using the registered v9926 resources; saved/user-authored presentation titles remain canonical."
+    },
+    "source.837dc3642ce0ed842c03.1": {
+      "source": "src/addElementCatalog.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Losung",
+      "reason": "Canonical default presentation item title or catalog lookup value. The selectable operator label resolves through tx using the registered v9926 resources; saved/user-authored presentation titles remain canonical."
+    },
+    "source.837dc3642ce0ed842c03.2": {
+      "source": "src/addElementCatalog.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Losung",
+      "reason": "Canonical default presentation item title or catalog lookup value. The selectable operator label resolves through tx using the registered v9926 resources; saved/user-authored presentation titles remain canonical."
+    },
+    "source.0fca9d862a2ee026509c.1": {
+      "source": "src/loopItemFactory.ts",
+      "context": "property:sermons",
+      "text": "Predigten",
+      "reason": "Canonical default presentation item title or catalog lookup value. The selectable operator label resolves through tx using the registered v9926 resources; saved/user-authored presentation titles remain canonical."
+    },
+    "source.f6ee4558a8f5d12bc6b3.1": {
+      "source": "src/loopItemFactory.ts",
+      "context": "property:losung",
+      "text": "Losung",
+      "reason": "Canonical default presentation item title or catalog lookup value. The selectable operator label resolves through tx using the registered v9926 resources; saved/user-authored presentation titles remain canonical."
+    },
+    "source.caadd62a95bd98ee13bb.1": {
+      "source": "src/losung/LosungDesigner.tsx",
+      "context": "jsx-text:p",
+      "text": "s",
+      "reason": "Canonical SI symbol for seconds next to a numeric minimum duration, not language-specific operator prose."
+    },
+    "source.0064303ce58d480090c4.1": {
+      "source": "src/store.ts",
+      "context": "property:sermons",
+      "text": "Predigten",
+      "reason": "Canonical default presentation item title or catalog lookup value. The selectable operator label resolves through tx using the registered v9926 resources; saved/user-authored presentation titles remain canonical."
+    },
+    "source.6584837bda1948399f80.1": {
+      "source": "src/store.ts",
+      "context": "property:losung",
+      "text": "Losung",
+      "reason": "Canonical default presentation item title or catalog lookup value. The selectable operator label resolves through tx using the registered v9926 resources; saved/user-authored presentation titles remain canonical."
     }
   },
   "reviewedTechnicalFiles": {
@@ -12495,8 +12561,8 @@
       "reason": "Reviewed entire module: visitor announcement scroll composition, supplied public content and geometry only. No settings or other operator controls in this module. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/SlideRenderer.tsx": {
-      "sha256": "46e45365fcb3bdf9ee5d4195d6ffc246db41d2b62c85cdb3e7170ae0276eccee",
-      "reason": "Reviewed stable document shape IDs, canonical catalog names, dimensions, original/projected SVG geometry and visitor paint rendering. Operator labels are separately registered in shapeControlTemplates including generated expandedShapeLabels. These canonical metadata and geometry values must not be translated. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. Re-reviewed 2026-11-30: shared event scope and Berlin day filtering; saved public content and operator resource bindings preserved."
+      "sha256": "114777ff6216fa3800ecdbd9b211ca9163df183e3053cb131d3a167775472e8b",
+      "reason": "Reviewed 0.99.26 additions: typed visitor loop dispatch for sermons and PGB mottos only. Existing visitor content, geometry and media tokens retain their canonical presentation purpose; no operator controls were added here."
     },
     "src/languageCatalog.ts": {
       "sha256": "f01c17273e48b2e62eabca71cd1a3f7b5c7d7fe69cc0c8a042f5df36006e7a31",
@@ -12507,8 +12573,8 @@
       "reason": "Reviewed 2026-10-29: versioned terms document data (TERMS_VERSION/effective date, sections, existing language editions and plain-document export), not operator controls. Regional interface selection does not rewrite the published document body or its version. Consent/dialog controls live outside this module and remain independently inventoried/localized. No terms content or acceptance behavior was changed."
     },
     "src/externalLoop/View.tsx": {
-      "sha256": "2855d5c6c6d320d39419398c3f0691a847ec1f96a6919b968c4462f4e9a7fe4f",
-      "reason": "Reviewed all candidate text, complete render structure and control/dialog AST on 2026-10-29: visitor football standings/results and source attribution output only, with club/provider data. No operator controls. The explicitly preserved visitor-slide design/content remains independent of the operator regional interface. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
+      "sha256": "559b308b58b8ee2017127c8d3919f29bc4a072ce3953226db6d12c93d8f4993b",
+      "reason": "Reviewed 0.99.26: additional visitor-only motto renderer and its synchronized presentation clock. Football/provider presentation remains unchanged; no operator controls."
     },
     "src/externalLoop/WeatherView.tsx": {
       "sha256": "ed4ebdf365303995007175e496a6f26aee720d641f4dd01c2269efe3e73f6a84",
@@ -12569,6 +12635,18 @@
     "src/screenQuiz/ScreenQuizFrame.tsx": {
       "sha256": "59e583e23619dc5ac92d7d48819c909ea285e879b5f5a477909005d2ec603327",
       "reason": "Isolated public visitor-content renderer for the unchanged original Screenquiz page and public countdown chip. iframe sandbox tokens and document/thumbnail descriptions are transport metadata; quiz content and public output copy stay canonical across regional operator interfaces."
+    },
+    "src/sermons/SermonView.tsx": {
+      "sha256": "7fc8d9c8afa08739501347e679b236e46621e7a5acb6e0064b918a55abe0ef7f",
+      "reason": "Visitor-only public sermon display and date formatting. The explicitly approved visitor content stays canonical German, independent of the operator regional interface. Public titles/speakers/passages/series are never translated as operator copy."
+    },
+    "src/losung/LosungView.tsx": {
+      "sha256": "2706e7ec4cf3a17a45156ed4e54db67a547adbb1ff036cc75fa52101270ee908",
+      "reason": "Visitor-only Bible motto and teaching display. Canonical German heading/teaching label and API Bible content are intentionally independent of operator regional language; no operator controls."
+    },
+    "electron/externalLoop/losung.ts": {
+      "sha256": "2b1db41c66fefb37633e0763ad801192dfde878e4f6093ec42757d4dd2137420",
+      "reason": "Read-only native fixed-host JSON adapter. Candidate text consists solely of developer-console diagnostics, which the user explicitly requested to keep off visitor screens. No operator dialogs or captions."
     }
   }
 }

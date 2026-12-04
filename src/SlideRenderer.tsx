@@ -329,7 +329,7 @@ function RenderElement({
     src = String(properties.src ?? properties.url ?? "");
   if (element.type === "loop") {
     const loopType = String(properties.loopType ?? "announcement");
-    if(loopType==='news'||loopType==='football'||loopType==='weather'||loopType==='transit')return <ExternalLoopElement properties={properties} style={style} mode={mode}/>;
+    if(loopType==='losung'||loopType==='news'||loopType==='football'||loopType==='weather'||loopType==='transit')return <ExternalLoopElement properties={properties} style={style} mode={mode}/>;
     if(loopType==='sermons')return <div className="slide-renderer-element" style={style}><SermonElement properties={properties} startedAtMs={startedAtMs} staticPreview={mode==='thumbnail'||mode==='editor'}/></div>;
     if(loopType==='screenQuiz')return <div className="slide-renderer-element" style={style}><ScreenQuizFrame staticPreview={mode==='thumbnail'||mode==='editor'}/></div>;
     if (loopType === "clock") return <div className="slide-renderer-element" style={style}><ActiveClockLoopView settings={normalizeClockSettings(properties)} staticPreview={mode==='thumbnail'||mode==='editor'}/></div>;

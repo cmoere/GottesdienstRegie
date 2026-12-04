@@ -24,9 +24,175 @@
       "line": "0.99",
       "builds": [
         {
+          "version": "0.99.26",
+          "releaseDate": "2026-12-04",
+          "current": true,
+          "overview": {
+            "label": {
+              "de": "Predigten und Losungen im Vor- und Nachprogramm",
+              "en": "Sermons and Bible mottos in pre- and post-program loops"
+            },
+            "text": {
+              "de": "Zwei neue optionale Loop-Elemente ergänzen die Besucherinformation: öffentliche Predigtinformationen aus den bestehenden Gemeindedaten und Losungen aus der PGB Losungs-API. Ansichten, Auswahl und Dauer werden je Element gespeichert. Vorbereitete Losungen werden gemeinsam an MAIN und seine Live-Vorschau übertragen.",
+              "en": "Two new optional loop elements extend visitor information: public sermon details from the existing community data and Bible mottos from the PGB API. Layout, selection and duration are saved for each element. Prepared mottos are delivered together to MAIN and its live preview."
+            }
+          },
+          "sections": {
+            "new": [
+              {
+                "label": {
+                  "de": "Predigtinformationen mit wählbarer Ansicht",
+                  "en": "Sermon information with a choice of layouts"
+                },
+                "text": {
+                  "de": "Das Element „Predigten“ ist über „Element hinzufügen“ ausschließlich im Vor- und Nachprogramm verfügbar. Pro Element lassen sich eine große Einzelpredigt oder eine Terminübersicht, die letzten ein bis zwölf erwarteten Predigttermine und die Anzeigedauer auswählen. Öffentliche Titel, Prediger mit optionalen Fotos, Bibelstellen und mehrere Predigtreihen einschließlich Folgenangaben werden automatisch vorbereitet. Für erwartete Sonntage und Heiligabend ohne öffentliche Predigt erscheint ausschließlich der Verfügbarkeitshinweis. Der heutige Termin wird ab 13:30 Uhr in Europe/Berlin berücksichtigt. Die neueste öffentliche Predigt erhält bis zu einem Alter von 14 Tagen die Kennzeichnung „NEU“.",
+                  "en": "The optional Sermons element is available through Add Element only in pre- and post-program loops. Each item can show a large single sermon or a date overview, select the last one to twelve expected sermon dates and set its duration. Public titles, speakers with optional photos, Bible passages and multiple series with episode progress are prepared automatically. Expected Sundays and Christmas Eve without a public sermon show only the availability notice. Today is included from 13:30 in Europe/Berlin. The newest public sermon receives a NEW badge for up to 14 days."
+                }
+              },
+              {
+                "label": {
+                  "de": "Losungsfolie mit fünf Abrufarten",
+                  "en": "Bible motto slide with five selection modes"
+                },
+                "text": {
+                  "de": "Das neue Element „Losung“ bietet Tageslosung, Monatsspruch, Jahreslosung, Zufall und alle aktuellen Losungen nacheinander. Für Jahreslosungen kann ein bestimmtes Jahr gewählt werden; der Zufallsmodus kann die Tageslosung nach Möglichkeit ausschließen. Die Überschrift folgt der tatsächlich gelieferten Losungsart. Bibelvers, Bibelstelle, optionale Übersetzung und vorhandener Lehrtext werden ohne leere Zusatzzeilen angezeigt. Firebase wird dafür nicht verwendet.",
+                  "en": "The new Motto element offers a daily motto, monthly verse, annual motto, random selection and all current mottos in sequence. An explicit year can be selected for annual mottos, and random mode can exclude the daily motto where possible. The heading reflects the actual type returned by the API. Verse, reference, optional translation and teaching text are displayed without empty extra rows. This integration does not use Firebase."
+                }
+              }
+            ],
+            "improved": [
+              {
+                "label": {
+                  "de": "Gemeinsame Inhalte und lesbare Textflächen",
+                  "en": "Shared content and readable text layouts"
+                },
+                "text": {
+                  "de": "Losungen werden vor der Ausgabe vorbereitet und für einen Folienaufruf unverändert übernommen. Eine Hintergrundaktualisierung tauscht den laufenden Zufallsvers nicht nur in einer der Ausgaben aus. Flexible Textflächen nutzen die verfügbare Breite; längere Texte werden an den Platz angepasst. Die Mindestdauer berücksichtigt den Bibelvers, einen Lehrtext und den Wechsel zwischen mehreren Losungen. Quellenangaben, technische Statusfelder und Fehlermeldungen erscheinen nicht auf der Losungsfolie.",
+                  "en": "Mottos are prepared before output and remain fixed for each slide take. Background refreshes do not replace the current random verse in only one output. Flexible text areas use the available width and adapt longer passages to the space. Minimum duration accounts for the verse, teaching text and rotation between multiple mottos. Source credits, technical status fields and error messages are not shown on the motto slide."
+                }
+              }
+            ],
+            "fixed": [
+              {
+                "label": {
+                  "de": "Verfügbarkeit und Berliner Datumsgrenzen beachten",
+                  "en": "Respect availability and Berlin calendar boundaries"
+                },
+                "text": {
+                  "de": "Predigtinformationen werden vor der nativen Ausgabe auf öffentliche Inhalte begrenzt. Zurückgehaltene, nicht veröffentlichte, private, abgelaufene oder noch nicht freigegebene Predigten geben keine internen Details auf Besucherfolien preis. Losungen werden regelmäßig und zum Berliner Tageswechsel aktualisiert; eine veraltete Tageslosung wird nicht als aktuelle angezeigt. Fehlende oder fehlerhafte Abrufe werden übersprungen und nur in der Entwicklerkonsole protokolliert.",
+                  "en": "Sermon data is limited to public content before native output. Withheld, unpublished, private, expired or not-yet-released sermons do not expose internal details on visitor slides. Mottos refresh regularly and at the Berlin date boundary; an outdated daily motto is never presented as current. Missing or failed responses are skipped and logged only to the developer console."
+                }
+              },
+              {
+                "label": {
+                  "de": "Bestehende Gemeindedaten kompatibel auswerten",
+                  "en": "Read existing community data compatibly"
+                },
+                "text": {
+                  "de": "Alternative Titel- und Datumsfelder, mehrere Prediger und Predigtreihen sowie vorhandene strukturierte Bibelstellen bleiben unterstützt. Der bestehende Zeitstempelwert 0 wird bei Predigten als nicht gesetzte Veröffentlichung bzw. fehlendes Ablaufdatum erkannt. Änderungen der Anzeigedauer werden mit dem tatsächlichen Seitenwechsel synchronisiert. Die vorhandene Firebase-Struktur und die angebundenen Worker werden nicht verändert.",
+                  "en": "Alternative title and date fields, multiple speakers and series, and existing structured Bible references remain supported. The existing zero timestamp sentinel is recognized as an unset publication or expiry time. Duration edits are synchronized with the actual page clock. The existing Firebase structure and connected Workers are not changed."
+                }
+              }
+            ],
+            "known": [
+              {
+                "label": {
+                  "de": "Hinweise zum Live-Betrieb",
+                  "en": "Live operation notes"
+                },
+                "text": {
+                  "de": "Der Monitorwechsel ist bei PowerPoint-Originalwiedergabe und aktiver Bildschirmfreigabe gesperrt. KI-Modelle werden bei OFF AIR vorbereitet. Bei knappem Arbeitsspeicher bleibt der Textentwurf verfügbar.",
+                  "en": "Monitor switching is disabled during original PowerPoint playback and active screen sharing. AI models are prepared OFF AIR. If memory runs low, the text draft remains available."
+                }
+              },
+              {
+                "label": {
+                  "de": "Originalgetreue PowerPoint-Wiedergabe",
+                  "en": "Original PowerPoint playback"
+                },
+                "text": {
+                  "de": "Die originalgetreue Wiedergabe benötigt weiterhin Windows und installiertes Microsoft PowerPoint. Die neuen Vorbereitungs- und Diagnosefunktionen ersetzen diesen Wiedergabeweg nicht.",
+                  "en": "Original playback still requires Windows and installed Microsoft PowerPoint. The new preparation and diagnostics features do not replace this playback path."
+                }
+              },
+              {
+                "label": {
+                  "de": "Bildrate im lokalen Netzwerk",
+                  "en": "Frame rate on the local network"
+                },
+                "text": {
+                  "de": "Die tatsächliche Bildrate hängt von Ausgabeleistung, Browser und Netzwerk ab. Die Prüfungen umfassen einen lokalen Browser-Bildstrom und die native Bildaufnahme; sie ersetzen keine Prüfung im jeweiligen Saalnetz.",
+                  "en": "Actual frame rate depends on output performance, browser and network. Checks cover a local browser image stream and native capture; they do not replace testing on the venue’s own network."
+                }
+              },
+              {
+                "label": {
+                  "de": "Erreichbarkeit der Lichtoperator-Ansicht",
+                  "en": "Lighting Operator view access"
+                },
+                "text": {
+                  "de": "Solange der Lichtoperator aktiviert ist, kann jedes Gerät mit Zugriff auf den lokalen Regieserver seine ON-AIR-Inhalte über die feste Adresse sehen. Die Ansicht erlaubt keine Steuerbefehle. Lichtempfehlungen sind Vorschläge und ersetzen keine Prüfung am eingesetzten Scheinwerfer.",
+                  "en": "While the Lighting Operator is enabled, any device with access to the local control server can view its ON-AIR content at the fixed address. The view does not allow control commands. Lighting recommendations are suggestions and do not replace checking the actual fixture."
+                }
+              },
+              {
+                "label": {
+                  "de": "Lokales Netzwerk und Vertrauen des Zertifikats",
+                  "en": "Local network and certificate trust"
+                },
+                "text": {
+                  "de": "regie.local benötigt ein gemeinsames lokales Netzwerk, das mDNS zulässt. Die erfolgreiche Anmeldung ist keine Prüfung aller verbundenen Geräte. Beim ersten Öffnen kann es nötig sein, das erneuerte lokale Zertifikat anhand des angezeigten Fingerabdrucks zu bestätigen. Die Anwendung installiert kein Vertrauen automatisch. Ein zweites Gerät im tatsächlichen Saalnetz wurde hier nicht geprüft.",
+                  "en": "regie.local requires a shared local network that permits mDNS. Successful registration does not verify every connected device. When first opening the page, the renewed local certificate may need to be confirmed against the displayed fingerprint. The application does not install certificate trust automatically. A second device on the actual venue network was not tested here."
+                }
+              },
+              {
+                "label": {
+                  "de": "Räumliche Darstellung und lokale Farbpaletten",
+                  "en": "Spatial rendering and local palettes"
+                },
+                "text": {
+                  "de": "Die räumlichen Objekte verwenden projizierte SVG-Geometrie mit Schattierung. Eigene Farben, Favoriten und zuletzt verwendete Einträge werden lokal am jeweiligen Regie-PC beziehungsweise Browser gespeichert. Die Verfügbarkeit der Pipette hängt vom Browser und Betriebssystem ab.",
+                  "en": "Spatial objects use projected SVG geometry with shading. Custom colors, favorites and recently used entries are stored locally on each control PC or browser. Eyedropper availability depends on the browser and operating system."
+                }
+              },
+              {
+                "label": {
+                  "de": "Feste Haltestelle und regionale Fachbegriffe",
+                  "en": "Fixed stop and regional terminology"
+                },
+                "text": {
+                  "de": "Die ÖPNV-Anbindung ist auf Bielefeld, Beckhausstraße und die dort unterstützten Linien begrenzt. Eine freie Haltestellensuche ist nicht enthalten. Neue ÖPNV-Bedientexte verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Der vorhandene Worker und seine Verwaltungsoberfläche werden durch dieses Update nicht verändert.",
+                  "en": "The public transport integration is limited to Bielefeld, Beckhausstraße and its supported routes. Arbitrary stop search is not included. New public transport controls initially use standard German terminology in German regional variants. This update does not change the existing worker or its administration interface."
+                }
+              },
+              {
+                "label": {
+                  "de": "Originalquiz und fachliche Schreibweisen",
+                  "en": "Original quiz and technical wording"
+                },
+                "text": {
+                  "de": "Die unveränderte Quiz-Webseite benötigt eine Internetverbindung und wählt ihre Fragen je geöffnetem Fenster selbst zufällig. Getrennte Ausgaben können deshalb unterschiedliche Fragen zeigen. Neue Bedienbegriffe und Versionshinweise verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Radiotitel können nur angezeigt werden, wenn der Sender passende Metadaten bereitstellt.",
+                  "en": "The unchanged original quiz website requires internet and selects questions randomly in each open window, so separate outputs can show different questions. New controls and release additions initially use standard German terminology in German regional variants. Radio titles can only be displayed when the station supplies suitable metadata."
+                }
+              },
+              {
+                "label": {
+                  "de": "Verfügbarkeit und Textqualität der Losungs-API",
+                  "en": "Motto API availability and text quality"
+                },
+                "text": {
+                  "de": "Die Losungsfolie benötigt eine erreichbare PGB Losungs-API und gültige aktuelle Daten. Beim Veröffentlichungstest war der Tageslosungs-Endpunkt vorübergehend nicht verfügbar und wurde korrekt übersprungen. Einzelne Monatssprüche können bereits in der API einen Satzteil in der Bibelstellenzeile enthalten. Die Software übernimmt diese Quelldaten, ohne den Worker oder den Bibeltext stillschweigend zu verändern.",
+                  "en": "The motto slide requires a reachable PGB API and valid current data. During release testing, the daily endpoint was temporarily unavailable and was correctly skipped. Some monthly verses may already contain part of the verse in the API reference field. The application preserves these source data without silently editing the Worker or Bible text."
+                }
+              }
+            ],
+            "notes": []
+          }
+        },
+        {
           "version": "0.99.25",
           "releaseDate": "2026-11-30",
-          "current": true,
+          "current": false,
           "overview": {
             "label": {
               "de": "Automatischer Hinweis bei späterem Gottesdienstbeginn",

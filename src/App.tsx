@@ -110,6 +110,7 @@ import {BIBLE_TRANSLATIONS} from './bible/provider';
 import { PersonalNotesPanel } from "./PersonalNotesPanel";
 import { prepareStandardTranslationPacks } from "./translationPackManager";
 import { LoopPreview } from "./LoopPreview";
+import {unavailableLosungTarget} from './losung/navigation';
 import { liveEngine } from "./LiveEngine";
 import {
   authMessage,
@@ -1197,6 +1198,7 @@ function SortableItem({
     transit: "directions_bus",
     screenQuiz: "quiz",
     sermons: "menu_book",
+    losung: "menu_book",
   };
   const commit = () => {
     const seconds = parseDuration(durationValue);
@@ -1597,6 +1599,7 @@ export function AddPopover({
     { type: "transit", label: tx("ÖPNV"), title: "ÖPNV · Beckhausstraße", icon: "directions_bus" },
     { type: "screenQuiz", label: tx("Screenquiz"), title: "Screenquiz", icon: "quiz" },
     { type: "sermons", label: tx("Predigten"), title: "Predigten", icon: "menu_book" },
+    { type: "losung", label: tx("Losung"), title: "Losung", icon: "menu_book" },
   ];
   async function addImported(option: (typeof options)[number]) {
     void option;
@@ -1696,7 +1699,7 @@ export function AddPopover({
   function addLoopElement(option: (typeof loopOptions)[number]) {
     if (!isLoopItemType(String(option.type))) return;
     const type = option.type as LoopItemType;
-    const loopSectionId=loopAvailable&&(!['siteMap','screenQuiz','sermons'].includes(type)||canPlaceItem({id:'',type,itemCategory:'loop'},state.sections.find(section=>section.id===sectionId)))?sectionId:(state.sections.find(section=>section.id==='pre')?.id??state.sections.find(section=>section.id==='post')?.id);
+    const loopSectionId=loopAvailable&&(!['siteMap','screenQuiz','sermons','losung'].includes(type)||canPlaceItem({id:'',type,itemCategory:'loop'},state.sections.find(section=>section.id===sectionId)))?sectionId:(state.sections.find(section=>section.id==='pre')?.id??state.sections.find(section=>section.id==='post')?.id);
     if(!loopSectionId)return;
     let body = "";
     let url = "";
@@ -7647,6 +7650,8 @@ function AppShell({
   useEffect(()=>{
     const reconcile=()=>{
       const current=usePresentation.getState(),item=current.items.find(entry=>entry.id===current.liveItemId);
+      const target=unavailableLosungTarget(current,availableForOutput,AppClock.now().getTime());
+      if(target){current.goLive(target.itemId,target.slideId);return}
       if(!current.onAir||item?.type!=='nowPlaying')return;
       const slide=item.slides.find(entry=>entry.id===current.liveSlideId);if(!slide)return;
       const prepared=hydrateNowPlayingData(slide);

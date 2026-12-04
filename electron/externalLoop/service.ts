@@ -5,8 +5,10 @@ import {fetchBounded} from './http';
 import {FootballAdapter} from './football';
 import {createPreparedImageLoader} from './newsImages';
 import {TransitAdapter} from './transit';
+import {LosungAdapter} from './losung';
 import {WeatherAdapter} from './weather';
 export class ExternalLoopService{
+ private readonly losung:LosungAdapter;
  private readonly news:NewsAdapter;
  private readonly football:FootballAdapter;
  private readonly weather:WeatherAdapter;
@@ -14,12 +16,12 @@ export class ExternalLoopService{
  private disposed=false;
  constructor(options:{cacheDirectory:string|null;fetchText?:NewsDependencies['fetchText'];now?:()=>number}){
   const dependencies={fetchText:options.fetchText??fetchBounded,cache:new ExternalCache(options.cacheDirectory,options.now),now:options.now,loadImage:createPreparedImageLoader()};
-  this.news=new NewsAdapter(dependencies);this.football=new FootballAdapter(dependencies);this.weather=new WeatherAdapter(dependencies);this.transit=new TransitAdapter(dependencies);
+  this.losung=new LosungAdapter(dependencies);this.news=new NewsAdapter(dependencies);this.football=new FootballAdapter(dependencies);this.weather=new WeatherAdapter(dependencies);this.transit=new TransitAdapter(dependencies);
  }
  async read(request:ExternalRequest):Promise<ExternalReply>{
   if(this.disposed)return{snapshot:null,status:'unavailable'};
-  return request.kind==='transit'?this.transit.load():request.kind==='weather'?this.weather.load(request):request.kind==='news'?this.news.load(request.sources):this.football.load(request);
+  return request.kind==='losung'?this.losung.load(request):request.kind==='transit'?this.transit.load():request.kind==='weather'?this.weather.load(request):request.kind==='news'?this.news.load(request.sources):this.football.load(request);
  }
  searchWeatherLocations(query:string){return this.weather.search(query)}
- dispose(){this.disposed=true;this.news.dispose();this.football.dispose();this.weather.dispose();this.transit.dispose()}
+ dispose(){this.disposed=true;this.losung.dispose();this.news.dispose();this.football.dispose();this.weather.dispose();this.transit.dispose()}
 }
