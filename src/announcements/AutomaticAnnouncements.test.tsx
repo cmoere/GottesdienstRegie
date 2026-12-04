@@ -15,6 +15,9 @@ const saved=usePresentation.getState(),prefs=usePreferences.getState(),desktop=w
 let messages:(records:any[])=>void,events:(records:any[])=>void,started=false;
 const settings={enabled:true,intervalMinutes:1,musicRemainingPercent:20,voiceId:'marytts:dfki-pavoque-neutral',speakerId:0,voiceAccepted:true};
 beforeEach(()=>{
+ // EventService parses wall-clock event fields in the host zone; these fixtures
+ // describe the Bielefeld venue, including the summer-time boundary.
+ vi.stubEnv('TZ','Europe/Berlin');
  useServiceDelay.setState({state:null});
  vi.useFakeTimers();vi.setSystemTime(new Date('2026-10-24T10:00:00Z'));boundary.events=[];boundary.urls=[];boundary.hold=false;boundary.signal=null;
  window.desktop={community:{start:async()=>true,onEvents:(callback:any)=>{events=callback},onRooms:()=>{},onConnection:()=>{},onAnnouncements:(callback:any)=>{messages=callback}},announcements:{readSettings:async()=>settings,writeSettings:async(value:import('./settings').AnnouncementSettings)=>value,synthesize:async()=>new Uint8Array([1]),cancel:async()=>{},setIndicator:async()=>{}}} as any;
@@ -24,7 +27,7 @@ beforeEach(()=>{
  URL.createObjectURL=()=> 'blob:speech';URL.revokeObjectURL=()=>{};
  const item=createServiceItem('content',{sectionId:'pre'});usePresentation.setState({items:[item],onAir:true,liveItemId:item.id,eventLink:undefined,serviceSession:undefined,testPostProgramScenario:undefined});useSpeechStatus.setState({active:false,message:'',testing:false});
 });
-afterEach(async()=>{cleanup();await act(async()=>{});vi.useRealTimers();usePresentation.setState(saved,true);usePreferences.setState(prefs,true);window.desktop=desktop;useSpeechStatus.setState({active:false,message:''})});
+afterEach(async()=>{cleanup();await act(async()=>{});vi.useRealTimers();usePresentation.setState(saved,true);usePreferences.setState(prefs,true);window.desktop=desktop;useSpeechStatus.setState({active:false,message:''});vi.unstubAllEnvs()});
 describe('single control shell announcement owner',()=>{
  it('plays saved special texts during the service without enabling interval announcements and stops safely',async()=>{
   usePresentation.setState({items:usePresentation.getState().items.map(item=>({...item,sectionId:'service'}))});
