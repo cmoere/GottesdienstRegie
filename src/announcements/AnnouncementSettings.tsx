@@ -14,6 +14,7 @@ import {generalAnnouncementProbe,startAnnouncementTest,stopAnnouncementTest} fro
 import {ReadingSettingsControls} from './ReadingSettingsControls';
 import {normalizeReadingSettings} from './readingSettings';
 import {bundledVoices} from './voices';
+import {SpecialAnnouncementsPanel} from './SpecialAnnouncementsPanel';
 
 const service = new AnnouncementService();
 
@@ -33,6 +34,7 @@ export function AnnouncementSettings({bridge, rows}: {bridge?: AnnouncementSetti
   const [engine,setEngine]=useState({ready:false,name:''});
   const [testId,setTestId]=useState(''),[testError,setTestError]=useState(''),alive=useRef(true);
   const testing=useSpeechStatus(state=>state.testing),speaking=useSpeechStatus(state=>state.active);
+  const manual=useSpeechStatus(state=>state.manual);
   const status=useSpeechStatus(state=>state.message),german=usePreferences(state=>state.language==='de');
   const refreshTexts = useCallback(() => {
     setLoaded(getCommunityRuntimeSnapshot().loaded?.announcements === true);
@@ -60,24 +62,25 @@ export function AnnouncementSettings({bridge, rows}: {bridge?: AnnouncementSetti
     return () => {active = false;};
   }, [native]);
 
-  async function save() {
-    if (!native || !ready || busy) return;
+  async function save(override:Partial<Settings>={}) {
+    if (!native || !ready || busy) return false;
     setMessage('');setError('');
     let value: Settings;
     try {
       if (!interval.trim() || !percent.trim()) throw Error('empty');
-      value = validateAnnouncementSettings({...saved,
+      value = validateAnnouncementSettings({...saved,...override,
         intervalMinutes:Number(interval), musicRemainingPercent:Number(percent)});
     } catch {
       setError('speechSettingsValidation');
-      return;
+      return false;
     }
     setBusy(true);
     try {
       const stored = validateAnnouncementSettings(await native.writeSettings(value));
       setSaved(stored);setMessage('speechSettingsSaved');
       window.dispatchEvent(new Event('gottesdienstregie:announcement-settings'));
-    } catch {setError('speechSettingsSaveError');}
+      return true;
+    } catch {setError('speechSettingsSaveError');return false;}
     finally {setBusy(false);}
   }
 
@@ -96,17 +99,20 @@ export function AnnouncementSettings({bridge, rows}: {bridge?: AnnouncementSetti
     <p role="status">{(engine.name?tx(engine.name):null)||(german?tx("Mitgelieferte Stimme wird geprüft."):'Checking the included voice.')}</p>
     {status&&<p role="alert">{tx(status)}</p>}
     {!native && <p>{t('speechSettingsDesktopOnly')}</p>}
-    <label>{german?tx("Ansagenstimme"):'Announcement voice'}<select disabled={!ready||busy||!engine.ready||testing||speaking} value={isBundledAnnouncementVoice(saved.voiceId)?saved.voiceId:bundledAnnouncementVoice} onChange={event=>{stopAnnouncementTest();setSaved(value=>({...value,voiceId:event.target.value,speakerId:0,voiceAccepted:true}));setMessage('')}}>{bundledVoices.map(voice=><option key={voice.id} value={voice.id}>{voice.name} ({voice.gender==='female'?'W':'M'}) · {german?tx("Deutsch"):'German'}</option>)}</select></label>
+    <label>{german?tx("Ansagenstimme"):'Announcement voice'}<select disabled={!ready||busy||!engine.ready||testing||speaking||manual} value={isBundledAnnouncementVoice(saved.voiceId)?saved.voiceId:bundledAnnouncementVoice} onChange={event=>{stopAnnouncementTest();setSaved(value=>({...value,voiceId:event.target.value,speakerId:0,voiceAccepted:true}));setMessage('')}}>{bundledVoices.map(voice=><option key={voice.id} value={voice.id}>{voice.name} ({voice.gender==='female'?'W':'M'}) · {german?tx("Deutsch"):'German'}</option>)}</select></label>
     <p>{german?tx("Die gespeicherte Stimme gilt auf diesem Regie-PC für alle Präsentationen und alle angemeldeten Benutzer. Alle fünf Stimmen sind enthalten. Nach dem Speichern verwendet auch die Tonprobe diese Auswahl."):'The saved voice applies to every presentation and signed-in operator on this control computer. All five voices are included. Save before testing the new selection.'}</p>
     <p>{t('speechSettingsGong')} · {t('speechGongClassic')}</p>
     <label><input type="checkbox" checked={saved.enabled} disabled={!ready||busy||(!saved.enabled&&!engine.ready)} onChange={event=>setSaved(value=>({...value,enabled:event.target.checked,...(event.target.checked?{voiceId:isBundledAnnouncementVoice(value.voiceId)?value.voiceId:bundledAnnouncementVoice,speakerId:0,voiceAccepted:true}:{})}))}/> {t('speechSettingsEnable')}</label>
     <label>{t('speechSettingsInterval')}<input className="settings-number-input" type="number" min="1" max="120" step="1" disabled={!ready || busy} value={interval} onChange={event => {setIntervalValue(event.target.value);setMessage('');}}/></label>
+    <label><input type="checkbox" checked={saved.delayAnnouncements!==false} disabled={!ready||busy} onChange={event=>{setSaved(value=>({...value,delayAnnouncements:event.target.checked}));setMessage('')}}/>{tx('Verspätung der verknüpften Veranstaltung automatisch ansagen')}</label>
+    <p>{tx('Bei aktivierten automatischen Ansagen wird eine Verspätung vor Gottesdienstbeginn einmal angesagt, auch im Testbetrieb. Eine geänderte Anfangszeit oder ein geänderter Grund löst eine neue Ansage aus. Ohne verknüpfte Veranstaltung und nach Beginn des Gottesdienstes bleibt sie aus.')}</p>
     <label>{t('speechSettingsMusicLevel')}<input className="settings-number-input" type="number" min="0" max="100" disabled={!ready || busy} value={percent} onChange={event => {setPercent(event.target.value);setMessage('');}}/></label>
     <p>{t('speechSettingsMusicHelp')}</p>
-    <ReadingSettingsControls value={normalizeReadingSettings(saved.reading)} disabled={!ready||busy||testing||speaking} german={german} onChange={reading=>{setSaved(value=>({...value,reading}));setMessage('')}}/>
+    <ReadingSettingsControls value={normalizeReadingSettings(saved.reading)} disabled={!ready||busy||testing||speaking||manual} german={german} onChange={reading=>{setSaved(value=>({...value,reading}));setMessage('')}}/>
     <button type="button" disabled={!ready || busy} onClick={() => {void save();}}>{t('speechSettingsSave')}</button>
     {message && <p role="status">{t(message)}</p>}
     {error && <p role="alert">{t(error)}</p>}
+    <SpecialAnnouncementsPanel value={saved.specialAnnouncements??[]} rows={texts} disabled={!ready||busy} canPlay={engine.ready&&Boolean(native?.synthesize)} onSave={async specialAnnouncements=>{if(!await save({specialAnnouncements}))throw Error(t('speechSettingsSaveError'))}}/>
     <fieldset className="announcement-test-controls">
       <legend>{german?tx("Ansagen testen"):'Test announcements'}</legend>
       <p>{german?tx("Tonprobe mit Gong und anschließendem Text über den eingestellten Background-Audio-Ausgang, auch OFF AIR. Laufende Hintergrundmusik wird dabei abgesenkt. Automatische Ansagen werden dadurch nicht eingeschaltet."):'Play the gong and selected text through Background Audio, including OFF AIR. Background music is attenuated; automatic announcements stay unchanged.'}</p>
@@ -115,7 +121,7 @@ export function AnnouncementSettings({bridge, rows}: {bridge?: AnnouncementSetti
         {texts.map(row=><option key={row.id} value={row.id}>{row.title||row.text}</option>)}
       </select></label>
       <p style={{whiteSpace:'pre-wrap'}}>{selectedProbe.text}</p>
-      <div className="announcement-test-actions"><button type="button" disabled={!ready||busy||!engine.ready||!native?.synthesize||testing||speaking} onClick={()=>{void startProbe()}}>{german?tx("Tonprobe starten"):'Start audio test'}</button>
+      <div className="announcement-test-actions"><button type="button" disabled={!ready||busy||!engine.ready||!native?.synthesize||testing||speaking||manual} onClick={()=>{void startProbe()}}>{german?tx("Tonprobe starten"):'Start audio test'}</button>
       <button type="button" disabled={!testing} onClick={stopAnnouncementTest}>{german?tx("Tonprobe stoppen"):'Stop audio test'}</button></div>
       {testing&&<p role="status">{speaking?(german?tx("Tonprobe läuft …"):'Audio test playing …'):(german?tx("Tonprobe wird vorbereitet …"):'Preparing audio test …')}</p>}
       {testError&&<p role="alert">{tx(testError)}</p>}

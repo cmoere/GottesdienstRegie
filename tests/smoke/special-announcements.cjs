@@ -1,0 +1,12 @@
+const fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright');
+(async()=>{const{createServer}=await import('vite'),server=await createServer({cacheDir:'node_modules/.vite-special-announcements',optimizeDeps:{entries:['tests/smoke/special-announcements.html']},server:{host:'127.0.0.1',port:0,watch:null},logLevel:'error'});await server.listen();const browser=await chromium.launch({headless:true});try{
+ const folder=path.resolve('work/special-announcements-review');await fs.mkdir(folder,{recursive:true});const page=await browser.newPage({viewport:{width:1280,height:1000}}),errors=[];page.on('pageerror',error=>errors.push(error.message));
+ await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/tests/smoke/special-announcements.html');
+ await page.getByLabel('Titel der Sonderansage').fill('Begrüßung');await page.getByLabel('Ansagetext',{exact:true}).fill('Herzlich willkommen. Bitte nehmen Sie im Saal Platz.');
+ await page.getByRole('button',{name:'Sonderansage speichern',exact:true}).click();await page.getByText('Einstellungen gespeichert.',{exact:true}).waitFor();
+ await page.reload();await page.getByLabel('Gespeicherte Sonderansage oder Meldung').selectOption({label:'Begrüßung'});assert.equal(await page.getByLabel('Ansagetext',{exact:true}).inputValue(),'Herzlich willkommen. Bitte nehmen Sie im Saal Platz.');
+ const panel=page.locator('.special-announcement-controls');await panel.scrollIntoViewIfNeeded();await panel.screenshot({path:path.join(folder,'desktop.png')});
+ await page.getByLabel('Gespeicherte Sonderansage oder Meldung').selectOption('message:one');await panel.getByText('Bitte nutzen Sie auch den Ausgang auf der rechten Seite.',{exact:true}).waitFor();
+ const layouts=[];for(const width of[1280,640,390]){await page.setViewportSize({width,height:1000});const fit=await panel.evaluate(el=>({width:el.clientWidth,scrollWidth:el.scrollWidth}));assert(fit.scrollWidth<=fit.width+1,JSON.stringify(fit));layouts.push({viewport:width,...fit})}await panel.screenshot({path:path.join(folder,'narrow.png')});
+ assert.deepEqual(errors,[]);await fs.writeFile(path.join(folder,'report.json'),JSON.stringify({persistedAfterReload:true,approvedMessagePreview:true,layouts,errors},null,2));console.log('Special announcements: saved texts survive reload; approved messages and responsive controls passed. No real audio was played.');
+ }finally{await browser.close();await server.close()}})().catch(error=>{console.error(error);process.exitCode=1});

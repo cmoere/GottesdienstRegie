@@ -1,6 +1,6 @@
 import {operatorTypography} from '../shared/operatorTypography';
 import {afterEach,expect,it} from 'vitest';
-import {cleanup,render,screen,waitFor} from '@testing-library/react';
+import {cleanup,render,screen,waitFor,within} from '@testing-library/react';
 import {AnnouncementBannerSettings} from './AnnouncementBannerSettings';
 import {AnnouncementSlideDesigner} from './AnnouncementSlideDesigner';
 import {AnnouncementSettings} from './announcements/AnnouncementSettings';
@@ -37,7 +37,8 @@ it('localizes preparatory speech controls and preserves every public source text
  await waitFor(()=>expect(screen.getByRole('button',{name:'Save announcement settings'})).toBeEnabled());
  expect(screen.getByLabelText('Interval (minutes)')).toHaveValue(5);
  expect(screen.getByText('Gemeindehinweis',{selector:'strong'})).toBeInTheDocument();
- expect(screen.getByRole('option',{name:'Gemeindehinweis'})).toHaveValue('one');
+ expect(within(screen.getByLabelText('Test text')).getByRole('option',{name:'Gemeindehinweis'})).toHaveValue('one');
+ expect(within(screen.getByLabelText('Saved special announcement or message')).getByRole('option',{name:'Gemeindehinweis'})).toHaveValue('message:one');
  expect(screen.getByText(row.text)).toBeInTheDocument();
  expect(screen.getByRole('checkbox',{name:'Enable automatic announcements'})).toBeDisabled();
 });

@@ -1,5 +1,6 @@
 import {normalizeReadingSettings,validateReadingSettings,type SpeechReadingSettings} from './readingSettings';
 import {bundledVoices,type BundledVoiceId} from './voices';
+import {validateSpecialAnnouncements,type SpecialAnnouncement} from './specialTexts';
 export const announcementGongPath = 'audio/announcement-gong.wav';
 
 export interface AnnouncementSettings {
@@ -10,6 +11,8 @@ export interface AnnouncementSettings {
   speakerId:number|null;
   voiceAccepted:boolean;
   reading?:SpeechReadingSettings;
+  specialAnnouncements?:SpecialAnnouncement[];
+  delayAnnouncements?:boolean;
 }
 
 export interface AnnouncementSettingsBridge {
@@ -24,7 +27,7 @@ export interface AnnouncementSettingsBridge {
   onIndicator?(callback:(state:{revision:number;active:boolean})=>void):()=>void;
 }
 
-const fields=new Set(['enabled','intervalMinutes','musicRemainingPercent','voiceId','speakerId','voiceAccepted','reading']);
+const fields=new Set(['enabled','intervalMinutes','musicRemainingPercent','voiceId','speakerId','voiceAccepted','reading','specialAnnouncements','delayAnnouncements']);
 const modelId='de_DE-mls-medium';
 const validSpeaker=(value:unknown):value is number=>typeof value==='number'&&Number.isInteger(value)&&value>=0&&value<236;
 export const bundledAnnouncementVoice='marytts:dfki-pavoque-neutral';
@@ -40,7 +43,11 @@ export function normalizeAnnouncementSettings(value:unknown):AnnouncementSetting
   const supported=supportedVoice(raw.voiceId);
   const speakerId=supported&&validVoiceSpeaker(raw.voiceId,raw.speakerId)?raw.speakerId as number:null;
   const voiceAccepted=raw.voiceAccepted===true&&speakerId!==null;
+  let specialAnnouncements:SpecialAnnouncement[]=[];
+  try{specialAnnouncements=validateSpecialAnnouncements(raw.specialAnnouncements)}catch{/* Invalid stored libraries stay silent. */}
   return {
+    ...(raw.specialAnnouncements!==undefined?{specialAnnouncements}:{}),
+    ...(typeof raw.delayAnnouncements==='boolean'?{delayAnnouncements:raw.delayAnnouncements}:{}),
     ...(raw.reading!==undefined?{reading:normalizeReadingSettings(raw.reading)}:{}),
     enabled:raw.enabled===true&&voiceAccepted,
     intervalMinutes:inRange(raw.intervalMinutes,1,120)?raw.intervalMinutes:5,
@@ -54,6 +61,8 @@ export function validateAnnouncementSettings(value:unknown):AnnouncementSettings
   if(!value||typeof value!=='object'||Array.isArray(value))throw Error('Ungültige Ansageneinstellungen.');
   const raw=value as Record<string,unknown>;
   if(raw.reading!==undefined)validateReadingSettings(raw.reading);
+  if(raw.specialAnnouncements!==undefined)validateSpecialAnnouncements(raw.specialAnnouncements);
+  if(raw.delayAnnouncements!==undefined&&typeof raw.delayAnnouncements!=='boolean')throw Error('Ungültige Einstellung für Verspätungsansagen.');
   if(Object.keys(raw).some(key=>!fields.has(key))
     ||typeof raw.enabled!=='boolean'||typeof raw.voiceAccepted!=='boolean'
     ||!inRange(raw.intervalMinutes,1,120)||!inRange(raw.musicRemainingPercent,0,100)

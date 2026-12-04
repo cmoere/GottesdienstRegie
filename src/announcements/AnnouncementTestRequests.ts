@@ -10,3 +10,13 @@ export function startAnnouncementTest(selection:AnnouncementTestSelection,musicP
  return owner.start(selection,musicPercent);
 }
 export function stopAnnouncementTest(){owner?.stop()}
+
+export type SpecialAnnouncementSelection={kind:'saved'|'message';id:string};
+type SpecialController={start(selection:SpecialAnnouncementSelection):Promise<void>;stop():void};
+let specialOwner:SpecialController|null=null;
+export function registerSpecialAnnouncementController(controller:SpecialController){specialOwner=controller;return()=>{if(specialOwner===controller)specialOwner=null}}
+export function startSpecialAnnouncement(selection:SpecialAnnouncementSelection){
+ if(!specialOwner)return Promise.reject(Error('Die Ansagensteuerung ist nicht verfügbar.'));
+ return specialOwner.start(selection);
+}
+export function stopSpecialAnnouncement(){specialOwner?.stop()}

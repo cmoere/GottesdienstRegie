@@ -11,6 +11,7 @@ it.each([
  ['WIEDERGABE & ZEIT','Wiedergabe & Zeit'],
  ['{UPPER_VALUE} ENTFERNEN','{UPPER_VALUE} entfernen'],
  ['ON AIR · MAIN · PDF · QR-Code','ON AIR · MAIN · PDF · QR-Code'],
+ ['Nach einer 2FA-Anmeldung auf diesem PC.','Nach einer 2FA-Anmeldung auf diesem PC.'],
 ])('formats operator template %s', (source,expected)=>expect(operatorTypography(source)).toBe(expected));
 it('normalizes only canonical built-in section names',()=>{
  expect(operatorSectionTitle({id:'pre',title:'VORPROGRAMM'})).toBe('Vorprogramm');

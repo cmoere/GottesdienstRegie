@@ -12389,6 +12389,306 @@
       "context": "property:losung",
       "text": "Losung",
       "reason": "Canonical default presentation item title or catalog lookup value. The selectable operator label resolves through tx using the registered v9926 resources; saved/user-authored presentation titles remain canonical."
+    },
+    "source.79ec032ed4808c701278.1": {
+      "source": "src/announcements/AnnouncementIndicator.tsx",
+      "context": "jsx-attribute:aria-label",
+      "text": "Durchsage läuft",
+      "reason": "Visitor output speaker indicator and SVG path geometry; unchanged canonical accessibility label for the shared native output, independent of operator regional prose. Only the local manual-playback state flag was added."
+    },
+    "source.cbc0752738f1d4b8c683.1": {
+      "source": "src/announcements/AnnouncementIndicator.tsx",
+      "context": "JsxAttribute",
+      "text": "M3 9h4l5-4v14l-5-4H3Z",
+      "reason": "Visitor output speaker indicator and SVG path geometry; unchanged canonical accessibility label for the shared native output, independent of operator regional prose. Only the local manual-playback state flag was added."
+    },
+    "source.0a7566b176d7936cace1.1": {
+      "source": "src/announcements/AnnouncementIndicator.tsx",
+      "context": "JsxAttribute",
+      "text": "M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14",
+      "reason": "Visitor output speaker indicator and SVG path geometry; unchanged canonical accessibility label for the shared native output, independent of operator regional prose. Only the local manual-playback state flag was added."
+    },
+    "source.1755759035ed8df07122.2": {
+      "source": "src/announcements/AnnouncementTestRequests.ts",
+      "context": "CallExpression",
+      "text": "Die Ansagensteuerung ist nicht verfügbar.",
+      "reason": "Operator control or playback/validation error routed through tx in the announcement settings or special-announcement panel; exact text is registered in the standard German and English operator resources and all regional packs."
+    },
+    "source.4ed19050c90db73294db.1": {
+      "source": "src/announcements/AutomaticAnnouncements.tsx",
+      "context": "property:message",
+      "text": "Verspätungsansage fehlgeschlagen. Stimme und Audioausgang prüfen.",
+      "reason": "Operator control or playback/validation error routed through tx in the announcement settings or special-announcement panel; exact text is registered in the standard German and English operator resources and all regional packs."
+    },
+    "source.849774785817e3e864fa.2": {
+      "source": "src/announcements/AutomaticAnnouncements.tsx",
+      "context": "CallExpression",
+      "text": "Es läuft bereits eine Durchsage.",
+      "reason": "Operator control or playback/validation error routed through tx in the announcement settings or special-announcement panel; exact text is registered in the standard German and English operator resources and all regional packs."
+    },
+    "source.57efa23f71e5a19ca1fd.1": {
+      "source": "src/announcements/AutomaticAnnouncements.tsx",
+      "context": "CallExpression",
+      "text": "Während einer Notfallanzeige ist keine Sonderansage möglich.",
+      "reason": "Operator control or playback/validation error routed through tx in the announcement settings or special-announcement panel; exact text is registered in the standard German and English operator resources and all regional packs."
+    },
+    "source.5b9a51d5c081cea5d763.1": {
+      "source": "src/announcements/AutomaticAnnouncements.tsx",
+      "context": "CallExpression",
+      "text": "Die gewählte Sonderansage ist nicht mehr verfügbar.",
+      "reason": "Operator control or playback/validation error routed through tx in the announcement settings or special-announcement panel; exact text is registered in the standard German and English operator resources and all regional packs."
+    },
+    "source.618a8da36370ba3105bd.1": {
+      "source": "src/announcements/AutomaticAnnouncements.tsx",
+      "context": "CallExpression",
+      "text": "Sonderansage fehlgeschlagen. Stimme und Audioausgang prüfen.",
+      "reason": "Operator control or playback/validation error routed through tx in the announcement settings or special-announcement panel; exact text is registered in the standard German and English operator resources and all regional packs."
+    },
+    "source.b17ece3d63a2b022f220.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "property:title",
+      "text": "Verspätung des Gottesdienstes",
+      "reason": "Canonical German spoken visitor announcement and phrase composition. Automatic speech uses the selected German voice and existing formal Sie delay wording, independent of operator interface dialect."
+    },
+    "source.43b11a93e6f0fc420b60.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "CallExpression",
+      "text": "Bitte haben Sie",
+      "reason": "Canonical German spoken visitor announcement and phrase composition. Automatic speech uses the selected German voice and existing formal Sie delay wording, independent of operator interface dialect."
+    },
+    "source.7c06f8e61ab5ad5b2ed5.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "ConditionalExpression",
+      "text": "Bitte haben Sie noch einen Moment Geduld.",
+      "reason": "Canonical German spoken visitor announcement and phrase composition. Automatic speech uses the selected German voice and existing formal Sie delay wording, independent of operator interface dialect."
+    },
+    "source.c6ae76cf483126dfec7b.1": {
+      "source": "src/announcements/SpecialAnnouncementsPanel.tsx",
+      "context": "ConditionalExpression",
+      "text": "Sonderansage konnte nicht gespeichert werden.",
+      "reason": "Operator control or playback/validation error routed through tx in the announcement settings or special-announcement panel; exact text is registered in the standard German and English operator resources and all regional packs."
+    },
+    "source.021df56d6e19a801a0cd.1": {
+      "source": "src/announcements/SpecialAnnouncementsPanel.tsx",
+      "context": "ConditionalExpression",
+      "text": "Sonderansage fehlgeschlagen. Stimme und Audioausgang prüfen.",
+      "reason": "Operator control or playback/validation error routed through tx in the announcement settings or special-announcement panel; exact text is registered in the standard German and English operator resources and all regional packs."
+    },
+    "source.0666c3d21eaa9236a438.1": {
+      "source": "src/announcements/settings.ts",
+      "context": "CallExpression",
+      "text": "Ungültige Einstellung für Verspätungsansagen.",
+      "reason": "Operator control or playback/validation error routed through tx in the announcement settings or special-announcement panel; exact text is registered in the standard German and English operator resources and all regional packs."
+    },
+    "source.28a18561704188e4b181.1": {
+      "source": "src/announcements/specialTexts.ts",
+      "context": "CallExpression",
+      "text": "Bitte höchstens 50 Sonderansagen speichern.",
+      "reason": "Operator control or playback/validation error routed through tx in the announcement settings or special-announcement panel; exact text is registered in the standard German and English operator resources and all regional packs."
+    },
+    "source.d0b72a39663bd52476a7.1": {
+      "source": "src/announcements/specialTexts.ts",
+      "context": "CallExpression",
+      "text": "Bitte Titel und Text der Sonderansage prüfen (höchstens 150 bzw. 6000 Zeichen).",
+      "reason": "Operator control or playback/validation error routed through tx in the announcement settings or special-announcement panel; exact text is registered in the standard German and English operator resources and all regional packs."
+    },
+    "source.e82330937c55ed76e75d.1": {
+      "source": "src/announcements/AutomaticAnnouncements.tsx",
+      "context": "CallExpression",
+      "text": "Ansageneinstellungen konnten nicht geladen werden.",
+      "reason": "Operator control or playback/validation error routed through tx in the announcement settings or special-announcement panel; exact text is registered in the standard German and English operator resources and all regional packs."
+    },
+    "source.849774785817e3e864fa.3": {
+      "source": "src/announcements/AutomaticAnnouncements.tsx",
+      "context": "CallExpression",
+      "text": "Es läuft bereits eine Durchsage.",
+      "reason": "Operator control or playback/validation error routed through tx in the announcement settings or special-announcement panel; exact text is registered in the standard German and English operator resources and all regional packs."
+    },
+    "source.ec5b9453a5bda1c002fa.1": {
+      "source": "src/localEmergency/LocalEmergencyControls.tsx",
+      "context": "CallExpression",
+      "text": "REVOKED",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.18917f8a22d0ab61f010.1": {
+      "source": "src/localEmergency/LocalEmergencyControls.tsx",
+      "context": "ConditionalExpression",
+      "text": "Die Freischaltung wurde zurückgezogen. Bitte vollständig anmelden.",
+      "reason": "Local-mode operator controls/error captions are explicitly routed through tx and registered in German/English and all 31 regional packs."
+    },
+    "source.5755a9f72c1fed9c6f25.1": {
+      "source": "src/localEmergency/LocalEmergencyControls.tsx",
+      "context": "CallExpression",
+      "text": "UNAVAILABLE",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.a88244b7c133600207bc.1": {
+      "source": "src/localEmergency/LocalEmergencyControls.tsx",
+      "context": "ConditionalExpression",
+      "text": "Auf diesem PC ist keine gültige lokale Freischaltung vorhanden. Bitte einmal mit 2FA anmelden.",
+      "reason": "Local-mode operator controls/error captions are explicitly routed through tx and registered in German/English and all 31 regional packs."
+    },
+    "source.81c4dc1b8012f8894e92.1": {
+      "source": "src/localEmergency/LocalEmergencyControls.tsx",
+      "context": "CallExpression",
+      "text": "OUTPUT_ACTIVE",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.7795e2c9c6eed6c42a8b.1": {
+      "source": "src/localEmergency/LocalEmergencyControls.tsx",
+      "context": "ConditionalExpression",
+      "text": "Bitte die laufende Ausgabe vor dem Wechsel beenden.",
+      "reason": "Local-mode operator controls/error captions are explicitly routed through tx and registered in German/English and all 31 regional packs."
+    },
+    "source.1c8c2cf7d0744c6d6b62.1": {
+      "source": "src/localEmergency/LocalEmergencyControls.tsx",
+      "context": "ConditionalExpression",
+      "text": "Der lokale Notbetrieb konnte nicht gestartet werden.",
+      "reason": "Local-mode operator controls/error captions are explicitly routed through tx and registered in German/English and all 31 regional packs."
+    },
+    "source.0f7dfe460f53d0f06b91.1": {
+      "source": "src/localEmergency/runtime.ts",
+      "context": "CallExpression",
+      "text": "LOCAL_MODE_CLOUD_BLOCKED",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.1bd517b94bb3b3cdbc27.1": {
+      "source": "electron/LocalEmergencyAccess.ts",
+      "context": "CallExpression",
+      "text": "LOCAL_MODE_UNAVAILABLE",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.87ebd6247c169b3a429e.1": {
+      "source": "electron/LocalEmergencyAccess.ts",
+      "context": "CallExpression",
+      "text": "LOCAL_MODE_STORAGE",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.1bd517b94bb3b3cdbc27.2": {
+      "source": "electron/LocalEmergencyAccess.ts",
+      "context": "CallExpression",
+      "text": "LOCAL_MODE_UNAVAILABLE",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.1bd517b94bb3b3cdbc27.3": {
+      "source": "electron/LocalEmergencyAccess.ts",
+      "context": "CallExpression",
+      "text": "LOCAL_MODE_UNAVAILABLE",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.e3a00b3fa408ad875e73.1": {
+      "source": "electron/LocalEmergencyAccess.ts",
+      "context": "CallExpression",
+      "text": "LOCAL_MODE_REVOKED",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.e3a00b3fa408ad875e73.2": {
+      "source": "electron/LocalEmergencyAccess.ts",
+      "context": "CallExpression",
+      "text": "LOCAL_MODE_REVOKED",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.1bd517b94bb3b3cdbc27.4": {
+      "source": "electron/LocalEmergencyAccess.ts",
+      "context": "CallExpression",
+      "text": "LOCAL_MODE_UNAVAILABLE",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.1bd517b94bb3b3cdbc27.5": {
+      "source": "electron/LocalEmergencyAccess.ts",
+      "context": "CallExpression",
+      "text": "LOCAL_MODE_UNAVAILABLE",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.f0fa279bbdcb197afa83.1": {
+      "source": "electron/LocalEmergencyAccess.ts",
+      "context": "property:firstname",
+      "text": "Lokaler Notbetrieb",
+      "reason": "Canonical synthetic local identity for edit history, explicitly distinct from a real account. The separate operator status heading is localized through tx."
+    },
+    "source.938ee2e549ca8933d0e3.1": {
+      "source": "electron/LocalEmergencyAccess.ts",
+      "context": "CallExpression",
+      "text": "LOCAL_MODE_EXPIRED_OR_DENIED",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.0fead3666d4b9e4aa7ce.1": {
+      "source": "electron/LocalEmergencyAccess.ts",
+      "context": "CallExpression",
+      "text": "LOCAL_MODE_CLOUD_BLOCKED",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.70b658262ee3eb64d20f.1": {
+      "source": "electron/LocalEmergencyPolicy.ts",
+      "context": "PropertyAccessExpression",
+      "text": "auth:login auth:2fa:verify auth:2fa:cancel auth:restore auth:logout auth:connection auth:local-status auth:local-start\npresentation:list presentation:load presentation:recovery presentation:session-start presentation:mark-clean\ndevice:get window-preferences:get window:toggle-fullscreen window:fullscreen-state window:control platform:appearance\ncommunity:start community:sermons-read community:delay-reasons weather-warnings:read external-loop:read external-loop:weather-locations\nannouncements:settings-read announcements:engine-status announcements:indicator-get announcements:cancel announcements:indicator-set\nregional:selection-read spelling:set-language device-settings:osb-read device-settings:banner-position-read device-settings:output-displays-read\nmedia:list media:mark-used media:legacy-list media:cloud-list media:online-list media:online-status media-window:open media-window:close media-window:select media-window:select-audio media-window:select-countdown media-window:select-advertising\nradio:metadata-start radio:metadata-stop advertising:read spotify:resolve spotify:open spotify:status\ntranslation-packs:list storage:snapshot history-window:open history-window:close service-context:open slide-export:copy slide-export:save screen-test:export\nremote:get remote:next-get remote:next-ready remote:next-thumbnail remote:share-output-ready remote:share-relay\noutputs:off-air outputs:get-state outputs:get-app-mode outputs:paint-report outputs:preview-paint-report outputs:timings outputs:screen-test-report outputs:screen-test-restore\npowerpoint:thumbnail powerpoint:stop powerpoint:receiver-boot local-slides:status local-slides:cancel local-images:status local-images:discard local-models:status\nupdates:current-version updates:status updates:metadata updates:check updates:download updates:cancel-download updates:previous external:open displays:list",
+      "reason": "Technical allowlist of IPC channel identifiers. It contains no operator text and is never rendered."
+    },
+    "source.36d69be5507160fbdbe4.1": {
+      "source": "electron/LocalEmergencyPolicy.ts",
+      "context": "CallExpression",
+      "text": "LOCAL_MODE_EXPIRED_OR_DENIED",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.481ec78357491b7183c9.1": {
+      "source": "electron/LocalEmergencyStore.ts",
+      "context": "CallExpression",
+      "text": "LOCAL_MODE_STORAGE",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.89860076ad1091ed1ea0.1": {
+      "source": "electron/PowerPointOutputRuntime.ts",
+      "context": "CallExpression",
+      "text": "POWERPOINT_MAIN_REQUIRED",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.cdb314236dfecab214ff.1": {
+      "source": "electron/PowerPointOutputRuntime.ts",
+      "context": "CallExpression",
+      "text": "POWERPOINT_CONTROL_REQUIRED",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.89860076ad1091ed1ea0.2": {
+      "source": "electron/PowerPointOutputRuntime.ts",
+      "context": "CallExpression",
+      "text": "POWERPOINT_MAIN_REQUIRED",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.3ad7abe088df19de1632.1": {
+      "source": "electron/main.ts",
+      "context": "NewExpression",
+      "text": "LOCAL_MODE_CLOUD_BLOCKED",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.9f19f0da139b740361e3.1": {
+      "source": "electron/main.ts",
+      "context": "CallExpression",
+      "text": "LOCAL_MODE_GRANT_NOT_SAVED",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.d8ee08f8bf271160d63d.1": {
+      "source": "electron/main.ts",
+      "context": "CallExpression",
+      "text": "LOCAL_MODE_CONTROL_REQUIRED",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.a4fe3b3be694773abbe0.1": {
+      "source": "electron/main.ts",
+      "context": "CallExpression",
+      "text": "LOCAL_MODE_OUTPUT_ACTIVE",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.7f2bc3bbb4d5da219341.1": {
+      "source": "electron/main.ts",
+      "context": "property:message",
+      "text": "Lokaler Notbetrieb: Es werden nur lokal gespeicherte Medien angezeigt.",
+      "reason": "Native local media-status caption, routed through the existing tx(status.message) consumer in MediaBrowser and registered with German/English resources across all regional packs."
+    },
+    "source.c67ebff73db6600c433b.1": {
+      "source": "electron/LocalEmergencyEndpoints.ts",
+      "context": "CallExpression",
+      "text": "LOCAL_MODE_OUTPUT_ACTIVE",
+      "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
     }
   },
   "reviewedTechnicalFiles": {
@@ -12647,6 +12947,10 @@
     "electron/externalLoop/losung.ts": {
       "sha256": "2b1db41c66fefb37633e0763ad801192dfde878e4f6093ec42757d4dd2137420",
       "reason": "Read-only native fixed-host JSON adapter. Candidate text consists solely of developer-console diagnostics, which the user explicitly requested to keep off visitor screens. No operator dialogs or captions."
+    },
+    "shared/operatorTypography.ts": {
+      "sha256": "3d4a1b462cb068700e214a2c8aeca429fd300c2310a99af353d7a593b5add0b7",
+      "reason": "Reviewed operator typography implementation. Preserves PC and digit-prefixed technical acronyms such as 2FA while retaining the existing normalization of uppercase operator templates. No new UI captions or user-authored text processing."
     }
   }
 }

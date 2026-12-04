@@ -258,6 +258,8 @@ contextBridge.exposeInMainWorld("desktop", {
     clear: () => ipcRenderer.invoke("session:clear"),
   },
   auth: {
+    localStatus:()=>ipcRenderer.invoke('auth:local-status'),
+    startLocal:()=>ipcRenderer.invoke('auth:local-start'),
     login: (email: string, password: string, remember: boolean) =>
       ipcRenderer.invoke("auth:login", { email, password, remember }),
     verifyTwoFactor: (challengeId: string, code: string, recovery: boolean) =>

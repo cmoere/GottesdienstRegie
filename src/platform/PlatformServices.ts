@@ -4,6 +4,8 @@ import type {CapabilityState,MediaAsset,MediaStorageStatus,PlatformCapability,Pl
 import type {SpotifyConnectionStatus,SpotifySearchPage,SpotifyTrackReference} from '../spotify/types';
 
 export interface AuthService{
+  localStatus?():Promise<import('../auth').LocalEmergencyStatus>;
+  startLocal?():Promise<AuthSession>;
   login(email:string,password:string,remember:boolean):Promise<LoginResult>;
   verifyTwoFactor(challengeId:string,code:string,recovery:boolean):Promise<AuthSession>;
   cancelTwoFactor(challengeId:string):Promise<void>;

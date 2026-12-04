@@ -214,6 +214,8 @@ interface Window {
             clear: () => Promise<boolean>;
         };
         auth: {
+            localStatus?:()=>Promise<import('./auth').LocalEmergencyStatus>;
+            startLocal?:()=>Promise<import('./auth').AuthSession>;
             login: (email: string, password: string, remember: boolean) => Promise<import('./auth').LoginResult>;
             verifyTwoFactor: (challengeId: string, code: string, recovery: boolean) => Promise<import('./auth').AuthSession>;
             cancelTwoFactor: (challengeId: string) => Promise<boolean>;

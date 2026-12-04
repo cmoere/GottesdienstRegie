@@ -1,4 +1,4 @@
-import {ipcMain,screen,sharedTexture,type BrowserWindow} from 'electron';
+import {ipcMain as nativeIpcMain,screen,sharedTexture,type BrowserWindow} from 'electron';
 import {PowerPointSourceStore} from './PowerPointSourceStore';
 import {startPowerPointHost} from './PowerPointHostClient';
 import {loadPowerPointRuntimeAssets} from './PowerPointRuntimeAssets';
@@ -8,10 +8,11 @@ import {createPowerPointOutputAccess} from './PowerPointOutputAccess';
 import {readPowerPointThumbnail} from './PowerPointThumbnailReader';
 import {createPowerPointPlaybackIntent} from './PowerPointPlaybackIntent';
 
-type Options={libraryRoot:string;runtimeFolder:string;cwd:string;control():BrowserWindow|null;outputs():Array<{role:string;window:BrowserWindow}>;isControlUrl(url:string):boolean};
+type Options={ipc?:typeof nativeIpcMain;libraryRoot:string;runtimeFolder:string;cwd:string;control():BrowserWindow|null;outputs():Array<{role:string;window:BrowserWindow}>;isControlUrl(url:string):boolean};
 /** The production Main composition adapter; also exercised by the full-App
  * integration fixture without replacing this IPC or the owned Office worker. */
 export function installPowerPointOutputRuntime(options:Options){
+ const ipcMain=options.ipc??nativeIpcMain;
  const sourceStore=new PowerPointSourceStore(options.libraryRoot);
  const windows=()=>[options.control(),...options.outputs().map(entry=>entry.window)].filter((window):window is BrowserWindow=>Boolean(window&&!window.isDestroyed()));
  const sendControl=(channel:string,value:unknown)=>{const window=options.control();if(window&&!window.isDestroyed())window.webContents.send(channel,value)};

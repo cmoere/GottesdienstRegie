@@ -1,6 +1,7 @@
 import { signInAnonymously } from 'firebase/auth';
 import { get, onValue, ref, remove, set, update, type Unsubscribe } from 'firebase/database';
 import { communityAuth, communityDatabase } from './firebase';
+import {assertCloudMutationAllowed} from './localEmergency/runtime';
 
 export type LiveQuizPublicOption={id:string;text:string};
 export type LiveQuizPublicQuestion={id:string;type:string;question:string;options:LiveQuizPublicOption[];durationSeconds:number;points:number;allowAnswerChange:boolean;holdTextAnswers:boolean};
@@ -26,11 +27,12 @@ async function unusedCode(){
 export function quizJoinUrl(code:string){return `${JOIN_BASE}?code=${encodeURIComponent(code)}`}
 
 export async function createLiveQuizSession(definition:{id:string;title:string;description:string;quizType:'quiz'|'poll';participation:'anonymous'|'name';questions:Array<{id:string;type:string;question:string;options:Array<{id:string;text:string}>;durationSeconds:number;points:number;allowAnswerChange:boolean;holdTextAnswers?:boolean;disabled:boolean}>}){
+  assertCloudMutationAllowed();
   const ownerUid=await signedInUid(),code=await unusedCode(),id=crypto.randomUUID(),now=Date.now();
   const enabled=definition.questions.filter(question=>!question.disabled),questions=enabled.map(question=>({id:question.id,type:question.type,question:question.question,options:question.options,durationSeconds:question.durationSeconds,points:question.points,allowAnswerChange:question.allowAnswerChange,holdTextAnswers:question.holdTextAnswers!==false}));
   const questionPermissions=Object.fromEntries(enabled.map(question=>[question.id,{allowAnswerChange:question.allowAnswerChange}]));
   const session:LiveQuizSession={id,code,ownerUid,quizId:definition.id,title:definition.title,description:definition.description,quizType:definition.quizType,participation:definition.participation,status:'lobby',activeQuestionId:'',questions,questionPermissions,createdAt:now,expiresAt:now+4*60*60*1000};
-  await update(ref(communityDatabase),{[`quizSessions/${id}`]:session,[`quizCodes/${code}`]:{sessionId:id,ownerUid,expiresAt:session.expiresAt}});
+  assertCloudMutationAllowed();await update(ref(communityDatabase),{[`quizSessions/${id}`]:session,[`quizCodes/${code}`]:{sessionId:id,ownerUid,expiresAt:session.expiresAt}});
   sessionStorage.setItem(sessionKey(definition.id),id);
   return session;
 }
@@ -49,13 +51,15 @@ export function watchLiveQuizAnswers(sessionId:string,listener:(answers:LiveQuiz
 }
 
 export async function openLiveQuizQuestion(sessionId:string,questionId:string){
+  assertCloudMutationAllowed();
   await update(ref(communityDatabase,`quizSessions/${sessionId}`),{status:'open',activeQuestionId:questionId,questionStartedAt:Date.now()});
 }
 
-export async function returnLiveQuizToLobby(sessionId:string){await update(ref(communityDatabase,`quizSessions/${sessionId}`),{status:'lobby',activeQuestionId:''})}
+export async function returnLiveQuizToLobby(sessionId:string){assertCloudMutationAllowed();await update(ref(communityDatabase,`quizSessions/${sessionId}`),{status:'lobby',activeQuestionId:''})}
 
 export async function endLiveQuizSession(session:LiveQuizSession){
+  assertCloudMutationAllowed();
   await update(ref(communityDatabase,`quizSessions/${session.id}`),{status:'ended',activeQuestionId:'',endedAt:Date.now()});
-  await remove(ref(communityDatabase,`quizCodes/${session.code}`));
+  assertCloudMutationAllowed();await remove(ref(communityDatabase,`quizCodes/${session.code}`));
   sessionStorage.removeItem(sessionKey(session.quizId));
 }

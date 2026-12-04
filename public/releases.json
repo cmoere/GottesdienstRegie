@@ -24,9 +24,215 @@
       "line": "0.99",
       "builds": [
         {
+          "version": "0.99.27",
+          "releaseDate": "2026-12-05",
+          "current": true,
+          "overview": {
+            "label": {
+              "de": "Sonderansagen, automatische Verspätungsansagen und lokaler Notbetrieb",
+              "en": "Special announcements, automatic delay announcements and local emergency access"
+            },
+            "text": {
+              "de": "Gespeicherte Sondertexte und freigegebene Meldungen lassen sich gezielt mit Gong abspielen. Verspätungen der verknüpften Veranstaltung werden vor Gottesdienstbeginn auch im Testbetrieb automatisch angesagt. Auf zuvor neu mit 2FA bestätigten Regie-PCs ermöglicht ein geschützter, zeitlich begrenzter lokaler Zugang die Arbeit mit gespeicherten Präsentationen, wenn eine erneute vollständige Anmeldung gerade nicht möglich ist. Das bestehende Anmeldesystem bleibt unverändert.",
+              "en": "Saved custom texts and approved messages can be played on demand with the chime. Delays of the linked event are announced automatically before the service starts, including test operation. On control computers newly confirmed with two-factor authentication, protected time-limited local access supports work with saved presentations when full sign-in is temporarily unavailable. The existing sign-in system remains unchanged."
+            }
+          },
+          "sections": {
+            "new": [
+              {
+                "label": {
+                  "de": "Sonderansagen gezielt abspielen",
+                  "en": "Play special announcements on demand"
+                },
+                "text": {
+                  "de": "Unter Einstellungen → Präsentation ergänzt der Bereich „Sonderansagen“ gespeicherte eigene Titel und Ansagetexte sowie eine Auswahl freigegebener Meldungsansagen. Texte können vorbereitet, gespeichert, geändert, gelöscht, abgespielt und gestoppt werden. Die Ausgabe verwendet die vorhandene lokale Stimme, den originalen Dreiklanggong, den eingestellten Audioausgang und die bestehende Musikabsenkung. Manuelles Abspielen ist auch während des Gottesdienstes und OFF AIR möglich; eine aktive Notfallanzeige verhindert bzw. unterbricht die Wiedergabe.",
+                  "en": "Settings → Presentation now includes Special announcements, with saved custom titles and texts plus a choice of approved message announcements. Texts can be prepared, saved, edited, deleted, played and stopped. Playback uses the existing local voice, original three-tone chime, configured audio output and music attenuation. Manual playback is available during the service and OFF AIR; an active emergency screen prevents or interrupts playback."
+                }
+              },
+              {
+                "label": {
+                  "de": "Verspätungen automatisch ansagen",
+                  "en": "Announce service delays automatically"
+                },
+                "text": {
+                  "de": "Bei aktivierten automatischen Ansagen kann die Verspätung der aktuell verknüpften Veranstaltung selbstständig angesagt werden. Die Funktion berücksichtigt Vorprogramm, Ankommen und Countdown sowie den Testbetrieb. Eine stabile Änderung der Anfangszeit oder des Grundes wird einmal angesagt; reine Uhrticks lösen keine Wiederholung aus. Nach Beginn des Gottesdienstes, im Nachprogramm und OFF AIR bleibt die automatische Verspätungsansage aus. Ein eigener Schalter kann sie deaktivieren. Die deutsche Besucheransage bleibt höflich in der Sie-Form und übernimmt den Grund ohne zusätzlichen „Grund:“-Vorsatz.",
+                  "en": "With automatic announcements enabled, delays of the currently linked event can be announced automatically. This includes pre-program, arrival and countdown phases as well as test operation. A stable change to the start time or reason is announced once; clock ticks do not cause repeated speech. Automatic delay announcements stop after the service begins, in the post-program and OFF AIR. A separate setting can disable them. German visitor speech retains the formal form of address and uses the reason without adding a separate reason prefix."
+                }
+              },
+              {
+                "label": {
+                  "de": "Lokal weiterarbeiten bei fehlender 2FA",
+                  "en": "Continue locally when two-factor sign-in is unavailable"
+                },
+                "text": {
+                  "de": "Nach einer erfolgreichen vollständigen 2FA-Anmeldung auf diesem PC kann „Lokal weiterarbeiten“ im Anmelde- und 2FA-Dialog gewählt werden. Die Gerätefreischaltung gilt sieben Tage, eine lokale Sitzung höchstens vier Stunden und längstens bis zum Ende dieser Freischaltung. Der Modus verwendet eine eigene lokale Kennung und auf die zuvor bestätigten Rechte begrenzte Funktionen für gespeicherte Präsentationen. Cloud- und Kontoänderungen bleiben gesperrt. Es werden keine neuen Server-Endpunkte und keine zusätzliche Installation benötigt.",
+                  "en": "After a successful full two-factor sign-in on this computer, Continue locally is available in the sign-in and two-factor dialogs. Device authorization lasts seven days; each local session lasts at most four hours and never beyond the device authorization deadline. The mode uses a separate local identity and limits saved-presentation functions to previously confirmed rights. Cloud and account changes remain blocked. No new server endpoints or extra installation are required."
+                }
+              }
+            ],
+            "improved": [
+              {
+                "label": {
+                  "de": "Klarer Status und kontrollierter Sitzungsablauf",
+                  "en": "Clear status and controlled session expiry"
+                },
+                "text": {
+                  "de": "Ein dauerhafter Hinweis in der Regie kennzeichnet den lokalen Notbetrieb, zeigt die Frist und bietet Speichern, Ausgabe beenden sowie den Wechsel zur vollständigen Anmeldung an. Vor Ablauf erscheint eine Warnung. Nach Ablauf werden neue Takes gesperrt; laufende Ausgabe wird nicht abrupt geschlossen. Zuvor schreibberechtigte Bediener können weiter speichern und die Ausgabe beenden. Die zusätzliche Statusfläche erhält eigenen Platz und verdeckt keine Vorschau. Besucherfolien werden dadurch nicht verändert.",
+                  "en": "A persistent control-window notice identifies local emergency mode, shows the deadline and offers Save, Stop output and full sign-in. A warning appears before expiry. New takes are blocked after expiry without abruptly closing existing output. Previously authorized editors can still save and stop output. The status area reserves its own space and does not cover the preview. Visitor slides are unchanged."
+                }
+              },
+              {
+                "label": {
+                  "de": "Gemeinsame Steuerung für alle Ansagen",
+                  "en": "Shared control for all announcements"
+                },
+                "text": {
+                  "de": "Sondertexte, Tonproben, normale Meldungsansagen und Verspätungsansagen teilen sich die vorhandene Wiedergabesteuerung. Sprache überlappt nicht; der Musikpegel wird nach Stoppen oder einem Fehler wiederhergestellt. Neue Sondertexte können unmittelbar nach dem Speichern abgespielt werden. Freigabeentzug, Präsentationswechsel sowie geänderte Stimme oder Ausgabezuordnung verhindern die Wiedergabe veralteter Vorbereitungen.",
+                  "en": "Special texts, audio tests, regular messages and delay announcements share the existing playback controller. Speech never overlaps, and music volume is restored after stopping or an error. Newly saved special texts can be played immediately. Revoked approval, presentation changes and changed voices or output routing prevent stale prepared audio from playing."
+                }
+              }
+            ],
+            "fixed": [
+              {
+                "label": {
+                  "de": "Aktuelle Veranstaltungsdaten für Verspätungsansagen",
+                  "en": "Use current linked-event data for delay speech"
+                },
+                "text": {
+                  "de": "Eine bestätigte lokale Anfangszeitänderung wird bereits vor dem zurückkommenden Gemeindedaten-Echo berücksichtigt, auch im Testbetrieb. Beim Wechsel zwischen Veranstaltungen mit gleicher planmäßiger Uhrzeit wird kein Grund aus einer älteren Ausgabe übernommen. Das Speichern eines unabhängigen Sondertextes unterbricht keine laufende normale Meldungsansage.",
+                  "en": "A confirmed local start-time change is respected before the updated community data arrives, including test operation. Switching between events with identical scheduled times no longer reuses a reason from an older output. Saving an unrelated custom text does not interrupt a regular announcement already playing."
+                }
+              },
+              {
+                "label": {
+                  "de": "Freischaltungen und lokale Berechtigungen absichern",
+                  "en": "Protect local authorizations and permissions"
+                },
+                "text": {
+                  "de": "Lokale Freischaltungen entstehen ausschließlich nach bestätigter 2FA und erfolgreicher Sitzungserstellung. Fehlerhafte Anmeldungen, fremde Geräte und ungeeignete Speicherverfahren erzeugen keine Freigabe. Überholte asynchrone Vorgänge und gleichzeitige Schreibzugriffe können keine neueren Freischaltungen überschreiben. Bestätigter Entzug des Präsentationszugriffs und neue Konten ohne dieses Recht entfernen ältere Freigaben. Die Sperre von Konto- und Cloudänderungen wird im Hauptprozess durchgesetzt und bleibt nach lokalem Abmelden bestehen, bis eine vollständige Anmeldung gelingt.",
+                  "en": "Local authorization is created only after verified two-factor authentication and successful session creation. Failed sign-ins, other devices and unsuitable storage methods never create authorization. Stale asynchronous operations and simultaneous writes cannot overwrite newer authorizations. Confirmed removal of presentation access and newly verified accounts without that permission remove older grants. The main process enforces account and cloud restrictions, which remain after local sign-out until full authentication succeeds."
+                }
+              },
+              {
+                "label": {
+                  "de": "Erreichbare Dialoge und korrekte technische Kürzel",
+                  "en": "Reachable dialogs and correct technical abbreviations"
+                },
+                "text": {
+                  "de": "Anmeldung und 2FA-Dialog bleiben mit dem zusätzlichen lokalen Zugang auch in kleinen Fenstern bedienbar und bei Bedarf scrollbar. Neue Sondertexte behalten eine eindeutig zugeordnete Eingabebeschriftung. Die automatische Formatierung erhält technische Kürzel wie „2FA“ und „PC“, statt sie fehlerhaft in gemischte Groß-/Kleinschreibung umzuwandeln.",
+                  "en": "The sign-in and two-factor dialogs remain usable with the additional local option in small windows, with scrolling where needed. Custom announcement texts retain a clearly associated input label. Automatic typography preserves technical abbreviations such as 2FA and PC instead of incorrectly changing their capitalization."
+                }
+              }
+            ],
+            "known": [
+              {
+                "label": {
+                  "de": "Hinweise zum Live-Betrieb",
+                  "en": "Live operation notes"
+                },
+                "text": {
+                  "de": "Der Monitorwechsel ist bei PowerPoint-Originalwiedergabe und aktiver Bildschirmfreigabe gesperrt. KI-Modelle werden bei OFF AIR vorbereitet. Bei knappem Arbeitsspeicher bleibt der Textentwurf verfügbar.",
+                  "en": "Monitor switching is disabled during original PowerPoint playback and active screen sharing. AI models are prepared OFF AIR. If memory runs low, the text draft remains available."
+                }
+              },
+              {
+                "label": {
+                  "de": "Originalgetreue PowerPoint-Wiedergabe",
+                  "en": "Original PowerPoint playback"
+                },
+                "text": {
+                  "de": "Die originalgetreue Wiedergabe benötigt weiterhin Windows und installiertes Microsoft PowerPoint. Die neuen Vorbereitungs- und Diagnosefunktionen ersetzen diesen Wiedergabeweg nicht.",
+                  "en": "Original playback still requires Windows and installed Microsoft PowerPoint. The new preparation and diagnostics features do not replace this playback path."
+                }
+              },
+              {
+                "label": {
+                  "de": "Bildrate im lokalen Netzwerk",
+                  "en": "Frame rate on the local network"
+                },
+                "text": {
+                  "de": "Die tatsächliche Bildrate hängt von Ausgabeleistung, Browser und Netzwerk ab. Die Prüfungen umfassen einen lokalen Browser-Bildstrom und die native Bildaufnahme; sie ersetzen keine Prüfung im jeweiligen Saalnetz.",
+                  "en": "Actual frame rate depends on output performance, browser and network. Checks cover a local browser image stream and native capture; they do not replace testing on the venue’s own network."
+                }
+              },
+              {
+                "label": {
+                  "de": "Erreichbarkeit der Lichtoperator-Ansicht",
+                  "en": "Lighting Operator view access"
+                },
+                "text": {
+                  "de": "Solange der Lichtoperator aktiviert ist, kann jedes Gerät mit Zugriff auf den lokalen Regieserver seine ON-AIR-Inhalte über die feste Adresse sehen. Die Ansicht erlaubt keine Steuerbefehle. Lichtempfehlungen sind Vorschläge und ersetzen keine Prüfung am eingesetzten Scheinwerfer.",
+                  "en": "While the Lighting Operator is enabled, any device with access to the local control server can view its ON-AIR content at the fixed address. The view does not allow control commands. Lighting recommendations are suggestions and do not replace checking the actual fixture."
+                }
+              },
+              {
+                "label": {
+                  "de": "Lokales Netzwerk und Vertrauen des Zertifikats",
+                  "en": "Local network and certificate trust"
+                },
+                "text": {
+                  "de": "regie.local benötigt ein gemeinsames lokales Netzwerk, das mDNS zulässt. Die erfolgreiche Anmeldung ist keine Prüfung aller verbundenen Geräte. Beim ersten Öffnen kann es nötig sein, das erneuerte lokale Zertifikat anhand des angezeigten Fingerabdrucks zu bestätigen. Die Anwendung installiert kein Vertrauen automatisch. Ein zweites Gerät im tatsächlichen Saalnetz wurde hier nicht geprüft.",
+                  "en": "regie.local requires a shared local network that permits mDNS. Successful registration does not verify every connected device. When first opening the page, the renewed local certificate may need to be confirmed against the displayed fingerprint. The application does not install certificate trust automatically. A second device on the actual venue network was not tested here."
+                }
+              },
+              {
+                "label": {
+                  "de": "Räumliche Darstellung und lokale Farbpaletten",
+                  "en": "Spatial rendering and local palettes"
+                },
+                "text": {
+                  "de": "Die räumlichen Objekte verwenden projizierte SVG-Geometrie mit Schattierung. Eigene Farben, Favoriten und zuletzt verwendete Einträge werden lokal am jeweiligen Regie-PC beziehungsweise Browser gespeichert. Die Verfügbarkeit der Pipette hängt vom Browser und Betriebssystem ab.",
+                  "en": "Spatial objects use projected SVG geometry with shading. Custom colors, favorites and recently used entries are stored locally on each control PC or browser. Eyedropper availability depends on the browser and operating system."
+                }
+              },
+              {
+                "label": {
+                  "de": "Feste Haltestelle und regionale Fachbegriffe",
+                  "en": "Fixed stop and regional terminology"
+                },
+                "text": {
+                  "de": "Die ÖPNV-Anbindung ist auf Bielefeld, Beckhausstraße und die dort unterstützten Linien begrenzt. Eine freie Haltestellensuche ist nicht enthalten. Neue ÖPNV-Bedientexte verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Der vorhandene Worker und seine Verwaltungsoberfläche werden durch dieses Update nicht verändert.",
+                  "en": "The public transport integration is limited to Bielefeld, Beckhausstraße and its supported routes. Arbitrary stop search is not included. New public transport controls initially use standard German terminology in German regional variants. This update does not change the existing worker or its administration interface."
+                }
+              },
+              {
+                "label": {
+                  "de": "Originalquiz und fachliche Schreibweisen",
+                  "en": "Original quiz and technical wording"
+                },
+                "text": {
+                  "de": "Die unveränderte Quiz-Webseite benötigt eine Internetverbindung und wählt ihre Fragen je geöffnetem Fenster selbst zufällig. Getrennte Ausgaben können deshalb unterschiedliche Fragen zeigen. Neue Bedienbegriffe und Versionshinweise verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Radiotitel können nur angezeigt werden, wenn der Sender passende Metadaten bereitstellt.",
+                  "en": "The unchanged original quiz website requires internet and selects questions randomly in each open window, so separate outputs can show different questions. New controls and release additions initially use standard German terminology in German regional variants. Radio titles can only be displayed when the station supplies suitable metadata."
+                }
+              },
+              {
+                "label": {
+                  "de": "Verfügbarkeit und Textqualität der Losungs-API",
+                  "en": "Motto API availability and text quality"
+                },
+                "text": {
+                  "de": "Die Losungsfolie benötigt eine erreichbare PGB Losungs-API und gültige aktuelle Daten. Nicht verfügbare Endpunkte und veraltete Tageslosungen werden übersprungen. Einzelne Monatssprüche können bereits in der API einen Satzteil in der Bibelstellenzeile enthalten. Die Software übernimmt diese Quelldaten, ohne den Worker oder den Bibeltext stillschweigend zu verändern.",
+                  "en": "The motto slide requires a reachable PGB API and valid current data. Unavailable endpoints and outdated daily mottos are skipped. Some monthly verses may already contain part of the verse in the API reference field. The application preserves these source data without silently editing the Worker or Bible text."
+                }
+              },
+              {
+                "label": {
+                  "de": "Lokale Freischaltung nach dem Update einrichten",
+                  "en": "Set up local authorization after updating"
+                },
+                "text": {
+                  "de": "Auf diesem PC muss nach dem Update zunächst einmal eine vollständige Anmeldung mit erfolgreicher 2FA erfolgen. Alte gespeicherte Anmeldungen enthalten keinen ausreichenden Nachweis und werden nicht automatisch freigeschaltet. Die Freigabe benötigt einen geschützten Betriebssystemspeicher und gilt für das jeweilige OS-Benutzerprofil. Nicht lokal gespeicherte Cloud-Medien und Funktionen mit Cloudänderungen stehen im Notbetrieb nicht zur Verfügung.",
+                  "en": "This computer needs one successful full two-factor sign-in after updating. Older saved sessions contain insufficient proof and are not automatically authorized. Authorization requires protected operating-system storage and applies to the relevant OS user profile. Media not stored locally and functions that change cloud data are unavailable in local emergency mode."
+                }
+              }
+            ],
+            "notes": []
+          }
+        },
+        {
           "version": "0.99.26",
           "releaseDate": "2026-12-04",
-          "current": true,
+          "current": false,
           "overview": {
             "label": {
               "de": "Predigten und Losungen im Vor- und Nachprogramm",

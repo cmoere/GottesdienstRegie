@@ -9,6 +9,7 @@ export function createElectronServices(bridge:NonNullable<Window['desktop']>):Pl
     target:'desktop',
     capabilities:desktopCapabilities,
     auth:{
+      ...(bridge.auth?.localStatus&&bridge.auth?.startLocal?{localStatus:()=>bridge.auth.localStatus!(),startLocal:()=>bridge.auth.startLocal!()}:{}),
       login:(email,password,remember)=>bridge.auth.login(email,password,remember),
       verifyTwoFactor:(challengeId,code,recovery)=>bridge.auth.verifyTwoFactor(challengeId,code,recovery),
       cancelTwoFactor:async challengeId=>{await bridge.auth.cancelTwoFactor(challengeId)},

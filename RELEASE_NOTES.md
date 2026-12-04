@@ -1,3 +1,89 @@
+# GottesdienstRegie 0.99.27
+
+Gespeicherte Sondertexte und freigegebene Meldungen lassen sich gezielt mit Gong abspielen. Verspätungen der verknüpften Veranstaltung werden vor Gottesdienstbeginn auch im Testbetrieb automatisch angesagt. Auf zuvor neu mit 2FA bestätigten Regie-PCs ermöglicht ein geschützter, zeitlich begrenzter lokaler Zugang die Arbeit mit gespeicherten Präsentationen, wenn eine erneute vollständige Anmeldung gerade nicht möglich ist. Das bestehende Anmeldesystem bleibt unverändert.
+
+## Neu
+
+### Sonderansagen gezielt abspielen
+
+Unter Einstellungen → Präsentation ergänzt der Bereich „Sonderansagen“ gespeicherte eigene Titel und Ansagetexte sowie eine Auswahl freigegebener Meldungsansagen. Texte können vorbereitet, gespeichert, geändert, gelöscht, abgespielt und gestoppt werden. Die Ausgabe verwendet die vorhandene lokale Stimme, den originalen Dreiklanggong, den eingestellten Audioausgang und die bestehende Musikabsenkung. Manuelles Abspielen ist auch während des Gottesdienstes und OFF AIR möglich; eine aktive Notfallanzeige verhindert bzw. unterbricht die Wiedergabe.
+
+### Verspätungen automatisch ansagen
+
+Bei aktivierten automatischen Ansagen kann die Verspätung der aktuell verknüpften Veranstaltung selbstständig angesagt werden. Die Funktion berücksichtigt Vorprogramm, Ankommen und Countdown sowie den Testbetrieb. Eine stabile Änderung der Anfangszeit oder des Grundes wird einmal angesagt; reine Uhrticks lösen keine Wiederholung aus. Nach Beginn des Gottesdienstes, im Nachprogramm und OFF AIR bleibt die automatische Verspätungsansage aus. Ein eigener Schalter kann sie deaktivieren. Die deutsche Besucheransage bleibt höflich in der Sie-Form und übernimmt den Grund ohne zusätzlichen „Grund:“-Vorsatz.
+
+### Lokal weiterarbeiten bei fehlender 2FA
+
+Nach einer erfolgreichen vollständigen 2FA-Anmeldung auf diesem PC kann „Lokal weiterarbeiten“ im Anmelde- und 2FA-Dialog gewählt werden. Die Gerätefreischaltung gilt sieben Tage, eine lokale Sitzung höchstens vier Stunden und längstens bis zum Ende dieser Freischaltung. Der Modus verwendet eine eigene lokale Kennung und auf die zuvor bestätigten Rechte begrenzte Funktionen für gespeicherte Präsentationen. Cloud- und Kontoänderungen bleiben gesperrt. Es werden keine neuen Server-Endpunkte und keine zusätzliche Installation benötigt.
+
+## Verbessert
+
+### Klarer Status und kontrollierter Sitzungsablauf
+
+Ein dauerhafter Hinweis in der Regie kennzeichnet den lokalen Notbetrieb, zeigt die Frist und bietet Speichern, Ausgabe beenden sowie den Wechsel zur vollständigen Anmeldung an. Vor Ablauf erscheint eine Warnung. Nach Ablauf werden neue Takes gesperrt; laufende Ausgabe wird nicht abrupt geschlossen. Zuvor schreibberechtigte Bediener können weiter speichern und die Ausgabe beenden. Die zusätzliche Statusfläche erhält eigenen Platz und verdeckt keine Vorschau. Besucherfolien werden dadurch nicht verändert.
+
+### Gemeinsame Steuerung für alle Ansagen
+
+Sondertexte, Tonproben, normale Meldungsansagen und Verspätungsansagen teilen sich die vorhandene Wiedergabesteuerung. Sprache überlappt nicht; der Musikpegel wird nach Stoppen oder einem Fehler wiederhergestellt. Neue Sondertexte können unmittelbar nach dem Speichern abgespielt werden. Freigabeentzug, Präsentationswechsel sowie geänderte Stimme oder Ausgabezuordnung verhindern die Wiedergabe veralteter Vorbereitungen.
+
+## Behoben
+
+### Aktuelle Veranstaltungsdaten für Verspätungsansagen
+
+Eine bestätigte lokale Anfangszeitänderung wird bereits vor dem zurückkommenden Gemeindedaten-Echo berücksichtigt, auch im Testbetrieb. Beim Wechsel zwischen Veranstaltungen mit gleicher planmäßiger Uhrzeit wird kein Grund aus einer älteren Ausgabe übernommen. Das Speichern eines unabhängigen Sondertextes unterbricht keine laufende normale Meldungsansage.
+
+### Freischaltungen und lokale Berechtigungen absichern
+
+Lokale Freischaltungen entstehen ausschließlich nach bestätigter 2FA und erfolgreicher Sitzungserstellung. Fehlerhafte Anmeldungen, fremde Geräte und ungeeignete Speicherverfahren erzeugen keine Freigabe. Überholte asynchrone Vorgänge und gleichzeitige Schreibzugriffe können keine neueren Freischaltungen überschreiben. Bestätigter Entzug des Präsentationszugriffs und neue Konten ohne dieses Recht entfernen ältere Freigaben. Die Sperre von Konto- und Cloudänderungen wird im Hauptprozess durchgesetzt und bleibt nach lokalem Abmelden bestehen, bis eine vollständige Anmeldung gelingt.
+
+### Erreichbare Dialoge und korrekte technische Kürzel
+
+Anmeldung und 2FA-Dialog bleiben mit dem zusätzlichen lokalen Zugang auch in kleinen Fenstern bedienbar und bei Bedarf scrollbar. Neue Sondertexte behalten eine eindeutig zugeordnete Eingabebeschriftung. Die automatische Formatierung erhält technische Kürzel wie „2FA“ und „PC“, statt sie fehlerhaft in gemischte Groß-/Kleinschreibung umzuwandeln.
+
+## Bekannte Einschränkungen
+
+### Hinweise zum Live-Betrieb
+
+Der Monitorwechsel ist bei PowerPoint-Originalwiedergabe und aktiver Bildschirmfreigabe gesperrt. KI-Modelle werden bei OFF AIR vorbereitet. Bei knappem Arbeitsspeicher bleibt der Textentwurf verfügbar.
+
+### Originalgetreue PowerPoint-Wiedergabe
+
+Die originalgetreue Wiedergabe benötigt weiterhin Windows und installiertes Microsoft PowerPoint. Die neuen Vorbereitungs- und Diagnosefunktionen ersetzen diesen Wiedergabeweg nicht.
+
+### Bildrate im lokalen Netzwerk
+
+Die tatsächliche Bildrate hängt von Ausgabeleistung, Browser und Netzwerk ab. Die Prüfungen umfassen einen lokalen Browser-Bildstrom und die native Bildaufnahme; sie ersetzen keine Prüfung im jeweiligen Saalnetz.
+
+### Erreichbarkeit der Lichtoperator-Ansicht
+
+Solange der Lichtoperator aktiviert ist, kann jedes Gerät mit Zugriff auf den lokalen Regieserver seine ON-AIR-Inhalte über die feste Adresse sehen. Die Ansicht erlaubt keine Steuerbefehle. Lichtempfehlungen sind Vorschläge und ersetzen keine Prüfung am eingesetzten Scheinwerfer.
+
+### Lokales Netzwerk und Vertrauen des Zertifikats
+
+regie.local benötigt ein gemeinsames lokales Netzwerk, das mDNS zulässt. Die erfolgreiche Anmeldung ist keine Prüfung aller verbundenen Geräte. Beim ersten Öffnen kann es nötig sein, das erneuerte lokale Zertifikat anhand des angezeigten Fingerabdrucks zu bestätigen. Die Anwendung installiert kein Vertrauen automatisch. Ein zweites Gerät im tatsächlichen Saalnetz wurde hier nicht geprüft.
+
+### Räumliche Darstellung und lokale Farbpaletten
+
+Die räumlichen Objekte verwenden projizierte SVG-Geometrie mit Schattierung. Eigene Farben, Favoriten und zuletzt verwendete Einträge werden lokal am jeweiligen Regie-PC beziehungsweise Browser gespeichert. Die Verfügbarkeit der Pipette hängt vom Browser und Betriebssystem ab.
+
+### Feste Haltestelle und regionale Fachbegriffe
+
+Die ÖPNV-Anbindung ist auf Bielefeld, Beckhausstraße und die dort unterstützten Linien begrenzt. Eine freie Haltestellensuche ist nicht enthalten. Neue ÖPNV-Bedientexte verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Der vorhandene Worker und seine Verwaltungsoberfläche werden durch dieses Update nicht verändert.
+
+### Originalquiz und fachliche Schreibweisen
+
+Die unveränderte Quiz-Webseite benötigt eine Internetverbindung und wählt ihre Fragen je geöffnetem Fenster selbst zufällig. Getrennte Ausgaben können deshalb unterschiedliche Fragen zeigen. Neue Bedienbegriffe und Versionshinweise verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Radiotitel können nur angezeigt werden, wenn der Sender passende Metadaten bereitstellt.
+
+### Verfügbarkeit und Textqualität der Losungs-API
+
+Die Losungsfolie benötigt eine erreichbare PGB Losungs-API und gültige aktuelle Daten. Nicht verfügbare Endpunkte und veraltete Tageslosungen werden übersprungen. Einzelne Monatssprüche können bereits in der API einen Satzteil in der Bibelstellenzeile enthalten. Die Software übernimmt diese Quelldaten, ohne den Worker oder den Bibeltext stillschweigend zu verändern.
+
+### Lokale Freischaltung nach dem Update einrichten
+
+Auf diesem PC muss nach dem Update zunächst einmal eine vollständige Anmeldung mit erfolgreicher 2FA erfolgen. Alte gespeicherte Anmeldungen enthalten keinen ausreichenden Nachweis und werden nicht automatisch freigeschaltet. Die Freigabe benötigt einen geschützten Betriebssystemspeicher und gilt für das jeweilige OS-Benutzerprofil. Nicht lokal gespeicherte Cloud-Medien und Funktionen mit Cloudänderungen stehen im Notbetrieb nicht zur Verfügung.
+
+---
+
 # GottesdienstRegie 0.99.26
 
 Zwei neue optionale Loop-Elemente ergänzen die Besucherinformation: öffentliche Predigtinformationen aus den bestehenden Gemeindedaten und Losungen aus der PGB Losungs-API. Ansichten, Auswahl und Dauer werden je Element gespeichert. Vorbereitete Losungen werden gemeinsam an MAIN und seine Live-Vorschau übertragen.

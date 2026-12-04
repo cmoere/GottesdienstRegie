@@ -1,4 +1,6 @@
 import {ServiceDelayController} from './ServiceDelayController';
+import {LocalEmergencyEntry,LocalEmergencyBanner,useLocalEmergencyExpiry} from './localEmergency/LocalEmergencyControls';
+import {setLocalEmergencyMode} from './localEmergency/runtime';
 import {ServiceTimePopover} from './ServiceTimePopover';
 import {publishLiveSlideSchedule,pauseLiveSlideSchedule,clearLiveSlideSchedule} from './LiveSlideProgress';
 import {operatorSectionTitle} from '../shared/operatorTypography';
@@ -333,7 +335,7 @@ function randomLoginImage(theme: ThemeMode) {
   return images[Math.floor(Math.random() * images.length)];
 }
 
-function Login({
+export function Login({
   authenticated,
   device,
 }: {
@@ -586,6 +588,7 @@ function Login({
           <button className="primary" disabled={busy}>
             {t(busy ? "signingIn" : "signIn")}
           </button>
+          <LocalEmergencyEntry auth={auth} accepted={termsAccepted} onEntered={authenticated}/>
           <button
             type="button"
             className="forgot"
@@ -678,6 +681,7 @@ function Login({
                 {t(verifyBusy ? "verifying" : "confirm")}
               </button>
             </div>
+            <LocalEmergencyEntry auth={auth} accepted={termsAccepted} onEntered={localSession=>{if(twoFactor)void cancelTwoFactorWith(auth,twoFactor.challengeId).catch(()=>{});setTwoFactor(null);authenticated(localSession)}}/>
           </form>
         </div>
       )}
@@ -7188,9 +7192,11 @@ function AppShell({
         },
       });
   };
+  const localExpired=useLocalEmergencyExpiry(session.localEmergency?session.expiresAt:undefined);
+  useEffect(()=>{if(!localExpired)return;const current=usePresentation.getState();current.setLiveTimerPaused(current.liveSlideId);void window.desktop?.powerPoint?.command('pause').catch(()=>{})},[localExpired]);
   const user = session.user,
     access = user.appAccess.gottesdienstRegie,
-    can = (permission: string) => session.permissions.includes(permission),
+    can = (permission: string) => !localExpired&&session.permissions.includes(permission),
     canEdit = can("presentationEdit"),
     canConfigure = can("outputSettings") || can("appSettings");
   const displayName =
@@ -7956,6 +7962,7 @@ function AppShell({
     saveNow,
   ]);
   async function leave() {
+    if(session.localEmergency)await saveNow();
     if (state.onAir) {
       await backgroundAudioEngine.stop();
       await window.desktop?.goOffAir();
@@ -8746,12 +8753,13 @@ function AppShell({
     requestedMode: LiveSessionMode = 'live',
     testScenario: PostProgramTestScenario = 'automatic',
   ) {
-    if (airBusy.current || !can("presentationLive") || !window.desktop) return;
+    if (airBusy.current || (!can("presentationLive")&&(!usePresentation.getState().onAir||preflightOnly)) || !window.desktop) return;
     const state=usePresentation.getState(),startGuard=captureLiveStartGuard(state);
     airBusy.current = true;
     setAirStarting(true);
     try {
     const sessionAction=resolveSessionAction({...appMode,onAir:state.onAir},requestedMode);
+    if(!can('presentationLive')&&sessionAction!=='stop')return;
     if(!preflightOnly&&sessionAction==='confirm-production'&&!confirm(tx("Testbetrieb beenden und die verknüpfte Veranstaltung wirklich ON AIR starten?")))return;
     if (sessionAction==='stop' && !preflightOnly) {
       screenTest.interrupt();
@@ -8993,7 +9001,7 @@ function AppShell({
     lastEdit = state.editHistory.at(-1);
   return (
     <div
-      className={`app production-app ${target==='web'?'web-editor':''} mode-${state.mode} ${state.onAir ? "is-on-air" : ""} ${state.items.find(item=>item.id===state.selectedItemId)?.metadata.importMode==='original'?'has-original-powerpoint':''}`}
+      className={`app production-app ${session.localEmergency?'local-emergency-mode':''} ${target==='web'?'web-editor':''} mode-${state.mode} ${state.onAir ? "is-on-air" : ""} ${state.items.find(item=>item.id===state.selectedItemId)?.metadata.importMode==='original'?'has-original-powerpoint':''}`}
       onClick={() => setMenuOpen(null)}
     >
       <AnnouncementBannerController quick={previewQuick}/>
@@ -9003,6 +9011,7 @@ function AppShell({
       <ScreenSharingController/><LiveAnnotationsController quickActive={Boolean(previewQuick)}/><AdvertisingController/>
       {screenTest.dialog}
       <ServiceOnAirReminder/>
+      {session.localEmergency&&<LocalEmergencyBanner session={session} onSave={()=>void saveNow()} onStop={()=>void air(false,undefined,appMode.mode==='test'?'test':'live')} onLeave={()=>setLogoutConfirm(true)}/>}
       <div className="menubar">
         <WindowControls />
         <FileMenu
@@ -9174,7 +9183,7 @@ function AppShell({
         {testStartOpen&&<TestStartDialog onClose={()=>setTestStartOpen(false)} onStart={scenario=>{setTestStartOpen(false);void air(false,undefined,'test',scenario)}}/>}
         <div className="live-session-controls">
         <button type="button" className={`test-session-button ${appMode.mode==='test' ? 'active' : ''}`}
-          disabled={airStarting || !can('presentationLive') || !window.desktop || (state.onAir&&appMode.mode==='normal')}
+          disabled={airStarting || (!can('presentationLive')&&!(state.onAir&&appMode.mode==='test')) || !window.desktop || (state.onAir&&appMode.mode==='normal')}
           title={t("operatorTestHint")}
           onClick={()=>state.onAir?void air(false,undefined,'test'):setTestStartOpen(true)}>
           {appMode.mode==='test'&&state.onAir ? t('operatorTestEnd') : t('operatorTestStart')}
@@ -9183,7 +9192,7 @@ function AppShell({
           className={`onair ${state.onAir&&appMode.mode==='normal' ? "live" : ""}`}
           disabled={
             airStarting ||
-            !can("presentationLive") ||
+            (!can("presentationLive")&&!(state.onAir&&appMode.mode==='normal')) ||
             !window.desktop ||
             ((!state.onAir||appMode.mode==='test') && (!state.mainDisplayId || !state.eventLink?.eventKey))
           }
@@ -9439,6 +9448,7 @@ export function App() {
   const [session, setSession] = useState<AuthSession | null | undefined>(
     undefined,
   );
+  setLocalEmergencyMode(Boolean(session?.localEmergency));
   const [device, setDevice] = useRegisteredDevice();
   const [startupProgress, setStartupProgress] = useState(0);
   const [closing, setClosing] = useState(false);

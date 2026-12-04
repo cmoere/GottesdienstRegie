@@ -1,0 +1,29 @@
+import {describe,it,expect} from 'vitest';
+import {DelayAnnouncementGate,buildDelayAnnouncement} from './DelayAnnouncement';
+const now=new Date('2026-12-06T09:30:00Z').getTime();
+const times={plannedAtMs:now,effectiveAtMs:now+15*60_000,reason:'Organisatorische Gründe'};
+describe('automatic delay announcement',()=>{
+ it('uses the confirmed time and literal reason without a Grund prefix',()=>{
+  expect(buildDelayAnnouncement(times,now)?.text).toBe('Unser Gottesdienst beginnt voraussichtlich um 10:45 Uhr. Bitte haben Sie noch einen Moment Geduld. Organisatorische Gründe');
+  expect(buildDelayAnnouncement({...times,reason:''},now)?.text).not.toContain('Grund');
+ });
+ it('detects an overdue planned start but does not announce an on-time future service',()=>{
+  expect(buildDelayAnnouncement({...times,effectiveAtMs:now},now-1)).toBeNull();
+  expect(buildDelayAnnouncement({...times,effectiveAtMs:now},now)?.text).toContain('Bitte haben Sie');
+ });
+ it('settles for two seconds, waits behind another announcement and never repeats on clock ticks',()=>{
+  const gate=new DelayAnnouncementGate();
+  expect(gate.next('session',times,now,false)).toBeNull();
+  expect(gate.next('session',times,now+2000,true)).toBeNull();
+  expect(gate.next('session',times,now+3000,false)).not.toBeNull();
+  expect(gate.next('session',times,now+120_000,false)).toBeNull();
+  expect(gate.next('session',times,now+20*60_000,false)).toBeNull();
+ });
+ it('announces a new reason/time once and resets only for another live session',()=>{
+  const gate=new DelayAnnouncementGate();gate.next('a',times,now,false);gate.next('a',times,now+2000,false);
+  const changed={...times,reason:'Technische Störung'};
+  expect(gate.next('a',changed,now+3000,false)).toBeNull();expect(gate.next('a',changed,now+5000,false)).not.toBeNull();
+  expect(gate.next(null,null,now+6000,false)).toBeNull();
+  gate.next('b',times,now+7000,false);expect(gate.next('b',times,now+9000,false)).not.toBeNull();
+ });
+});
