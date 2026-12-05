@@ -24,9 +24,225 @@
       "line": "0.99",
       "builds": [
         {
-          "version": "0.99.29",
+          "version": "0.99.30",
           "releaseDate": "2026-12-05",
           "current": true,
+          "overview": {
+            "label": {
+              "de": "Verlässliche Verspätungsansagen und kompakte Hinweise",
+              "en": "Reliable delay announcements and compact notices"
+            },
+            "text": {
+              "de": "Verspätungsansagen wiederholen sich vor dem Gottesdienst alle drei Minuten auf Deutsch und Englisch. Bestätigte spätere Anfangszeiten werden sofort übertragen; im echten ON AIR folgt die weitere Verspätung minutengenau. Kompakte Banner schaffen mehr Platz für Folien. Dieses Update enthält außerdem den eigenen Einklang-Gong für Sonderansagen und Korrekturen gegen unerwartete Countdown-Wechsel.",
+              "en": "Before the service, delay announcements repeat every three minutes in German and English. Confirmed later start times are synchronized immediately, followed by minute-level delay updates in real ON AIR operation. Compact banners leave more space for slides. This update also includes a dedicated single-tone gong for special announcements and fixes for unexpected countdown transitions."
+            }
+          },
+          "sections": {
+            "new": [
+              {
+                "label": {
+                  "de": "Eigener Einklang-Gong für Sonderansagen",
+                  "en": "Dedicated single-tone gong for special announcements"
+                },
+                "text": {
+                  "de": "Manuell ausgewählte Sonderansagen beginnen mit dem bereitgestellten Einklang-Gong. Deutsch und Englisch folgen nach einem gemeinsamen Gong. Automatische Meldungen, Verspätungsansagen und allgemeine Tonproben behalten den bisherigen Dreiklang.",
+                  "en": "Manually selected special announcements begin with the supplied single-tone gong. German and English follow after one shared chime. Scheduled messages, delay announcements and general audio probes retain the original three-tone chime."
+                }
+              }
+            ],
+            "improved": [
+              {
+                "label": {
+                  "de": "Verspätungsansagen alle drei Minuten",
+                  "en": "Delay announcements every three minutes"
+                },
+                "text": {
+                  "de": "Eine weiterhin gültige Verspätung wird vor Gottesdienstbeginn alle drei Minuten erneut angesagt, auch im Testbetrieb. Die Wiedergabe erfolgt zuerst auf Deutsch und danach auf Englisch. Ein geänderter Beginn oder Grund wird nach kurzer Stabilisierung neu angesagt; minutengenaue Datenaktualisierungen lösen keine zusätzlichen Ansagen aus. Beim Gottesdienstbeginn und OFF AIR endet die Wiederholung.",
+                  "en": "An eligible delay is announced again every three minutes before the service starts, including in test operation. Playback is in German first, followed by English. A changed start time or reason triggers an announcement after a short settling period; minute-level data updates do not cause extra announcements. Repetition stops at service start and OFF AIR."
+                }
+              },
+              {
+                "label": {
+                  "de": "Live-Abgleich der Veranstaltungszeiten",
+                  "en": "Live synchronization of event times"
+                },
+                "text": {
+                  "de": "Eine bestätigte spätere lokale Anfangszeit wird unmittelbar an die verknüpfte Veranstaltung übertragen. Im echten ON AIR werden danach erreichte Verspätungsminuten fortlaufend gespeichert. Geplante Originalzeiten, Veranstaltungsdauer und Verspätungsgrund bleiben erhalten. Schreibvorgänge sind serialisiert und werden bei Fehlern erneut versucht. Automatische Übertragungen benötigen die ON-AIR-Berechtigung; Testbetrieb und lokaler Notfallzugang verändern keine echten Termine.",
+                  "en": "A confirmed later local start is synchronized immediately with the linked event. In real ON AIR operation, subsequently observed delay minutes are stored continuously. Original planned times, event duration and delay reasons are preserved. Writes are serialized and retried after errors. Automatic synchronization requires ON AIR permission; test operation and local emergency access do not modify real events."
+                }
+              },
+              {
+                "label": {
+                  "de": "Mehr Platz durch kompakte Banner",
+                  "en": "More space with compact banners"
+                },
+                "text": {
+                  "de": "Der Verspätungshinweis passt seine Höhe an Text und Info-Symbol an. Lange Gründe bleiben in einem begrenzten Bereich langsam scrollbar. Das Meldungsband reserviert Platz für eine Textzeile mit schmalem Abstand. Folie, Wetterwarnung und weitere Einblendungen berücksichtigen dieselben Abstände. Das Info-Symbol ist etwas größer; der englische Wartehinweis lautet nun „Thank you for your patience.“.",
+                  "en": "The delay notice adapts its height to its text and information icon. Long reasons remain slowly scrollable in a bounded area. The message ribbon reserves room for one text line with modest spacing. Slides, weather warnings and other overlays use matching offsets. The information icon is slightly larger, and the English waiting notice now says “Thank you for your patience.”."
+                }
+              },
+              {
+                "label": {
+                  "de": "Laufende und kommende Veranstaltungen auswählen",
+                  "en": "Select current and upcoming events"
+                },
+                "text": {
+                  "de": "Die Veranstaltungsauswahl berücksichtigt den tatsächlichen Beginn und das tatsächliche Ende. Bereits beendete Termine werden ausgeblendet; laufende Termine vom Vortag sowie verschobene und kommende Veranstaltungen bleiben berücksichtigt. Die geöffnete Auswahl aktualisiert ihren Zeitfilter. Eine bestehende Verknüpfung bleibt separat einsehbar.",
+                  "en": "Event selection uses effective start and end times. Finished events are hidden, while overnight events still running, delayed events and future events remain eligible. The open picker refreshes its time filter. An existing event link remains separately inspectable."
+                }
+              }
+            ],
+            "fixed": [
+              {
+                "label": {
+                  "de": "Unerwartete Countdown-Wechsel verhindern",
+                  "en": "Prevent unexpected countdown transitions"
+                },
+                "text": {
+                  "de": "Automatische Wechsel lösen ihre Ziele erneut gegen den aktuellen Ablauf auf. Entfernte oder deaktivierte Countdown-Folien und Inhalte ohne zugehörigen Abschnitt können nicht mehr über veraltete Zielinformationen gestartet werden. Ein alter Timer darf eine spätere manuelle Folienauswahl nicht überschreiben.",
+                  "en": "Automatic transitions resolve targets against the current rundown. Deleted or disabled countdown slides and content without a valid section can no longer be started through stale target information. An old timer cannot overwrite a subsequent manual slide selection."
+                }
+              },
+              {
+                "label": {
+                  "de": "MAIN-Tastenkürzel beachten Popups und eigene Belegungen",
+                  "en": "MAIN shortcuts respect dialogs and custom assignments"
+                },
+                "text": {
+                  "de": "Die Countdown-Schnellanzeige reagiert auf einen bewussten einzelnen F7-Aufruf. Tastenkombinationen, Wiederholungen durch Gedrückthalten und Eingaben in Popups oder Editoren lösen sie nicht nebenbei aus. Eigene Tastenkürzel haben Vorrang. Die Tastatursteuerung bewegt den darunterliegenden Ablauf nicht, solange ein Dialog den Fokus hat.",
+                  "en": "The countdown quick screen responds to an intentional bare F7 press. Modified keys, held-key repeats and input inside dialogs or editors do not trigger it accidentally. Custom shortcut assignments take precedence. Keyboard controls do not navigate the underlying rundown while a dialog has focus."
+                }
+              }
+            ],
+            "known": [
+              {
+                "label": {
+                  "de": "Hinweise zum Live-Betrieb",
+                  "en": "Live operation notes"
+                },
+                "text": {
+                  "de": "Der Monitorwechsel ist bei PowerPoint-Originalwiedergabe und aktiver Bildschirmfreigabe gesperrt. KI-Modelle werden bei OFF AIR vorbereitet. Bei knappem Arbeitsspeicher bleibt der Textentwurf verfügbar.",
+                  "en": "Monitor switching is disabled during original PowerPoint playback and active screen sharing. AI models are prepared OFF AIR. If memory runs low, the text draft remains available."
+                }
+              },
+              {
+                "label": {
+                  "de": "Originalgetreue PowerPoint-Wiedergabe",
+                  "en": "Original PowerPoint playback"
+                },
+                "text": {
+                  "de": "Die originalgetreue Wiedergabe benötigt weiterhin Windows und installiertes Microsoft PowerPoint. Die neuen Vorbereitungs- und Diagnosefunktionen ersetzen diesen Wiedergabeweg nicht.",
+                  "en": "Original playback still requires Windows and installed Microsoft PowerPoint. The new preparation and diagnostics features do not replace this playback path."
+                }
+              },
+              {
+                "label": {
+                  "de": "Bildrate im lokalen Netzwerk",
+                  "en": "Frame rate on the local network"
+                },
+                "text": {
+                  "de": "Die tatsächliche Bildrate hängt von Ausgabeleistung, Browser und Netzwerk ab. Die Prüfungen umfassen einen lokalen Browser-Bildstrom und die native Bildaufnahme; sie ersetzen keine Prüfung im jeweiligen Saalnetz.",
+                  "en": "Actual frame rate depends on output performance, browser and network. Checks cover a local browser image stream and native capture; they do not replace testing on the venue’s own network."
+                }
+              },
+              {
+                "label": {
+                  "de": "Erreichbarkeit der Lichtoperator-Ansicht",
+                  "en": "Lighting Operator view access"
+                },
+                "text": {
+                  "de": "Solange der Lichtoperator aktiviert ist, kann jedes Gerät mit Zugriff auf den lokalen Regieserver seine ON-AIR-Inhalte über die feste Adresse sehen. Die Ansicht erlaubt keine Steuerbefehle. Lichtempfehlungen sind Vorschläge und ersetzen keine Prüfung am eingesetzten Scheinwerfer.",
+                  "en": "While the Lighting Operator is enabled, any device with access to the local control server can view its ON-AIR content at the fixed address. The view does not allow control commands. Lighting recommendations are suggestions and do not replace checking the actual fixture."
+                }
+              },
+              {
+                "label": {
+                  "de": "Lokales Netzwerk und Vertrauen des Zertifikats",
+                  "en": "Local network and certificate trust"
+                },
+                "text": {
+                  "de": "regie.local benötigt ein gemeinsames lokales Netzwerk, das mDNS zulässt. Die erfolgreiche Anmeldung ist keine Prüfung aller verbundenen Geräte. Beim ersten Öffnen kann es nötig sein, das erneuerte lokale Zertifikat anhand des angezeigten Fingerabdrucks zu bestätigen. Die Anwendung installiert kein Vertrauen automatisch. Ein zweites Gerät im tatsächlichen Saalnetz wurde hier nicht geprüft.",
+                  "en": "regie.local requires a shared local network that permits mDNS. Successful registration does not verify every connected device. When first opening the page, the renewed local certificate may need to be confirmed against the displayed fingerprint. The application does not install certificate trust automatically. A second device on the actual venue network was not tested here."
+                }
+              },
+              {
+                "label": {
+                  "de": "Räumliche Darstellung und lokale Farbpaletten",
+                  "en": "Spatial rendering and local palettes"
+                },
+                "text": {
+                  "de": "Die räumlichen Objekte verwenden projizierte SVG-Geometrie mit Schattierung. Eigene Farben, Favoriten und zuletzt verwendete Einträge werden lokal am jeweiligen Regie-PC beziehungsweise Browser gespeichert. Die Verfügbarkeit der Pipette hängt vom Browser und Betriebssystem ab.",
+                  "en": "Spatial objects use projected SVG geometry with shading. Custom colors, favorites and recently used entries are stored locally on each control PC or browser. Eyedropper availability depends on the browser and operating system."
+                }
+              },
+              {
+                "label": {
+                  "de": "Feste Haltestelle und regionale Fachbegriffe",
+                  "en": "Fixed stop and regional terminology"
+                },
+                "text": {
+                  "de": "Die ÖPNV-Anbindung ist auf Bielefeld, Beckhausstraße und die dort unterstützten Linien begrenzt. Eine freie Haltestellensuche ist nicht enthalten. Neue ÖPNV-Bedientexte verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Der vorhandene Worker und seine Verwaltungsoberfläche werden durch dieses Update nicht verändert.",
+                  "en": "The public transport integration is limited to Bielefeld, Beckhausstraße and its supported routes. Arbitrary stop search is not included. New public transport controls initially use standard German terminology in German regional variants. This update does not change the existing worker or its administration interface."
+                }
+              },
+              {
+                "label": {
+                  "de": "Originalquiz und fachliche Schreibweisen",
+                  "en": "Original quiz and technical wording"
+                },
+                "text": {
+                  "de": "Die unveränderte Quiz-Webseite benötigt eine Internetverbindung und wählt ihre Fragen je geöffnetem Fenster selbst zufällig. Getrennte Ausgaben können deshalb unterschiedliche Fragen zeigen. Neue Bedienbegriffe und Versionshinweise verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Radiotitel können nur angezeigt werden, wenn der Sender passende Metadaten bereitstellt.",
+                  "en": "The unchanged original quiz website requires internet and selects questions randomly in each open window, so separate outputs can show different questions. New controls and release additions initially use standard German terminology in German regional variants. Radio titles can only be displayed when the station supplies suitable metadata."
+                }
+              },
+              {
+                "label": {
+                  "de": "Verfügbarkeit und Textqualität der Losungs-API",
+                  "en": "Motto API availability and text quality"
+                },
+                "text": {
+                  "de": "Die Losungsfolie benötigt eine erreichbare PGB Losungs-API und gültige aktuelle Daten. Nicht verfügbare Endpunkte und veraltete Tageslosungen werden übersprungen. Einzelne Monatssprüche können bereits in der API einen Satzteil in der Bibelstellenzeile enthalten. Die Software übernimmt diese Quelldaten, ohne den Worker oder den Bibeltext stillschweigend zu verändern.",
+                  "en": "The motto slide requires a reachable PGB API and valid current data. Unavailable endpoints and outdated daily mottos are skipped. Some monthly verses may already contain part of the verse in the API reference field. The application preserves these source data without silently editing the Worker or Bible text."
+                }
+              },
+              {
+                "label": {
+                  "de": "Lokale Freischaltung nach dem Update einrichten",
+                  "en": "Set up local authorization after updating"
+                },
+                "text": {
+                  "de": "Auf diesem PC muss nach dem Update zunächst einmal eine vollständige Anmeldung mit erfolgreicher 2FA erfolgen. Alte gespeicherte Anmeldungen enthalten keinen ausreichenden Nachweis und werden nicht automatisch freigeschaltet. Die Freigabe benötigt einen geschützten Betriebssystemspeicher und gilt für das jeweilige OS-Benutzerprofil. Nicht lokal gespeicherte Cloud-Medien und Funktionen mit Cloudänderungen stehen im Notbetrieb nicht zur Verfügung.",
+                  "en": "This computer needs one successful full two-factor sign-in after updating. Older saved sessions contain insufficient proof and are not automatically authorized. Authorization requires protected operating-system storage and applies to the relevant OS user profile. Media not stored locally and functions that change cloud data are unavailable in local emergency mode."
+                }
+              },
+              {
+                "label": {
+                  "de": "Voraussetzungen für die Live-Speicherung",
+                  "en": "Requirements for live event updates"
+                },
+                "text": {
+                  "de": "Die automatische Speicherung benötigt eine verknüpfte, verfügbare Veranstaltung mit gültigen Zeiten, eine Berechtigung für ON AIR, eine Online-Verbindung und Schreibzugriff auf die vorhandenen Veranstaltungsfelder. Testbetrieb, lokaler Notbetrieb und OFF AIR schreiben keine automatischen Verspätungen in die Gemeindedaten. Die Firebase-Struktur und ihre Zugriffsregeln werden durch dieses Update nicht umgestellt.",
+                  "en": "Automatic saving requires an available linked event with valid times, editing permission, an online connection and write access to the existing event fields. Test operation, local emergency mode and OFF AIR do not automatically write delay updates to community data. This update does not replace the Firebase structure or access rules."
+                }
+              },
+              {
+                "label": {
+                  "de": "Erster Download und Prüfung englischer Texte",
+                  "en": "Initial download and review of English text"
+                },
+                "text": {
+                  "de": "Für die erste automatische Übersetzung eines fehlenden englischen Texts wird das lokale Übersetzungsmodell einmalig aus dem Internet geladen. Vorlagen und bereits gespeicherte englische Texte benötigen dieses Modell nicht. Automatische Übersetzungen können redaktionelle Nacharbeit benötigen; eine eigene englische Fassung bleibt vorrangig. Die mitgelieferten Ansagenstimmen benötigen keine separate Installation.",
+                  "en": "The first automatic translation of missing English text downloads the local translation model once. Templates and already saved English texts do not require that model. Automatic translations may need editorial review; authored English text takes precedence. The included announcement voices need no separate installation."
+                }
+              }
+            ],
+            "notes": []
+          }
+        },
+        {
+          "version": "0.99.29",
+          "releaseDate": "2026-12-05",
+          "current": false,
           "overview": {
             "label": {
               "de": "Zweisprachige Ansagen und verlässliche Ablaufzeiten",
