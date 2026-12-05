@@ -9,7 +9,7 @@ export function readServiceDelaySnapshot(value:unknown):ServiceDelaySnapshot|nul
 }
 export function serviceDelayText(state:ServiceDelaySnapshot|null|undefined,nowMs:number,language:'de'|'en'='de'):string|null{
  if(!state||!Number.isFinite(nowMs))return null;
- if(language==='en'){if(state.effectiveAtMs>state.plannedAtMs&&state.effectiveAtMs>nowMs)return 'Our service is expected to begin at '+new Date(state.effectiveAtMs).toLocaleTimeString('en-GB',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit'})+'.';return nowMs>=state.plannedAtMs?'Our service will begin a little later. Please bear with us.':null}
+ if(language==='en'){if(state.effectiveAtMs>state.plannedAtMs&&state.effectiveAtMs>nowMs)return 'Our service is expected to begin at '+new Date(state.effectiveAtMs).toLocaleTimeString('en-GB',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit'})+'.';return nowMs>=state.plannedAtMs?'Our service will begin a little later. Thank you for your patience.':null}
  if(state.effectiveAtMs>state.plannedAtMs&&state.effectiveAtMs>nowMs)return 'Unser Gottesdienst beginnt voraussichtlich um '+new Date(state.effectiveAtMs).toLocaleTimeString('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit'})+' Uhr.';
  return nowMs>=state.plannedAtMs?'Unser Gottesdienst beginnt etwas später. Bitte haben Sie noch einen Moment Geduld.':null;
 }

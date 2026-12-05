@@ -11,13 +11,13 @@ describe('automatic delay announcement',()=>{
   expect(buildDelayAnnouncement({...times,effectiveAtMs:now},now-1)).toBeNull();
   expect(buildDelayAnnouncement({...times,effectiveAtMs:now},now)?.text).toContain('Bitte haben Sie');
  });
- it('settles for two seconds, waits behind another announcement and never repeats on clock ticks',()=>{
+ it('settles for two seconds, waits behind another announcement and repeats only after the three-minute interval',()=>{
   const gate=new DelayAnnouncementGate();
   expect(gate.next('session',times,now,false)).toBeNull();
   expect(gate.next('session',times,now+2000,true)).toBeNull();
   expect(gate.next('session',times,now+3000,false)).not.toBeNull();
   expect(gate.next('session',times,now+120_000,false)).toBeNull();
-  expect(gate.next('session',times,now+20*60_000,false)).toBeNull();
+  expect(gate.next('session',times,now+20*60_000,false)).not.toBeNull();
  });
  it('announces a new reason/time once and resets only for another live session',()=>{
   const gate=new DelayAnnouncementGate();gate.next('a',times,now,false);gate.next('a',times,now+2000,false);

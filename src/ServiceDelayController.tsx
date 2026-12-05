@@ -46,11 +46,11 @@ export function ServiceDelayController({quick=null,canSync=false}:{quick?:QuickS
     const allowed=state.onAir&&Boolean(output)&&preService&&(!quick||quickCountdown)&&(context?.liveSection==='pre'||context?.liveSection==='warmup'||context?.countdownActive===true||quickCountdown);
     if(visible&&cycleStartedAtMs===undefined)cycleStartedAtMs=now;
     publish(allowed&&times?{...times,...(cycleStartedAtMs!==undefined?{cycleStartedAtMs}:{})}:null);
-    const eligible=props.current.canSync&&state.onAir&&!state.testPostProgramScenario&&(preService||committedAtMs!==undefined)&&times&&now>times.plannedAtMs&&now>=times.effectiveAtMs&&state.eventLink?.eventKey&&connectionMode==='online';
-    const minute=Math.floor((committedAtMs??now)/60000)*60000,writeKey=key+':'+minute;
-    if(eligible&&!syncing&&minute>times!.plannedAtMs&&minute>times!.effectiveAtMs&&lastWritten!==writeKey&&now>=retryAt){
-     const sourceKey=key,eventKey=state.eventLink!.eventKey;
-     const current=()=>{const s=usePresentation.getState();return !disposed&&props.current.canSync&&s.onAir&&!s.testPostProgramScenario&&(!s.serviceSession?.started||committedAtMs!==undefined)&&JSON.stringify([s.presentationId,s.eventLink?.eventKey,s.date,s.liveSessionStartedAtMs,s.serviceSession?.delayEpoch])===sourceKey};
+    const eligible=props.current.canSync&&state.onAir&&!state.testPostProgramScenario&&(preService||committedAtMs!==undefined)&&times&&(now>times.plannedAtMs||override!==undefined&&override>times.plannedAtMs)&&(override!==undefined||now>=times.effectiveAtMs)&&state.eventLink?.eventKey&&connectionMode==='online';
+    const observed=override!==undefined?Math.max(now,override):committedAtMs??now,minute=Math.floor(observed/60000)*60000,writeKey=key+':'+minute;
+    if(eligible&&!syncing&&minute>times!.plannedAtMs&&minute>=times!.effectiveAtMs&&lastWritten!==writeKey&&now>=retryAt){
+     const sourceKey=key,eventKey=state.eventLink!.eventKey,serviceTime=state.serviceTime;
+     const current=()=>{const s=usePresentation.getState();return !disposed&&props.current.canSync&&s.onAir&&!s.testPostProgramScenario&&s.serviceTime===serviceTime&&(!s.serviceSession?.started||committedAtMs!==undefined)&&JSON.stringify([s.presentationId,s.eventLink?.eventKey,s.date,s.liveSessionStartedAtMs,s.serviceSession?.delayEpoch])===sourceKey};
      syncing=true;syncError='';
      void updateEventDelayAt(eventKey,minute,current).then(()=>{if(current()){lastWritten=writeKey;syncError=''}}).catch(error=>{if(current()){retryAt=AppClock.now().getTime()+15000;syncError=String(error instanceof Error?error.message:error)}}).finally(()=>{syncing=false;if(!disposed)tick()});
     }

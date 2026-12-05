@@ -15,7 +15,8 @@ function ensureStarted(){
 }
 
 export function isCancelled(event:ChurchEvent|null|undefined){return event?service.isCancelled(event):false}
-export async function listChurchEvents(){await ensureStarted();return service.getUpcomingEvents(events,new Date(0))}
+export function currentChurchEvents(records:ChurchEvent[],now=new Date()){return service.getUpcomingEvents(records,now)}
+export async function listChurchEvents(now=new Date()){await ensureStarted();return currentChurchEvents(events,now)}
 export async function listPublicChurchEvents(){await ensureStarted();return service.getUpcomingEvents(events,new Date(0)).map(event=>service.toPublicEvent(event))}
 export async function getChurchEvent(eventKey:string){await ensureStarted();return service.getByKey(eventKey)}
 

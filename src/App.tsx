@@ -226,7 +226,7 @@ import {backgroundAudioLabel} from './audioLabels';
 import { allEditorFonts as editorFonts, fontStack } from "./fonts";
 import {
   getChurchEvent,
-  listChurchEvents,
+  listChurchEvents,currentChurchEvents,
   updateEventDelay,
   type ChurchEvent,
 } from "./events";
@@ -1985,6 +1985,7 @@ function PresentationEventHeader() {
     [draft, setDraft] = useState(state.title),
     [open, setOpen] = useState(false),
     [events, setEvents] = useState<ChurchEvent[]>([]),
+    [pickerNow,setPickerNow] = useState(()=>Date.now()),
     [linked, setLinked] = useState<ChurchEvent | null>(null),
     [pending, setPending] = useState<ChurchEvent | null>(null),
     [query, setQuery] = useState(""),
@@ -2057,30 +2058,15 @@ function PresentationEventHeader() {
     if (eventPickerWasOpen.current && !open) eventTrigger.current?.focus();
     eventPickerWasOpen.current = open;
   }, [open]);
-  const todayDate = new Date(),
-    today = todayDate.toLocaleDateString("sv-SE"),
-    latestDate = new Date(todayDate);
-  latestDate.setFullYear(latestDate.getFullYear() + 3);
-  const latest = latestDate.toLocaleDateString("sv-SE"),
-    visible = events
-      .filter(
-        (event) =>
-          event.start_datum >= today &&
-          event.start_datum <= latest &&
-          `${event.titel} ${event.start_datum} ${event.start_uhrzeit}`
-            .toLowerCase()
-            .includes(query.toLowerCase()),
-      )
-      .sort((a, b) =>
-        `${a.start_datum}T${a.start_uhrzeit || "00:00"}`.localeCompare(
-          `${b.start_datum}T${b.start_uhrzeit || "00:00"}`,
-        ),
-      );
+  useEffect(()=>{if(!open)return;setPickerNow(Date.now());const timer=setInterval(()=>setPickerNow(Date.now()),15000);return()=>clearInterval(timer)},[open]);
+  const todayDate=new Date(pickerNow),today=todayDate.toLocaleDateString('sv-SE'),
+    visible=currentChurchEvents(events,todayDate).filter(event=>
+      (event.titel+' '+event.start_datum+' '+event.start_uhrzeit).toLowerCase().includes(query.toLowerCase()));
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
   const tomorrowKey = tomorrow.toLocaleDateString("sv-SE"),
     group = (event: ChurchEvent) =>
-      event.start_datum === today
+      event.start_datum <= today
         ? tx("HEUTE")
         : event.start_datum === tomorrowKey
           ? tx("MORGEN")
@@ -9003,7 +8989,7 @@ function AppShell({
       <AnnouncementBannerController quick={previewQuick}/>
       <AutomaticAnnouncements quick={previewQuick}/>
       <WeatherWarningsController quick={previewQuick}/>
-      <ServiceDelayController quick={previewQuick} canSync={canEdit&&!session.localEmergency&&appMode.mode==='normal'}/>
+      <ServiceDelayController quick={previewQuick} canSync={can('presentationLive')&&!session.localEmergency&&appMode.mode==='normal'}/>
       <ScreenSharingController/><LiveAnnotationsController quickActive={Boolean(previewQuick)}/><AdvertisingController/>
       {screenTest.dialog}
       <ServiceOnAirReminder/>

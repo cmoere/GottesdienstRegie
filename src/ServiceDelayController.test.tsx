@@ -26,3 +26,7 @@ it('resumes live delay writes after returning from committed service without ret
  act(()=>{usePresentation.getState().goLive(service.id,service.slides[0].id);useLiveOutputPreview.setState({slide:output('service')})});await act(async()=>{});const count=backend.write.mock.calls.length;await act(async()=>vi.advanceTimersByTimeAsync(120000));expect(backend.write).toHaveBeenCalledTimes(count);
  act(()=>{usePresentation.getState().goLive(pre.id,pre.slides[0].id);useLiveOutputPreview.setState({slide:output('pre')})});await act(async()=>{});expect(backend.write.mock.calls.at(-1)?.[1]).toBe(new Date('2026-11-30T10:33:00').getTime());expect(useServiceDelay.getState().operator?.minutes).toBe(3);
 });
+it('synchronizes a confirmed later local start immediately instead of waiting until that time has passed',async()=>{
+ backend.events=[{...event,Verspaetungsanfangsuhrzeit:undefined}];usePresentation.getState().setOnAir(true);render(<ServiceDelayController canSync/>);await act(async()=>{});expect(backend.write).not.toHaveBeenCalled();
+ act(()=>usePresentation.getState().updatePresentation({serviceTime:'11:00'}));await act(async()=>{});expect(backend.write).toHaveBeenCalledOnce();expect(backend.write.mock.calls[0][1]).toBe(new Date('2026-11-30T11:00:00').getTime());
+});

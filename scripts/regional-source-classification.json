@@ -13019,6 +13019,18 @@
       "context": "CallExpression",
       "text": "Local inference runtime is unavailable",
       "reason": "Internal translation/cancellation/native IPC validation diagnostic, converted to separate registered operator guidance before display. No raw technical exception is read aloud."
+    },
+    "source.035ad3bfbfbb4ed9584a.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "CallExpression",
+      "text": "Thank you",
+      "reason": "Canonical English speech text or duplicate-sentence detection for the bilingual delay notice; spoken English must remain English independently of interface locale."
+    },
+    "source.24d396f9dfb41c307d44.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "ConditionalExpression",
+      "text": "Thank you for your patience.",
+      "reason": "Canonical English speech text or duplicate-sentence detection for the bilingual delay notice; spoken English must remain English independently of interface locale."
     }
   },
   "reviewedTechnicalFiles": {
