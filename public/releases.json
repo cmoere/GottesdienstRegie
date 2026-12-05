@@ -24,9 +24,215 @@
       "line": "0.99",
       "builds": [
         {
-          "version": "0.99.27",
+          "version": "0.99.28",
           "releaseDate": "2026-12-05",
           "current": true,
+          "overview": {
+            "label": {
+              "de": "Verlässliche Verspätungserkennung und zweisprachige Besucherhinweise",
+              "en": "Reliable delay detection and bilingual visitor notices"
+            },
+            "text": {
+              "de": "Verspätungen werden unabhängig vom Folienwechsel erkannt und in der Regie mit einem roten Hinweis sowie der tatsächlichen Minutenzahl angezeigt. Der größere Besucherhinweis übernimmt den gewählten Grund direkt im Text und wechselt zwischen Deutsch und Englisch. Im echten ON-AIR-Betrieb kann die erreichte Verspätung minutengenau an der verknüpften Veranstaltung gespeichert werden.",
+              "en": "Delays are detected independently of slide changes and shown in the control window with a red notice and the actual number of minutes. The larger visitor notice includes the selected reason inline and alternates between German and English. During real ON AIR operation, observed delays can be saved to the linked event with minute precision."
+            }
+          },
+          "sections": {
+            "new": [
+              {
+                "label": {
+                  "de": "Automatische Speicherung der erreichten Verspätung",
+                  "en": "Save observed delays automatically"
+                },
+                "text": {
+                  "de": "Im echten ON-AIR-Betrieb mit Bearbeitungsrechten wird die bereits erreichte Verspätung minutengenau über die vorhandenen effektiven Anfangs- und Endzeitfelder an der verknüpften Veranstaltung gespeichert. Die ursprüngliche Planzeit, die Veranstaltungsdauer und vorhandene Gründe bleiben erhalten. Schreibvorgänge laufen nacheinander; bei Fehlern erscheint ein sichtbarer Hinweis mit gedrosseltem Wiederholungsversuch. Nach dem tatsächlichen Gottesdienstbeginn wird die erreichte Startminute festgehalten und nicht weiter hochgezählt.",
+                  "en": "During real ON AIR operation with editing permission, observed delays are saved with minute precision using the linked event’s existing effective start and end fields. The original schedule, event duration and saved reasons are preserved. Writes are serialized; failures produce a visible notice and a delayed retry. Once the service actually starts, its observed start minute is retained rather than increasing further."
+                }
+              }
+            ],
+            "improved": [
+              {
+                "label": {
+                  "de": "Größerer Hinweis mit verständlichem Grund",
+                  "en": "Larger notice with an inline reason"
+                },
+                "text": {
+                  "de": "Der Besucherhinweis erhält größere Schrift und mehr eigenen Platz. Der ausgewählte Grund steht direkt hinter dem Hinweis, ohne zusätzlichen „Grund:“-Vorsatz. Längere Texte bewegen sich bei Bedarf innerhalb der reservierten Hinweisfläche. Laufende Videos, Meldungslaufbänder und die aktuelle Folie bleiben dabei erhalten.",
+                  "en": "The visitor notice has larger text and more reserved space. The selected reason follows the notice directly, without an extra reason prefix. Longer texts move within the reserved area when needed. Playing videos, announcement tickers and the current slide remain intact."
+                }
+              },
+              {
+                "label": {
+                  "de": "Synchroner Wechsel zwischen Deutsch und Englisch",
+                  "en": "Synchronized German and English cycle"
+                },
+                "text": {
+                  "de": "Der Besucherhinweis erscheint jeweils 60 Sekunden auf Deutsch und anschließend 25 Sekunden auf Englisch. Ein gemeinsamer Zeitbezug hält MAIN und die zugehörigen Vorschauen in derselben Sprachphase. Folienwechsel und aktualisierte Verspätungsminuten starten diesen Wechsel nicht neu. Ein gespeicherter englischer Grund wird in der englischen Phase verwendet.",
+                  "en": "The visitor notice appears for 60 seconds in German followed by 25 seconds in English. A shared time reference keeps MAIN and its previews in the same language phase. Slide changes and updated delay minutes do not restart the cycle. A saved English reason is used during the English phase."
+                }
+              }
+            ],
+            "fixed": [
+              {
+                "label": {
+                  "de": "Verspätung auch ohne neue Folie erkennen",
+                  "en": "Detect delays without a new slide"
+                },
+                "text": {
+                  "de": "Eine sekündliche Prüfung erkennt das Überschreiten des geplanten Beginns auch dann, wenn Folie und Veranstaltungsdaten unverändert bleiben. Die Regie zeigt einen roten Hinweis mit fortlaufend berechneter Verspätung statt einer unveränderten Nullanzeige. Die Verarbeitung verwendet zwischengespeicherte Veranstaltungsdaten, damit diese Zeitprüfung keine unnötigen Katalogabfragen auslöst.",
+                  "en": "A one-second check detects when the planned start has passed even if the slide and event data are unchanged. The control window shows a red warning with an updated delay value instead of an unchanged zero. Cached event data keeps this clock check from causing unnecessary catalog requests."
+                }
+              },
+              {
+                "label": {
+                  "de": "Rückkehr aus Countdown und vorbereitetem Gottesdienst",
+                  "en": "Return safely from countdown or a pending service take"
+                },
+                "text": {
+                  "de": "Ein Countdown in der MAIN-Schnellanzeige wird nicht mehr allein wegen der darunterliegenden Folie als tatsächlicher Gottesdienstbeginn gewertet. Eine bewusste Rückkehr ins Vorprogramm nach Überschreiten der Startzeit hält den automatischen Beginn zurück. Erst tatsächlich angezeigter Gottesdienstinhalt beendet den Verspätungshinweis für die laufende Sitzung.",
+                  "en": "A countdown quick screen is no longer treated as the actual start merely because of the underlying slide. Deliberately returning to the pre-program after the start deadline holds automatic service navigation. Only actual service content ends the delay notice for the current session."
+                }
+              },
+              {
+                "label": {
+                  "de": "Servicezeit mit gespeicherten und verstrichenen Minuten",
+                  "en": "Show saved and elapsed delay minutes"
+                },
+                "text": {
+                  "de": "Der Servicezeitdialog übernimmt eine bereits gespeicherte effektive Anfangszeit, statt nur die ursprüngliche Planzeit zu zeigen. Während einer noch nicht begonnenen Live-Veranstaltung berücksichtigt die Minutenanzeige auch die tatsächlich verstrichene Zeit. Beim Bestätigen werden diese erreichten Minuten zusammen mit einem ausgewählten Grund berücksichtigt.",
+                  "en": "The service-time dialog loads an already saved effective start rather than showing only the original schedule. While a live event has not yet started, the delay summary also accounts for elapsed time. Confirming the dialog respects those observed minutes together with the selected reason."
+                }
+              },
+              {
+                "label": {
+                  "de": "Keine Ansagenwiederholung durch Minutenaktualisierungen",
+                  "en": "Avoid repeated speech for minute updates"
+                },
+                "text": {
+                  "de": "Die automatische Fortschreibung bereits verstrichener Verspätungsminuten löst keine neue gleichlautende Durchsage aus und unterbricht keine inhaltlich unveränderte Verspätungsansage. Ein geänderter Grund oder eine neu bestätigte zukünftige Startzeit kann weiterhin eine neue Ansage auslösen.",
+                  "en": "Automatically recording additional elapsed minutes no longer repeats an unchanged spoken delay notice or interrupts equivalent speech already playing. A changed reason or newly confirmed future start can still trigger a new announcement."
+                }
+              }
+            ],
+            "known": [
+              {
+                "label": {
+                  "de": "Hinweise zum Live-Betrieb",
+                  "en": "Live operation notes"
+                },
+                "text": {
+                  "de": "Der Monitorwechsel ist bei PowerPoint-Originalwiedergabe und aktiver Bildschirmfreigabe gesperrt. KI-Modelle werden bei OFF AIR vorbereitet. Bei knappem Arbeitsspeicher bleibt der Textentwurf verfügbar.",
+                  "en": "Monitor switching is disabled during original PowerPoint playback and active screen sharing. AI models are prepared OFF AIR. If memory runs low, the text draft remains available."
+                }
+              },
+              {
+                "label": {
+                  "de": "Originalgetreue PowerPoint-Wiedergabe",
+                  "en": "Original PowerPoint playback"
+                },
+                "text": {
+                  "de": "Die originalgetreue Wiedergabe benötigt weiterhin Windows und installiertes Microsoft PowerPoint. Die neuen Vorbereitungs- und Diagnosefunktionen ersetzen diesen Wiedergabeweg nicht.",
+                  "en": "Original playback still requires Windows and installed Microsoft PowerPoint. The new preparation and diagnostics features do not replace this playback path."
+                }
+              },
+              {
+                "label": {
+                  "de": "Bildrate im lokalen Netzwerk",
+                  "en": "Frame rate on the local network"
+                },
+                "text": {
+                  "de": "Die tatsächliche Bildrate hängt von Ausgabeleistung, Browser und Netzwerk ab. Die Prüfungen umfassen einen lokalen Browser-Bildstrom und die native Bildaufnahme; sie ersetzen keine Prüfung im jeweiligen Saalnetz.",
+                  "en": "Actual frame rate depends on output performance, browser and network. Checks cover a local browser image stream and native capture; they do not replace testing on the venue’s own network."
+                }
+              },
+              {
+                "label": {
+                  "de": "Erreichbarkeit der Lichtoperator-Ansicht",
+                  "en": "Lighting Operator view access"
+                },
+                "text": {
+                  "de": "Solange der Lichtoperator aktiviert ist, kann jedes Gerät mit Zugriff auf den lokalen Regieserver seine ON-AIR-Inhalte über die feste Adresse sehen. Die Ansicht erlaubt keine Steuerbefehle. Lichtempfehlungen sind Vorschläge und ersetzen keine Prüfung am eingesetzten Scheinwerfer.",
+                  "en": "While the Lighting Operator is enabled, any device with access to the local control server can view its ON-AIR content at the fixed address. The view does not allow control commands. Lighting recommendations are suggestions and do not replace checking the actual fixture."
+                }
+              },
+              {
+                "label": {
+                  "de": "Lokales Netzwerk und Vertrauen des Zertifikats",
+                  "en": "Local network and certificate trust"
+                },
+                "text": {
+                  "de": "regie.local benötigt ein gemeinsames lokales Netzwerk, das mDNS zulässt. Die erfolgreiche Anmeldung ist keine Prüfung aller verbundenen Geräte. Beim ersten Öffnen kann es nötig sein, das erneuerte lokale Zertifikat anhand des angezeigten Fingerabdrucks zu bestätigen. Die Anwendung installiert kein Vertrauen automatisch. Ein zweites Gerät im tatsächlichen Saalnetz wurde hier nicht geprüft.",
+                  "en": "regie.local requires a shared local network that permits mDNS. Successful registration does not verify every connected device. When first opening the page, the renewed local certificate may need to be confirmed against the displayed fingerprint. The application does not install certificate trust automatically. A second device on the actual venue network was not tested here."
+                }
+              },
+              {
+                "label": {
+                  "de": "Räumliche Darstellung und lokale Farbpaletten",
+                  "en": "Spatial rendering and local palettes"
+                },
+                "text": {
+                  "de": "Die räumlichen Objekte verwenden projizierte SVG-Geometrie mit Schattierung. Eigene Farben, Favoriten und zuletzt verwendete Einträge werden lokal am jeweiligen Regie-PC beziehungsweise Browser gespeichert. Die Verfügbarkeit der Pipette hängt vom Browser und Betriebssystem ab.",
+                  "en": "Spatial objects use projected SVG geometry with shading. Custom colors, favorites and recently used entries are stored locally on each control PC or browser. Eyedropper availability depends on the browser and operating system."
+                }
+              },
+              {
+                "label": {
+                  "de": "Feste Haltestelle und regionale Fachbegriffe",
+                  "en": "Fixed stop and regional terminology"
+                },
+                "text": {
+                  "de": "Die ÖPNV-Anbindung ist auf Bielefeld, Beckhausstraße und die dort unterstützten Linien begrenzt. Eine freie Haltestellensuche ist nicht enthalten. Neue ÖPNV-Bedientexte verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Der vorhandene Worker und seine Verwaltungsoberfläche werden durch dieses Update nicht verändert.",
+                  "en": "The public transport integration is limited to Bielefeld, Beckhausstraße and its supported routes. Arbitrary stop search is not included. New public transport controls initially use standard German terminology in German regional variants. This update does not change the existing worker or its administration interface."
+                }
+              },
+              {
+                "label": {
+                  "de": "Originalquiz und fachliche Schreibweisen",
+                  "en": "Original quiz and technical wording"
+                },
+                "text": {
+                  "de": "Die unveränderte Quiz-Webseite benötigt eine Internetverbindung und wählt ihre Fragen je geöffnetem Fenster selbst zufällig. Getrennte Ausgaben können deshalb unterschiedliche Fragen zeigen. Neue Bedienbegriffe und Versionshinweise verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Radiotitel können nur angezeigt werden, wenn der Sender passende Metadaten bereitstellt.",
+                  "en": "The unchanged original quiz website requires internet and selects questions randomly in each open window, so separate outputs can show different questions. New controls and release additions initially use standard German terminology in German regional variants. Radio titles can only be displayed when the station supplies suitable metadata."
+                }
+              },
+              {
+                "label": {
+                  "de": "Verfügbarkeit und Textqualität der Losungs-API",
+                  "en": "Motto API availability and text quality"
+                },
+                "text": {
+                  "de": "Die Losungsfolie benötigt eine erreichbare PGB Losungs-API und gültige aktuelle Daten. Nicht verfügbare Endpunkte und veraltete Tageslosungen werden übersprungen. Einzelne Monatssprüche können bereits in der API einen Satzteil in der Bibelstellenzeile enthalten. Die Software übernimmt diese Quelldaten, ohne den Worker oder den Bibeltext stillschweigend zu verändern.",
+                  "en": "The motto slide requires a reachable PGB API and valid current data. Unavailable endpoints and outdated daily mottos are skipped. Some monthly verses may already contain part of the verse in the API reference field. The application preserves these source data without silently editing the Worker or Bible text."
+                }
+              },
+              {
+                "label": {
+                  "de": "Lokale Freischaltung nach dem Update einrichten",
+                  "en": "Set up local authorization after updating"
+                },
+                "text": {
+                  "de": "Auf diesem PC muss nach dem Update zunächst einmal eine vollständige Anmeldung mit erfolgreicher 2FA erfolgen. Alte gespeicherte Anmeldungen enthalten keinen ausreichenden Nachweis und werden nicht automatisch freigeschaltet. Die Freigabe benötigt einen geschützten Betriebssystemspeicher und gilt für das jeweilige OS-Benutzerprofil. Nicht lokal gespeicherte Cloud-Medien und Funktionen mit Cloudänderungen stehen im Notbetrieb nicht zur Verfügung.",
+                  "en": "This computer needs one successful full two-factor sign-in after updating. Older saved sessions contain insufficient proof and are not automatically authorized. Authorization requires protected operating-system storage and applies to the relevant OS user profile. Media not stored locally and functions that change cloud data are unavailable in local emergency mode."
+                }
+              },
+              {
+                "label": {
+                  "de": "Voraussetzungen für die Live-Speicherung",
+                  "en": "Requirements for live event updates"
+                },
+                "text": {
+                  "de": "Die automatische Speicherung benötigt eine verknüpfte, verfügbare Veranstaltung mit gültigen Zeiten, Bearbeitungsrechte, eine Online-Verbindung und Schreibzugriff auf die vorhandenen Veranstaltungsfelder. Testbetrieb, lokaler Notbetrieb und OFF AIR schreiben keine automatischen Verspätungen in die Gemeindedaten. Die Firebase-Struktur und ihre Zugriffsregeln werden durch dieses Update nicht umgestellt.",
+                  "en": "Automatic saving requires an available linked event with valid times, editing permission, an online connection and write access to the existing event fields. Test operation, local emergency mode and OFF AIR do not automatically write delay updates to community data. This update does not replace the Firebase structure or access rules."
+                }
+              }
+            ],
+            "notes": []
+          }
+        },
+        {
+          "version": "0.99.27",
+          "releaseDate": "2026-12-05",
+          "current": false,
           "overview": {
             "label": {
               "de": "Sonderansagen, automatische Verspätungsansagen und lokaler Notbetrieb",
