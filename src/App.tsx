@@ -73,7 +73,7 @@ import { CSS } from "@dnd-kit/utilities";
 import {
   defaultTransition,
   usePresentation,
-  finishLiveCountdown,finishLiveTimedSlide,isServiceStartPostponed,
+  finishLiveCountdown,finishLiveTimedSlide,runCurrentLiveTake,isServiceStartPostponed,
   extendPostProgramProtection,
   liveProtectionRemainingMs,
   firstServiceContentTarget,
@@ -147,7 +147,7 @@ import {
   ProductionWorkspace,
 } from "./ProductionWorkspace";
 import {paginateBibleVerses} from './bibleOverlayModel';
-import {quickScreenTypeForKey} from './quickScreenUi';
+import {quickScreenTypeForEvent} from './quickScreenUi';
 import {isLoopCandidateAvailable,shouldSkipNowPlaying} from './nowPlayingModel';
 import {EventService,type ChurchEvent as CommunityChurchEvent} from './community/EventService';
 import {RoomService,type RawRoom} from './community/RoomService';
@@ -7766,7 +7766,7 @@ function AppShell({
       if(Number.isFinite(duration)&&duration>0){
         const clock=arrivalCountdownClock(state,item,slide,AppClock.now().getTime()),started=clock?.startedAtMs??state.liveTakenAtMs??AppClock.now().getTime();
         publishSchedule(duration*1000,started+duration*1000);
-        const timer=window.setTimeout(()=>finishLiveCountdown(item.id,slide.id),Math.max(0,started+duration*1000-AppClock.now().getTime()));
+        const timer=window.setTimeout(()=>runCurrentLiveTake(item.id,slide.id,state.liveTransitionRevision,()=>finishLiveCountdown(item.id,slide.id)),Math.max(0,started+duration*1000-AppClock.now().getTime()));
         return()=>window.clearTimeout(timer);
       }
     }
@@ -7787,8 +7787,7 @@ function AppShell({
       publishSchedule(duration,dueAt);
       const forecast=scheduledServiceTarget(state,dueAt)??(continuation&&slide?{itemId:item.id,slideId:slide.id}:resolve(dueAt));
       setLoopForecast({revision:state.liveTransitionRevision,target:forecast,dueAtMs:dueAt});
-      const timer=window.setTimeout(() => {
-        const current=usePresentation.getState();
+      const timer=window.setTimeout(() => runCurrentLiveTake(item.id,state.liveSlideId,state.liveTransitionRevision,current=>{
         const now=AppClock.now().getTime();
         const scheduled=scheduledServiceTarget(current,now);
         if(!scheduled&&isAnnouncementLoop(item)&&slide&&announcementController.current.hasContinuation(item.id)){
@@ -7797,7 +7796,7 @@ function AppShell({
         const target=scheduled??resolve(now);
         if(target)current.goLive(target.itemId,target.slideId,target.loopRound);
         else current.nextLive();
-      },Math.max(0,dueAt-AppClock.now().getTime()));
+      }),Math.max(0,dueAt-AppClock.now().getTime()));
       return ()=>window.clearTimeout(timer);
     }
     if (
@@ -7865,6 +7864,7 @@ function AppShell({
         isInput = target?.matches(
           'input,textarea,select,[contenteditable="true"]',
         );
+      if(target?.closest('[role="dialog"],[role="alertdialog"],.modal'))return;
       if (matchesShortcut(event, shortcuts.save)) {
         event.preventDefault();
         void saveNow();
@@ -7886,7 +7886,7 @@ function AppShell({
         return;
       }
       if (isInput) return;
-      const quickType=quickScreenTypeForKey(event.key);
+      const quickType=quickScreenTypeForEvent(event,shortcuts);
       if(quickType){
         const quick=quickScreens.find(entry=>entry.enabled&&entry.type===quickType);
         if(quick){event.preventDefault();screenTest.interrupt(quick.type==='bible');if(quick.type==='bible')setBibleTextOpen(true);else{const next=previewQuick?.id===quick.id?null:quick.type==='countdown'?{...quick,startedAtMs:Date.now()}:quick;setPreviewQuick(next);if(usePresentation.getState().onAir)void(window.desktop as any)?.sendQuick(quick.targets,next)}}

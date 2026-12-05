@@ -2837,7 +2837,8 @@
     "bilingualSpeechV1_b69b05d8a774": "Englischer Ansagetext (optional)",
     "bilingualSpeechV1_27aa3642bfa7": "Jede Ansage wird zuerst auf Deutsch und danach auf Englisch abgespielt. Fehlende englische Texte werden lokal übersetzt.",
     "bilingualSpeechV1_b7a60981d402": "Der englische Text wird vor der Wiedergabe lokal vorbereitet.",
-    "bilingualSpeechV1_5b7f1538addf": "Lokale Ansagenstimmen · Deutsch und Englisch · offline enthalten"
+    "bilingualSpeechV1_5b7f1538addf": "Lokale Ansagenstimmen · Deutsch und Englisch · offline enthalten",
+    "specialGongV1_38639e8b4e16": "Vorlagen, eigene Texte und freigegebene Meldungen gezielt abspielen. Sonderansagen beginnen mit dem Einklang-Gong. Stimme, Audioausgang und Musikabsenkung entsprechen den Ansageneinstellungen. Abspielen ist auch während des Gottesdienstes und OFF AIR möglich."
   },
   "native": {
     "updateAvailableTitle": "Niege Version to kriegen",

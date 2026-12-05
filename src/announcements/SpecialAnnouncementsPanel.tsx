@@ -30,7 +30,7 @@ export function SpecialAnnouncementsPanel({value,rows,onSave,disabled,canPlay=tr
  async function play(){setError('');try{await startSpecialAnnouncement({kind,id})}catch(reason){setError(reason instanceof Error?reason.message:'Sonderansage fehlgeschlagen. Stimme und Audioausgang prüfen.')}}
  return <fieldset className="announcement-test-controls special-announcement-controls">
   <legend>{tx('Sonderansagen')}</legend>
-  <p>{tx('Eigene Texte speichern oder freigegebene Meldungen gezielt abspielen. Gong, Stimme, Audioausgang und Musikabsenkung entsprechen den Ansageneinstellungen. Abspielen ist auch während des Gottesdienstes und OFF AIR möglich.')}</p>
+  <p>{tx('Vorlagen, eigene Texte und freigegebene Meldungen gezielt abspielen. Sonderansagen beginnen mit dem Einklang-Gong. Stimme, Audioausgang und Musikabsenkung entsprechen den Ansageneinstellungen. Abspielen ist auch während des Gottesdienstes und OFF AIR möglich.')}</p>
   <label>{tx('Gespeicherte Sonderansage oder Meldung')}<select value={selected} disabled={disabled||busy||manual} onChange={event=>select(event.target.value)}>
    {!selectionOnly&&<option value="">{tx('Neue Sonderansage')}</option>}
    <optgroup label={tx('Vorlagen für Sonderansagen')}>{specialAnnouncementPresets.map(preset=><option key={preset.id} value={`preset:${preset.id}`}>{preset[presetLanguage].title}</option>)}</optgroup>

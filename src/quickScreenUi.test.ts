@@ -1,3 +1,5 @@
+import {quickScreenTypeForEvent} from './quickScreenUi';
+import {defaultKeyboardShortcuts} from './shortcuts';
 import {operatorQuickScreenName} from './quickScreenUi';
 import {describe,expect,it,vi} from 'vitest';
 import {applyQuickScreen} from './quickScreenUi';
@@ -67,3 +69,9 @@ it('localizes built-in control names while retaining custom and saved output dat
  expect(operatorQuickScreenName({id:'custom',name:'Schwarz'},copy)).toBe('Schwarz');
  expect(copy).toHaveBeenCalledTimes(1);
 });
+
+it('never treats modified/repeated keys or keys inside a popup/editor as MAIN countdown commands',()=>{
+ expect(quickScreenTypeForEvent(new KeyboardEvent('keydown',{key:'F7'}))).toBe('countdown');for(const opts of [{ctrlKey:true},{shiftKey:true},{altKey:true},{metaKey:true},{repeat:true}])expect(quickScreenTypeForEvent(new KeyboardEvent('keydown',{key:'F7',...opts}))).toBeUndefined();
+ const modal=document.createElement('section'),button=document.createElement('button');modal.setAttribute('role','dialog');modal.append(button);document.body.append(modal);const event=new KeyboardEvent('keydown',{key:'F7',bubbles:true});button.dispatchEvent(event);expect(quickScreenTypeForEvent(event)).toBeUndefined();modal.remove();
+});
+it('gives a configured presenter shortcut precedence over the built-in F7 countdown',()=>{expect(quickScreenTypeForEvent(new KeyboardEvent('keydown',{key:'F7'}),{...defaultKeyboardShortcuts,nextLive:'F7'})).toBeUndefined()});

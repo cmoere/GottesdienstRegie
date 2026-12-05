@@ -157,7 +157,8 @@
     "bilingualSpeechV1_b69b05d8a774": "Englischer Ansagetext (optional)",
     "bilingualSpeechV1_27aa3642bfa7": "Jede Ansage wird zuerst auf Deutsch und danach auf Englisch abgespielt. Fehlende englische Texte werden lokal übersetzt.",
     "bilingualSpeechV1_b7a60981d402": "Der englische Text wird vor der Wiedergabe lokal vorbereitet.",
-    "bilingualSpeechV1_5b7f1538addf": "Lokale Ansagenstimmen · Deutsch und Englisch · offline enthalten"
+    "bilingualSpeechV1_5b7f1538addf": "Lokale Ansagenstimmen · Deutsch und Englisch · offline enthalten",
+    "specialGongV1_38639e8b4e16": "Vorlagen, eigene Texte und freigegebene Meldungen gezielt abspielen. Sonderansagen beginnen mit dem Einklang-Gong. Stimme, Audioausgang und Musikabsenkung entsprechen den Ansageneinstellungen. Abspielen ist auch während des Gottesdienstes und OFF AIR möglich."
   },
   "native": {},
   "en": {
@@ -318,7 +319,8 @@
     "bilingualSpeechV1_b69b05d8a774": "English announcement text (optional)",
     "bilingualSpeechV1_27aa3642bfa7": "Every announcement plays in German first, followed by English. Missing English text is translated locally.",
     "bilingualSpeechV1_b7a60981d402": "The English text will be prepared locally before playback.",
-    "bilingualSpeechV1_5b7f1538addf": "Local announcement voices · German and English · included for offline use"
+    "bilingualSpeechV1_5b7f1538addf": "Local announcement voices · German and English · included for offline use",
+    "specialGongV1_38639e8b4e16": "Play presets, custom texts and approved messages on demand. Special announcements begin with the single-tone gong. Voice, audio output and music ducking follow the announcement settings. Playback is also available during the service and OFF AIR."
   },
   "documentation": {
     "helpTitle": "Lokale KI: Modelle, Gestaltung und Bilder",

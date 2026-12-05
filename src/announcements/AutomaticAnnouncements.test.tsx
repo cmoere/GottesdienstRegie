@@ -31,6 +31,11 @@ beforeEach(()=>{translationBoundary.translate.mockReset().mockResolvedValue('Eng
 });
 afterEach(async()=>{cleanup();await act(async()=>{});vi.useRealTimers();usePresentation.setState(saved,true);usePreferences.setState(prefs,true);window.desktop=desktop;useSpeechStatus.setState({active:false,message:''});vi.unstubAllEnvs()});
 describe('single control shell announcement owner',()=>{
+ it('uses the dedicated one-tone gong for special announcements, then the original gong for a general probe',async()=>{
+  usePresentation.setState({onAir:false});render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});
+  await act(async()=>{await startSpecialAnnouncement({kind:'preset',id:'welcome'})});expect(boundary.urls[0]).toMatch(/\/audio\/special-announcement-gong\.wav$/);
+  boundary.urls=[];await act(async()=>{await startAnnouncementTest({kind:'general'},20)});expect(boundary.urls[0]).toMatch(/\/audio\/announcement-gong\.wav$/);
+ });
  it('reports a missing English translation without playing German alone or exposing native details',async()=>{
   usePresentation.setState({onAir:false});translationBoundary.translate.mockRejectedValueOnce(Error('private translator path'));
   render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});

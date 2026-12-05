@@ -1,6 +1,7 @@
-import type {ServiceItem,Slide} from './store';
+import {canPlaceItem} from './loopDomain';
+import type {ServiceItem,Slide,ServiceSection} from './store';
 import type {ServiceSession} from '../shared/serviceDelay';
-export type ServiceScheduleInput={items:ServiceItem[];date:string;serviceTime:string;serviceSession?:ServiceSession;onAir?:boolean;liveSessionStartedAtMs?:number};
+export type ServiceScheduleInput={items:ServiceItem[];sections?:ServiceSection[];date:string;serviceTime:string;serviceSession?:ServiceSession;onAir?:boolean;liveSessionStartedAtMs?:number};
 const positive=(...values:unknown[])=>values.map(Number).find(value=>Number.isFinite(value)&&value>0);
 export function countdownDurationSeconds(item:ServiceItem,slide:Slide){
  return positive(...slide.elements.filter(e=>e.visible!==false).map(e=>e.properties.timerDurationSeconds),item.metadata.countdownDurationSeconds,item.metadata.timerDurationSeconds,item.metadata.durationSeconds,item.plannedDuration/1000,item.timing.slideDurationSeconds)??7;
@@ -20,7 +21,7 @@ export function serviceStartAtMs(state:ServiceScheduleInput):number|undefined{
 export type ArrivalSlot={itemId:string;slideId:string;startAtMs:number;endAtMs:number;durationMs:number};
 export function arrivalTimeline(state:ServiceScheduleInput):ArrivalSlot[]{
  const end=serviceStartAtMs(state);if(end===undefined)return[];
- const entries=state.items.filter(i=>i.sectionId==='warmup'&&i.enabled&&!i.disabled).sort((a,b)=>a.order-b.order).flatMap(item=>{
+ const entries=state.items.filter(i=>i.sectionId==='warmup'&&i.enabled&&!i.disabled&&(!state.sections||canPlaceItem(i,state.sections.find(section=>section.id===i.sectionId)))).sort((a,b)=>a.order-b.order).flatMap(item=>{
   const slides=item.slides.filter(s=>s.enabled).sort((a,b)=>a.order-b.order),total=playbackItemSeconds(item);
   return slides.map(slide=>({itemId:item.id,slideId:slide.id,durationMs:(item.type==='countdown'?countdownDurationSeconds(item,slide):(!(item.timing.mode==='media-duration'&&positive(item.timing.mediaDurationSeconds))&&slides.some(s=>positive(s.timing?.durationSeconds))?(positive(slide.timing?.durationSeconds,item.timing.slideDurationSeconds)??7):total/slides.length))*1000}));
  });

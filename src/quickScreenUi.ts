@@ -1,8 +1,17 @@
+import {matchesShortcut,type KeyboardShortcuts} from './shortcuts';
 import type {QuickScreenType,QuickScreenConfig} from './preferences';
 import {AppClock} from './community/AppClock';
 const shortcuts:Partial<Record<QuickScreenType,string>>={logo:'F2',black:'F3',empty:'F4',noText:'F5',amen:'F6',countdown:'F7',bible:'F9'};
 export function quickScreenShortcut(type:QuickScreenType):string{return shortcuts[type]??''}
 export function quickScreenTypeForKey(key:string):QuickScreenType|undefined{const normalized=key.toUpperCase();return (Object.entries(shortcuts).find(([,value])=>value===normalized)?.[0]) as QuickScreenType|undefined}
+/** Only an intentional bare function key outside editors/dialogs may activate MAIN. */
+export function quickScreenTypeForEvent(event:KeyboardEvent,configured?:KeyboardShortcuts):QuickScreenType|undefined{
+ if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||event.repeat)return;
+ const target=event.target instanceof Element?event.target:null;
+ if(target?.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="dialog"],[role="alertdialog"],.modal'))return;
+ if(configured&&Object.values(configured).some(shortcut=>matchesShortcut(event,shortcut)))return;
+ return quickScreenTypeForKey(event.key);
+}
 export function normalizeBibleDisplayText(value:string):string{return value.replace(/\bGOtt\b/g,'Gott')}
 export function shouldRenderOperatorQuick(mode:'edit'|'preview',type:QuickScreenType|undefined):boolean{return mode==='preview'&&Boolean(type)}
 export function quickOverridesRoomNotice(quick:QuickScreenConfig|null):boolean{return quick?.type==='screenTest'||quick?.id==='technical-issue'}

@@ -138,6 +138,7 @@ export function scheduledServiceTarget(state:State,atMs:number):LiveTarget|undef
 
 export type LiveTarget={itemId:string;slideId:string;loopRound?:number};
 export function nextLiveTarget(state:State,automatic?:{items:ServiceItem[];atMs:number}):LiveTarget|undefined{
+ if(automatic){const candidates=new Set(automatic.items.map(item=>item.id));automatic={...automatic,items:state.items.filter(item=>candidates.has(item.id)&&isLoopCandidateAvailable(item)&&canPlaceItem(item,state.sections.find(section=>section.id===item.sectionId)))}}
  const all=activeSlides(state),index=all.findIndex(entry=>entry.slideId===state.liveSlideId);
  const current=state.items.find(item=>item.id===state.liveItemId),round=state.liveLoopRound??1;
  if(isPostProgramSystemItem(current)&&state.postProgramPendingTarget){const pending=state.postProgramPendingTarget,target=(automatic?.items??state.items).find(item=>item.id===pending.itemId&&item.sectionId==='post'&&isLoopCandidateAvailable(item));if(target?.slides.some(slide=>slide.id===pending.slideId&&slide.enabled))return pending}
@@ -198,11 +199,13 @@ export function isServiceStartPostponed(state:Pick<State,'serviceSession'>,atMs=
  const session=state.serviceSession;return typeof session?.plannedAtMs==='number'&&typeof session.scheduledAtMs==='number'&&session.scheduledAtMs>session.plannedAtMs&&session.scheduledAtMs>atMs;
 }
 /** Auto-advance callback belonging to one logical take. */
+export function runCurrentLiveTake(itemId:string,slideId:string,revision:number,advance:(state:State)=>void){
+ const state=usePresentation.getState(),item=state.items.find(value=>value.id===itemId);
+ if(!state.onAir||state.liveItemId!==itemId||state.liveSlideId!==slideId||state.liveTransitionRevision!==revision||state.liveTimerPausedSlideId===slideId||!item||!isLoopCandidateAvailable(item)||!canPlaceItem(item,state.sections.find(section=>section.id===item.sectionId))||!item.slides.some(slide=>slide.id===slideId&&slide.enabled))return;
+ advance(state);
+}
 export function finishLiveTimedSlide(itemId:string,slideId:string,revision:number){
- const state=usePresentation.getState();
- if(!state.onAir||state.liveItemId!==itemId||state.liveSlideId!==slideId||state.liveTransitionRevision!==revision||state.liveTimerPausedSlideId===slideId)return;
- const target=scheduledServiceTarget(state,AppClock.now().getTime());
- if(target)state.goLive(target.itemId,target.slideId);else state.nextLive();
+ runCurrentLiveTake(itemId,slideId,revision,state=>{const target=scheduledServiceTarget(state,AppClock.now().getTime());if(target)state.goLive(target.itemId,target.slideId);else state.nextLive()});
 }
 export function finishLiveCountdown(itemId:string,slideId:string){
   const state=usePresentation.getState(),item=state.items.find(entry=>entry.id===itemId);
@@ -351,6 +354,8 @@ selectServiceItems:(ids,primary)=>set(state=>{const selectedServiceItemIds=[...n
     const now=AppClock.now().getTime(),current=state.items.find(item=>item.id===state.liveItemId),force=!state.testPostProgramScenario&&current?.sectionId==='post'&&!isPostProgramSystemItem(current),items=force?ensurePostProgramSystemSlide(state.items):state.items,gate=force?items.find(isPostProgramSystemItem):undefined;
     return{onAir:true,...(!state.onAir?{serviceSession:undefined}:{}),liveSessionStartedAtMs:state.liveSessionStartedAtMs??now,...(gate?{items,postProgramPendingTarget:{itemId:state.liveItemId,slideId:state.liveSlideId},liveItemId:gate.id,liveSlideId:gate.slides[0].id,liveTransitionRevision:state.liveTransitionRevision+1,liveTakenAtMs:now+100}:{}),...(!state.testPostProgramScenario&&isPostProgramSystemItem(gate??current)?{liveProtectedUntilMs:Math.max(now,gate?now+100:state.liveTakenAtMs??0)+60000}:{liveProtectedUntilMs:undefined})};
   }),goLive:(liveItemId,liveSlideId,loopRound)=>set(state=>{
+    const target=state.items.find(item=>item.id===liveItemId);
+    if(!target||!isLoopCandidateAvailable(target)||!canPlaceItem(target,state.sections.find(section=>section.id===target.sectionId))||!target.slides.some(slide=>slide.id===liveSlideId&&slide.enabled))return state;
     const now=AppClock.now().getTime();
     const sameTake=state.liveItemId===liveItemId&&state.liveSlideId===liveSlideId;
     // All navigation routes converge here. Quick screens and OFF AIR are

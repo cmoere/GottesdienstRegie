@@ -2,6 +2,7 @@ import {normalizeReadingSettings,validateReadingSettings,type SpeechReadingSetti
 import {bundledVoices,type BundledVoiceId} from './voices';
 import {validateSpecialAnnouncements,type SpecialAnnouncement} from './specialTexts';
 export const announcementGongPath = 'audio/announcement-gong.wav';
+export const specialAnnouncementGongPath = 'audio/special-announcement-gong.wav';
 
 export interface AnnouncementSettings {
   enabled:boolean;

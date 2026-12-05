@@ -1,6 +1,6 @@
 import {it,expect} from 'vitest';
 import {RoomService} from './community/RoomService';
-import {usePresentation} from './store';
+import {createServiceItem,usePresentation} from './store';
 import {EventService} from './community/EventService';
 import {PostProgramRoomNoticeController,PostProgramRoomNoticeService} from './community/PostProgramRoomNoticeService';
 
@@ -11,10 +11,14 @@ it('keeps Firebase room keys distinct despite conflicting legacy ids',()=>{
  expect(rooms.resolve('duplicate')).toBeNull();
 });
 it('emits a new live transition even when a single loop retakes itself',()=>{
- const state=usePresentation.getState();state.goLive('same','same-slide');
- const first=usePresentation.getState().liveTransitionRevision;
- state.goLive('same','same-slide');
- expect(usePresentation.getState().liveTransitionRevision).toBe(first+1);
+ const saved=usePresentation.getState(),item=createServiceItem('content',{id:'same',sectionId:'pre'});
+ usePresentation.setState({items:[item],onAir:false});
+ try{
+  usePresentation.getState().goLive(item.id,item.slides[0].id);
+  const first=usePresentation.getState().liveTransitionRevision;
+  usePresentation.getState().goLive(item.id,item.slides[0].id);
+  expect(usePresentation.getState().liveTransitionRevision).toBe(first+1);
+ }finally{usePresentation.setState(saved,true)}
 });
 it('adopts pending data only on a new take and preserves notices on metadata resends',()=>{
  const events=new EventService([{eventKey:'current',titel:'Current',start_datum:'2026-10-04',start_uhrzeit:'10:00',ende_datum:'2026-10-04',ende_uhrzeit:'11:00',raum:'a',veranstaltungsort:'raum'}],new RoomService({a:{name:'Saal'}}));
