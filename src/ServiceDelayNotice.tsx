@@ -1,12 +1,19 @@
-import {useEffect,useState} from 'react';
-import {serviceDelayText,type ServiceDelaySnapshot} from '../shared/serviceDelay';
+import {useEffect,useLayoutEffect,useRef,useState} from 'react';
+import {serviceDelayText,serviceDelayLanguage,type ServiceDelaySnapshot} from '../shared/serviceDelay';
 import {AppClock} from './community/AppClock';
 import {UiIcon} from './icons/UiIcon';
 export function useVisibleServiceDelay(state:ServiceDelaySnapshot|null|undefined,hidden=false){
  const [now,setNow]=useState(()=>AppClock.now().getTime());
  useEffect(()=>{setNow(AppClock.now().getTime());if(!state||hidden)return;const timer=setInterval(()=>setNow(AppClock.now().getTime()),1000);return()=>clearInterval(timer)},[state?.plannedAtMs,state?.effectiveAtMs,Boolean(state),hidden]);
- const text=hidden?null:serviceDelayText(state,now);return text&&state?{text,reason:state.reason.trim()}:null;
+ const language=state?serviceDelayLanguage(state,now):'de',text=hidden?null:serviceDelayText(state,now,language);const phase=Math.max(0,now-(state?.cycleStartedAtMs??now))%85000;return text&&state?{text,language,phaseElapsedMs:language==='en'?phase-60000:phase,reason:(language==='en'?state.reasonEn??'':state.reason).trim()}:null;
 }
 export function ServiceDelayNotice({notice}:{notice:NonNullable<ReturnType<typeof useVisibleServiceDelay>>}){
- return <aside className="service-delay-layer" aria-label="Hinweis zum Gottesdienstbeginn" role="status"><UiIcon name="info"/><div><p>{notice.text}</p>{notice.reason&&<p className="service-delay-reason" title={notice.reason}>{notice.reason}</p>}</div></aside>;
+ const viewport=useRef<HTMLDivElement>(null),body=useRef<HTMLParagraphElement>(null),motion=useRef<Animation|null>(null),elapsed=useRef(notice.phaseElapsedMs);elapsed.current=notice.phaseElapsedMs;
+ useLayoutEffect(()=>{
+  const box=viewport.current,node=body.current;if(!box||!node)return;
+  const update=()=>{motion.current?.cancel();motion.current=null;const distance=Math.max(0,node.scrollHeight-box.clientHeight);box.dataset.overflow=String(distance>1);if(distance<=1||!node.animate)return;const duration=notice.language==='en'?25000:60000,pause=3000,travel=(duration-2*pause)/2;const end='translateY('+(-distance)+'px)';const animation=node.animate([{transform:'translateY(0)',offset:0},{transform:'translateY(0)',offset:pause/duration},{transform:end,offset:(pause+travel)/duration},{transform:end,offset:(2*pause+travel)/duration},{transform:'translateY(0)',offset:1}],{duration,fill:'forwards',easing:'linear'});animation.currentTime=elapsed.current;motion.current=animation};
+  update();const observer=typeof ResizeObserver==='undefined'?undefined:new ResizeObserver(update);observer?.observe(box);observer?.observe(node);return()=>{observer?.disconnect();motion.current?.cancel();motion.current=null};
+ },[notice.text,notice.reason,notice.language]);
+ useLayoutEffect(()=>{if(motion.current)motion.current.currentTime=notice.phaseElapsedMs},[notice.phaseElapsedMs]);
+ return <aside className="service-delay-layer" aria-label="Hinweis zum Gottesdienstbeginn" role="status" lang={notice.language}><UiIcon name="info"/><div ref={viewport}><p ref={body} className="service-delay-message">{notice.text}{notice.reason&&<> <span className="service-delay-reason" title={notice.reason}>{notice.reason}</span></>}</p></div></aside>;
 }

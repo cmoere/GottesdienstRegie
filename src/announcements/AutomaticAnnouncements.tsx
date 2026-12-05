@@ -63,7 +63,7 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
   const valid=()=>{
    if(disposed)return false;
    if(special)return manualAllowed()&&manualKey()===special.key&&specialRow(special.selection)?.revision===special.row.revision;
-   if(delay)return delaySession()===delay.session&&manualKey()===delay.key&&buildDelayAnnouncement(delayTimes(),AppClock.now().getTime())?.revision===delay.row.revision;
+   if(delay){const current=buildDelayAnnouncement(delayTimes(),AppClock.now().getTime());return delaySession()===delay.session&&manualKey()===delay.key&&Boolean(current&&(current.revision===delay.row.revision||current.text===delay.row.text))}
    return probe?probeAllowed()&&probeKey()===probe.key&&(probe.row===generalAnnouncementProbe||rows().some(row=>row.id===probe!.row.id&&row.revision===probe!.row.revision)):Boolean(context())&&settings.enabled&&key()===activeKey&&rows().some(row=>row.id===activeId&&row.revision===activeRevision);
   };
   const indicator=(active:boolean)=>{useSpeechStatus.setState({active});void bridge.setIndicator!(active).catch(()=>{})};

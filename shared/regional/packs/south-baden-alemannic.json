@@ -2825,7 +2825,8 @@
     "localEmergencyV1_14f170b916d5": "Lokal speichern",
     "localEmergencyV1_0009b05be54b": "Ausgabe beenden",
     "localEmergencyV1_938c41342d1a": "Vollständig anmelden",
-    "localEmergencyV1_2502a644ff6d": "Lokaler Notbetrieb: Es werden nur lokal gespeicherte Medien angezeigt."
+    "localEmergencyV1_2502a644ff6d": "Lokaler Notbetrieb: Es werden nur lokal gespeicherte Medien angezeigt.",
+    "serviceDelayLive_6e03c3603a24": "Gottesdienst verspätet"
   },
   "native": {
     "updateAvailableTitle": "Neui Version verfügbar",

@@ -12,13 +12,14 @@ export function buildDelayAnnouncement(times:Times|null,now:number):SpokenAnnoun
 }
 /** Separate from interval messages: stable changes once per live session, never every second. */
 export class DelayAnnouncementGate{
- private session='';private candidate='';private since=0;private spoken='';
+ private session='';private candidate='';private since=0;private spoken='';private lastSpoken:Times|null=null;
  next(session:string|null,times:Times|null,now:number,busy:boolean):SpokenAnnouncement|null{
-  if(session!==this.session){this.session=session??'';this.candidate='';this.spoken=''}
+  if(session!==this.session){this.session=session??'';this.candidate='';this.spoken='';this.lastSpoken=null}
   const row=session?buildDelayAnnouncement(times,now):null;
   if(!row){this.candidate='';return null}
   if(row.revision!==this.candidate){this.candidate=row.revision;this.since=now;return null}
   if(busy||now-this.since<2000||row.revision===this.spoken)return null;
-  this.spoken=row.revision;return row;
+  if(this.lastSpoken&&times&&times.effectiveAtMs<=now&&times.plannedAtMs===this.lastSpoken.plannedAtMs&&times.reason.trim()===this.lastSpoken.reason.trim())return null;
+  this.spoken=row.revision;this.lastSpoken=times?{...times}:null;return row;
  }
 }

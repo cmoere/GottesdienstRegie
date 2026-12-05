@@ -12689,6 +12689,24 @@
       "context": "CallExpression",
       "text": "LOCAL_MODE_OUTPUT_ACTIVE",
       "reason": "Internal IPC/authentication error discriminator or native developer diagnostic; operator guidance is separately authored in the local-mode entry/banner. Not a translatable source caption."
+    },
+    "source.9222c4350a4a3ac49206.1": {
+      "source": "src/events.ts",
+      "context": "CallExpression",
+      "text": "EVENT_UPDATE_UNAVAILABLE",
+      "reason": "Internal event-write error identifier; the operator sees the separately localized synchronization error wrapper."
+    },
+    "source.ab9fd919a5e139f96c8f.1": {
+      "source": "src/events.ts",
+      "context": "CallExpression",
+      "text": "EVENT_TIME_INVALID",
+      "reason": "Internal event-write error identifier; the operator sees the separately localized synchronization error wrapper."
+    },
+    "source.9222c4350a4a3ac49206.2": {
+      "source": "src/events.ts",
+      "context": "CallExpression",
+      "text": "EVENT_UPDATE_UNAVAILABLE",
+      "reason": "Internal event-write error identifier; the operator sees the separately localized synchronization error wrapper."
     }
   },
   "reviewedTechnicalFiles": {

@@ -145,7 +145,8 @@
     "localEmergencyV1_14f170b916d5": "Lokal speichern",
     "localEmergencyV1_0009b05be54b": "Ausgabe beenden",
     "localEmergencyV1_938c41342d1a": "Vollständig anmelden",
-    "localEmergencyV1_2502a644ff6d": "Lokaler Notbetrieb: Es werden nur lokal gespeicherte Medien angezeigt."
+    "localEmergencyV1_2502a644ff6d": "Lokaler Notbetrieb: Es werden nur lokal gespeicherte Medien angezeigt.",
+    "serviceDelayLive_6e03c3603a24": "Gottesdienst verspätet"
   },
   "native": {},
   "en": {
@@ -294,7 +295,8 @@
     "localEmergencyV1_14f170b916d5": "Save locally",
     "localEmergencyV1_0009b05be54b": "Stop output",
     "localEmergencyV1_938c41342d1a": "Sign in fully",
-    "localEmergencyV1_2502a644ff6d": "Local emergency mode: only locally stored media are shown."
+    "localEmergencyV1_2502a644ff6d": "Local emergency mode: only locally stored media are shown.",
+    "serviceDelayLive_6e03c3603a24": "Service delayed"
   },
   "documentation": {
     "helpTitle": "Lokale KI: Modelle, Gestaltung und Bilder",

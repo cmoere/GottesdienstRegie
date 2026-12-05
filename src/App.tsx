@@ -9007,7 +9007,7 @@ function AppShell({
       <AnnouncementBannerController quick={previewQuick}/>
       <AutomaticAnnouncements quick={previewQuick}/>
       <WeatherWarningsController quick={previewQuick}/>
-      <ServiceDelayController/>
+      <ServiceDelayController quick={previewQuick} canSync={canEdit&&!session.localEmergency&&appMode.mode==='normal'}/>
       <ScreenSharingController/><LiveAnnotationsController quickActive={Boolean(previewQuick)}/><AdvertisingController/>
       {screenTest.dialog}
       <ServiceOnAirReminder/>

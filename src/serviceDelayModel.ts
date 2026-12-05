@@ -1,5 +1,5 @@
 import {EventService,type ChurchEvent} from './community/EventService';
-import {readDelayReason} from '../shared/delayReasons';
+import {readDelayReason,readDelayReasonFields} from '../shared/delayReasons';
 export function localServiceTime(date:string,time:string):number|undefined{
  return new EventService().getPlannedStart({eventKey:'local',titel:'',start_datum:date,start_uhrzeit:time,ende_datum:'',ende_uhrzeit:''})?.getTime();
 }
@@ -8,5 +8,5 @@ export function serviceDelayTimes(input:{date:string;serviceTime:string;eventKey
  if(input.eventKey&&(!event||service.isCancelled(event)))return null;
  const local=localServiceTime(input.date,input.serviceTime),plannedAtMs=event?service.getPlannedStart(event)?.getTime():localPlan??local,effectiveAtMs=effectiveOverride??(event?service.getEffectiveStart(event)?.getTime():local);
  if(!Number.isFinite(plannedAtMs)||!Number.isFinite(effectiveAtMs))return null;
- return {plannedAtMs:plannedAtMs!,effectiveAtMs:effectiveAtMs!,reason:event?readDelayReason(event).slice(0,2000):''};
+ return {plannedAtMs:plannedAtMs!,effectiveAtMs:effectiveAtMs!,reason:event?readDelayReason(event).slice(0,2000):'',...(event&&readDelayReasonFields(event).delayReasonEn?{reasonEn:readDelayReasonFields(event).delayReasonEn.slice(0,2000)}:{})};
 }

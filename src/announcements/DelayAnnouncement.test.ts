@@ -27,3 +27,5 @@ describe('automatic delay announcement',()=>{
   gate.next('b',times,now+7000,false);expect(gate.next('b',times,now+9000,false)).not.toBeNull();
  });
 });
+
+it('does not repeat spoken lateness for each observed minute saved to the event',()=>{const gate=new DelayAnnouncementGate(),base={...times,effectiveAtMs:now};gate.next('a',base,now+60000,false);expect(gate.next('a',base,now+62000,false)).not.toBeNull();const minute={...base,effectiveAtMs:now+120000};gate.next('a',minute,now+120000,false);expect(gate.next('a',minute,now+122000,false)).toBeNull();const changed={...minute,reason:'Technische Störung'};gate.next('a',changed,now+123000,false);expect(gate.next('a',changed,now+125000,false)).not.toBeNull()});

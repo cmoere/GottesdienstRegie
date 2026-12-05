@@ -1,39 +1,68 @@
-import {useEffect} from 'react';
+import {useEffect,useRef} from 'react';
 import {create} from 'zustand';
 import {usePresentation} from './store';
 import {useLiveOutputPreview} from './liveOutputPreview';
 import {getCommunityRuntimeSnapshot,subscribeCommunityRuntime} from './community/communityRuntime';
 import {AppClock} from './community/AppClock';
 import {localServiceTime,serviceDelayTimes} from './serviceDelayModel';
-import type {ServiceDelaySnapshot} from '../shared/serviceDelay';
-export const useServiceDelay=create<{state:ServiceDelaySnapshot|null}>(()=>({state:null}));
-/** Independent from slide delivery: changing a reason/time must never restart media. */
-export function ServiceDelayController(){
+import {serviceDelayMinutes,serviceDelayText,type ServiceDelaySnapshot} from '../shared/serviceDelay';
+import {updateEventDelayAt} from './events';
+import {useI18n} from './i18n';
+import type {QuickScreenConfig} from './preferences';
+import './serviceDelayOperator.css';
+type OperatorDelay={minutes:number;reason:string;syncError:string;syncing:boolean};
+export const useServiceDelay=create<{state:ServiceDelaySnapshot|null;operator:OperatorDelay|null}>(()=>({state:null,operator:null}));
+/** The shared clock observes lateness even when neither the slide nor the event changes. */
+export function ServiceDelayController({quick=null,canSync=false}:{quick?:QuickScreenConfig|null;canSync?:boolean}){
+ const props=useRef({quick,canSync}),refresh=useRef(()=>{});props.current={quick,canSync};
+ useEffect(()=>refresh.current(),[quick,canSync]);
  useEffect(()=>{
-  let events=getCommunityRuntimeSnapshot().events;
+  const initial=getCommunityRuntimeSnapshot();let events=initial.events,connectionMode=initial.mode;let rawKey='',rawEvents=events,rawCache:ReturnType<typeof serviceDelayTimes>=null;
   let busy=false,disposed=false,key='',localPlan:number|undefined,lastLocal='',override:number|undefined,overrideEventTime:number|undefined,revision=0,signature='';
+  let cycleStartedAtMs:number|undefined,syncing=false,syncError='',retryAt=0,lastWritten='',operatorSignature='';let committedAtMs:number|undefined,lastQuickCountdown=false;
   const publish=(next:Omit<ServiceDelaySnapshot,'revision'>|null)=>{const value=JSON.stringify(next);if(value===signature)return;signature=value;const state=next?{...next,revision:++revision}:null;useServiceDelay.setState({state});void window.desktop?.sendServiceDelay?.(state)?.catch(()=>{})};
   const tick=()=>{
    if(busy||disposed)return;busy=true;
    try{
-    const state=usePresentation.getState(),output=useLiveOutputPreview.getState().slide,context=output?.bannerContext,now=AppClock.now().getTime();
-    const nextKey=JSON.stringify([state.presentationId,state.eventLink?.eventKey,state.date]);
-    if(nextKey!==key){key=nextKey;localPlan=localServiceTime(state.date,state.serviceTime);lastLocal=state.serviceTime;override=undefined;overrideEventTime=undefined}
+    const state=usePresentation.getState(),output=useLiveOutputPreview.getState().slide,context=output?.bannerContext,now=AppClock.now().getTime(),quick=props.current.quick;
+    const nextKey=JSON.stringify([state.presentationId,state.eventLink?.eventKey,state.date,state.liveSessionStartedAtMs]);
+    if(nextKey!==key){key=nextKey;localPlan=localServiceTime(state.date,state.serviceTime);lastLocal=state.serviceTime;override=undefined;overrideEventTime=undefined;cycleStartedAtMs=undefined;lastWritten='';retryAt=0;syncError='';committedAtMs=undefined}
     if(localPlan===undefined)localPlan=localServiceTime(state.date,state.serviceTime);
-    if(!state.onAir||state.testPostProgramScenario){lastLocal=state.serviceTime;override=undefined;publish(null);return}
-    const raw=serviceDelayTimes({date:state.date,serviceTime:state.serviceTime,eventKey:state.eventLink?.eventKey},events,localPlan);
+    const inputKey=JSON.stringify([key,state.serviceTime]);if(inputKey!==rawKey||events!==rawEvents){rawKey=inputKey;rawEvents=events;rawCache=serviceDelayTimes({date:state.date,serviceTime:state.serviceTime,eventKey:state.eventLink?.eventKey},events,localPlan)}const raw=rawCache;
     if(state.serviceTime!==lastLocal){lastLocal=state.serviceTime;override=localServiceTime(state.date,state.serviceTime);overrideEventTime=raw?.effectiveAtMs}
     if(override!==undefined&&raw&&(raw.effectiveAtMs===override||raw.effectiveAtMs!==overrideEventTime))override=undefined;
     const times=raw&&override!==undefined?{...raw,effectiveAtMs:override}:raw;
-    const started=state.serviceSession?.started===true||(context?.liveSection==='service'&&!context.countdownActive),scheduledAtMs=times?.effectiveAtMs,plannedAtMs=times?.plannedAtMs;
-    const deferred=state.serviceSession?.deferred===true&&!(scheduledAtMs!==undefined&&scheduledAtMs>now);
-    const old=state.serviceSession;
-    if(old?.started!==started||old?.scheduledAtMs!==scheduledAtMs||old?.plannedAtMs!==plannedAtMs||old?.deferred!==deferred)usePresentation.setState({serviceSession:{...old,started,scheduledAtMs,plannedAtMs,deferred,...(old?.scheduledAtMs!==scheduledAtMs?{countdownComplete:false}:{})}});
-    const allowed=Boolean(output)&&!started&&(context?.liveSection==='pre'||context?.liveSection==='warmup'||context?.countdownActive===true&&context.liveSection!=='post');
-    publish(allowed?times:null);
+    const quickCountdown=quick?.type==='countdown',returnedFromQuick=lastQuickCountdown&&!quickCountdown&&state.items.find(i=>i.id===state.liveItemId)?.sectionId==='pre';lastQuickCountdown=quickCountdown;
+    const started=state.serviceSession?.started===true||(state.onAir&&!quick&&context?.liveSection==='service'&&!context.countdownActive&&state.items.find(i=>i.id===state.liveItemId)?.sectionId!=='pre');
+    if(started&&state.onAir&&committedAtMs===undefined)committedAtMs=now;
+    const scheduledAtMs=times?.effectiveAtMs,plannedAtMs=times?.plannedAtMs,old=state.serviceSession;
+    if(state.onAir&&!state.testPostProgramScenario){
+     const deferred=(old?.deferred===true||returnedFromQuick&&!started&&scheduledAtMs!==undefined&&now>=scheduledAtMs)&&!(scheduledAtMs!==undefined&&scheduledAtMs>now);
+     if(old?.started!==started||old?.scheduledAtMs!==scheduledAtMs||old?.plannedAtMs!==plannedAtMs||old?.deferred!==deferred)usePresentation.setState({serviceSession:{...old,started,scheduledAtMs,plannedAtMs,deferred,...(old?.scheduledAtMs!==scheduledAtMs?{countdownComplete:false}:{})}});
+    }
+    const preService=!started&&context?.liveSection!=='post',visible=times&&serviceDelayText({...times,revision:0},now);
+    const operator=preService&&visible?{minutes:serviceDelayMinutes(times!,now),reason:times!.reason,syncError,syncing}:null;
+    const op=JSON.stringify(operator);if(op!==operatorSignature){operatorSignature=op;useServiceDelay.setState({operator})}
+    const allowed=state.onAir&&!state.testPostProgramScenario&&Boolean(output)&&preService&&(!quick||quickCountdown)&&(context?.liveSection==='pre'||context?.liveSection==='warmup'||context?.countdownActive===true||quickCountdown);
+    if(visible&&cycleStartedAtMs===undefined)cycleStartedAtMs=now;
+    publish(allowed&&times?{...times,...(cycleStartedAtMs!==undefined?{cycleStartedAtMs}:{})}:null);
+    const eligible=props.current.canSync&&state.onAir&&!state.testPostProgramScenario&&(preService||committedAtMs!==undefined)&&times&&now>times.plannedAtMs&&now>=times.effectiveAtMs&&state.eventLink?.eventKey&&connectionMode==='online';
+    const minute=Math.floor((committedAtMs??now)/60000)*60000,writeKey=key+':'+minute;
+    if(eligible&&!syncing&&minute>times!.plannedAtMs&&minute>times!.effectiveAtMs&&lastWritten!==writeKey&&now>=retryAt){
+     const sourceKey=key,eventKey=state.eventLink!.eventKey;
+     const current=()=>{const s=usePresentation.getState();return !disposed&&props.current.canSync&&s.onAir&&!s.testPostProgramScenario&&(!s.serviceSession?.started||committedAtMs!==undefined)&&JSON.stringify([s.presentationId,s.eventLink?.eventKey,s.date,s.liveSessionStartedAtMs])===sourceKey};
+     syncing=true;syncError='';
+     void updateEventDelayAt(eventKey,minute,current).then(()=>{if(current()){lastWritten=writeKey;syncError=''}}).catch(error=>{if(current()){retryAt=AppClock.now().getTime()+15000;syncError=String(error instanceof Error?error.message:error)}}).finally(()=>{syncing=false;if(!disposed)tick()});
+    }
    }finally{busy=false}
   };
-  const offState=usePresentation.subscribe((state,previous)=>{if(state.onAir!==previous.onAir||state.presentationId!==previous.presentationId||state.eventLink?.eventKey!==previous.eventLink?.eventKey||state.serviceTime!==previous.serviceTime||state.date!==previous.date||state.testPostProgramScenario!==previous.testPostProgramScenario||state.serviceSession!==previous.serviceSession)tick()}),offOutput=useLiveOutputPreview.subscribe(tick),offCommunity=subscribeCommunityRuntime(()=>{events=getCommunityRuntimeSnapshot().events;tick()});tick();
-  return()=>{disposed=true;offState();offOutput();offCommunity();useServiceDelay.setState({state:null});void window.desktop?.sendServiceDelay?.(null)?.catch(()=>{})};
- },[]);return null;
+  refresh.current=tick;
+  const offState=usePresentation.subscribe((state,previous)=>{if(state.onAir!==previous.onAir||state.presentationId!==previous.presentationId||state.eventLink?.eventKey!==previous.eventLink?.eventKey||state.serviceTime!==previous.serviceTime||state.date!==previous.date||state.testPostProgramScenario!==previous.testPostProgramScenario||state.serviceSession!==previous.serviceSession)tick()}),offOutput=useLiveOutputPreview.subscribe(tick),offCommunity=subscribeCommunityRuntime(()=>{const snapshot=getCommunityRuntimeSnapshot();events=snapshot.events;connectionMode=snapshot.mode;tick()});tick();const timer=setInterval(tick,1000);
+  return()=>{disposed=true;clearInterval(timer);refresh.current=()=>{};offState();offOutput();offCommunity();useServiceDelay.setState({state:null,operator:null});void window.desktop?.sendServiceDelay?.(null)?.catch(()=>{})};
+ },[]);
+ return <OperatorServiceDelayNotice/>;
+}
+export function OperatorServiceDelayNotice(){
+ const value=useServiceDelay(s=>s.operator),{tx}=useI18n();if(!value)return null;
+ return <aside className="operator-service-delay" role="status"><strong>{tx('Gottesdienst verspätet')} · +{value.minutes} {tx('Min.')}</strong><span>{value.reason}</span>{value.syncError&&<span role="alert">{tx('Die Veranstaltung konnte nicht synchronisiert werden.\n\n{value1}',{value1:value.syncError})}</span>}</aside>;
 }

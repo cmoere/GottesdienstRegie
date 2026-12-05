@@ -31,3 +31,15 @@ export async function updateEventDelay(eventKey:string,newServiceTime:string,rea
   await new EventCommandService((key,patch)=>api.updateEvent(key,{...patch,...legacyReasons})).updateEffectiveServiceTime(eventKey,{start:actualStart,end:actualEnd,reason});
   return{event,delayMinutes:Math.round(delta/60000),actualEnd};
 }
+
+/** Persist an observed lower bound, never fabricate a future start or rewrite the plan. */
+export async function updateEventDelayAt(eventKey:string,observedAtMs:number,isCurrent:()=>boolean=()=>true,reason?:DelayReasonFields){
+ const event=await getChurchEvent(eventKey);if(!isCurrent())return false;
+ if(!event||service.isCancelled(event)||service.isTrashed(event))throw Error('EVENT_UPDATE_UNAVAILABLE');
+ const start=new Date(Math.floor(observedAtMs/60000)*60000),planned=service.getPlannedStart(event),end=service.getPlannedEnd(event),effective=service.getEffectiveStart(event);
+ if(!Number.isFinite(start.getTime())||!planned||!end)throw Error('EVENT_TIME_INVALID');
+ if(start.getTime()<=planned.getTime()||effective&&(effective.getTime()>start.getTime()||effective.getTime()===start.getTime()&&reason===undefined))return false;
+ const api=bridge();if(!api)throw Error('EVENT_UPDATE_UNAVAILABLE');
+ if(!isCurrent())return false;
+ await new EventCommandService((key,patch)=>api.updateEvent(key,patch)).updateEffectiveServiceTime(eventKey,{start,end:new Date(end.getTime()+start.getTime()-planned.getTime()),reason});return true;
+}
