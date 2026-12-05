@@ -1,3 +1,4 @@
+import {visibleSocialLinks} from './socialNetworks/model';
 import type { BackgroundAudioState } from "./BackgroundAudioEngine";
 import type { ServiceItem } from "./store";
 
@@ -184,6 +185,7 @@ export function isLoopCandidateAvailable(
     item.enabled !== false &&
     item.disabled !== true &&
     (item.type!=="siteMap"||Boolean(item.metadata.siteMapImage)) &&
+    (item.type!=="socialNetworks"||visibleSocialLinks(item.metadata).length>0) &&
     !shouldSkipNowPlaying(item, state),
   );
 }

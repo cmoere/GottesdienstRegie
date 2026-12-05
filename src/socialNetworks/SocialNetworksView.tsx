@@ -1,0 +1,5 @@
+import {useMemo} from 'react';import {qrImage} from '../qrImage';import {socialLabel,socialPlatforms,visibleSocialLinks} from './model';import './styles.css';
+export function SocialNetworksView({properties}:{properties:Record<string,unknown>}){
+ const links=useMemo(()=>visibleSocialLinks(properties),[properties.socialLinks]),rows=useMemo(()=>links.map(row=>({...row,qr:qrImage(row.url)})),[links]);
+ return <section className="social-networks-view" aria-label="Soziale Netzwerke"><header><span>Soziale Netzwerke</span><h2>{String(properties.socialHeading??'Folgen Sie uns')}</h2></header><div className="social-networks-grid" style={{gridTemplateColumns:`repeat(${links.length>4?3:links.length>1?2:1},minmax(0,1fr))`}}>{rows.map((row,index)=><article className="social-network-card" key={index}><div className="social-network-copy"><strong>{socialPlatforms.find(p=>p.id===row.platform)?.name}</strong><p data-long={socialLabel(row).length>32}>{socialLabel(row)}</p></div><img className="social-network-qr" src={row.qr} alt={'QR-Code: '+(socialPlatforms.find(p=>p.id===row.platform)?.name??'Webseite')} data-qr-value={row.url}/></article>)}</div></section>;
+}

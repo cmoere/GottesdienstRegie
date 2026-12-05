@@ -13,7 +13,7 @@ import './serviceDelayOperator.css';
 type OperatorDelay={minutes:number;reason:string;syncError:string;syncing:boolean};
 export const useServiceDelay=create<{state:ServiceDelaySnapshot|null;operator:OperatorDelay|null}>(()=>({state:null,operator:null}));
 /** The shared clock observes lateness even when neither the slide nor the event changes. */
-export function ServiceDelayController({quick=null,canSync=false}:{quick?:QuickScreenConfig|null;canSync?:boolean}){
+export function ServiceDelayController({quick=null,canSync=false,showOperatorNotice=true}:{quick?:QuickScreenConfig|null;canSync?:boolean;showOperatorNotice?:boolean}){
  const props=useRef({quick,canSync}),refresh=useRef(()=>{});props.current={quick,canSync};
  useEffect(()=>refresh.current(),[quick,canSync]);
  useEffect(()=>{
@@ -60,7 +60,7 @@ export function ServiceDelayController({quick=null,canSync=false}:{quick?:QuickS
   const offState=usePresentation.subscribe((state,previous)=>{if(state.onAir!==previous.onAir||state.presentationId!==previous.presentationId||state.eventLink?.eventKey!==previous.eventLink?.eventKey||state.serviceTime!==previous.serviceTime||state.date!==previous.date||state.testPostProgramScenario!==previous.testPostProgramScenario||state.serviceSession!==previous.serviceSession)tick()}),offOutput=useLiveOutputPreview.subscribe(tick),offCommunity=subscribeCommunityRuntime(()=>{const snapshot=getCommunityRuntimeSnapshot();events=snapshot.events;connectionMode=snapshot.mode;tick()});tick();const timer=setInterval(tick,1000);
   return()=>{disposed=true;clearInterval(timer);refresh.current=()=>{};offState();offOutput();offCommunity();useServiceDelay.setState({state:null,operator:null});void window.desktop?.sendServiceDelay?.(null)?.catch(()=>{})};
  },[]);
- return <OperatorServiceDelayNotice/>;
+ return showOperatorNotice?<OperatorServiceDelayNotice/>:null;
 }
 export function OperatorServiceDelayNotice(){
  const value=useServiceDelay(s=>s.operator),{tx}=useI18n();if(!value)return null;

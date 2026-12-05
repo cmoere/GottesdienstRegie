@@ -13031,6 +13031,138 @@
       "context": "ConditionalExpression",
       "text": "Thank you for your patience.",
       "reason": "Canonical English speech text or duplicate-sentence detection for the bilingual delay notice; spoken English must remain English independently of interface locale."
+    },
+    "source.71db3335bc4f40b97afc.1": {
+      "source": "src/App.tsx",
+      "context": "property:title",
+      "text": "Soziale Netzwerke",
+      "reason": "Registered DE/EN and31-region operator copy or canonical stored element title; selector/editor consumers use tx and saved presentation titles retain their own text."
+    },
+    "source.2c5906a08a64ca86054e.1": {
+      "source": "src/addElementCatalog.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Soziale Netzwerke",
+      "reason": "Registered DE/EN and31-region operator copy or canonical stored element title; selector/editor consumers use tx and saved presentation titles retain their own text."
+    },
+    "source.2c5906a08a64ca86054e.2": {
+      "source": "src/addElementCatalog.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Soziale Netzwerke",
+      "reason": "Registered DE/EN and31-region operator copy or canonical stored element title; selector/editor consumers use tx and saved presentation titles retain their own text."
+    },
+    "source.8917b8a211867598427a.1": {
+      "source": "src/addElementCatalog.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Instagram",
+      "reason": "Canonical network brand/search aliases, never rendered as translated operator sentences."
+    },
+    "source.feaf398a30e0e7bbc00d.1": {
+      "source": "src/addElementCatalog.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Facebook",
+      "reason": "Canonical network brand/search aliases, never rendered as translated operator sentences."
+    },
+    "source.3b2f8b463332424bd00b.1": {
+      "source": "src/addElementCatalog.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Telegram",
+      "reason": "Canonical network brand/search aliases, never rendered as translated operator sentences."
+    },
+    "source.de507c8102a28c2063c7.1": {
+      "source": "src/addElementCatalog.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Social Media",
+      "reason": "Canonical network brand/search aliases, never rendered as translated operator sentences."
+    },
+    "source.8a9459b9b30d3a3c9d64.1": {
+      "source": "src/loopDomain.ts",
+      "context": "property:socialHeading",
+      "text": "Folgen Sie uns",
+      "reason": "Editable default visitor-slide heading, retained as congregation content independently of operator locale."
+    },
+    "source.b9b0a2477fe19f4a789b.1": {
+      "source": "src/loopItemFactory.ts",
+      "context": "property:socialNetworks",
+      "text": "Soziale Netzwerke",
+      "reason": "Registered DE/EN and31-region operator copy or canonical stored element title; selector/editor consumers use tx and saved presentation titles retain their own text."
+    },
+    "source.d602324b420936be7b6c.1": {
+      "source": "src/loopItemFactory.ts",
+      "context": "property:socialHeading",
+      "text": "Folgen Sie uns",
+      "reason": "Editable default visitor-slide heading, retained as congregation content independently of operator locale."
+    },
+    "source.2b744e0e2863146da2af.1": {
+      "source": "src/socialNetworks/SocialNetworksView.tsx",
+      "context": "jsx-attribute:aria-label",
+      "text": "Soziale Netzwerke",
+      "reason": "Visitor-facing congregation slide labels, QR alternative text and editable default heading. Independent of operator UI language, like other visitor content."
+    },
+    "source.b6a2a23fbbe82ffe22b7.1": {
+      "source": "src/socialNetworks/SocialNetworksView.tsx",
+      "context": "jsx-text:span",
+      "text": "Soziale Netzwerke",
+      "reason": "Visitor-facing congregation slide labels, QR alternative text and editable default heading. Independent of operator UI language, like other visitor content."
+    },
+    "source.01abd295abab7d197a26.1": {
+      "source": "src/socialNetworks/SocialNetworksView.tsx",
+      "context": "BinaryExpression",
+      "text": "Folgen Sie uns",
+      "reason": "Visitor-facing congregation slide labels, QR alternative text and editable default heading. Independent of operator UI language, like other visitor content."
+    },
+    "source.e8fbff05b8842a90b3c4.1": {
+      "source": "src/socialNetworks/SocialNetworksView.tsx",
+      "context": "BinaryExpression",
+      "text": "QR-Code:",
+      "reason": "Visitor-facing congregation slide labels, QR alternative text and editable default heading. Independent of operator UI language, like other visitor content."
+    },
+    "source.c322a591fd3150821027.1": {
+      "source": "src/socialNetworks/SocialNetworksView.tsx",
+      "context": "BinaryExpression",
+      "text": "Webseite",
+      "reason": "Visitor-facing congregation slide labels, QR alternative text and editable default heading. Independent of operator UI language, like other visitor content."
+    },
+    "source.2d9ce206d9779df121ca.1": {
+      "source": "src/socialNetworks/model.ts",
+      "context": "property:name",
+      "text": "Instagram",
+      "reason": "Canonical network brand names, saved user-editable visitor heading and document item identity. Network identifiers/brands and authored visitor text must remain stable."
+    },
+    "source.037db20403397b759ad2.1": {
+      "source": "src/socialNetworks/model.ts",
+      "context": "property:name",
+      "text": "Facebook",
+      "reason": "Canonical network brand names, saved user-editable visitor heading and document item identity. Network identifiers/brands and authored visitor text must remain stable."
+    },
+    "source.6be57e1562f45ecc60b7.1": {
+      "source": "src/socialNetworks/model.ts",
+      "context": "property:name",
+      "text": "Telegram",
+      "reason": "Canonical network brand names, saved user-editable visitor heading and document item identity. Network identifiers/brands and authored visitor text must remain stable."
+    },
+    "source.0e1b719c05a874595fdc.1": {
+      "source": "src/socialNetworks/model.ts",
+      "context": "property:name",
+      "text": "Webseite",
+      "reason": "Canonical network brand names, saved user-editable visitor heading and document item identity. Network identifiers/brands and authored visitor text must remain stable."
+    },
+    "source.feb27f8607c74be5f0c6.1": {
+      "source": "src/socialNetworks/model.ts",
+      "context": "BinaryExpression",
+      "text": "Folgen Sie uns",
+      "reason": "Canonical network brand names, saved user-editable visitor heading and document item identity. Network identifiers/brands and authored visitor text must remain stable."
+    },
+    "source.f08fdae15821bb1978ad.1": {
+      "source": "src/socialNetworks/model.ts",
+      "context": "property:name",
+      "text": "Soziale Netzwerke",
+      "reason": "Canonical network brand names, saved user-editable visitor heading and document item identity. Network identifiers/brands and authored visitor text must remain stable."
+    },
+    "source.d6e590277443fd2e9421.1": {
+      "source": "src/store.ts",
+      "context": "property:socialNetworks",
+      "text": "Soziale Netzwerke",
+      "reason": "Registered DE/EN and31-region operator copy or canonical stored element title; selector/editor consumers use tx and saved presentation titles retain their own text."
     }
   },
   "reviewedTechnicalFiles": {
@@ -13203,8 +13335,8 @@
       "reason": "Reviewed entire module: visitor announcement scroll composition, supplied public content and geometry only. No settings or other operator controls in this module. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/SlideRenderer.tsx": {
-      "sha256": "114777ff6216fa3800ecdbd9b211ca9163df183e3053cb131d3a167775472e8b",
-      "reason": "Reviewed 0.99.26 additions: typed visitor loop dispatch for sermons and PGB mottos only. Existing visitor content, geometry and media tokens retain their canonical presentation purpose; no operator controls were added here."
+      "sha256": "603245a00d9f5799c7777d7b8a570e6cd2535010aa79f6b7a09b564c00874f63",
+      "reason": "Reviewed 0.99.26 additions: typed visitor loop dispatch for sermons and PGB mottos only. Existing visitor content, geometry and media tokens retain their canonical presentation purpose; no operator controls were added here. Reviewed 2026-12-06 diff: only the local SocialNetworksView import and loop dispatch were added; no renderer-owned literal or geometry changed."
     },
     "src/languageCatalog.ts": {
       "sha256": "f01c17273e48b2e62eabca71cd1a3f7b5c7d7fe69cc0c8a042f5df36006e7a31",

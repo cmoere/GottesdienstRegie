@@ -1,5 +1,6 @@
+import {skipEmptySocialTake} from './socialNetworks/navigation';
 import {countdownDurationSeconds,arrivalCountdownClock,runServiceSchedule,serviceStartAtMs} from './serviceSchedule';
-import {ServiceDelayController} from './ServiceDelayController';
+import {ServiceDelayController,OperatorServiceDelayNotice} from './ServiceDelayController';
 import {LocalEmergencyEntry,LocalEmergencyBanner,useLocalEmergencyExpiry} from './localEmergency/LocalEmergencyControls';
 import {setLocalEmergencyMode} from './localEmergency/runtime';
 import {ServiceTimePopover} from './ServiceTimePopover';
@@ -1204,6 +1205,7 @@ function SortableItem({
     screenQuiz: "quiz",
     sermons: "menu_book",
     losung: "menu_book",
+    socialNetworks: "share",
   };
   const commit = () => {
     const seconds = parseDuration(durationValue);
@@ -1605,6 +1607,7 @@ export function AddPopover({
     { type: "screenQuiz", label: tx("Screenquiz"), title: "Screenquiz", icon: "quiz" },
     { type: "sermons", label: tx("Predigten"), title: "Predigten", icon: "menu_book" },
     { type: "losung", label: tx("Losung"), title: "Losung", icon: "menu_book" },
+    { type: "socialNetworks", label: tx("Soziale Netzwerke"), title: "Soziale Netzwerke", icon: "share" },
   ];
   async function addImported(option: (typeof options)[number]) {
     void option;
@@ -1704,7 +1707,7 @@ export function AddPopover({
   function addLoopElement(option: (typeof loopOptions)[number]) {
     if (!isLoopItemType(String(option.type))) return;
     const type = option.type as LoopItemType;
-    const loopSectionId=loopAvailable&&(!['siteMap','screenQuiz','sermons','losung'].includes(type)||canPlaceItem({id:'',type,itemCategory:'loop'},state.sections.find(section=>section.id===sectionId)))?sectionId:(state.sections.find(section=>section.id==='pre')?.id??state.sections.find(section=>section.id==='post')?.id);
+    const loopSectionId=loopAvailable&&(!['siteMap','screenQuiz','sermons','losung','socialNetworks'].includes(type)||canPlaceItem({id:'',type,itemCategory:'loop'},state.sections.find(section=>section.id===sectionId)))?sectionId:(state.sections.find(section=>section.id==='pre')?.id??state.sections.find(section=>section.id==='post')?.id);
     if(!loopSectionId)return;
     let body = "";
     let url = "";
@@ -1726,7 +1729,7 @@ export function AddPopover({
     }
     const draft = createLoopItem(type, loopSectionId, Date.now(), { body, url });
     state.addItem(type, { title: type==="siteMap"?option.title:draft.title, section: "", sectionId:loopSectionId, body: draft.body, metadata: draft.metadata });
-    if(type==="siteMap"){close();return}
+    if(type==="siteMap"||type==="socialNetworks"){close();return}
     const current = usePresentation.getState();
     current.addElement("loop");
     const latest = usePresentation.getState();
@@ -7746,6 +7749,7 @@ function AppShell({
     const item = state.items.find((entry) => entry.id === state.liveItemId),
       slide = item?.slides.find((entry) => entry.id === state.liveSlideId);
     if(item?.metadata.importMode==='original'&&item.metadata.powerPointSourceHash)return;
+    if(item?.type==='socialNetworks'&&slide&&!isLoopCandidateAvailable(item)){const timer=window.setTimeout(()=>skipEmptySocialTake(item.id,slide.id,state.liveTransitionRevision),0);return()=>window.clearTimeout(timer)}
     if(item&&shouldSkipNowPlaying(item)){const timer=window.setTimeout(()=>usePresentation.getState().nextLive(),0);return()=>window.clearTimeout(timer)}
     if(item?.type==='countdown'&&slide){
       const duration=countdownDurationSeconds(item,slide);
@@ -8989,7 +8993,7 @@ function AppShell({
       <AnnouncementBannerController quick={previewQuick}/>
       <AutomaticAnnouncements quick={previewQuick}/>
       <WeatherWarningsController quick={previewQuick}/>
-      <ServiceDelayController quick={previewQuick} canSync={can('presentationLive')&&!session.localEmergency&&appMode.mode==='normal'}/>
+      <ServiceDelayController showOperatorNotice={false} quick={previewQuick} canSync={can('presentationLive')&&!session.localEmergency&&appMode.mode==='normal'}/>
       <ScreenSharingController/><LiveAnnotationsController quickActive={Boolean(previewQuick)}/><AdvertisingController/>
       {screenTest.dialog}
       <ServiceOnAirReminder/>
@@ -9157,10 +9161,7 @@ function AppShell({
       </button>
       <CloudHealth status={mediaStorage} />
       <div className="toolbar">
-        <div>
-          <b>{state.title}</b>
-          <span> · {formatEventDate(state.date || new Date())}</span>
-        </div>
+        <div className="operator-toolbar-notice"><OperatorServiceDelayNotice/></div>
         <EditorModeControl />
         {testStartOpen&&<TestStartDialog onClose={()=>setTestStartOpen(false)} onStart={scenario=>{setTestStartOpen(false);void air(false,undefined,'test',scenario)}}/>}
         <div className="live-session-controls">
