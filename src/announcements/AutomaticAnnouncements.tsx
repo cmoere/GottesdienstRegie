@@ -1,3 +1,4 @@
+import {translateAnnouncement} from './translation';
 import {resolveSpecialPreset} from './specialPresets';
 import {useEffect,useRef} from 'react';
 import {usePresentation} from '../store';
@@ -6,7 +7,7 @@ import {backgroundAudioEngine} from '../BackgroundAudioEngine';
 import {AnnouncementService} from '../community/AnnouncementService';
 import {AppClock} from '../community/AppClock';
 import {getCommunityAnnouncementRecords,getCommunityRuntimeSnapshot,subscribeCommunityRuntime} from '../community/communityRuntime';
-import {AnnouncementRun,AnnouncementScheduler} from './AnnouncementRun';
+import {AnnouncementRun,AnnouncementScheduler,announcementFailure} from './AnnouncementRun';
 import {announcementGongPath,normalizeAnnouncementSettings,isBundledAnnouncementVoice} from './settings';
 import {playAnnouncementAudio} from './AnnouncementPlayer';
 import {useSpeechStatus} from './AnnouncementIndicator';
@@ -42,10 +43,10 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
   const manualKey=()=>JSON.stringify([usePresentation.getState().presentationId,usePresentation.getState().onAir,settings.voiceId,settings.reading,usePreferences.getState().audioRouting]);
   const manualAllowed=()=>!quickRef.current||quickRef.current.type==='countdown';
   const specialRow=(selection:SpecialAnnouncementSelection):SpokenAnnouncement|undefined=>{
-   if(selection.kind==='preset')return resolveSpecialPreset(selection.id,selection.language);
+   if(selection.kind==='preset')return resolveSpecialPreset(selection.id,'de');
    if(selection.kind==='message')return rows().find(row=>row.id===selection.id);
    const row=settings.specialAnnouncements?.find(row=>row.id===selection.id);
-   return row?{...row,revision:JSON.stringify(row),priority:'normal'}:undefined;
+   return row?{...row,englishText:row.textEn,revision:JSON.stringify(row),priority:'normal'}:undefined;
   };
   const delaySession=()=>{const state=usePresentation.getState();return state.onAir&&state.eventLink?.eventKey?JSON.stringify([state.presentationId,state.eventLink.eventKey,state.date,state.liveSessionStartedAtMs,state.serviceSession?.delayEpoch]):null};
   const delayTimes=()=>{
@@ -65,12 +66,13 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
   const valid=()=>{
    if(disposed)return false;
    if(special)return manualAllowed()&&manualKey()===special.key&&specialRow(special.selection)?.revision===special.row.revision;
-   if(delay){const current=buildDelayAnnouncement(delayTimes(),AppClock.now().getTime());return delaySession()===delay.session&&manualKey()===delay.key&&Boolean(current&&(current.revision===delay.row.revision||current.text===delay.row.text))}
+   if(delay){const current=buildDelayAnnouncement(delayTimes(),AppClock.now().getTime());return delaySession()===delay.session&&manualKey()===delay.key&&Boolean(current&&(current.revision===delay.row.revision||current.text===delay.row.text&&current.englishText===delay.row.englishText))}
    return probe?probeAllowed()&&probeKey()===probe.key&&(probe.row===generalAnnouncementProbe||rows().some(row=>row.id===probe!.row.id&&row.revision===probe!.row.revision)):Boolean(context())&&settings.enabled&&key()===activeKey&&rows().some(row=>row.id===activeId&&row.revision===activeRevision);
   };
   const indicator=(active:boolean)=>{useSpeechStatus.setState({active});void bridge.setIndicator!(active).catch(()=>{})};
   const run=new AnnouncementRun({
-   synthesize:text=>bridge.synthesize!(text),cancelSynthesis:()=>{void bridge.cancel!().catch(()=>{})},
+   translate:translateAnnouncement,
+   synthesize:(text,language)=>bridge.synthesize!(text,language),cancelSynthesis:()=>{void bridge.cancel!().catch(()=>{})},
    duck:percent=>backgroundAudioEngine.setAnnouncementDucking(percent),indicator,
    play:async(kind,data,signal,playing)=>{
     if(!valid())return;
@@ -87,11 +89,11 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
    if(useSpeechStatus.getState().active)void bridge.setIndicator!(true).catch(()=>{});
    if(delayRow){
     delay={row:delayRow,key:manualKey(),session:delaySession()!};useSpeechStatus.setState({message:''});
-    void run.start(delayRow,settings.musicRemainingPercent,valid).catch(()=>{if(!disposed)useSpeechStatus.setState({message:'Verspätungsansage fehlgeschlagen. Stimme und Audioausgang prüfen.'})}).finally(()=>{delay=null});return;
+    void run.start(delayRow,settings.musicRemainingPercent,valid).catch(reason=>{if(!disposed)useSpeechStatus.setState({message:announcementFailure(reason,'Verspätungsansage fehlgeschlagen. Stimme und Audioausgang prüfen.')})}).finally(()=>{delay=null});return;
    }
    if(!row)return;
    activeKey=key();activeId=row.id;activeRevision=row.revision;useSpeechStatus.setState({message:''});
-   void run.start(row,settings.musicRemainingPercent,valid).catch(()=>{if(!disposed)useSpeechStatus.setState({message:'Durchsage nicht verfügbar. Mitgelieferte Stimme und Background-Audio-Ausgang prüfen.'})});
+   void run.start(row,settings.musicRemainingPercent,valid).catch(reason=>{if(!disposed)useSpeechStatus.setState({message:announcementFailure(reason,'Durchsage nicht verfügbar. Mitgelieferte Stimme und Background-Audio-Ausgang prüfen.')})});
   };
   const offTest=registerAnnouncementTestController({
    async start(selection,musicPercent){
@@ -102,7 +104,7 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
     if(!row)throw Error('Die gewählte Durchsage ist nicht mehr freigegeben.');
     probe={row,key:probeKey()};useSpeechStatus.setState({testing:true,message:''});
     try{await run.start(row,musicPercent,valid)}
-    catch{const message='Tonprobe fehlgeschlagen. Stimme und Background-Audio-Ausgang prüfen.';if(!disposed)useSpeechStatus.setState({message});throw Error(message)}
+    catch(reason){const message=announcementFailure(reason,'Tonprobe fehlgeschlagen. Stimme und Background-Audio-Ausgang prüfen.');if(!disposed)useSpeechStatus.setState({message});throw Error(message)}
     finally{probe=null;quietUntil=AppClock.now().getTime()+settings.intervalMinutes*60_000;if(!disposed)useSpeechStatus.setState({testing:false})}
    },
    stop(){if(probe)run.cancel()},
@@ -118,7 +120,7 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
     const row=specialRow(selection);if(!row)throw Error('Die gewählte Sonderansage ist nicht mehr verfügbar.');
     special={row,key:manualKey(),selection};useSpeechStatus.setState({manual:true,message:''});
     try{await run.start(row,settings.musicRemainingPercent,valid)}
-    catch{throw Error('Sonderansage fehlgeschlagen. Stimme und Audioausgang prüfen.')}
+    catch(reason){throw Error(announcementFailure(reason,'Sonderansage fehlgeschlagen. Stimme und Audioausgang prüfen.'))}
     finally{special=null;quietUntil=AppClock.now().getTime()+settings.intervalMinutes*60_000;if(!disposed)useSpeechStatus.setState({manual:false})}
    },
    stop(){if(special)run.cancel()},

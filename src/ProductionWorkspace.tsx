@@ -1,3 +1,4 @@
+import {SpecialAnnouncementsAction} from './announcements/SpecialAnnouncementsDialog';
 import {useServiceDelay} from './ServiceDelayController';
 import {operatorSectionTitle} from '../shared/operatorTypography';
 import {useLiveViewRevision} from './liveViewRecovery';
@@ -3953,6 +3954,7 @@ function PreviewRightSidebar({
       <section className="quick-screens-panel">
         <h2>{tx("MAIN-SCHNELLANZEIGEN")}</h2>
         <div>
+          <SpecialAnnouncementsAction/>
           {quickScreens
             .filter((quick) => quick.enabled)
             .sort((a, b) => a.order - b.order)

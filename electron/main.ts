@@ -342,7 +342,7 @@ app.whenReady().then(async() => {
     watchSpeechOwner(event);
     return espeak.status();
   });
-  ipcMain.handle('announcements:synthesize',(event,text:unknown)=>{watchSpeechOwner(event);return speechAccess.synthesize(event,text)});
+  ipcMain.handle('announcements:synthesize',(event,text:unknown,language:unknown)=>{watchSpeechOwner(event);return speechAccess.synthesize(event,text,language)});
   ipcMain.handle('announcements:cancel',event=>{speechAccess.cancel(event);speechIndicator.set(false)});
   ipcMain.handle('announcements:indicator-set',(event,value:unknown)=>{speechAccess.authorize(event);speechIndicator.set(value)});
   ipcMain.handle('announcements:indicator-get',()=>speechIndicator.snapshot());

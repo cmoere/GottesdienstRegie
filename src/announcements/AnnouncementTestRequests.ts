@@ -1,5 +1,5 @@
 import type {SpokenAnnouncement} from './types';
-export const generalAnnouncementProbe:SpokenAnnouncement={id:'general',title:'Allgemeine Testdurchsage',text:'Dies ist eine Testdurchsage der GottesdienstRegie. Herzlich willkommen zum Gottesdienst.',revision:'general-probe-1',priority:'normal'};
+export const generalAnnouncementProbe:SpokenAnnouncement={id:'general',title:'Allgemeine Testdurchsage',text:'Dies ist eine Testdurchsage der GottesdienstRegie. Herzlich willkommen zum Gottesdienst.',englishText:'This is a test announcement from GottesdienstRegie. Welcome to our church service.',revision:'general-probe-2',priority:'normal'};
 export type AnnouncementTestSelection={kind:'general'}|{kind:'message';id:string};
 type Controller={start(selection:AnnouncementTestSelection,musicPercent:number):Promise<void>;stop():void};
 let owner:Controller|null=null;
@@ -11,7 +11,7 @@ export function startAnnouncementTest(selection:AnnouncementTestSelection,musicP
 }
 export function stopAnnouncementTest(){owner?.stop()}
 
-export type SpecialAnnouncementSelection={kind:'saved'|'message';id:string}|{kind:'preset';id:string;language:'de'|'en'};
+export type SpecialAnnouncementSelection={kind:'saved'|'message';id:string}|{kind:'preset';id:string;language?:'de'|'en'};
 type SpecialController={start(selection:SpecialAnnouncementSelection):Promise<void>;stop():void};
 let specialOwner:SpecialController|null=null;
 export function registerSpecialAnnouncementController(controller:SpecialController){specialOwner=controller;return()=>{if(specialOwner===controller)specialOwner=null}}

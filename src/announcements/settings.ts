@@ -20,7 +20,7 @@ export interface AnnouncementSettingsBridge {
   writeSettings(value: AnnouncementSettings): Promise<AnnouncementSettings>;
   engineStatus?():Promise<{ready:boolean;name:string}>;
   chooseEngine?():Promise<{ready:boolean;name:string}>;
-  synthesize?(text:string):Promise<Uint8Array>;
+  synthesize?(text:string,language?:'de'|'en'):Promise<Uint8Array>;
   cancel?():Promise<void>;
   setIndicator?(active:boolean):Promise<void>;
   getIndicator?():Promise<{revision:number;active:boolean}>;

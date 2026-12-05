@@ -4,7 +4,7 @@ import {bundledAnnouncementVoice,bundledFemaleAnnouncementVoice,isBundledAnnounc
 import {normalizeAnnouncementSpeech,runBundledSpeech} from './BundledSpeechService';
 import {normalizeReadingSettings,validateReadingSettings,type SpeechReadingSettings} from '../../src/announcements/readingSettings';
 import {prepareGermanSpeech} from './prepareGermanSpeech';
-import {bundledVoices} from '../../src/announcements/voices';
+import {bundledVoices,englishAnnouncementVoices} from '../../src/announcements/voices';
 
 /** Keep persisted gender IDs stable while replacing the native speech backend. */
 export class NeuralSpeechService{
@@ -15,18 +15,19 @@ export class NeuralSpeechService{
   const marker=JSON.parse(await fs.readFile(path.join(this.root,'ready.json'),'utf8'));
   if(marker.platform!==this.platform||marker.arch!==this.arch||marker.engine!=='piper-1.8.0')throw Error('Sprachpaket passt nicht zu diesem Gerät.');
   const python=path.join(this.root,'python',this.platform==='win32'?'python.exe':'bin/python3');
-  const voice=bundledVoices.find(v=>v.modelKey===modelKey);if(!voice)throw Error('Ungültige Ansagenstimme.');
+  const voice=[...bundledVoices,...englishAnnouncementVoices].find(v=>v.modelKey===modelKey);if(!voice)throw Error('Ungültige Ansagenstimme.');
   for(const name of [python,path.join(this.root,'worker.py'),path.join(this.root,'site/piper/voice.py'),path.join(this.root,'voices',voice.modelKey,voice.modelFile)]){const stat=await fs.stat(name);if(!stat.isFile()||!stat.size)throw Error('Sprachpaket ist unvollständig.')}
   return python;
  }
- async status(){try{await Promise.all(bundledVoices.map(voice=>this.resources(voice.modelKey)));return{ready:true,name:'Lokale deutsche KI-Stimmen · Thorsten, Kerstin, Karlsson, Ramona und Eva K. · offline enthalten'}}catch{return{ready:false,name:'Das lokale Sprachpaket fehlt oder ist beschädigt. Bitte das vollständige Update installieren.'}}}
+ async status(){try{await Promise.all([...bundledVoices,...englishAnnouncementVoices].map(voice=>this.resources(voice.modelKey)));return{ready:true,name:'Lokale Ansagenstimmen · Deutsch und Englisch · offline enthalten'}}catch{return{ready:false,name:'Das lokale Sprachpaket fehlt oder ist beschädigt. Bitte das vollständige Update installieren.'}}}
  cancel(){this.current?.abort()}
- async synthesize(value:unknown,voiceId:unknown=bundledAnnouncementVoice,reading?:SpeechReadingSettings):Promise<Uint8Array>{
+ async synthesize(value:unknown,voiceId:unknown=bundledAnnouncementVoice,reading?:SpeechReadingSettings,language:unknown='de'):Promise<Uint8Array>{
+  if(language!=='de'&&language!=='en')throw Error('Ungültige Ansagensprache.');
   if(!isBundledAnnouncementVoice(voiceId))throw Error('Ungültige Ansagenstimme.');
   if(typeof value!=='string'||!value.trim()||[...value].length>10000||/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(value))throw Error('Ungültiger Durchsage-Text.');
-  const options=reading===undefined?normalizeReadingSettings(undefined):validateReadingSettings(reading),prepared=prepareGermanSpeech(value);
+  const options=reading===undefined?normalizeReadingSettings(undefined):validateReadingSettings(reading),prepared=language==='de'?prepareGermanSpeech(value):value;
   if([...prepared].length>10000)throw Error('Der ausgeschriebene Durchsagetext ist zu lang.');
   if(this.current)throw Error('Eine Spracherzeugung läuft bereits.');const controller=new AbortController();this.current=controller;
-  try{const voice=bundledVoices.find(v=>v.id===voiceId)!,python=await this.resources(voice.modelKey);if(controller.signal.aborted)throw Error('Durchsage abgebrochen.');const wav=await this.run(python,['-I','-S',path.join(this.root,'worker.py'),voice.modelKey,JSON.stringify(options)],prepared,controller.signal);return await normalizeAnnouncementSpeech(wav,controller.signal,options.loudnessPercent)}finally{if(this.current===controller)this.current=null}
+  try{const selected=bundledVoices.find(v=>v.id===voiceId)!,voice=language==='en'?englishAnnouncementVoices.find(v=>v.gender===selected.gender)!:selected,python=await this.resources(voice.modelKey);if(controller.signal.aborted)throw Error('Durchsage abgebrochen.');const wav=await this.run(python,['-I','-S',path.join(this.root,'worker.py'),voice.modelKey,JSON.stringify(options)],prepared,controller.signal);return await normalizeAnnouncementSpeech(wav,controller.signal,options.loudnessPercent)}finally{if(this.current===controller)this.current=null}
  }
 }

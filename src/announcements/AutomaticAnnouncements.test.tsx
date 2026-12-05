@@ -8,13 +8,15 @@ import {useSpeechStatus} from './AnnouncementIndicator';
 import {AnnouncementSettings} from './AnnouncementSettings';
 import {startAnnouncementTest,stopAnnouncementTest,startSpecialAnnouncement,stopSpecialAnnouncement} from './AnnouncementTestRequests';
 import {useServiceDelay} from '../ServiceDelayController';
+const translationBoundary=vi.hoisted(()=>({translate:vi.fn(async()=> 'English translation.')}));
+vi.mock('./translation',()=>({translateAnnouncement:translationBoundary.translate}));
 const boundary=vi.hoisted(()=>({events:[] as string[],urls:[] as string[],hold:false,signal:null as AbortSignal|null}));
 vi.mock('../BackgroundAudioEngine',()=>({backgroundAudioEngine:{setAnnouncementDucking:async(value:number|null)=>{boundary.events.push(`duck:${value}`)}}}));
 vi.mock('./AnnouncementPlayer',()=>({playAnnouncementAudio:async(url:string,signal:AbortSignal,playing:()=>void)=>{boundary.urls.push(url);boundary.events.push(url.includes('gong')?'gong':'speech');playing();if(boundary.hold){boundary.signal=signal;await new Promise<void>((resolve,reject)=>signal.addEventListener('abort',()=>reject(Error('abort')),{once:true}))}}}));
 const saved=usePresentation.getState(),prefs=usePreferences.getState(),desktop=window.desktop;
 let messages:(records:any[])=>void,events:(records:any[])=>void,started=false;
 const settings={enabled:true,intervalMinutes:1,musicRemainingPercent:20,voiceId:'marytts:dfki-pavoque-neutral',speakerId:0,voiceAccepted:true};
-beforeEach(()=>{
+beforeEach(()=>{translationBoundary.translate.mockReset().mockResolvedValue('English translation.');
  // EventService parses wall-clock event fields in the host zone; these fixtures
  // describe the Bielefeld venue, including the summer-time boundary.
  vi.stubEnv('TZ','Europe/Berlin');
@@ -29,20 +31,25 @@ beforeEach(()=>{
 });
 afterEach(async()=>{cleanup();await act(async()=>{});vi.useRealTimers();usePresentation.setState(saved,true);usePreferences.setState(prefs,true);window.desktop=desktop;useSpeechStatus.setState({active:false,message:''});vi.unstubAllEnvs()});
 describe('single control shell announcement owner',()=>{
+ it('reports a missing English translation without playing German alone or exposing native details',async()=>{
+  usePresentation.setState({onAir:false});translationBoundary.translate.mockRejectedValueOnce(Error('private translator path'));
+  render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});
+  await act(async()=>{await expect(startSpecialAnnouncement({kind:'message',id:'one'})).rejects.toThrow('englische Fassung')});expect(boundary.events).toEqual([]);
+ });
  it('re-arms delay speech for an explicit new delay episode, without repeating on ordinary pre-loop updates',async()=>{
   const event={eventKey:'linked',titel:'Gottesdienst',start_datum:'2026-10-24',start_uhrzeit:'12:00',ende_datum:'2026-10-24',ende_uhrzeit:'13:00',Verspaetungsanfangsuhrzeit:'12:15'};
   events([event]);usePresentation.setState({eventLink:{eventKey:'linked'},date:'2026-10-24',serviceTime:'12:00'});
-  const synth=vi.fn(async()=>new Uint8Array([1]));window.desktop!.announcements!.synthesize=synth;render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{await vi.advanceTimersByTimeAsync(3000)});expect(synth).toHaveBeenCalledOnce();
-  act(()=>usePresentation.setState({serviceSession:{started:true}}));await act(async()=>{});act(()=>usePresentation.setState({serviceSession:{started:false,deferred:true,delayEpoch:1}}));await act(async()=>{await vi.advanceTimersByTimeAsync(3000)});expect(synth).toHaveBeenCalledTimes(2);
-  act(()=>usePresentation.setState({serviceSession:{started:false,deferred:true,delayEpoch:1}}));await act(async()=>{await vi.advanceTimersByTimeAsync(5000)});expect(synth).toHaveBeenCalledTimes(2);
+  const synth=vi.fn(async()=>new Uint8Array([1]));window.desktop!.announcements!.synthesize=synth;render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{await vi.advanceTimersByTimeAsync(3000)});expect(synth).toHaveBeenCalledTimes(2);
+  act(()=>usePresentation.setState({serviceSession:{started:true}}));await act(async()=>{});act(()=>usePresentation.setState({serviceSession:{started:false,deferred:true,delayEpoch:1}}));await act(async()=>{await vi.advanceTimersByTimeAsync(3000)});expect(synth).toHaveBeenCalledTimes(4);
+  act(()=>usePresentation.setState({serviceSession:{started:false,deferred:true,delayEpoch:1}}));await act(async()=>{await vi.advanceTimersByTimeAsync(5000)});expect(synth).toHaveBeenCalledTimes(4);
  });
  it.each(['de','en'] as const)('plays the requested preset language (%s) with gong and independent music restoration',async language=>{
   usePresentation.setState({onAir:false});window.desktop!.announcements!.readSettings=async()=>({...settings,enabled:false});
   const synth=vi.fn(async()=>new Uint8Array([1]));window.desktop!.announcements!.synthesize=synth;
   render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});
   expect(synth).not.toHaveBeenCalled();await act(async()=>{await startSpecialAnnouncement({kind:'preset',id:'welcome',language})});
-  expect(synth).toHaveBeenCalledWith(language==='de'?'Herzlich willkommen in unserer Gemeinde. Bitte nehmen Sie Platz. Unser Gottesdienst beginnt in Kürze.':'Welcome to our church. Please take your seats. Our service will begin shortly.');
-  expect(boundary.events).toEqual(['duck:20','gong','speech','duck:null']);
+  expect(synth.mock.calls).toEqual([['Herzlich willkommen in unserer Gemeinde. Bitte nehmen Sie Platz. Unser Gottesdienst beginnt in Kürze.','de'],['Welcome to our church. Please take your seats. Our service will begin shortly.','en']]);
+  expect(boundary.events).toEqual(['duck:20','gong','speech','speech','duck:null']);
  });
  it('plays saved special texts during the service without enabling interval announcements and stops safely',async()=>{
   usePresentation.setState({items:usePresentation.getState().items.map(item=>({...item,sectionId:'service'}))});
@@ -50,7 +57,7 @@ describe('single control shell announcement owner',()=>{
   const synth=vi.fn(async()=>new Uint8Array([1]));window.desktop!.announcements!.synthesize=synth;boundary.hold=true;
   render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});let pending!:Promise<void>;
   await act(async()=>{pending=startSpecialAnnouncement({kind:'saved',id:'welcome'})});
-  expect(synth).toHaveBeenCalledWith('Bitte nehmen Sie Platz.');expect(boundary.events).toEqual(['duck:20','gong']);
+  expect(synth).toHaveBeenCalledWith('Bitte nehmen Sie Platz.','de');expect(boundary.events).toEqual(['duck:20','gong']);
   await expect(startSpecialAnnouncement({kind:'message',id:'one'})).rejects.toThrow();
   await act(async()=>{stopSpecialAnnouncement();await pending});expect(boundary.events.at(-1)).toBe('duck:null');
  });
@@ -63,7 +70,7 @@ describe('single control shell announcement owner',()=>{
  it.each([undefined,'automatic' as const])('announces linked delays once in real or test operation (%s), again on changes, never after service starts',async testPostProgramScenario=>{
   const event={eventKey:'linked',titel:'Gottesdienst',start_datum:'2026-10-24',start_uhrzeit:'12:00',ende_datum:'2026-10-24',ende_uhrzeit:'13:00',Verspaetungsanfangsuhrzeit:'12:15',delayReasonDe:'Organisatorische Gründe'};
   events([event]);usePresentation.setState({eventLink:{eventKey:'linked'},date:'2026-10-24',serviceTime:'12:00',testPostProgramScenario});
-  const spoken:string[]=[];window.desktop!.announcements!.synthesize=async text=>{spoken.push(text);return new Uint8Array([1])};
+  const spoken:string[]=[];window.desktop!.announcements!.synthesize=async(text,language)=>{if(language!=='en')spoken.push(text);return new Uint8Array([1])};
   render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});
   await act(async()=>{await vi.advanceTimersByTimeAsync(5000)});expect(spoken).toHaveLength(1);expect(spoken[0]).toContain('12:15 Uhr');
   await act(async()=>{await vi.advanceTimersByTimeAsync(10_000)});expect(spoken).toHaveLength(1);
@@ -81,7 +88,7 @@ describe('single control shell announcement owner',()=>{
  it('announces confirmed local start changes in test operation before the event echo arrives',async()=>{
   const event={eventKey:'linked',titel:'Gottesdienst',start_datum:'2026-10-24',start_uhrzeit:'12:00',ende_datum:'2026-10-24',ende_uhrzeit:'13:00'};
   events([event]);usePresentation.setState({eventLink:{eventKey:'linked'},date:'2026-10-24',serviceTime:'12:00',testPostProgramScenario:'automatic'});
-  const spoken:string[]=[];window.desktop!.announcements!.synthesize=async text=>{spoken.push(text);return new Uint8Array([1])};
+  const spoken:string[]=[];window.desktop!.announcements!.synthesize=async(text,language)=>{if(language!=='en')spoken.push(text);return new Uint8Array([1])};
   render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});
   act(()=>usePresentation.setState({serviceTime:'12:20'}));await act(async()=>{await vi.advanceTimersByTimeAsync(3000)});
   expect(spoken).toHaveLength(1);expect(spoken[0]).toContain('12:20 Uhr');
@@ -100,7 +107,7 @@ describe('single control shell announcement owner',()=>{
   const plannedAtMs=new Date('2026-10-24T10:00:00Z').getTime();useServiceDelay.setState({state:{revision:1,plannedAtMs,effectiveAtMs:plannedAtMs+60_000,reason:'Alter Termin'}});
   events([{eventKey:'new-event',titel:'Aktuell',start_datum:'2026-10-24',start_uhrzeit:'12:00',ende_datum:'2026-10-24',ende_uhrzeit:'13:00',Verspaetungsanfangsuhrzeit:'12:15',delayReasonDe:'Aktueller Grund'}]);
   usePresentation.setState({eventLink:{eventKey:'new-event'},date:'2026-10-24',serviceTime:'12:00'});
-  const spoken:string[]=[];window.desktop!.announcements!.synthesize=async text=>{spoken.push(text);return new Uint8Array([1])};
+  const spoken:string[]=[];window.desktop!.announcements!.synthesize=async(text,language)=>{if(language!=='en')spoken.push(text);return new Uint8Array([1])};
   render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{await vi.advanceTimersByTimeAsync(3000)});
   expect(spoken[0]).toContain('12:15 Uhr');expect(spoken[0]).toContain('Aktueller Grund');expect(spoken[0]).not.toContain('Alter Termin');
  });
@@ -112,7 +119,7 @@ describe('single control shell announcement owner',()=>{
   expect(boundary.signal?.aborted).toBe(false);
  });
  it('can play a just-saved special before the asynchronous settings notification has arrived',async()=>{
-  const spoken:string[]=[];window.desktop!.announcements!.synthesize=async text=>{spoken.push(text);return new Uint8Array([1])};
+  const spoken:string[]=[];window.desktop!.announcements!.synthesize=async(text,language)=>{if(language!=='en')spoken.push(text);return new Uint8Array([1])};
   render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});
   window.desktop!.announcements!.readSettings=async()=>({...settings,specialAnnouncements:[{id:'fresh',title:'Neu',text:'Bitte kommen Sie in den Saal.'}]});
   await act(async()=>{await startSpecialAnnouncement({kind:'saved',id:'fresh'})});expect(spoken).toEqual(['Bitte kommen Sie in den Saal.']);
@@ -135,7 +142,7 @@ describe('single control shell announcement owner',()=>{
  it('keeps a Firebase message named general distinct from the built-in test phrase',async()=>{
   usePresentation.setState({onAir:false});const spoken:string[]=[];
   messages([{messageId:'general',titel:'Meldung',textDurchsageSaalscreen:'Die tatsächliche Meldung.',status:'public',showDurchsage:true,durchsageSaalscreen:true}]);
-  window.desktop!.announcements!.synthesize=async text=>{spoken.push(text);return new Uint8Array([1])};
+  window.desktop!.announcements!.synthesize=async(text,language)=>{if(language!=='en')spoken.push(text);return new Uint8Array([1])};
   render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});
   await act(async()=>{await startAnnouncementTest({kind:'message',id:'general'},20)});
   expect(spoken).toEqual(['Die tatsächliche Meldung.']);
@@ -195,13 +202,13 @@ describe('single control shell announcement owner',()=>{
   expect(boundary.signal?.aborted).toBe(true);expect(useSpeechStatus.getState().active).toBe(false);
  });
  it('resets its session even when ON AIR is restarted before cancelled playback has finished cleaning up',async()=>{
-  const spoken:string[]=[];window.desktop!.announcements!.synthesize=async text=>{spoken.push(text);return new Uint8Array([1])};
+  const spoken:string[]=[];window.desktop!.announcements!.synthesize=async(text,language)=>{if(language!=='en')spoken.push(text);return new Uint8Array([1])};
   messages([{messageId:'one',titel:'Hinweis',textDurchsageSaalscreen:'Erste.',status:'public',showDurchsage:true,durchsageSaalscreen:true},{messageId:'two',titel:'Hinweis',textDurchsageSaalscreen:'Zweite.',status:'public',showDurchsage:true,durchsageSaalscreen:true}]);
   boundary.hold=true;render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});await act(async()=>{await vi.advanceTimersByTimeAsync(60000)});
   act(()=>{usePresentation.setState({onAir:false});usePresentation.setState({onAir:true})});await act(async()=>{});
   await act(async()=>{await vi.advanceTimersByTimeAsync(60000)});expect(spoken).toEqual(['Erste.','Erste.']);
  });
- it('runs gong and speech only after the configured interval and restores music',async()=>{render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});await act(async()=>{await vi.advanceTimersByTimeAsync(59000)});expect(boundary.events).toEqual([]);await act(async()=>{await vi.advanceTimersByTimeAsync(1000)});expect(boundary.events).toEqual(['duck:20','gong','speech','duck:null']);expect(useSpeechStatus.getState().active).toBe(false)});
+ it('runs gong and speech only after the configured interval and restores music',async()=>{render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});await act(async()=>{await vi.advanceTimersByTimeAsync(59000)});expect(boundary.events).toEqual([]);await act(async()=>{await vi.advanceTimersByTimeAsync(1000)});expect(boundary.events).toEqual(['duck:20','gong','speech','speech','duck:null']);expect(useSpeechStatus.getState().active).toBe(false)});
  it('cancels on OFF AIR and revocation while keeping the source out of the next run',async()=>{boundary.hold=true;render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});await act(async()=>{await vi.advanceTimersByTimeAsync(60000)});expect(useSpeechStatus.getState().active).toBe(true);act(()=>usePresentation.setState({onAir:false}));await act(async()=>{});expect(boundary.signal?.aborted).toBe(true);expect(useSpeechStatus.getState().active).toBe(false);expect(boundary.events).toEqual(['duck:20','gong','duck:null'])});
  it('does not schedule in the service section or OFF AIR',async()=>{usePresentation.setState({items:[{...usePresentation.getState().items[0],sectionId:'service'}]});render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});await act(async()=>{await vi.advanceTimersByTimeAsync(180000)});expect(boundary.events).toEqual([])});
  it('removes the speaker immediately when an emergency quick screen interrupts playback',async()=>{boundary.hold=true;const view=render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});await act(async()=>{await vi.advanceTimersByTimeAsync(60000)});view.rerender(<AutomaticAnnouncements quick={{id:'black',type:'black',name:'Schwarz',enabled:true,targets:['main'],order:0}}/>);await act(async()=>{});expect(boundary.signal?.aborted).toBe(true);expect(useSpeechStatus.getState().active).toBe(false)});

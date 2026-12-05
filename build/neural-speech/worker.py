@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "site"))
-if len(sys.argv) not in (2, 3) or sys.argv[1] not in ("male", "female", "karlsson", "ramona", "eva_k"):
+if len(sys.argv) not in (2, 3) or sys.argv[1] not in ("male", "female", "karlsson", "ramona", "eva_k", "english_male", "english_female"):
     raise ValueError("Invalid voice")
 reading = {"speed": 1.0, "sentencePauseMs": 280, "paragraphPauseMs": 600, "loudnessPercent": 150, "emphasis": "calm"}
 if len(sys.argv) == 3:

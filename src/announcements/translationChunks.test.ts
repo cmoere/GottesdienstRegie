@@ -1,0 +1,2 @@
+import {expect,it} from 'vitest';import {splitAnnouncementTranslationText} from './translationChunks';
+it('keeps dates and long unbroken text intact instead of dropping input during translation chunking',()=>{const text='Der Termin ist am 25.10.2026 um 10:30 Uhr. Bitte warten Sie.';expect(splitAnnouncementTranslationText(text).join(' ')).toBe(text);const long='x'.repeat(1500);expect(splitAnnouncementTranslationText(long).join('')).toBe(long);expect(splitAnnouncementTranslationText(long).every(s=>s.length<=600)).toBe(true)});

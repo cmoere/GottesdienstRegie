@@ -18,3 +18,7 @@ Private CPython-Laufzeit: python-build-standalone 20261021, CPython 3.12.15.
 Python- und Drittanbieter-Lizenzen befinden sich im Laufzeit- bzw. site-Verzeichnis.
 Alle Downloads, Paketversionen und SHA-256-Prüfsummen sind in manifest.json festgelegt.
 Die Ansagenkomponente verwendet ausschließlich die mitgelieferten Pakete.
+
+English announcement counterparts: Joe (en_US medium, CC0 dataset) and LJSpeech (en_US medium, public-domain dataset). The exact upstream MODEL_CARD files are included with each model.
+https://huggingface.co/rhasspy/piper-voices/tree/0e65c26a78e9a841beb05f417d0240aca74d38cb/en/en_US/joe/medium
+https://huggingface.co/rhasspy/piper-voices/tree/0e65c26a78e9a841beb05f417d0240aca74d38cb/en/en_US/ljspeech/medium

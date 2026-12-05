@@ -149,7 +149,15 @@
     "serviceDelayLive_6e03c3603a24": "Gottesdienst verspätet",
     "specialPresetV1_fec778c613fd": "Vorlagen für Sonderansagen",
     "specialPresetV1_646b71f03da4": "Sprache der Vorlage",
-    "specialPresetV1_f044019ff08c": "Als eigene Sonderansage bearbeiten"
+    "specialPresetV1_f044019ff08c": "Als eigene Sonderansage bearbeiten",
+    "bilingualSpeechV1_d49e2f0d8994": "Die englische Fassung konnte nicht vorbereitet werden. Bitte einen englischen Text ergänzen oder die Internetverbindung für den ersten Modelldownload prüfen.",
+    "bilingualSpeechV1_baafa0b32f46": "Sonderansagen sind in der Desktop-Anwendung verfügbar.",
+    "bilingualSpeechV1_a2d9439059a9": "Sonderansagen werden geladen …",
+    "bilingualSpeechV1_77ce2c39bf33": "Bitte zuerst eine Ansagenstimme in den Einstellungen auswählen.",
+    "bilingualSpeechV1_b69b05d8a774": "Englischer Ansagetext (optional)",
+    "bilingualSpeechV1_27aa3642bfa7": "Jede Ansage wird zuerst auf Deutsch und danach auf Englisch abgespielt. Fehlende englische Texte werden lokal übersetzt.",
+    "bilingualSpeechV1_b7a60981d402": "Der englische Text wird vor der Wiedergabe lokal vorbereitet.",
+    "bilingualSpeechV1_5b7f1538addf": "Lokale Ansagenstimmen · Deutsch und Englisch · offline enthalten"
   },
   "native": {},
   "en": {
@@ -302,7 +310,15 @@
     "serviceDelayLive_6e03c3603a24": "Service delayed",
     "specialPresetV1_fec778c613fd": "Special announcement templates",
     "specialPresetV1_646b71f03da4": "Template language",
-    "specialPresetV1_f044019ff08c": "Edit as a custom announcement"
+    "specialPresetV1_f044019ff08c": "Edit as a custom announcement",
+    "bilingualSpeechV1_d49e2f0d8994": "The English version could not be prepared. Please add English text or check the internet connection for the initial model download.",
+    "bilingualSpeechV1_baafa0b32f46": "Special announcements are available in the desktop app.",
+    "bilingualSpeechV1_a2d9439059a9": "Loading special announcements …",
+    "bilingualSpeechV1_77ce2c39bf33": "Please choose an announcement voice in settings first.",
+    "bilingualSpeechV1_b69b05d8a774": "English announcement text (optional)",
+    "bilingualSpeechV1_27aa3642bfa7": "Every announcement plays in German first, followed by English. Missing English text is translated locally.",
+    "bilingualSpeechV1_b7a60981d402": "The English text will be prepared locally before playback.",
+    "bilingualSpeechV1_5b7f1538addf": "Local announcement voices · German and English · included for offline use"
   },
   "documentation": {
     "helpTitle": "Lokale KI: Modelle, Gestaltung und Bilder",

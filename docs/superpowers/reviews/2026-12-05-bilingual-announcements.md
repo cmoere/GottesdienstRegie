@@ -1,0 +1,13 @@
+# Bilingual announcements and release 0.99.29 review
+
+The MAIN quick-action opens a modal selector with DE/EN preview, manual playback and Stop. Selection, dismissal and focus handling do not modify MAIN or start speech. The requested escape/evacuation-route wording is included in both languages.
+
+All announcement entry points share one owner. Presets, custom texts, approved community messages, probes and delay announcements prepare German and English before one gong, then play DE followed by EN with continuous attenuation. Cancellation, source revocation and routing/voice changes retain their guards. Missing English is translated locally in a separate worker; an unavailable translation causes registered operator guidance instead of a German-only partial playback. Authored English is preserved and takes precedence.
+
+Native requests accept only DE/EN; output renderers remain unauthorized and device-owned voice IDs remain authoritative. English uses the selected gender’s included counterpart (Joe/CC0 or LJSpeech/public-domain dataset), with pinned upstream checksums and included MODEL_CARD notices. The English text bypasses German date/word preparation. Speech generation was actually exercised on Windows for German, English male and English female; valid WAVs were recorded without physical speaker playback.
+
+A native sandboxed file:// probe reproduced unavailable CacheStorage. Model-only IndexedDB persistence replaces that assumption. Inference JS and WASM are bundled rather than fetched from a CDN. The actual production worker translated after process restart with all HTTP(S) blocked, no blocked requests, and cached model assets. No announcement text is stored in this database or uploaded to a translator. A reproducible hidden-window smoke test is committed separately.
+
+Validation: full regression 382 files /1647 tests; focused speech/native tests 26 files /164 tests; after release metadata and cache/runtime completion, 24 files /138 targeted tests passed. The full production build passed with renderer, Electron, desktop runtime and31 regional assets. The complete31-region gate passed. Browser selection/local inference passed with MAIN unchanged, no browser exceptions and a maximum observed frame gap of50 ms. Existing large-chunk warnings remain advisory. No installed application was restarted and no production Firebase record changed.
+
+Release metadata, DE/EN notes, RSS and31 regional documentation packages now cover0.99.29 (2228 release fields). This update also includes the previously committed startup batching and arrival/delay fixes. Publication is explicitly authorized by the latest user request; public artifact and updater verification will follow CI.

@@ -2829,7 +2829,15 @@
     "serviceDelayLive_6e03c3603a24": "Gottesdienst verspätet",
     "specialPresetV1_fec778c613fd": "Vorlagen für Sonderansagen",
     "specialPresetV1_646b71f03da4": "Sprache der Vorlage",
-    "specialPresetV1_f044019ff08c": "Als eigene Sonderansage bearbeiten"
+    "specialPresetV1_f044019ff08c": "Als eigene Sonderansage bearbeiten",
+    "bilingualSpeechV1_d49e2f0d8994": "Die englische Fassung konnte nicht vorbereitet werden. Bitte einen englischen Text ergänzen oder die Internetverbindung für den ersten Modelldownload prüfen.",
+    "bilingualSpeechV1_baafa0b32f46": "Sonderansagen sind in der Desktop-Anwendung verfügbar.",
+    "bilingualSpeechV1_a2d9439059a9": "Sonderansagen werden geladen …",
+    "bilingualSpeechV1_77ce2c39bf33": "Bitte zuerst eine Ansagenstimme in den Einstellungen auswählen.",
+    "bilingualSpeechV1_b69b05d8a774": "Englischer Ansagetext (optional)",
+    "bilingualSpeechV1_27aa3642bfa7": "Jede Ansage wird zuerst auf Deutsch und danach auf Englisch abgespielt. Fehlende englische Texte werden lokal übersetzt.",
+    "bilingualSpeechV1_b7a60981d402": "Der englische Text wird vor der Wiedergabe lokal vorbereitet.",
+    "bilingualSpeechV1_5b7f1538addf": "Lokale Ansagenstimmen · Deutsch und Englisch · offline enthalten"
   },
   "native": {
     "updateAvailableTitle": "Niege Verschoon to hebben",

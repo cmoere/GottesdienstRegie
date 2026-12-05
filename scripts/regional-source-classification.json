@@ -12863,6 +12863,162 @@
       "context": "property:text",
       "text": "Wenn Sie Unterstützung benötigen oder Fragen haben, sprechen Sie bitte unser Gemeindeteam an. Wir helfen Ihnen gerne weiter.",
       "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.493ad16a290a6ceae981.1": {
+      "source": "src/announcements/AnnouncementRun.ts",
+      "context": "CallExpression",
+      "text": "English announcement preparation failed",
+      "reason": "Internal translation/cancellation/native IPC validation diagnostic, converted to separate registered operator guidance before display. No raw technical exception is read aloud."
+    },
+    "source.1ffe6215bd0ddfaf6af0.1": {
+      "source": "src/announcements/AnnouncementRun.ts",
+      "context": "VariableDeclaration",
+      "text": "Die englische Fassung konnte nicht vorbereitet werden. Bitte einen englischen Text ergänzen oder die Internetverbindung für den ersten Modelldownload prüfen.",
+      "reason": "Operator copy routed through tx in announcement settings/dialogs or speech status errors, with explicit DE/EN resources and standard German technical terminology across all31 packs."
+    },
+    "source.58e5346234a691833151.1": {
+      "source": "src/announcements/AnnouncementTestRequests.ts",
+      "context": "property:englishText",
+      "text": "This is a test announcement from GottesdienstRegie. Welcome to our church service.",
+      "reason": "Selected/generated spoken DE/EN content or English speech composition. Not interface copy; retain the exact spoken language."
+    },
+    "source.8c8c297371f97e108236.1": {
+      "source": "src/announcements/AutomaticAnnouncements.tsx",
+      "context": "CallExpression",
+      "text": "Verspätungsansage fehlgeschlagen. Stimme und Audioausgang prüfen.",
+      "reason": "Operator copy routed through tx in announcement settings/dialogs or speech status errors, with explicit DE/EN resources and standard German technical terminology across all31 packs."
+    },
+    "source.bef4bf3e787a9e36dfeb.1": {
+      "source": "src/announcements/AutomaticAnnouncements.tsx",
+      "context": "CallExpression",
+      "text": "Durchsage nicht verfügbar. Mitgelieferte Stimme und Background-Audio-Ausgang prüfen.",
+      "reason": "Operator copy routed through tx in announcement settings/dialogs or speech status errors, with explicit DE/EN resources and standard German technical terminology across all31 packs."
+    },
+    "source.8ee1657c1848baccc42c.1": {
+      "source": "src/announcements/AutomaticAnnouncements.tsx",
+      "context": "CallExpression",
+      "text": "Tonprobe fehlgeschlagen. Stimme und Background-Audio-Ausgang prüfen.",
+      "reason": "Operator copy routed through tx in announcement settings/dialogs or speech status errors, with explicit DE/EN resources and standard German technical terminology across all31 packs."
+    },
+    "source.69b35337e053725a918e.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "CallExpression",
+      "text": "Please",
+      "reason": "Selected/generated spoken DE/EN content or English speech composition. Not interface copy; retain the exact spoken language."
+    },
+    "source.015206818a42e879bc73.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "ConditionalExpression",
+      "text": "Please wait a moment.",
+      "reason": "Selected/generated spoken DE/EN content or English speech composition. Not interface copy; retain the exact spoken language."
+    },
+    "source.0f9c62669d7ef5264a18.1": {
+      "source": "src/announcements/SpecialAnnouncementsDialog.tsx",
+      "context": "CallExpression",
+      "text": "Sonderansagen sind in der Desktop-Anwendung verfügbar.",
+      "reason": "Operator copy routed through tx in announcement settings/dialogs or speech status errors, with explicit DE/EN resources and standard German technical terminology across all31 packs."
+    },
+    "source.2c6dc09350699bf2f708.1": {
+      "source": "src/announcements/SpecialAnnouncementsDialog.tsx",
+      "context": "CallExpression",
+      "text": "Ansageneinstellungen konnten nicht geladen werden.",
+      "reason": "Operator copy routed through tx in announcement settings/dialogs or speech status errors, with explicit DE/EN resources and standard German technical terminology across all31 packs."
+    },
+    "source.67de47afa9261d08378c.1": {
+      "source": "src/announcements/SpecialAnnouncementsDialog.tsx",
+      "context": "BinaryExpression",
+      "text": "Escape",
+      "reason": "DOM keyboard event discriminators for focus trapping and dialog dismissal, never rendered."
+    },
+    "source.350ae2afc80155d96314.1": {
+      "source": "src/announcements/SpecialAnnouncementsDialog.tsx",
+      "context": "BinaryExpression",
+      "text": "Tab",
+      "reason": "DOM keyboard event discriminators for focus trapping and dialog dismissal, never rendered."
+    },
+    "source.ad5157a237bae0c78522.1": {
+      "source": "src/announcements/SpecialAnnouncementsPanel.tsx",
+      "context": "jsx-text:strong",
+      "text": "Deutsch",
+      "reason": "Canonical spoken-language autonyms label the two mandatory speech previews, independently of interface language."
+    },
+    "source.a375a4e0ff54fad10d7d.1": {
+      "source": "src/announcements/SpecialAnnouncementsPanel.tsx",
+      "context": "jsx-text:strong",
+      "text": "English",
+      "reason": "Canonical spoken-language autonyms label the two mandatory speech previews, independently of interface language."
+    },
+    "source.406697c6c309dfe80b8f.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:title",
+      "text": "Gänge, Ausgänge und Rettungswege freihalten",
+      "reason": "Selected/generated spoken DE/EN content or English speech composition. Not interface copy; retain the exact spoken language."
+    },
+    "source.a61370224baba9d35d54.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Bitte halten Sie die Gänge und Ausgänge sowie alle Flucht- und Rettungswege jederzeit frei. Stellen Sie dort keine Taschen, Kinderwagen oder andere Gegenstände ab, damit im Notfall alle Personen das Gebäude sicher verlassen können und Rettungskräfte ungehinderten Zugang haben. Vielen Dank für Ihre Mithilfe.",
+      "reason": "Selected/generated spoken DE/EN content or English speech composition. Not interface copy; retain the exact spoken language."
+    },
+    "source.050d7ce53a4d31b8bfd4.1": {
+      "source": "src/announcements/translation.ts",
+      "context": "CallExpression",
+      "text": "Durchsage abgebrochen.",
+      "reason": "Internal translation/cancellation/native IPC validation diagnostic, converted to separate registered operator guidance before display. No raw technical exception is read aloud."
+    },
+    "source.2a90e2688eb8c8843a2b.1": {
+      "source": "src/announcements/translation.ts",
+      "context": "CallExpression",
+      "text": "Englischer Ansagetext konnte nicht lokal übersetzt werden.",
+      "reason": "Internal translation/cancellation/native IPC validation diagnostic, converted to separate registered operator guidance before display. No raw technical exception is read aloud."
+    },
+    "source.050d7ce53a4d31b8bfd4.2": {
+      "source": "src/announcements/translation.ts",
+      "context": "CallExpression",
+      "text": "Durchsage abgebrochen.",
+      "reason": "Internal translation/cancellation/native IPC validation diagnostic, converted to separate registered operator guidance before display. No raw technical exception is read aloud."
+    },
+    "source.c1f5adde7e04b0248ac8.1": {
+      "source": "src/announcements/translation.worker.ts",
+      "context": "CallExpression",
+      "text": "Empty translation",
+      "reason": "Internal translation/cancellation/native IPC validation diagnostic, converted to separate registered operator guidance before display. No raw technical exception is read aloud."
+    },
+    "source.381316ec2e8c4e97b8d2.1": {
+      "source": "electron/announcements/NeuralSpeechService.ts",
+      "context": "property:name",
+      "text": "Lokale Ansagenstimmen · Deutsch und Englisch · offline enthalten",
+      "reason": "Operator copy routed through tx in announcement settings/dialogs or speech status errors, with explicit DE/EN resources and standard German technical terminology across all31 packs."
+    },
+    "source.8c673ca954242791075b.1": {
+      "source": "electron/announcements/NeuralSpeechService.ts",
+      "context": "CallExpression",
+      "text": "Ungültige Ansagensprache.",
+      "reason": "Internal translation/cancellation/native IPC validation diagnostic, converted to separate registered operator guidance before display. No raw technical exception is read aloud."
+    },
+    "source.2d75cba8d07a2783b68e.1": {
+      "source": "electron/announcements/SpeechAccess.ts",
+      "context": "CallExpression",
+      "text": "Ungültige Ansagensprache.",
+      "reason": "Internal translation/cancellation/native IPC validation diagnostic, converted to separate registered operator guidance before display. No raw technical exception is read aloud."
+    },
+    "source.2d75cba8d07a2783b68e.2": {
+      "source": "electron/announcements/SpeechAccess.ts",
+      "context": "CallExpression",
+      "text": "Ungültige Ansagensprache.",
+      "reason": "Internal translation/cancellation/native IPC validation diagnostic, converted to separate registered operator guidance before display. No raw technical exception is read aloud."
+    },
+    "source.a34eba5df727b35ee8d5.1": {
+      "source": "src/announcements/modelAssetCache.ts",
+      "context": "CallExpression",
+      "text": "Model cache blocked",
+      "reason": "Internal translation/cancellation/native IPC validation diagnostic, converted to separate registered operator guidance before display. No raw technical exception is read aloud."
+    },
+    "source.26830a30f1b861f1e634.1": {
+      "source": "src/announcements/translation.worker.ts",
+      "context": "CallExpression",
+      "text": "Local inference runtime is unavailable",
+      "reason": "Internal translation/cancellation/native IPC validation diagnostic, converted to separate registered operator guidance before display. No raw technical exception is read aloud."
     }
   },
   "reviewedTechnicalFiles": {

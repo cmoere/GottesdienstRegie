@@ -5,6 +5,7 @@ export interface SpokenAnnouncement {
   id:string;
   title:string;
   text:string;
+  englishText?:string;
   revision:string;
   priority:AnnouncementPriority;
 }

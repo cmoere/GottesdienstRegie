@@ -38,8 +38,8 @@ describe('special announcement controls',()=>{
   render(<SpecialAnnouncementsPanel value={[]} rows={[]} onSave={save} disabled={false}/>);
   fireEvent.change(screen.getByLabelText('Gespeicherte Sonderansage oder Meldung'),{target:{value:'preset:welcome'}});
   expect(screen.getByText(/Herzlich willkommen in unserer Gemeinde/)).toBeInTheDocument();expect(calls.start).not.toHaveBeenCalled();expect(save).not.toHaveBeenCalled();
-  fireEvent.change(screen.getByLabelText('Sprache der Vorlage'),{target:{value:'en'}});
+  expect(screen.queryByLabelText('Sprache der Vorlage')).toBeNull();
   expect(screen.getByText(/Welcome to our church/)).toBeInTheDocument();
-  fireEvent.click(screen.getByRole('button',{name:'Sonderansage abspielen'}));await waitFor(()=>expect(calls.start).toHaveBeenCalledWith({kind:'preset',id:'welcome',language:'en'}));
-  fireEvent.click(screen.getByRole('button',{name:'Als eigene Sonderansage bearbeiten'}));expect(screen.getByLabelText('Ansagetext')).toHaveValue('Welcome to our church. Please take your seats. Our service will begin shortly.');expect(save).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole('button',{name:'Sonderansage abspielen'}));await waitFor(()=>expect(calls.start).toHaveBeenCalledWith({kind:'preset',id:'welcome'}));
+  fireEvent.click(screen.getByRole('button',{name:'Als eigene Sonderansage bearbeiten'}));expect(screen.getByLabelText('Ansagetext')).toHaveValue('Herzlich willkommen in unserer Gemeinde. Bitte nehmen Sie Platz. Unser Gottesdienst beginnt in Kürze.');expect(screen.getByLabelText('Englischer Ansagetext (optional)')).toHaveValue('Welcome to our church. Please take your seats. Our service will begin shortly.');expect(save).not.toHaveBeenCalled();
  });

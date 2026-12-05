@@ -7,8 +7,10 @@ export function buildDelayAnnouncement(times:Times|null,now:number):SpokenAnnoun
  const text=serviceDelayText({...times,revision:0},now);
  if(!text)return null;
  const reason=times.reason.trim();
- const revision=JSON.stringify([times.plannedAtMs,times.effectiveAtMs,reason]);
- return{id:'service-delay',title:'Verspätung des Gottesdienstes',text:[text,text.includes('Bitte haben Sie')?'':'Bitte haben Sie noch einen Moment Geduld.',reason].filter(Boolean).join(' '),revision,priority:'normal'};
+ const englishBase=serviceDelayText({...times,revision:0},now,'en');
+ const englishText=!reason||times.reasonEn?.trim()?[englishBase,englishBase?.includes('Please')?'':'Please wait a moment.',times.reasonEn?.trim()].filter(Boolean).join(' '):undefined;
+ const revision=JSON.stringify([times.plannedAtMs,times.effectiveAtMs,reason,times.reasonEn]);
+ return{id:'service-delay',title:'Verspätung des Gottesdienstes',text:[text,text.includes('Bitte haben Sie')?'':'Bitte haben Sie noch einen Moment Geduld.',reason].filter(Boolean).join(' '),...(englishText?{englishText}:{}),revision,priority:'normal'};
 }
 /** Separate from interval messages: stable changes once per live session, never every second. */
 export class DelayAnnouncementGate{
@@ -19,7 +21,7 @@ export class DelayAnnouncementGate{
   if(!row){this.candidate='';return null}
   if(row.revision!==this.candidate){this.candidate=row.revision;this.since=now;return null}
   if(busy||now-this.since<2000||row.revision===this.spoken)return null;
-  if(this.lastSpoken&&times&&times.effectiveAtMs<=now&&times.plannedAtMs===this.lastSpoken.plannedAtMs&&times.reason.trim()===this.lastSpoken.reason.trim())return null;
+  if(this.lastSpoken&&times&&times.effectiveAtMs<=now&&times.plannedAtMs===this.lastSpoken.plannedAtMs&&times.reason.trim()===this.lastSpoken.reason.trim()&&times.reasonEn?.trim()===this.lastSpoken.reasonEn?.trim())return null;
   this.spoken=row.revision;this.lastSpoken=times?{...times}:null;return row;
  }
 }
