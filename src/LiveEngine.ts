@@ -1,3 +1,4 @@
+import {arrivalCountdownClock} from './serviceSchedule';
 import {readSectionInfo,type SectionInfoSnapshot} from '../shared/sectionInfoStrip';
 import {formatRegionalTemplate as sourceCopy} from '../shared/regional/validation';
 import type { DisplayRole, Slide } from './store';
@@ -113,7 +114,7 @@ export class LiveEngine{
       const section=state.sections.find(entry=>entry.id===item?.sectionId),type=section?.type;
       const info=readSectionInfo(section?.infoStrip);
       const liveSection:BannerContext['liveSection']=type==='preLoop'||type==='preProgram'?'pre':type==='postLoop'?'post':type==='warmup'?'warmup':type==='service'?'service':'other';
-      take={countdownStartedAtMs:state.liveSlideId===slide.id?state.liveTakenAtMs??presentAtMs:presentAtMs,serviceCountdownAtMs:prepareServiceCountdown({enabled:usePreferences.getState().showServiceCountdown,sectionId:item?.sectionId??'',eventKey:state.eventLink?.eventKey,date:state.date,serviceTime:state.serviceTime},getCommunityRuntimeSnapshot().events),bannerContext:{liveSection,countdownActive:item?.type==='countdown'||item?.type==='loopCountdown'}};
+      take={countdownStartedAtMs:(item?arrivalCountdownClock(state,item,slide,Date.now())?.startedAtMs:undefined)??(state.liveSlideId===slide.id?state.liveTakenAtMs??presentAtMs:presentAtMs),serviceCountdownAtMs:prepareServiceCountdown({enabled:usePreferences.getState().showServiceCountdown,sectionId:item?.sectionId??'',eventKey:state.eventLink?.eventKey,date:state.date,serviceTime:state.serviceTime},getCommunityRuntimeSnapshot().events),bannerContext:{liveSection,countdownActive:item?.type==='countdown'||item?.type==='loopCountdown'}};
       if(info)take.sectionInfo={...info,title:info.showTitle?(slide.title.trim()||item?.title||""):""};
       this.takeMetadata.set(slide.id,take);
     }

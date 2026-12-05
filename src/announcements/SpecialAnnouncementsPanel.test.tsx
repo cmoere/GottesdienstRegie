@@ -33,3 +33,13 @@ describe('special announcement controls',()=>{
   expect(screen.getByLabelText('Ansagetext')).toHaveValue('Bitte warten Sie.');
  });
 });
+ it('selects bilingual presets without playing or saving, and copies a template only on request',async()=>{
+  usePreferences.setState({language:'de',germanRegion:null});const save=vi.fn(async()=>{});
+  render(<SpecialAnnouncementsPanel value={[]} rows={[]} onSave={save} disabled={false}/>);
+  fireEvent.change(screen.getByLabelText('Gespeicherte Sonderansage oder Meldung'),{target:{value:'preset:welcome'}});
+  expect(screen.getByText(/Herzlich willkommen in unserer Gemeinde/)).toBeInTheDocument();expect(calls.start).not.toHaveBeenCalled();expect(save).not.toHaveBeenCalled();
+  fireEvent.change(screen.getByLabelText('Sprache der Vorlage'),{target:{value:'en'}});
+  expect(screen.getByText(/Welcome to our church/)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button',{name:'Sonderansage abspielen'}));await waitFor(()=>expect(calls.start).toHaveBeenCalledWith({kind:'preset',id:'welcome',language:'en'}));
+  fireEvent.click(screen.getByRole('button',{name:'Als eigene Sonderansage bearbeiten'}));expect(screen.getByLabelText('Ansagetext')).toHaveValue('Welcome to our church. Please take your seats. Our service will begin shortly.');expect(save).not.toHaveBeenCalled();
+ });

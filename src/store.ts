@@ -1,3 +1,4 @@
+import {arrivalTimeline,serviceStartAtMs,playbackItemSeconds} from './serviceSchedule';
 import {synchronizeLosungItem} from './losung/model';
 import {synchronizeSermonItem} from './sermons/model';
 import type {ServiceSession} from '../shared/serviceDelay';
@@ -130,10 +131,9 @@ export function scheduledServiceTarget(state:State,atMs:number):LiveTarget|undef
  if(serviceAt<(state.liveSessionStartedAtMs??-Infinity))return;
  const all=activeSlides(state),sectionOf=(id:string)=>state.items.find(item=>item.id===id)?.sectionId;
  if(atMs>=serviceAt)return all.find(target=>sectionOf(target.itemId)==='service');
- const warmup=state.items.filter(item=>item.sectionId==='warmup'&&item.enabled&&!item.disabled);
- const start=serviceAt-warmup.reduce((sum,item)=>sum+itemDurationSeconds(item),0)*1000;
  if(state.serviceSession?.countdownComplete)return;
- if(current.sectionId==='pre'&&atMs>=start)return all.find(target=>sectionOf(target.itemId)==='warmup');
+ const timeline=arrivalTimeline(state),slot=timeline.find(s=>atMs>=s.startAtMs&&atMs<s.endAtMs);
+ if(slot&&(slot.itemId!==state.liveItemId||slot.slideId!==state.liveSlideId))return{itemId:slot.itemId,slideId:slot.slideId};
 }
 
 export type LiveTarget={itemId:string;slideId:string;loopRound?:number};
@@ -197,6 +197,13 @@ export function releaseUnavailablePostProgramTake(itemId:string,slideId:string,r
 export function isServiceStartPostponed(state:Pick<State,'serviceSession'>,atMs=AppClock.now().getTime()){
  const session=state.serviceSession;return typeof session?.plannedAtMs==='number'&&typeof session.scheduledAtMs==='number'&&session.scheduledAtMs>session.plannedAtMs&&session.scheduledAtMs>atMs;
 }
+/** Auto-advance callback belonging to one logical take. */
+export function finishLiveTimedSlide(itemId:string,slideId:string,revision:number){
+ const state=usePresentation.getState();
+ if(!state.onAir||state.liveItemId!==itemId||state.liveSlideId!==slideId||state.liveTransitionRevision!==revision||state.liveTimerPausedSlideId===slideId)return;
+ const target=scheduledServiceTarget(state,AppClock.now().getTime());
+ if(target)state.goLive(target.itemId,target.slideId);else state.nextLive();
+}
 export function finishLiveCountdown(itemId:string,slideId:string){
   const state=usePresentation.getState(),item=state.items.find(entry=>entry.id===itemId);
   if(!state.onAir||state.liveItemId!==itemId||state.liveSlideId!==slideId||item?.type!=='countdown')return;
@@ -208,6 +215,7 @@ export function finishLiveCountdown(itemId:string,slideId:string){
     if(target&&pre.some(entry=>entry.id===target.itemId))state.goLive(target.itemId,target.slideId);else state.setLiveTimerPaused(slideId);
     return;
   }
+  if(item.sectionId==='warmup'){const at=serviceStartAtMs(state),now=AppClock.now().getTime();if(at!==undefined&&now<at){const next=scheduledServiceTarget(state,now);if(next&&(next.itemId!==itemId||next.slideId!==slideId))state.goLive(next.itemId,next.slideId);else{usePresentation.setState({serviceSession:{...state.serviceSession,countdownComplete:true}});state.setLiveTimerPaused(slideId)}return}}
   if(item.sectionId==='pre'||item.sectionId==='warmup'){
     const target=firstServiceContentTarget(state);
     if(target)state.goLive(target.itemId,target.slideId);
@@ -225,7 +233,7 @@ const updateSelectedGeometry=(state:State,mutate:(elements:Rect[])=>Rect[])=>{
   slide.elements=slide.elements.map(element=>{const rect=patches.get(element.id);return rect?{...element,x:rect.x,y:rect.y,width:rect.width,height:rect.height}:element});
   return changed(state,{items});
 };
-export const itemDurationSeconds=(item:ServiceItem)=>{const active=item.slides.filter(slide=>slide.enabled),slideTotal=active.reduce((sum,slide)=>sum+(slide.timing?.durationSeconds??item.timing?.slideDurationSeconds??item.plannedDuration??0),0);return Math.max(0,Math.round(item.timing?.mediaDurationSeconds||item.timing?.totalDurationSeconds||slideTotal||item.plannedDuration||0))};
+export const itemDurationSeconds=(item:ServiceItem)=>Math.max(0,Math.round(playbackItemSeconds(item)));
 export const formatDuration=(seconds:number)=>{const value=Math.max(0,Math.round(seconds));if(value>0&&value<60)return `${value}s`;const minutes=Math.floor(value/60),rest=value%60;return `${minutes}:${String(rest).padStart(2,'0')}`};
 export const parseDuration=(value:string)=>{const normalized=value.trim().toLowerCase(),secondsOnly=normalized.match(/^(\d+)\s*s$/);if(secondsOnly){const seconds=Number(secondsOnly[1]);return seconds>=1?Math.round(seconds):null}const parts=normalized.split(':').map(Number);if(parts.some(Number.isNaN))return null;const seconds=parts.length===1?parts[0]:parts.length===2?parts[0]*60+parts[1]:parts[0]*3600+parts[1]*60+parts[2];return seconds>=1?Math.round(seconds):null};
 const normalizeTransition=(value:any,legacyType?:string,legacyDuration?:number):SlideTransition|null=>{if(value===null)return null;const type=['cut','fade','crossfade','dissolve','slide','wipe','zoom','blur','circle','flip','push','iris','curtain','cube','swing','flash','scale'].includes(value?.type)?value.type:(legacyType==='none'?'cut':legacyType==='fade'?'fade':undefined);if(!type)return null;return{type,durationMs:Math.max(100,Math.min(5000,Number(value?.durationMs??legacyDuration??500))),direction:['left','right','up','down'].includes(value?.direction)?value.direction:'left',easing:['standard','linear','ease-in','ease-out','ease-in-out'].includes(value?.easing)?value.easing:'standard',reverseOnPrevious:value?.reverseOnPrevious!==false}};
@@ -355,8 +363,9 @@ selectServiceItems:(ids,primary)=>set(state=>{const selectedServiceItemIds=[...n
     const sectionId=workingItems.find(item=>item.id===liveItemId)?.sectionId;
     const previousSection=state.items.find(item=>item.id===state.liveItemId)?.sectionId;
     const serviceAt=state.serviceSession?.scheduledAtMs??new Date(state.date+'T'+state.serviceTime.padStart(5,'0')+':00').getTime();
-    const deferred=state.onAir&&!state.testPostProgramScenario&&!state.serviceSession?.started&&sectionId==='pre'&&(previousSection==='warmup'||previousSection==='service'||previous?.type==='countdown'||previous?.type==='loopCountdown')&&Number.isFinite(serviceAt)&&now>=serviceAt;
-    const serviceSession=deferred?{...state.serviceSession,deferred:true}:state.onAir&&sectionId==='warmup'&&previousSection!=='warmup'&&state.serviceSession?.countdownComplete?{...state.serviceSession,countdownComplete:false}:state.serviceSession;
+    const returnedToPre=state.onAir&&sectionId==='pre'&&previousSection==='service';
+    const deferred=state.onAir&&(!state.serviceSession?.started||returnedToPre)&&sectionId==='pre'&&(previousSection==='warmup'||previousSection==='service'||previous?.type==='countdown'||previous?.type==='loopCountdown')&&Number.isFinite(serviceAt)&&now>=serviceAt;
+    const serviceSession=returnedToPre?{...state.serviceSession,started:false,deferred,delayEpoch:(state.serviceSession?.delayEpoch??0)+1,countdownComplete:false}:deferred?{...state.serviceSession,deferred:true}:state.onAir&&sectionId==='warmup'&&previousSection!=='warmup'&&state.serviceSession?.countdownComplete?{...state.serviceSession,countdownComplete:false}:state.serviceSession;
     const liveLoopRound=sectionId==='pre'||sectionId==='post'?loopRound??(sectionId===previousSection?state.liveLoopRound??1:loopRoundInterval(workingItems.find(item=>item.id===liveItemId)!)):undefined;
     return {serviceSession,postProgramPendingTarget:pending,...(workingItems!==state.items?{items:workingItems}:{}),liveItemId,liveSlideId,liveLoopRound,liveTransitionRevision:(state.liveTransitionRevision??0)+1,liveTakenAtMs:now+100,liveTimerPausedSlideId:undefined,liveProtectedUntilMs:finalSameTake?state.liveProtectedUntilMs:state.onAir&&!state.testPostProgramScenario&&isPostProgramSystemItem(workingItems.find(item=>item.id===liveItemId))?now+60100:undefined};
   }),setLiveTimerPaused:liveTimerPausedSlideId=>set({liveTimerPausedSlideId}),

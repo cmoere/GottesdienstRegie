@@ -1,3 +1,4 @@
+import {resolveSpecialPreset} from './specialPresets';
 import {useEffect,useRef} from 'react';
 import {usePresentation} from '../store';
 import {usePreferences,type QuickScreenConfig} from '../preferences';
@@ -41,11 +42,12 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
   const manualKey=()=>JSON.stringify([usePresentation.getState().presentationId,usePresentation.getState().onAir,settings.voiceId,settings.reading,usePreferences.getState().audioRouting]);
   const manualAllowed=()=>!quickRef.current||quickRef.current.type==='countdown';
   const specialRow=(selection:SpecialAnnouncementSelection):SpokenAnnouncement|undefined=>{
+   if(selection.kind==='preset')return resolveSpecialPreset(selection.id,selection.language);
    if(selection.kind==='message')return rows().find(row=>row.id===selection.id);
    const row=settings.specialAnnouncements?.find(row=>row.id===selection.id);
    return row?{...row,revision:JSON.stringify(row),priority:'normal'}:undefined;
   };
-  const delaySession=()=>{const state=usePresentation.getState();return state.onAir&&state.eventLink?.eventKey?JSON.stringify([state.presentationId,state.eventLink.eventKey,state.date,state.liveSessionStartedAtMs]):null};
+  const delaySession=()=>{const state=usePresentation.getState();return state.onAir&&state.eventLink?.eventKey?JSON.stringify([state.presentationId,state.eventLink.eventKey,state.date,state.liveSessionStartedAtMs,state.serviceSession?.delayEpoch]):null};
   const delayTimes=()=>{
    const state=usePresentation.getState(),item=state.items.find(value=>value.id===state.liveItemId);
    const session=delaySession();

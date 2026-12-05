@@ -12707,6 +12707,162 @@
       "context": "CallExpression",
       "text": "EVENT_UPDATE_UNAVAILABLE",
       "reason": "Internal event-write error identifier; the operator sees the separately localized synchronization error wrapper."
+    },
+    "source.3492c4c9736fd14e791f.1": {
+      "source": "src/announcements/SpecialAnnouncementsPanel.tsx",
+      "context": "jsx-text:option",
+      "text": "Deutsch",
+      "reason": "Language autonyms identify the spoken template language, independent of the interface language."
+    },
+    "source.6183283e86f4935b675b.1": {
+      "source": "src/announcements/SpecialAnnouncementsPanel.tsx",
+      "context": "jsx-text:option",
+      "text": "English",
+      "reason": "Language autonyms identify the spoken template language, independent of the interface language."
+    },
+    "source.8683b3db520ba02f78d3.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:title",
+      "text": "Willkommen und Platz nehmen",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.d8f7afb13a98389ba496.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Herzlich willkommen in unserer Gemeinde. Bitte nehmen Sie Platz. Unser Gottesdienst beginnt in Kürze.",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.bde41b33f969430813b2.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:title",
+      "text": "Gottesdienst beginnt später",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.0d844803db7c7701483e.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Unser Gottesdienst beginnt heute etwas später. Bitte haben Sie noch einen Moment Geduld. Vielen Dank für Ihr Verständnis.",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.a89f3df0d4beb7ec1015.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:title",
+      "text": "Technische Unterbrechung",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.5b7205a7fd8fc81a1b46.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Aufgrund einer technischen Störung ist der Ablauf kurz unterbrochen. Wir arbeiten an der Behebung. Bitte haben Sie einen Moment Geduld.",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.8b687c947f486b5ae385.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:title",
+      "text": "Tonprobe",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.0077c51790ff9f5b0f98.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Dies ist eine Tonprobe für unsere Lautsprecheranlage. Es handelt sich um einen Test. Vielen Dank für Ihre Geduld.",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.4509c2a703594576f159.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:title",
+      "text": "Mobiltelefone lautlos stellen",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.af7ea445b92bbd6de98f.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Bitte stellen Sie Ihre Mobiltelefone während des Gottesdienstes lautlos. Vielen Dank, dass Sie zu einer ruhigen Atmosphäre beitragen.",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.0e62183dc213190ed810.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:title",
+      "text": "Gänge und Ausgänge freihalten",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.e9d7b1c00c21eb5b5b17.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Bitte halten Sie die Gänge und Ausgänge frei. Achten Sie auch darauf, dass Taschen und andere Gegenstände keine Wege versperren. Vielen Dank.",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.50fb398b4c5b940003e6.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:title",
+      "text": "Informationen zum Kinderprogramm",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.11118d3f171862e49342.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Wenn Sie Fragen zu unserem Kinderprogramm haben, wenden Sie sich bitte an unser Gemeindeteam. Wir helfen Ihnen gerne weiter.",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.1c6000b05cc8c27233a5.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:title",
+      "text": "Gespräch nach dem Gottesdienst",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.685769452fb77a7bf767.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Nach dem Gottesdienst sind Sie herzlich zum Gespräch eingeladen. Wenn Sie Fragen haben oder jemanden ansprechen möchten, wenden Sie sich gerne an unser Gemeindeteam.",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.eca9d73fe52fac719fab.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:title",
+      "text": "Fundsachen",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.c3402288ef0a5d388b1a.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Wenn Sie etwas verloren oder gefunden haben, wenden Sie sich bitte an unser Gemeindeteam. Vielen Dank für Ihre Mithilfe.",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.6886e861039b24122292.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:title",
+      "text": "Saal nach dem Gottesdienst verlassen",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.82a7d9b3694519b44b65.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Bitte verlassen Sie nach dem Gottesdienst den Saal, damit wir ihn für die nächste Nutzung vorbereiten können. Vielen Dank für Ihr Verständnis.",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.18c05054550d9ce223ee.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:title",
+      "text": "Kurze Pause",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.f204324ad69ae9b2ef71.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Wir machen eine kurze Pause. Bitte achten Sie auf die weiteren Hinweise zum Fortsetzen des Programms. Vielen Dank für Ihre Geduld.",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.5a27470c69e639473d5f.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:title",
+      "text": "Unterstützung für Besucher",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
+    },
+    "source.9f2c357cb40d05b963e1.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Wenn Sie Unterstützung benötigen oder Fragen haben, sprechen Sie bitte unser Gemeindeteam an. Wir helfen Ihnen gerne weiter.",
+      "reason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback."
     }
   },
   "reviewedTechnicalFiles": {

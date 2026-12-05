@@ -146,7 +146,10 @@
     "localEmergencyV1_0009b05be54b": "Ausgabe beenden",
     "localEmergencyV1_938c41342d1a": "Vollständig anmelden",
     "localEmergencyV1_2502a644ff6d": "Lokaler Notbetrieb: Es werden nur lokal gespeicherte Medien angezeigt.",
-    "serviceDelayLive_6e03c3603a24": "Gottesdienst verspätet"
+    "serviceDelayLive_6e03c3603a24": "Gottesdienst verspätet",
+    "specialPresetV1_fec778c613fd": "Vorlagen für Sonderansagen",
+    "specialPresetV1_646b71f03da4": "Sprache der Vorlage",
+    "specialPresetV1_f044019ff08c": "Als eigene Sonderansage bearbeiten"
   },
   "native": {},
   "en": {
@@ -296,7 +299,10 @@
     "localEmergencyV1_0009b05be54b": "Stop output",
     "localEmergencyV1_938c41342d1a": "Sign in fully",
     "localEmergencyV1_2502a644ff6d": "Local emergency mode: only locally stored media are shown.",
-    "serviceDelayLive_6e03c3603a24": "Service delayed"
+    "serviceDelayLive_6e03c3603a24": "Service delayed",
+    "specialPresetV1_fec778c613fd": "Special announcement templates",
+    "specialPresetV1_646b71f03da4": "Template language",
+    "specialPresetV1_f044019ff08c": "Edit as a custom announcement"
   },
   "documentation": {
     "helpTitle": "Lokale KI: Modelle, Gestaltung und Bilder",

@@ -29,6 +29,21 @@ beforeEach(()=>{
 });
 afterEach(async()=>{cleanup();await act(async()=>{});vi.useRealTimers();usePresentation.setState(saved,true);usePreferences.setState(prefs,true);window.desktop=desktop;useSpeechStatus.setState({active:false,message:''});vi.unstubAllEnvs()});
 describe('single control shell announcement owner',()=>{
+ it('re-arms delay speech for an explicit new delay episode, without repeating on ordinary pre-loop updates',async()=>{
+  const event={eventKey:'linked',titel:'Gottesdienst',start_datum:'2026-10-24',start_uhrzeit:'12:00',ende_datum:'2026-10-24',ende_uhrzeit:'13:00',Verspaetungsanfangsuhrzeit:'12:15'};
+  events([event]);usePresentation.setState({eventLink:{eventKey:'linked'},date:'2026-10-24',serviceTime:'12:00'});
+  const synth=vi.fn(async()=>new Uint8Array([1]));window.desktop!.announcements!.synthesize=synth;render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{await vi.advanceTimersByTimeAsync(3000)});expect(synth).toHaveBeenCalledOnce();
+  act(()=>usePresentation.setState({serviceSession:{started:true}}));await act(async()=>{});act(()=>usePresentation.setState({serviceSession:{started:false,deferred:true,delayEpoch:1}}));await act(async()=>{await vi.advanceTimersByTimeAsync(3000)});expect(synth).toHaveBeenCalledTimes(2);
+  act(()=>usePresentation.setState({serviceSession:{started:false,deferred:true,delayEpoch:1}}));await act(async()=>{await vi.advanceTimersByTimeAsync(5000)});expect(synth).toHaveBeenCalledTimes(2);
+ });
+ it.each(['de','en'] as const)('plays the requested preset language (%s) with gong and independent music restoration',async language=>{
+  usePresentation.setState({onAir:false});window.desktop!.announcements!.readSettings=async()=>({...settings,enabled:false});
+  const synth=vi.fn(async()=>new Uint8Array([1]));window.desktop!.announcements!.synthesize=synth;
+  render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});
+  expect(synth).not.toHaveBeenCalled();await act(async()=>{await startSpecialAnnouncement({kind:'preset',id:'welcome',language})});
+  expect(synth).toHaveBeenCalledWith(language==='de'?'Herzlich willkommen in unserer Gemeinde. Bitte nehmen Sie Platz. Unser Gottesdienst beginnt in Kürze.':'Welcome to our church. Please take your seats. Our service will begin shortly.');
+  expect(boundary.events).toEqual(['duck:20','gong','speech','duck:null']);
+ });
  it('plays saved special texts during the service without enabling interval announcements and stops safely',async()=>{
   usePresentation.setState({items:usePresentation.getState().items.map(item=>({...item,sectionId:'service'}))});
   window.desktop!.announcements!.readSettings=async()=>({...settings,enabled:false,specialAnnouncements:[{id:'welcome',title:'Willkommen',text:'Bitte nehmen Sie Platz.'}]});

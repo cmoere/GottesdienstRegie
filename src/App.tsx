@@ -1,3 +1,4 @@
+import {countdownDurationSeconds,arrivalCountdownClock,runServiceSchedule,serviceStartAtMs} from './serviceSchedule';
 import {ServiceDelayController} from './ServiceDelayController';
 import {LocalEmergencyEntry,LocalEmergencyBanner,useLocalEmergencyExpiry} from './localEmergency/LocalEmergencyControls';
 import {setLocalEmergencyMode} from './localEmergency/runtime';
@@ -72,7 +73,7 @@ import { CSS } from "@dnd-kit/utilities";
 import {
   defaultTransition,
   usePresentation,
-  finishLiveCountdown,isServiceStartPostponed,
+  finishLiveCountdown,finishLiveTimedSlide,isServiceStartPostponed,
   extendPostProgramProtection,
   liveProtectionRemainingMs,
   firstServiceContentTarget,
@@ -7761,9 +7762,9 @@ function AppShell({
     if(item?.metadata.importMode==='original'&&item.metadata.powerPointSourceHash)return;
     if(item&&shouldSkipNowPlaying(item)){const timer=window.setTimeout(()=>usePresentation.getState().nextLive(),0);return()=>window.clearTimeout(timer)}
     if(item?.type==='countdown'&&slide){
-      const duration=Number(slide.elements.find(element=>Number(element.properties.timerDurationSeconds)>0)?.properties.timerDurationSeconds??item.metadata.countdownDurationSeconds??item.metadata.durationSeconds??item.timing.slideDurationSeconds);
+      const duration=countdownDurationSeconds(item,slide);
       if(Number.isFinite(duration)&&duration>0){
-        const started=state.liveTakenAtMs??AppClock.now().getTime();
+        const clock=arrivalCountdownClock(state,item,slide,AppClock.now().getTime()),started=clock?.startedAtMs??state.liveTakenAtMs??AppClock.now().getTime();
         publishSchedule(duration*1000,started+duration*1000);
         const timer=window.setTimeout(()=>finishLiveCountdown(item.id,slide.id),Math.max(0,started+duration*1000-AppClock.now().getTime()));
         return()=>window.clearTimeout(timer);
@@ -7805,18 +7806,20 @@ function AppShell({
       item.type === "audio"
     )
       return;
-    const seconds = Math.max(
+    const arrivalClock=slide?arrivalCountdownClock(state,item,slide,AppClock.now().getTime()):undefined;
+    const seconds = arrivalClock?arrivalClock.durationMs/1000:Math.max(
         1,
         slide?.timing?.durationSeconds ??
           item.timing.slideDurationSeconds ??
           item.plannedDuration ??
           8,
       ),
+      dueAtMs=arrivalClock?.dueAtMs??AppClock.now().getTime()+seconds*1000,
       timer = setTimeout(
-        () => usePresentation.getState().nextLive(),
-        seconds * 1000,
+        () => finishLiveTimedSlide(item.id,state.liveSlideId,state.liveTransitionRevision),
+        Math.max(0,dueAtMs-AppClock.now().getTime()),
       );
-    publishSchedule(seconds*1000,AppClock.now().getTime()+seconds*1000);
+    publishSchedule(seconds*1000,dueAtMs);
     return () => clearTimeout(timer);
   }, [
     state.onAir,
@@ -7837,7 +7840,7 @@ function AppShell({
       setPreviewQuick(null);void(window.desktop as any)?.sendQuick(quick.targets,null);
       const live=current.items.find(item=>item.id===current.liveItemId),postponed=isServiceStartPostponed(current);
       if(postponed)usePresentation.setState({serviceSession:{...current.serviceSession,countdownComplete:true}});
-      if(!postponed&&!current.serviceSession?.deferred&&(live?.sectionId==='pre'||live?.sectionId==='warmup')){
+      if(!postponed&&!current.serviceSession?.deferred&&(serviceStartAtMs(current)===undefined||AppClock.now().getTime()>=serviceStartAtMs(current)!)&&(live?.sectionId==='pre'||live?.sectionId==='warmup')){
         const target=firstServiceContentTarget(current);if(target)current.goLive(target.itemId,target.slideId);
       }
     },Math.max(0,quick.startedAtMs!+duration*1000-AppClock.now().getTime()));
@@ -7853,14 +7856,7 @@ function AppShell({
   );
   useEffect(() => {
     if (!state.onAir || !state.serviceTime) return;
-    const tick=()=>{
-      const current=usePresentation.getState();
-      const target=scheduledServiceTarget(current,AppClock.now().getTime());
-      if(target)current.goLive(target.itemId,target.slideId);
-    };
-    tick();
-    const timer = setInterval(tick, 1000);
-    return () => clearInterval(timer);
+    return runServiceSchedule({state:usePresentation.getState,now:()=>AppClock.now().getTime(),resolve:scheduledServiceTarget,take:target=>usePresentation.getState().goLive(target.itemId,target.slideId)});
   }, [state.onAir, state.serviceTime, state.date, state.items]);
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
@@ -9422,7 +9418,7 @@ function Output() {
     <div
       className={`output ${quick?.type === "noText" ? "quick-no-text" : ""}`}
     >
-      <OutputComposition serviceDelay={role==='main'&&outputAppMode.mode==='normal'&&outputAppMode.onAir?outputServiceDelay:null} hideServiceDelay={Boolean(quick&&quick.type!=='countdown')} sectionInfo={role==="main"&&(!quick||quick.type==="countdown")?(slide as import("./liveOutputPreview").LiveOutputSlide|null)?.sectionInfo:undefined} annotations={quick?null:outputAnnotations} announcementActive={announcementActive} weatherWarnings={role==='main'&&(!quick||quick.type==='countdown')?outputWeatherWarnings:null} hideCountdown={Boolean(quick)} serviceCountdownAtMs={role==='main'?(slide as import('./liveOutputPreview').LiveOutputSlide|null)?._serviceCountdownAtMs:undefined} banner={role==='main'&&quick?.type!=='screenTest'?outputBanner:null} testOverlay={<TestModeWatermark role={role} visible={outputAppMode.mode==='test'}/> }>
+      <OutputComposition serviceDelay={role==='main'&&outputAppMode.onAir?outputServiceDelay:null} hideServiceDelay={Boolean(quick&&quick.type!=='countdown')} sectionInfo={role==="main"&&(!quick||quick.type==="countdown")?(slide as import("./liveOutputPreview").LiveOutputSlide|null)?.sectionInfo:undefined} annotations={quick?null:outputAnnotations} announcementActive={announcementActive} weatherWarnings={role==='main'&&(!quick||quick.type==='countdown')?outputWeatherWarnings:null} hideCountdown={Boolean(quick)} serviceCountdownAtMs={role==='main'?(slide as import('./liveOutputPreview').LiveOutputSlide|null)?._serviceCountdownAtMs:undefined} banner={role==='main'&&quick?.type!=='screenTest'?outputBanner:null} testOverlay={<TestModeWatermark role={role} visible={outputAppMode.mode==='test'}/> }>
       {slide && role==='stage' && songOutput ? <div className="stage-song-shell"><header className="stage-song-header"><span>STAGE</span><strong>{slide.title}</strong></header><section className="stage-song-current"><small>JETZT</small>{songOutput.showChords && songOutput.stageRows?.length ? <div className="stage-song-rows">{songOutput.stageRows.map((row,index)=><div className="stage-song-row" key={`${index}-${row.lyrics}`}><span className="stage-song-chords">{row.chords}</span><span>{row.lyrics}</span></div>)}</div> : <div className="stage-song-lyrics">{slide.body}</div>}</section>{songOutput.currentNext && <section className="stage-song-next"><small>ALS NÄCHSTES</small><div>{songOutput.next || '—'}</div></section>}</div> : renderedSlide && (
         lyricScroll && role==='main' ? <LyricScrollRenderer packet={lyricScroll} live/> : <TransitionStage
           slide={renderedSlide}

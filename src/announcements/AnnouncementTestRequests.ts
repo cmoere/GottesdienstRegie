@@ -11,7 +11,7 @@ export function startAnnouncementTest(selection:AnnouncementTestSelection,musicP
 }
 export function stopAnnouncementTest(){owner?.stop()}
 
-export type SpecialAnnouncementSelection={kind:'saved'|'message';id:string};
+export type SpecialAnnouncementSelection={kind:'saved'|'message';id:string}|{kind:'preset';id:string;language:'de'|'en'};
 type SpecialController={start(selection:SpecialAnnouncementSelection):Promise<void>;stop():void};
 let specialOwner:SpecialController|null=null;
 export function registerSpecialAnnouncementController(controller:SpecialController){specialOwner=controller;return()=>{if(specialOwner===controller)specialOwner=null}}

@@ -1,0 +1,14 @@
+import React from 'react';import{createRoot}from'react-dom/client';
+import{ServiceDelayController,useServiceDelay}from'../../src/ServiceDelayController';
+import{ServiceDelayNotice,useVisibleServiceDelay}from'../../src/ServiceDelayNotice';
+import{SpecialAnnouncementsPanel}from'../../src/announcements/SpecialAnnouncementsPanel';
+import{registerSpecialAnnouncementController}from'../../src/announcements/AnnouncementTestRequests';
+import{usePresentation,createServiceItem}from'../../src/store';import{usePreferences}from'../../src/preferences';import{useLiveOutputPreview}from'../../src/liveOutputPreview';import{startCommunityRuntime}from'../../src/community/communityRuntime';import{AppClock}from'../../src/community/AppClock';
+import '../../src/serviceDelayOperator.css';
+const report={plays:[] as unknown[],saves:0,packets:[] as unknown[]};let now=new Date('2026-11-30T10:20:00');AppClock.now=()=>now;
+(window as any).desktop={sendServiceDelay:async(value:unknown)=>{report.packets.push(value)},community:{start:async()=>true,onEvents:(fn:any)=>fn([{eventKey:'demo',titel:'Gottesdienst',start_datum:'2026-11-30',start_uhrzeit:'10:30',ende_datum:'2026-11-30',ende_uhrzeit:'12:00'}]),onRooms:(fn:any)=>fn([]),onAnnouncements:(fn:any)=>fn([]),onConnection:(fn:any)=>fn({mode:'online'})}};
+usePreferences.setState({language:'de',germanRegion:null});usePresentation.getState().newDocument('Ablaufprüfung','2026-11-30');usePresentation.getState().updatePresentation({serviceTime:'10:30',eventLink:{eventKey:'demo'}});
+const pre=createServiceItem('content',{sectionId:'pre',title:'Vorprogramm'}),service=createServiceItem('content',{sectionId:'service',title:'Gottesdienst'});usePresentation.setState({items:[pre,service]});usePresentation.getState().setOnAir(true);
+const take=(item:typeof pre)=>{usePresentation.getState().goLive(item.id,item.slides[0].id);useLiveOutputPreview.setState({slide:{...item.slides[0],bannerContext:{liveSection:item.sectionId,countdownActive:false}}})};take(pre);startCommunityRuntime();registerSpecialAnnouncementController({start:async selection=>{report.plays.push(selection)},stop:()=>{}});
+(window as any).serviceFlow={report};
+function Demo(){const state=useServiceDelay(s=>s.state),notice=useVisibleServiceDelay(state);return <main style={{maxWidth:1000,margin:'32px auto',fontFamily:'sans-serif',lineHeight:1.6}}><h1>Ablaufprüfung</h1><ServiceDelayController/><button onClick={()=>{now=new Date('2026-11-30T10:31:00');take(service)}}>Gottesdienst ausgeben</button> <button onClick={()=>take(pre)}>Zurück ins Vorprogramm</button><section aria-label="Besucherausgabe">{notice&&<ServiceDelayNotice notice={notice}/>}</section><SpecialAnnouncementsPanel value={[]} rows={[]} onSave={async()=>{report.saves++}} disabled={false}/></main>};createRoot(document.getElementById('root')!).render(<Demo/>);
