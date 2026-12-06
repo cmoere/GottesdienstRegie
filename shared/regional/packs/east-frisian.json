@@ -2877,7 +2877,15 @@
     "operatorSource_09cde380c82b9724": "Privaat GitHub-Repository för de Cloud",
     "operatorSource_7e1136ba84adb1ca": "Preddigtopnahm löppt",
     "operatorSource_0b8fea60825b16c6": "Utstahn Uploads: {value1}",
-    "operatorSource_7f8a8f660cb96843": "Hoochladen hett nich klappt: {value1}"
+    "operatorSource_7f8a8f660cb96843": "Hoochladen hett nich klappt: {value1}",
+    "operatorSource_8286c5f3af643e4c": "Cloud-Teel",
+    "operatorSource_9aef08d0ee1b92bc": "YouTube (privaat)",
+    "operatorSource_87f5ebe6ca49ed16": "Privaat GitHub-Repository",
+    "operatorSource_ccd5d2bf233e3e74": "YouTube is verbunnen. Opnahmen warrt na'n Gottsdeenst vun sülvst privaat hoochladen.",
+    "operatorSource_038b78751d96116d": "YouTube is noch nich verbunnen.",
+    "operatorSource_cffb24cd7c5c4bf2": "Google-Togangsdatei laden",
+    "operatorSource_c278e202ead37e28": "Nochmal verbinnen",
+    "operatorSource_8e4d258251950ffa": "Mit YouTube verbinnen"
   },
   "native": {
     "updateAvailableTitle": "Neei Version is to kriegen",

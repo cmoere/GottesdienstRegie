@@ -2877,7 +2877,15 @@
     "operatorSource_09cde380c82b9724": "Privats GitHub-Repository für d'Cloud",
     "operatorSource_7e1136ba84adb1ca": "Predigtaufnahm lauft",
     "operatorSource_0b8fea60825b16c6": "Ausstehende Uploads: {value1}",
-    "operatorSource_7f8a8f660cb96843": "Hochlada hot net klappt: {value1}"
+    "operatorSource_7f8a8f660cb96843": "Hochlada hot net klappt: {value1}",
+    "operatorSource_8286c5f3af643e4c": "Cloud-Ziel",
+    "operatorSource_9aef08d0ee1b92bc": "YouTube (privat)",
+    "operatorSource_87f5ebe6ca49ed16": "Privats GitHub-Repository",
+    "operatorSource_ccd5d2bf233e3e74": "YouTube isch verbonda. Aufnahma werdet nach'm Gottesdienscht von selber privat hochglada.",
+    "operatorSource_038b78751d96116d": "YouTube isch no net verbonda.",
+    "operatorSource_cffb24cd7c5c4bf2": "Google-Zugangsdatei lada",
+    "operatorSource_c278e202ead37e28": "Nomol verbinda",
+    "operatorSource_8e4d258251950ffa": "Mit YouTube verbinda"
   },
   "native": {
     "updateAvailableTitle": "Neie Version verfügbar",

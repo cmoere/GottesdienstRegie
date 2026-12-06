@@ -8,3 +8,7 @@
 .sermon-recording-indicator{display:inline-flex;align-items:center;gap:6px;flex:none;margin-inline-start:8px;padding:3px 8px;border-radius:6px;background:#2c2c2e;color:#fff;font-size:12px;font-weight:650;white-space:nowrap}
 .sermon-recording-indicator>span[aria-hidden]{color:#ff3b30}.sermon-recording-indicator[data-error=true]{background:#d70015}
 .sermon-recording-folder{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sermon-recording-folder code{flex:1;min-width:0;overflow-wrap:anywhere}
+.sermon-recording-youtube{display:grid;gap:8px}
+.sermon-recording-youtube p{margin:0}
+.sermon-recording-ok{color:#8fc46a}
+.sermon-recording-actions{display:flex;gap:8px;flex-wrap:wrap}

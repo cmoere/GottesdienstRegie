@@ -2,10 +2,14 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import https from 'node:https';
+import type {YouTubeStatus,YouTubeVideo} from './YouTubeUpload';
 
-export type SermonRecordingSettings={enabled:boolean;folder:string;repository:string;audioDeviceId:string};
-export type SermonUpload={file:string;date:string;attempts:number;nextAtMs:number;lastError?:string};
-export type SermonRecordingStatus={settings:SermonRecordingSettings;recording:boolean;pending:number;lastError?:string;lastFile?:string};
+export type SermonCloudTarget='youtube'|'github';
+export type SermonRecordingSettings={enabled:boolean;folder:string;target:SermonCloudTarget;repository:string;audioDeviceId:string};
+export type SermonUpload={file:string;date:string;attempts:number;nextAtMs:number;lastError?:string;session?:string};
+export type SermonRecordingStatus={settings:SermonRecordingSettings;recording:boolean;pending:number;lastError?:string;lastFile?:string;youtube?:YouTubeStatus};
+/** YouTube side of the upload; see YouTubeAccount. */
+export type YouTubeTarget={status:()=>YouTubeStatus;upload:(video:YouTubeVideo,saveSession:(session:string|undefined)=>Promise<void>)=>Promise<string>};
 type Fetch=typeof fetch;
 type Uploader=(input:{url:string;token:string;file:string;size:number})=>Promise<void>;
 
@@ -19,22 +23,25 @@ export function readSermonRecordingSettings(value:unknown,fallback:SermonRecordi
  const data=value&&typeof value==='object'?value as Record<string,unknown>:{};
  return {enabled:typeof data.enabled==='boolean'?data.enabled:fallback.enabled,
   folder:typeof data.folder==='string'&&path.isAbsolute(data.folder)&&data.folder.length<1000?data.folder:fallback.folder,
+  target:data.target==='youtube'||data.target==='github'?data.target:fallback.target,
   repository:typeof data.repository==='string'&&REPOSITORY.test(data.repository)?data.repository:fallback.repository,
   audioDeviceId:typeof data.audioDeviceId==='string'&&data.audioDeviceId.length<300?data.audioDeviceId:fallback.audioDeviceId};
 }
 
-/** Streams the sermon recording to disk and uploads finished files as release assets of a private GitHub repository. */
+/** Streams the sermon recording to disk and uploads finished files privately to YouTube or as release assets of a private GitHub repository. */
 export class SermonRecordingService{
  private settings:SermonRecordingSettings;private queue:SermonUpload[]=[];private current?:{stream:fs.WriteStream;part:string;target:string;date:string;bytes:number};
  private uploading=false;private lastError?:string;private lastFile?:string;private timer?:ReturnType<typeof setTimeout>;
- constructor(private readonly files:{settings:string;queue:string},defaults:SermonRecordingSettings,private readonly token:(owner:string)=>Promise<string|null>,private readonly onAir:()=>boolean,private readonly request:Fetch=fetch,private readonly upload:Uploader=uploadAsset){this.settings=defaults}
+ constructor(private readonly files:{settings:string;queue:string},defaults:SermonRecordingSettings,private readonly token:(owner:string)=>Promise<string|null>,private readonly onAir:()=>boolean,private readonly request:Fetch=fetch,private readonly upload:Uploader=uploadAsset,private readonly youtube?:YouTubeTarget){this.settings=defaults}
  async initialize(){
   this.settings=readSermonRecordingSettings(await readJson(this.files.settings),this.settings);
-  const queue=await readJson(this.files.queue);this.queue=Array.isArray(queue)?queue.filter((entry):entry is SermonUpload=>Boolean(entry)&&typeof entry.file==='string'&&path.isAbsolute(entry.file)&&typeof entry.date==='string'&&DATE.test(entry.date)).map(entry=>({file:entry.file,date:entry.date,attempts:Number(entry.attempts)||0,nextAtMs:Number(entry.nextAtMs)||0})):[];
+  const queue=await readJson(this.files.queue);this.queue=Array.isArray(queue)?queue.filter((entry):entry is SermonUpload=>Boolean(entry)&&typeof entry.file==='string'&&path.isAbsolute(entry.file)&&typeof entry.date==='string'&&DATE.test(entry.date)).map(entry=>({file:entry.file,date:entry.date,attempts:Number(entry.attempts)||0,nextAtMs:Number(entry.nextAtMs)||0,...(typeof entry.session==='string'&&entry.session.startsWith('https://www.googleapis.com/')?{session:entry.session}:{})})):[];
   this.schedule(5000);
  }
- status():SermonRecordingStatus{return {settings:{...this.settings},recording:Boolean(this.current),pending:this.queue.length,...(this.lastError?{lastError:this.lastError}:{}),...(this.lastFile?{lastFile:this.lastFile}:{})}}
- async configure(value:unknown){this.settings=readSermonRecordingSettings(value,this.settings);await writeJson(this.files.settings,this.settings);return this.status()}
+ status():SermonRecordingStatus{return {settings:{...this.settings},recording:Boolean(this.current),pending:this.queue.length,...(this.lastError?{lastError:this.lastError}:{}),...(this.lastFile?{lastFile:this.lastFile}:{}),...(this.youtube?{youtube:this.youtube.status()}:{})}}
+ async configure(value:unknown){this.settings=readSermonRecordingSettings(value,this.settings);await writeJson(this.files.settings,this.settings);this.schedule(1000);return this.status()}
+ /** Called after a new YouTube sign-in so waiting recordings go up right away. */
+ retryNow(){for(const entry of this.queue)entry.nextAtMs=0;this.schedule(1000)}
  async begin(input:{date:string;label?:string;startedAtMs:number}){
   if(this.current)throw Error('SERMON_RECORDING_BUSY');if(!this.settings.enabled)throw Error('SERMON_RECORDING_DISABLED');if(!DATE.test(input.date))throw Error('SERMON_RECORDING_INVALID');
   await fsp.mkdir(this.settings.folder,{recursive:true});
@@ -67,6 +74,7 @@ export class SermonRecordingService{
   finally{this.uploading=false;await writeJson(this.files.queue,this.queue).catch(()=>{});if(this.queue.length)this.schedule(1000)}
  }
  private async uploadOne(entry:SermonUpload){
+  if(this.settings.target==='youtube')return this.uploadToYouTube(entry);
   const [owner]=this.settings.repository.split('/'),token=await this.token(owner);if(!token)throw Error('GITHUB_LOGIN_REQUIRED');
   const api=`https://api.github.com/repos/${this.settings.repository}`,headers={accept:'application/vnd.github+json',authorization:`Bearer ${token}`,'user-agent':'GottesdienstRegie-SermonRecording','x-github-api-version':'2022-11-28'};
   const repository=await this.request(api,{headers,signal:AbortSignal.timeout(15000)});if(!repository.ok)throw Error(`REPOSITORY_HTTP_${repository.status}`);
@@ -80,6 +88,11 @@ export class SermonRecordingService{
   const {id,assets}=await release.json() as {id:number;assets?:Array<{name:string}>},name=path.basename(entry.file).replace(/[^A-Za-z0-9._-]+/g,'-');
   if(assets?.some(asset=>asset.name===name))return;
   await this.upload({url:`https://uploads.github.com/repos/${this.settings.repository}/releases/${id}/assets?name=${encodeURIComponent(name)}`,token,file:entry.file,size:stat.size});
+ }
+ private async uploadToYouTube(entry:SermonUpload){
+  if(!this.youtube)throw Error('YOUTUBE_UNAVAILABLE');
+  const stat=await fsp.stat(entry.file).catch(()=>null);if(!stat)return;
+  await this.youtube.upload({file:entry.file,date:entry.date,size:stat.size,...(entry.session?{session:entry.session}:{})},async session=>{if(session)entry.session=session;else delete entry.session;await writeJson(this.files.queue,this.queue)});
  }
  dispose(){clearTimeout(this.timer);const current=this.current;this.current=undefined;current?.stream.end()}
 }

@@ -13517,6 +13517,168 @@
       "context": "CallExpression",
       "text": "SERMON_RECORDING_INVALID",
       "reason": "Internal diagnostic error identifier of the sermon recording; the operator sees only the localized recording status or upload error wrapper."
+    },
+    "source.fb64cff369e69716af5d.1": {
+      "source": "electron/SermonRecordingService.ts",
+      "context": "CallExpression",
+      "text": "YOUTUBE_UNAVAILABLE",
+      "reason": "Internal diagnostic error identifier of the sermon recording / YouTube upload; the operator sees only the localized upload error wrapper in the recording settings."
+    },
+    "source.0077c331b9a55b7ad60a.1": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "ReturnStatement",
+      "text": "Predigt {expression1}.{expression2}.{expression3}",
+      "reason": "Title and description of the private YouTube video created from the sermon recording; stored channel data in German like other presentation content, not operator interface text, and regional operator selection must not rewrite it."
+    },
+    "source.a9f8f9113fef76c41c88.1": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "CallExpression",
+      "text": "YOUTUBE_CLIENT_MISSING",
+      "reason": "Internal diagnostic error identifier of the sermon recording / YouTube upload; the operator sees only the localized upload error wrapper in the recording settings."
+    },
+    "source.ab6510e9eead57563dde.1": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "property:'content-type'",
+      "text": "text/html; charset=utf-8",
+      "reason": "Reviewed protocol value (HTTP method, header, OAuth parameter or file dialog filter name) of the YouTube upload; sent to Google or the operating system, never shown as operator text."
+    },
+    "source.081aa129b68007f4ff9b.1": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "CallExpression",
+      "text": "<!doctype html><meta charset=\"utf-8\"><title>GottesdienstRegie</title><body style=\"font:16px system-ui;background:#1c1c1e;color:#f2f2f7;display:grid;place-items:center;height:90vh\"><p>{expression1} GottesdienstRegie</p>",
+      "reason": "Minimal OAuth loopback confirmation page shown in the system browser after the one-time Google sign-in; contains only the product name and a check mark, no translatable operator sentence."
+    },
+    "source.1bef4f881167a6cf6da7.1": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "ConditionalExpression",
+      "text": "YOUTUBE_CONSENT_DENIED",
+      "reason": "Internal diagnostic error identifier of the sermon recording / YouTube upload; the operator sees only the localized upload error wrapper in the recording settings."
+    },
+    "source.f3dd2b9811cb667c0994.1": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "ConditionalExpression",
+      "text": "YOUTUBE_CONNECT_FAILED",
+      "reason": "Internal diagnostic error identifier of the sermon recording / YouTube upload; the operator sees only the localized upload error wrapper in the recording settings."
+    },
+    "source.bf006b7a20e59e0894d7.1": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "CallExpression",
+      "text": "YOUTUBE_NO_REFRESH_TOKEN",
+      "reason": "Internal diagnostic error identifier of the sermon recording / YouTube upload; the operator sees only the localized upload error wrapper in the recording settings."
+    },
+    "source.56fbec6ec331b71e6966.1": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "CallExpression",
+      "text": "YOUTUBE_CONNECT_TIMEOUT",
+      "reason": "Internal diagnostic error identifier of the sermon recording / YouTube upload; the operator sees only the localized upload error wrapper in the recording settings."
+    },
+    "source.41a097e5e6a224f55c8a.1": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "property:code_challenge_method",
+      "text": "S256",
+      "reason": "Internal diagnostic error identifier of the sermon recording / YouTube upload; the operator sees only the localized upload error wrapper in the recording settings."
+    },
+    "source.b56d7c8b84bc0f7219ac.1": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "CallExpression",
+      "text": "YOUTUBE_LOGIN_REQUIRED",
+      "reason": "Internal diagnostic error identifier of the sermon recording / YouTube upload; the operator sees only the localized upload error wrapper in the recording settings."
+    },
+    "source.b56d7c8b84bc0f7219ac.2": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "CallExpression",
+      "text": "YOUTUBE_LOGIN_REQUIRED",
+      "reason": "Internal diagnostic error identifier of the sermon recording / YouTube upload; the operator sees only the localized upload error wrapper in the recording settings."
+    },
+    "source.2956f36bbe7cbc133065.1": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "property:method",
+      "text": "POST",
+      "reason": "Internal diagnostic error identifier of the sermon recording / YouTube upload; the operator sees only the localized upload error wrapper in the recording settings."
+    },
+    "source.693fbff839167b2db289.1": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "property:authorization",
+      "text": "Bearer {expression1}",
+      "reason": "Reviewed protocol value (HTTP method, header, OAuth parameter or file dialog filter name) of the YouTube upload; sent to Google or the operating system, never shown as operator text."
+    },
+    "source.8e64763618f6278a6241.1": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "property:'content-type'",
+      "text": "application/json; charset=UTF-8",
+      "reason": "Reviewed protocol value (HTTP method, header, OAuth parameter or file dialog filter name) of the YouTube upload; sent to Google or the operating system, never shown as operator text."
+    },
+    "source.54f31c16f26de724f0b5.1": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "property:description",
+      "text": "Predigtaufnahme aus GottesdienstRegie.",
+      "reason": "Title and description of the private YouTube video created from the sermon recording; stored channel data in German like other presentation content, not operator interface text, and regional operator selection must not rewrite it."
+    },
+    "source.a9f8f9113fef76c41c88.2": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "CallExpression",
+      "text": "YOUTUBE_CLIENT_MISSING",
+      "reason": "Internal diagnostic error identifier of the sermon recording / YouTube upload; the operator sees only the localized upload error wrapper in the recording settings."
+    },
+    "source.2956f36bbe7cbc133065.2": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "property:method",
+      "text": "POST",
+      "reason": "Internal diagnostic error identifier of the sermon recording / YouTube upload; the operator sees only the localized upload error wrapper in the recording settings."
+    },
+    "source.45707a32a1847f94301d.1": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "CallExpression",
+      "text": "SECURE_STORAGE_UNAVAILABLE",
+      "reason": "Internal diagnostic error identifier of the sermon recording / YouTube upload; the operator sees only the localized upload error wrapper in the recording settings."
+    },
+    "source.3d0af2961337ea00e22a.1": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "CallExpression",
+      "text": "YOUTUBE_NO_VIDEO_ID",
+      "reason": "Internal diagnostic error identifier of the sermon recording / YouTube upload; the operator sees only the localized upload error wrapper in the recording settings."
+    },
+    "source.693fbff839167b2db289.2": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "property:authorization",
+      "text": "Bearer {expression1}",
+      "reason": "Reviewed protocol value (HTTP method, header, OAuth parameter or file dialog filter name) of the YouTube upload; sent to Google or the operating system, never shown as operator text."
+    },
+    "source.5c2f348ac0bd4fd936b8.1": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "BinaryExpression",
+      "text": "bytes */{expression1}",
+      "reason": "Reviewed protocol value (HTTP method, header, OAuth parameter or file dialog filter name) of the YouTube upload; sent to Google or the operating system, never shown as operator text."
+    },
+    "source.62f1439b2ef06cc18f1a.1": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "BinaryExpression",
+      "text": "bytes {expression1}-{expression2}/{expression3}",
+      "reason": "Reviewed protocol value (HTTP method, header, OAuth parameter or file dialog filter name) of the YouTube upload; sent to Google or the operating system, never shown as operator text."
+    },
+    "source.3bfa529ccd8d4aa92d89.1": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "property:method",
+      "text": "PUT",
+      "reason": "Internal diagnostic error identifier of the sermon recording / YouTube upload; the operator sees only the localized upload error wrapper in the recording settings."
+    },
+    "source.63c1524878c1e53b693a.1": {
+      "source": "electron/YouTubeUpload.ts",
+      "context": "CallExpression",
+      "text": "YOUTUBE_UPLOAD_TIMEOUT",
+      "reason": "Internal diagnostic error identifier of the sermon recording / YouTube upload; the operator sees only the localized upload error wrapper in the recording settings."
+    },
+    "source.62578a1a30e22952ca00.1": {
+      "source": "electron/main.ts",
+      "context": "property:name",
+      "text": "Google OAuth",
+      "reason": "Reviewed protocol value (HTTP method, header, OAuth parameter or file dialog filter name) of the YouTube upload; sent to Google or the operating system, never shown as operator text."
+    },
+    "source.6eb973191e4865764237.1": {
+      "source": "electron/main.ts",
+      "context": "CallExpression",
+      "text": "YOUTUBE_CLIENT_INVALID",
+      "reason": "Internal diagnostic error identifier of the sermon recording / YouTube upload; the operator sees only the localized upload error wrapper in the recording settings."
     }
   },
   "reviewedTechnicalFiles": {

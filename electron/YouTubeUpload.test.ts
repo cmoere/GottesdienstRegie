@@ -1,0 +1,70 @@
+import {afterEach,describe,expect,it,vi} from 'vitest';
+import {mkdtemp,readFile,writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import {YOUTUBE_SCOPE,YouTubeAccount,readGoogleClient,youtubeTitle} from './YouTubeUpload';
+import {SermonRecordingService} from './SermonRecordingService';
+const box={available:()=>true,encrypt:(value:string)=>Buffer.from('enc:'+value),decrypt:(value:Buffer)=>{const text=value.toString();if(!text.startsWith('enc:'))throw Error('bad');return text.slice(4)}};
+const clientJson={installed:{client_id:'1234567890-abc.apps.googleusercontent.com',client_secret:'GOCSPX-testsecret12'}};
+const services:SermonRecordingService[]=[];afterEach(()=>services.splice(0).forEach(service=>service.dispose()));
+function tokenResponse(){return new Response(JSON.stringify({access_token:'access',expires_in:3600,refresh_token:'refresh'}),{status:200})}
+async function account(options:{put?:any;request?:any}={}){
+ const dir=await mkdtemp(path.join(tmpdir(),'yt-'));const file=path.join(dir,'account.bin');
+ const opened:string[]=[];const request=options.request??vi.fn(async()=>tokenResponse());
+ const result=new YouTubeAccount(file,box,async url=>{opened.push(url)},request,options.put??vi.fn());return {dir,file,opened,request,account:result};
+}
+describe('YouTube account',()=>{
+ it('reads only Google desktop client files and builds a title without topic or preacher',()=>{
+  expect(readGoogleClient(clientJson)).toEqual({clientId:clientJson.installed.client_id,clientSecret:clientJson.installed.client_secret});
+  expect(readGoogleClient({installed:{client_id:'x',client_secret:'y'}})).toBeNull();expect(youtubeTitle('2026-12-06')).toBe('Predigt 06.12.2026');
+ });
+ it('imports the downloaded client file, signs in once in the browser and stores everything encrypted',async()=>{
+  const {dir,file,opened,request,account:yt}=await account();
+  await writeFile(path.join(dir,'client_secret_1234567890-abc.apps.googleusercontent.com.json'),JSON.stringify(clientJson));
+  await yt.initialize([dir]);expect(yt.status()).toEqual({client:true,connected:false});
+  const connecting=yt.connect();await vi.waitFor(()=>expect(opened).toHaveLength(1));
+  const auth=new URL(opened[0]);expect(auth.searchParams.get('scope')).toBe(YOUTUBE_SCOPE);expect(auth.searchParams.get('access_type')).toBe('offline');expect(auth.searchParams.get('code_challenge_method')).toBe('S256');
+  const callback=new URL(auth.searchParams.get('redirect_uri')!);expect(callback.hostname).toBe('127.0.0.1');
+  callback.searchParams.set('code','abc');callback.searchParams.set('state',auth.searchParams.get('state')!);
+  expect((await fetch(callback)).status).toBe(200);await connecting;
+  expect(yt.status().connected).toBe(true);const body=new URLSearchParams((request.mock.calls[0][1] as any).body);expect(body.get('grant_type')).toBe('authorization_code');expect(body.get('code_verifier')).toBeTruthy();
+  const raw=(await readFile(file)).toString();expect(raw.startsWith('enc:')).toBe(true);
+  const again=new YouTubeAccount(file,box,async()=>{},request);await again.initialize();expect(again.status().connected).toBe(true);
+ });
+ it('rejects a callback with the wrong state',async()=>{
+  const {dir,opened,account:yt}=await account();await writeFile(path.join(dir,'client_secret_1234567890-abc.apps.googleusercontent.com.json'),JSON.stringify(clientJson));await yt.initialize([dir]);
+  const connecting=yt.connect();await vi.waitFor(()=>expect(opened).toHaveLength(1));const callback=new URL(new URL(opened[0]).searchParams.get('redirect_uri')!);callback.searchParams.set('code','abc');callback.searchParams.set('state','wrong');
+  const failed=expect(connecting).rejects.toThrow('YOUTUBE_CONNECT_FAILED');expect((await fetch(callback)).status).toBe(400);await failed;expect(yt.status().connected).toBe(false);
+ });
+});
+describe('YouTube upload',()=>{
+ async function connected(put:any,uploadStatus=200){
+  const calls:Array<{url:string;init:any}>=[];
+  const request=vi.fn(async(url:any,init:any={})=>{calls.push({url:String(url),init});if(String(url).includes('oauth2'))return tokenResponse();return new Response('',{status:uploadStatus,headers:{location:'https://www.googleapis.com/upload/youtube/v3/videos?upload_id=S1'}})});
+  const {dir,file,account:yt}=await account({request,put});await writeFile(file,box.encrypt(JSON.stringify({client:clientJson,refreshToken:'refresh'})));await yt.initialize();return {dir,yt,calls};
+ }
+ it('creates a private video and remembers the session before sending bytes',async()=>{
+  const put=vi.fn(async()=>({status:200,headers:{},body:JSON.stringify({id:'vid1'})}));const {yt,calls}=await connected(put);const sessions:Array<string|undefined>=[];
+  expect(await yt.upload({file:'/x/a.webm',date:'2026-12-06',size:10},async session=>{sessions.push(session)})).toBe('vid1');
+  const init=calls.find(call=>call.url.includes('uploadType=resumable'))!;const meta=JSON.parse(init.init.body);
+  expect(meta.status.privacyStatus).toBe('private');expect(meta.snippet.title).toBe('Predigt 06.12.2026');expect(init.init.headers['x-upload-content-length']).toBe('10');
+  expect(sessions).toEqual(['https://www.googleapis.com/upload/youtube/v3/videos?upload_id=S1',undefined]);expect((put.mock.calls[0] as any)[0]).toMatchObject({start:0,size:10});
+ });
+ it('continues an interrupted upload from the byte Google already has',async()=>{
+  const put=vi.fn().mockResolvedValueOnce({status:308,headers:{range:'bytes=0-3'},body:''}).mockResolvedValueOnce({status:201,headers:{},body:JSON.stringify({id:'vid2'})});const {yt,calls}=await connected(put);
+  expect(await yt.upload({file:'/x/a.webm',date:'2026-12-06',size:10,session:'https://www.googleapis.com/upload/youtube/v3/videos?upload_id=OLD'},async()=>{})).toBe('vid2');
+  expect(calls.some(call=>call.url.includes('uploadType=resumable'))).toBe(false);expect((put.mock.calls[1] as any)[0]).toMatchObject({start:4,url:'https://www.googleapis.com/upload/youtube/v3/videos?upload_id=OLD'});
+ });
+ it('needs a new sign-in only when Google revoked the access',async()=>{
+  const request=vi.fn(async()=>new Response(JSON.stringify({error:'invalid_grant'}),{status:400}));const {file,account:yt}=await account({request});await writeFile(file,box.encrypt(JSON.stringify({client:clientJson,refreshToken:'refresh'})));await yt.initialize();
+  await expect(yt.accessToken()).rejects.toThrow('YOUTUBE_LOGIN_REQUIRED');expect(yt.status().connected).toBe(false);
+ });
+ it('is used by the recording service outside ON AIR and keeps the session in the queue',async()=>{
+  const dir=await mkdtemp(path.join(tmpdir(),'yt-svc-'));let onAir=true;const upload=vi.fn(async(_video:any,save:any):Promise<string>=>{await save('https://www.googleapis.com/upload/youtube/v3/videos?upload_id=Q');throw Error('NET')});
+  const service=new SermonRecordingService({settings:path.join(dir,'s.json'),queue:path.join(dir,'q.json')},{enabled:true,folder:path.join(dir,'A'),target:'youtube',repository:'a/b',audioDeviceId:''},async()=>null,()=>onAir,fetch,vi.fn(),{status:()=>({client:true,connected:true}),upload});services.push(service);await service.initialize();
+  await service.begin({date:'2026-12-06',startedAtMs:0});await service.append(new Uint8Array([1]));await service.finish();await service.processQueue();expect(upload).not.toHaveBeenCalled();
+  onAir=false;await service.processQueue();expect(upload).toHaveBeenCalledTimes(1);expect((upload.mock.calls[0] as any)[0]).toMatchObject({date:'2026-12-06',size:1});
+  const queue=JSON.parse(await readFile(path.join(dir,'q.json'),'utf8'));expect(queue[0].session).toContain('upload_id=Q');expect(service.status()).toMatchObject({pending:1,lastError:'NET',youtube:{connected:true}});
+  upload.mockImplementationOnce(async(video:any)=>{expect(video.session).toContain('upload_id=Q');return 'vid'});service.retryNow();await service.processQueue();expect(service.status().pending).toBe(0);
+ });
+});

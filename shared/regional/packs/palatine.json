@@ -2877,7 +2877,15 @@
     "operatorSource_09cde380c82b9724": "Privates GitHub-Repository fer die Cloud",
     "operatorSource_7e1136ba84adb1ca": "Predigtuffnahm laaft",
     "operatorSource_0b8fea60825b16c6": "Ausstehende Uploads: {value1}",
-    "operatorSource_7f8a8f660cb96843": "Hochlade hot net geklappt: {value1}"
+    "operatorSource_7f8a8f660cb96843": "Hochlade hot net geklappt: {value1}",
+    "operatorSource_8286c5f3af643e4c": "Cloud-Ziel",
+    "operatorSource_9aef08d0ee1b92bc": "YouTube (privat)",
+    "operatorSource_87f5ebe6ca49ed16": "Privates GitHub-Repository",
+    "operatorSource_ccd5d2bf233e3e74": "YouTube is verbunne. Ufnahme werre nochm Gottesdienschd vun selwer privat hochgelade.",
+    "operatorSource_038b78751d96116d": "YouTube is noch net verbunne.",
+    "operatorSource_cffb24cd7c5c4bf2": "Google-Zugangsdatei lade",
+    "operatorSource_c278e202ead37e28": "Nochemol verbinne",
+    "operatorSource_8e4d258251950ffa": "Mit YouTube verbinne"
   },
   "native": {
     "updateAvailableTitle": "Neie Version verfügbar",
