@@ -1,3 +1,97 @@
+# GottesdienstRegie 0.99.31
+
+Medienfenster und Countdown-Auswahl sind vom Anmeldestart der Regie getrennt. Verspätungsgründe lassen sich ohne Ablaufwechsel speichern; Veranstaltungsfolien zeigen Verspätung, Ausfall und Raumwechsel. Screenquiz läuft als eigene Folie mit gemeinsamem Fragenstand für MAIN und Vorschau. Die ON-AIR-Erinnerung erhält zwei klare Bestätigungen, und soziale Netzwerke lassen sich als zusätzliche Loop-Folie anzeigen.
+
+## Neu
+
+### Eigenständiges Screenquiz
+
+Screenquiz stellt Fragen und Antworten selbst dar, ohne eine Webseite einzubetten. Eine Runde umfasst 17 Sekunden Frage und 13 Sekunden Auflösung. Der Fragenstand und die gemeinsame Startzeit werden pro laufender Folie festgehalten und an MAIN und Vorschau übertragen. Aktualisierte Fragen ersetzen keine bereits laufende Runde. Die Quizoption der Countdown-Schnellanzeige nutzt ebenfalls einen gemeinsamen Fragenstand.
+
+### Soziale Netzwerke im Vor- und Nachprogramm
+
+Eine optionale Folie zeigt bis zu zwölf Netzwerke mit Anzeigenamen und lokalen QR-Codes für öffentliche HTTPS-Links. Die Standardüberschrift lautet „Folge uns“. Symbole lassen sich pro Element ein- oder ausschalten. Eigene Überschriften bleiben erhalten; ungültige oder noch leere Links werden auf Besuchermonitoren ausgeblendet.
+
+## Verbessert
+
+### ON-AIR-Erinnerung mit eindeutigen Aktionen
+
+Die Erinnerung vor dem verknüpften Gottesdienst erscheint als eigenes modales Systemfenster ohne Schließen-Symbol. Zur Auswahl stehen „Bestätigen und schließen“ und „Bestätigen und ON AIR gehen“. Der zweite Weg durchläuft den regulären ON-AIR-Start einschließlich Vorprüfung. Bei bereits aktivem ON AIR erscheint keine Erinnerung; geänderte Voraussetzungen schließen einen veralteten Dialog.
+
+### Veranstaltungsstatus direkt auf der Folie
+
+Die Veranstaltungsübersicht übernimmt Verspätungsgrund, geänderte Anfangszeit, Ausfall und Raumwechsel aus den Gemeindedaten. Ausgefallene laufende oder kommende Termine bleiben als solche erkennbar, sind weiterhin nicht als verknüpfte Veranstaltung auswählbar. Lange Statusangaben werden bei der nötigen Anzeigedauer berücksichtigt.
+
+### Kompakter Verspätungshinweis in der Toolbar
+
+Der Hinweis für die Regie steht neben den Bedienungs- und Live-Schaltflächen in der Toolbar. Er verdeckt keine Menüleiste und reserviert keinen zusätzlichen Balken am oberen Fensterrand. Besucherhinweise und Ansagen bleiben davon unabhängig.
+
+## Behoben
+
+### Medienbrowser beendet den Live-Betrieb nicht unbeabsichtigt
+
+Medienfenster durchlaufen nicht mehr die Anmeldung und Präsentationswiederherstellung der Hauptregie. Dadurch kann das Öffnen des Medienbrowsers auf gemeinsam genutzten Geräten keine aktive Sitzung löschen. Nur das Hauptfenster darf MAIN abschalten. Die Countdown-Auswahl übernimmt ihren Zielbereich, setzt veraltete Auswahldialoge zurück und meldet fehlgeschlagene Übernahmen verständlich.
+
+### Verspätungsgrund ohne Ablaufwechsel speichern
+
+Das Speichern eines Grundes schreibt ausschließlich die bestehenden Grundfelder der verknüpften Veranstaltung. Es ändert weder Anfangszeiten noch den aktuellen Ablauf und setzt die Haltefunktion eines bewusst fortgesetzten Vorprogramms nicht zurück. Zeitänderungen werden weiterhin gesondert bestätigt.
+
+### Verspätungen in Fünf-Minuten-Schritten übertragen
+
+Positive Verspätungen werden für Firebase relativ zur unveränderten geplanten Anfangszeit auf den nächsten Fünf-Minuten-Schritt aufgerundet. Die Veranstaltungsdauer bleibt erhalten. Automatische Datenrückmeldungen lösen keine bewusst gesetzte Vorprogramm-Haltefunktion auf. Ein manueller Rücksprung nach dem geplanten Beginn wird von einer automatischen Rückkehr nach einem zu früh beendeten Countdown unterschieden.
+
+## Bekannte Einschränkungen
+
+### Hinweise zum Live-Betrieb
+
+Der Monitorwechsel ist bei PowerPoint-Originalwiedergabe und aktiver Bildschirmfreigabe gesperrt. KI-Modelle werden bei OFF AIR vorbereitet. Bei knappem Arbeitsspeicher bleibt der Textentwurf verfügbar.
+
+### Originalgetreue PowerPoint-Wiedergabe
+
+Die originalgetreue Wiedergabe benötigt weiterhin Windows und installiertes Microsoft PowerPoint. Die neuen Vorbereitungs- und Diagnosefunktionen ersetzen diesen Wiedergabeweg nicht.
+
+### Bildrate im lokalen Netzwerk
+
+Die tatsächliche Bildrate hängt von Ausgabeleistung, Browser und Netzwerk ab. Die Prüfungen umfassen einen lokalen Browser-Bildstrom und die native Bildaufnahme; sie ersetzen keine Prüfung im jeweiligen Saalnetz.
+
+### Erreichbarkeit der Lichtoperator-Ansicht
+
+Solange der Lichtoperator aktiviert ist, kann jedes Gerät mit Zugriff auf den lokalen Regieserver seine ON-AIR-Inhalte über die feste Adresse sehen. Die Ansicht erlaubt keine Steuerbefehle. Lichtempfehlungen sind Vorschläge und ersetzen keine Prüfung am eingesetzten Scheinwerfer.
+
+### Lokales Netzwerk und Vertrauen des Zertifikats
+
+regie.local benötigt ein gemeinsames lokales Netzwerk, das mDNS zulässt. Die erfolgreiche Anmeldung ist keine Prüfung aller verbundenen Geräte. Beim ersten Öffnen kann es nötig sein, das erneuerte lokale Zertifikat anhand des angezeigten Fingerabdrucks zu bestätigen. Die Anwendung installiert kein Vertrauen automatisch. Ein zweites Gerät im tatsächlichen Saalnetz wurde hier nicht geprüft.
+
+### Räumliche Darstellung und lokale Farbpaletten
+
+Die räumlichen Objekte verwenden projizierte SVG-Geometrie mit Schattierung. Eigene Farben, Favoriten und zuletzt verwendete Einträge werden lokal am jeweiligen Regie-PC beziehungsweise Browser gespeichert. Die Verfügbarkeit der Pipette hängt vom Browser und Betriebssystem ab.
+
+### Feste Haltestelle und regionale Fachbegriffe
+
+Die ÖPNV-Anbindung ist auf Bielefeld, Beckhausstraße und die dort unterstützten Linien begrenzt. Eine freie Haltestellensuche ist nicht enthalten. Neue ÖPNV-Bedientexte verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Der vorhandene Worker und seine Verwaltungsoberfläche werden durch dieses Update nicht verändert.
+
+### Originalquiz und fachliche Schreibweisen
+
+Die unveränderte Quiz-Webseite benötigt eine Internetverbindung und wählt ihre Fragen je geöffnetem Fenster selbst zufällig. Getrennte Ausgaben können deshalb unterschiedliche Fragen zeigen. Neue Bedienbegriffe und Versionshinweise verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Radiotitel können nur angezeigt werden, wenn der Sender passende Metadaten bereitstellt.
+
+### Verfügbarkeit und Textqualität der Losungs-API
+
+Die Losungsfolie benötigt eine erreichbare PGB Losungs-API und gültige aktuelle Daten. Nicht verfügbare Endpunkte und veraltete Tageslosungen werden übersprungen. Einzelne Monatssprüche können bereits in der API einen Satzteil in der Bibelstellenzeile enthalten. Die Software übernimmt diese Quelldaten, ohne den Worker oder den Bibeltext stillschweigend zu verändern.
+
+### Lokale Freischaltung nach dem Update einrichten
+
+Auf diesem PC muss nach dem Update zunächst einmal eine vollständige Anmeldung mit erfolgreicher 2FA erfolgen. Alte gespeicherte Anmeldungen enthalten keinen ausreichenden Nachweis und werden nicht automatisch freigeschaltet. Die Freigabe benötigt einen geschützten Betriebssystemspeicher und gilt für das jeweilige OS-Benutzerprofil. Nicht lokal gespeicherte Cloud-Medien und Funktionen mit Cloudänderungen stehen im Notbetrieb nicht zur Verfügung.
+
+### Voraussetzungen für die Live-Speicherung
+
+Die automatische Speicherung benötigt eine verknüpfte, verfügbare Veranstaltung mit gültigen Zeiten, eine Berechtigung für ON AIR, eine Online-Verbindung und Schreibzugriff auf die vorhandenen Veranstaltungsfelder. Testbetrieb, lokaler Notbetrieb und OFF AIR schreiben keine automatischen Verspätungen in die Gemeindedaten. Die Firebase-Struktur und ihre Zugriffsregeln werden durch dieses Update nicht umgestellt.
+
+### Erster Download und Prüfung englischer Texte
+
+Für die erste automatische Übersetzung eines fehlenden englischen Texts wird das lokale Übersetzungsmodell einmalig aus dem Internet geladen. Vorlagen und bereits gespeicherte englische Texte benötigen dieses Modell nicht. Automatische Übersetzungen können redaktionelle Nacharbeit benötigen; eine eigene englische Fassung bleibt vorrangig. Die mitgelieferten Ansagenstimmen benötigen keine separate Installation.
+
+---
+
 # GottesdienstRegie 0.99.30
 
 Verspätungsansagen wiederholen sich vor dem Gottesdienst alle drei Minuten auf Deutsch und Englisch. Bestätigte spätere Anfangszeiten werden sofort übertragen; im echten ON AIR folgt die weitere Verspätung minutengenau. Kompakte Banner schaffen mehr Platz für Folien. Dieses Update enthält außerdem den eigenen Einklang-Gong für Sonderansagen und Korrekturen gegen unerwartete Countdown-Wechsel.
