@@ -301,7 +301,7 @@ function TimedText({
     return () => clearInterval(timer);
   }, [duration, mode, element.id,startedAtMs]);
   const live=mode==='live'||mode==='mirror',left=Math.ceil(remainingCountdownMs(duration*1000,startedAtMs,live?now:startedAtMs)/1000);
-  if(element.properties.countdownPresetId||element.properties.screenQuiz===true)return <div className="slide-renderer-element" style={style}><CountdownView presetId={String(element.properties.countdownPresetId)} durationMs={duration*1000} startedAtMs={startedAtMs} nowMs={live?now:startedAtMs} screenQuiz={element.properties.screenQuiz===true} staticPreview={!live}/></div>;
+  if(element.properties.countdownPresetId||element.properties.screenQuiz===true)return <div className="slide-renderer-element" style={style}><CountdownView presetId={String(element.properties.countdownPresetId)} durationMs={duration*1000} startedAtMs={startedAtMs} nowMs={live?now:startedAtMs} screenQuiz={element.properties.screenQuiz===true} quizProperties={element.properties} staticPreview={!live}/></div>;
   const value =
     left === 0 && element.properties.timerEndText
       ? String(element.properties.timerEndText)
@@ -333,7 +333,7 @@ function RenderElement({
     if(loopType==='losung'||loopType==='news'||loopType==='football'||loopType==='weather'||loopType==='transit')return <ExternalLoopElement properties={properties} style={style} mode={mode}/>;
     if(loopType==='socialNetworks')return <div className="slide-renderer-element" style={style}><SocialNetworksView properties={properties}/></div>;
     if(loopType==='sermons')return <div className="slide-renderer-element" style={style}><SermonElement properties={properties} startedAtMs={startedAtMs} staticPreview={mode==='thumbnail'||mode==='editor'}/></div>;
-    if(loopType==='screenQuiz')return <div className="slide-renderer-element" style={style}><ScreenQuizFrame staticPreview={mode==='thumbnail'||mode==='editor'}/></div>;
+    if(loopType==='screenQuiz')return <div className="slide-renderer-element" style={style}><ScreenQuizFrame properties={properties} startedAtMs={startedAtMs} staticPreview={mode!=='live'&&mode!=='mirror'}/></div>;
     if (loopType === "clock") return <div className="slide-renderer-element" style={style}><ActiveClockLoopView settings={normalizeClockSettings(properties)} staticPreview={mode==='thumbnail'||mode==='editor'}/></div>;
     if(loopType==='announcement')return mode==='live'||mode==='mirror'?<div className="slide-renderer-element" style={style}/>:<AnnouncementLoopPreview style={style} properties={properties}/>;
     if (loopType === "nowPlaying")

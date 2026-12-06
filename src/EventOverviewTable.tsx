@@ -41,7 +41,7 @@ export function EventOverviewTable({items,plan,elapsed,reduced=false}:{items:Eve
    <div role="rowgroup">{items.map((event,index)=><div role="row" className="event-table-row" key={`${event.title}:${event.details}:${index}`}>
     <div role="cell" className="event-table-date">{event.date}</div>
     <div role="cell" className="event-table-time">{event.time}</div>
-    <div role="cell"><TableEventTitle title={event.title} elapsed={elapsed} reduced={reduced} startsAfterMs={index<5?0:plan.startPauseMs+(plan.distance>0?Math.max(0,(index+1)*136-700)/plan.distance*plan.travelMs:0)}/></div>
+    <div role="cell" data-cancelled={event.cancelled}><TableEventTitle title={event.title} elapsed={elapsed} reduced={reduced} startsAfterMs={index<5?0:plan.startPauseMs+(plan.distance>0?Math.max(0,(index+1)*136-700)/plan.distance*plan.travelMs:0)}/>{event.status&&<div className="event-table-status" style={{fontSize:".56em",lineHeight:1.35,marginTop:4,color:event.cancelled?"#a4252e":"#405a61"}}><TableEventTitle title={event.status} elapsed={elapsed} reduced={reduced} startsAfterMs={0}/></div>}</div>
     <div role="cell" className="event-table-room">{event.location}</div>
    </div>)}</div>
   </EventScrollViewport>

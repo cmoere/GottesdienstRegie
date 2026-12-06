@@ -1,7 +1,6 @@
 import type {ServiceItem} from '../store';
 
-/** Original remains hosted and unmodified. Never accept a replacement from imported metadata. */
-export const SCREEN_QUIZ_URL='https://pgbielefeld.neocities.org/screenquiz';
+/** Native question/answer timing is shared across all outputs. */
 export const SCREEN_QUIZ_QUESTION_SECONDS=17;
 export const SCREEN_QUIZ_ANSWER_SECONDS=13;
 export const SCREEN_QUIZ_ROUND_SECONDS=SCREEN_QUIZ_QUESTION_SECONDS+SCREEN_QUIZ_ANSWER_SECONDS;

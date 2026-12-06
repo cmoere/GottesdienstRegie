@@ -167,7 +167,14 @@
     "socialNetworksV1_303f58506bc5": "Netzwerk entfernen",
     "socialNetworksV1_4cf705467122": "Netzwerk hinzufügen",
     "socialNetworksV1_6093e0d15870": "Bitte einen gültigen öffentlichen HTTPS-Link ohne Zugangsdaten eingeben.",
-    "socialNetworksV1_6e4c942c0a6a": "Bis zu zwölf Links pro Folie. Nur gültige Links erscheinen mit QR-Code; leere Folien werden im Ablauf übersprungen."
+    "socialNetworksV1_6e4c942c0a6a": "Bis zu zwölf Links pro Folie. Nur gültige Links erscheinen mit QR-Code; leere Folien werden im Ablauf übersprungen.",
+    "liveMediaDelay_4b412c201510": "Symbole anzeigen",
+    "liveMediaDelay_74d39d896fb6": "Bestätigen und schließen",
+    "liveMediaDelay_5fd5eb6d44ed": "Bestätigen und ON AIR gehen",
+    "liveMediaDelay_5c8f830d7cf8": "Der Countdown konnte nicht hinzugefügt werden. Bitte den Zielbereich erneut auswählen.",
+    "liveMediaDelay_b9dd12982908": "Screenquiz ist eine eigenständige Folie. Fragen und Antworten werden aus den Gemeindedaten geladen; MAIN und Vorschau zeigen dieselbe Runde.",
+    "liveMediaDelay_74d2782e3ec6": "Eine Runde dauert 30 Sekunden: 17 Sekunden Frage und 13 Sekunden Auflösung. Neue Fragen werden automatisch geladen.",
+    "liveMediaDelay_6bb91cbf1b40": "Die Fragen bleiben während einer Runde unverändert. Miniaturen zeigen eine statische Vorschau."
   },
   "native": {},
   "en": {
@@ -338,7 +345,14 @@
     "socialNetworksV1_303f58506bc5": "Remove network",
     "socialNetworksV1_4cf705467122": "Add network",
     "socialNetworksV1_6093e0d15870": "Please enter a valid public HTTPS link without credentials.",
-    "socialNetworksV1_6e4c942c0a6a": "Up to twelve links per slide. Only valid links appear with a QR code; empty slides are skipped in the rundown."
+    "socialNetworksV1_6e4c942c0a6a": "Up to twelve links per slide. Only valid links appear with a QR code; empty slides are skipped in the rundown.",
+    "liveMediaDelay_4b412c201510": "Show icons",
+    "liveMediaDelay_74d39d896fb6": "Confirm and close",
+    "liveMediaDelay_5fd5eb6d44ed": "Confirm and go ON AIR",
+    "liveMediaDelay_5c8f830d7cf8": "The countdown could not be added. Please select the target section again.",
+    "liveMediaDelay_b9dd12982908": "Screen quiz is a native slide. Questions and answers are loaded from the church data; MAIN and preview show the same round.",
+    "liveMediaDelay_74d2782e3ec6": "A round lasts 30 seconds: 17 seconds for the question and 13 seconds for the answer. New questions are loaded automatically.",
+    "liveMediaDelay_6bb91cbf1b40": "Questions remain unchanged during a round. Thumbnails show a static preview."
   },
   "documentation": {
     "helpTitle": "Lokale KI: Modelle, Gestaltung und Bilder",

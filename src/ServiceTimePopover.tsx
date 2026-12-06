@@ -1,7 +1,7 @@
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {useI18n} from './i18n';
 import {usePresentation} from './store';
-import {getChurchEvent,updateEventDelay,updateEventDelayAt,type ChurchEvent} from './events';
+import {getChurchEvent,updateEventDelay,updateEventDelayAt,updateEventDelayReason,type ChurchEvent} from './events';
 import {EventService} from './community/EventService';
 import {localServiceTime} from './serviceDelayModel';
 import {AppClock} from './community/AppClock';
@@ -47,11 +47,16 @@ export function ServiceTimePopover({
     if(!valid||saving||reason?.delayReasonId==='custom'&&!reason.delayReasonDe.trim())return;
     const presentationId=state.presentationId,eventKey=state.eventLink?.eventKey;setSaving(true);setError('');
     try{
+      const isCurrent=()=>{const s=usePresentation.getState();return s.presentationId===presentationId&&s.eventLink?.eventKey===eventKey};
+      if(!changedDraft.current){
+        if(eventKey&&reason!==undefined)await updateEventDelayReason(eventKey,reason,isCurrent);
+        if(isCurrent())onCancel();return;
+      }
       let savedTime=draft;
       if(eventKey){state.markSaving();if(event&&elapsed>minutesBetween(event.start_uhrzeit,draft)){const at=AppClock.now();savedTime=String(at.getHours()).padStart(2,'0')+':'+String(at.getMinutes()).padStart(2,'0');await updateEventDelayAt(eventKey,at.getTime(),()=>{const s=usePresentation.getState();return s.presentationId===presentationId&&s.eventLink?.eventKey===eventKey},reason)}else await updateEventDelay(eventKey,draft,reason)}
       const current=usePresentation.getState();if(current.presentationId!==presentationId||current.eventLink?.eventKey!==eventKey)return;
       if(eventKey)current.markSaved();onSave(savedTime);
-    }catch(cause){if(usePresentation.getState().presentationId===presentationId)state.markSaveError();setError(tx("Die Veranstaltung konnte nicht synchronisiert werden.\n\n{value1}",{value1:String(cause)}))}
+    }catch(cause){if(changedDraft.current&&usePresentation.getState().presentationId===presentationId)state.markSaveError();setError(tx("Die Veranstaltung konnte nicht synchronisiert werden.\n\n{value1}",{value1:String(cause)}))}
     finally{setSaving(false)}
   };
   useEffect(() => {

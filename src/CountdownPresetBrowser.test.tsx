@@ -8,7 +8,7 @@ import {insertCountdownPreset} from './countdownInsertion';
 import {usePresentation} from './store';
 afterEach(()=>{cleanup();usePreferences.setState(savedPreferences,true)});
 it('selects offline presets without representing them as media files',()=>{
-  const selected:string[]=[];render(<CountdownPresetBrowser purpose="background" onSelect={id=>selected.push(id)}/>);
+  const selected:string[]=[];render(<CountdownPresetBrowser purpose="background" onSelect={id=>{selected.push(id)}}/>);
   expect(screen.getAllByRole('button',{name:/Vorschau:/})).toHaveLength(60);
   fireEvent.click(screen.getByRole('button',{name:'Vorschau: 20:00 · Kreuz'}));
   fireEvent.click(screen.getByRole('button',{name:'Als Countdown zum Ablauf hinzufügen'}));

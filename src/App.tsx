@@ -1,3 +1,4 @@
+import {refreshQuizQuestions} from './screenQuiz/catalog';
 import {skipEmptySocialTake} from './socialNetworks/navigation';
 import {countdownDurationSeconds,arrivalCountdownClock,runServiceSchedule,serviceStartAtMs} from './serviceSchedule';
 import {ServiceDelayController,OperatorServiceDelayNotice} from './ServiceDelayController';
@@ -7128,7 +7129,7 @@ function AppShell({
     return startRecoveryCheckpoints(usePresentation.subscribe,usePresentation.getState,snapshot=>save(presentationDocument(snapshot)).then(()=>setCheckpointError(false)),()=>setCheckpointError(true));
   },[]);
   useEffect(()=>{const bridge=(window.desktop as any)?.community;if(!bridge)return;const stop=bridge.onConnection((value:{connected:boolean;mode:string;updatedAt:number})=>setCommunityConnection(value));void bridge.start();return stop},[]);
-  useEffect(()=>{const bridge=(window.desktop as any)?.community;if(!bridge?.onEvents)return;let rows:CommunityChurchEvent[]=[],rooms:RawRoom[]=[];const publish=()=>{const service=communityEventService.current;service.setEvents(rows);service.setRooms(new RoomService(rooms));const publicEvents=service.getUpcomingEvents().slice(0,8).map(event=>service.toPublicEvent(event));setLatestPublicEvents(publicEvents);postProgramNoticeController.current.prepare({presentationId:usePresentation.getState().presentationId,eventLink:usePresentation.getState().eventLink},AppClock.now(),{mode:usePresentation.getState().testPostProgramScenario?'test':'normal',scenario:usePresentation.getState().testPostProgramScenario??'automatic'});setPostProgramPrepared(true);window.dispatchEvent(new CustomEvent('gottesdienstregie:community-events',{detail:publicEvents}))};const stopEvents=bridge.onEvents((value:CommunityChurchEvent[])=>{rows=Array.isArray(value)?value:[];publish()}),stopRooms=bridge.onRooms?.((value:RawRoom[])=>{rooms=Array.isArray(value)?value:[];publish()});return()=>{stopEvents?.();stopRooms?.()}},[]);
+  useEffect(()=>{const bridge=(window.desktop as any)?.community;if(!bridge?.onEvents)return;let rows:CommunityChurchEvent[]=[],rooms:RawRoom[]=[];const publish=()=>{const service=communityEventService.current;service.setEvents(rows);service.setRooms(new RoomService(rooms));const publicEvents=service.getDisplayEvents().slice(0,50).map(event=>service.toPublicEvent(event));setLatestPublicEvents(publicEvents);postProgramNoticeController.current.prepare({presentationId:usePresentation.getState().presentationId,eventLink:usePresentation.getState().eventLink},AppClock.now(),{mode:usePresentation.getState().testPostProgramScenario?'test':'normal',scenario:usePresentation.getState().testPostProgramScenario??'automatic'});setPostProgramPrepared(true);window.dispatchEvent(new CustomEvent('gottesdienstregie:community-events',{detail:publicEvents}))};const stopEvents=bridge.onEvents((value:CommunityChurchEvent[])=>{rows=Array.isArray(value)?value:[];publish()}),stopRooms=bridge.onRooms?.((value:RawRoom[])=>{rooms=Array.isArray(value)?value:[];publish()});return()=>{stopEvents?.();stopRooms?.()}},[]);
   const audioSessionRef = useRef<{
     onAir: boolean;
     mode: "edit" | "preview";
@@ -7452,7 +7453,7 @@ function AppShell({
           }
           if(payload.kind==='countdown-preset'){
             const current=usePresentation.getState(),sectionId=payload.targetType==='section'?payload.targetId:current.items.find(item=>item.id===payload.targetId)?.sectionId;
-            insertCountdownPreset(payload.presetId??'',sectionId);return;
+            if(payload.targetId&&!sectionId||!insertCountdownPreset(payload.presetId??'',sectionId))alert(tx('Der Countdown konnte nicht hinzugefügt werden. Bitte den Zielbereich erneut auswählen.'));return;
           }
           if (
             payload.purpose === "audio" &&
@@ -8996,7 +8997,8 @@ function AppShell({
       <ServiceDelayController showOperatorNotice={false} quick={previewQuick} canSync={can('presentationLive')&&!session.localEmergency&&appMode.mode==='normal'}/>
       <ScreenSharingController/><LiveAnnotationsController quickActive={Boolean(previewQuick)}/><AdvertisingController/>
       {screenTest.dialog}
-      <ServiceOnAirReminder/>
+      <QuizCatalogController/>
+      <ServiceOnAirReminder onGoOnAir={()=>void air()}/>
       {session.localEmergency&&<LocalEmergencyBanner session={session} onSave={()=>void saveNow()} onStop={()=>void air(false,undefined,appMode.mode==='test'?'test':'live')} onLeave={()=>setLogoutConfirm(true)}/>}
       <div className="menubar">
         <WindowControls />
@@ -9508,7 +9510,7 @@ export function App() {
     output,
   ]);
   useEffect(() => {
-    if (output || historyWindow) return;
+    if (output || mediaBrowser || historyWindow) return;
     if (
       import.meta.env.DEV &&
       new URLSearchParams(location.search).has("demo")
@@ -9632,7 +9634,7 @@ export function App() {
       clearInterval(timer);
       startupReady.current = null;
     };
-  }, [output, historyWindow]);
+  }, [output, mediaBrowser, historyWindow]);
   const signedIn = !!session;
   useEffect(() => {
     if (!signedIn) return;
@@ -9720,3 +9722,5 @@ export function App() {
     <Login device={device} authenticated={setSession} />
   );
 }
+
+function QuizCatalogController(){const needed=usePresentation(s=>s.items.some(i=>i.type==='screenQuiz'||i.metadata.screenQuiz===true)),quick=usePreferences(s=>s.quickScreens.some(q=>q.screenQuiz===true));useEffect(()=>{if(!needed&&!quick)return;void refreshQuizQuestions();const timer=setInterval(()=>{void refreshQuizQuestions()},25000);return()=>clearInterval(timer)},[needed,quick]);return null}

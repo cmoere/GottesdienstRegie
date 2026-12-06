@@ -321,14 +321,14 @@ export function MediaBrowser() {
         context: Context;
         purpose: Purpose;
         targetType?: TargetType;
-        targetId?: string;
+        targetId?: string;mediaKind?:string;
       }) => {
         setContext(next.context);
         setPurpose(next.purpose);
-        setKind(next.purpose === "audio" ? "audio" : "all");
+        setKind(next.purpose === "audio" ? "audio" : (["image","video","audio","pdf"].includes(next.mediaKind??'')?next.mediaKind as CloudMediaAsset["kind"]:"all"));
         setTargetType(next.targetType ?? "section");
         setTargetId(next.targetId ?? "");
-        setAudioSelection([]);
+        setAudioSelection([]);setCountdownsOpen(false);setAdvertisingOpen(false);
       },
     );
     return () => {requestRef.current++;dispose?.()};
@@ -824,7 +824,7 @@ export function MediaBrowser() {
     }
   }
   if(advertisingOpen&&!isAudio)return <AdvertisingBrowser purpose={purpose} onClose={()=>setAdvertisingOpen(false)}/>;
-  if(countdownsOpen&&!isAudio)return <main className="cloud-media-browser countdown-mode"><header className="media-window-header"><h1>{tx("Countdown-Bibliothek")}</h1><button onClick={()=>setCountdownsOpen(false)}>{tx("Zurück zu Medien")}</button></header><CountdownPresetBrowser purpose={purpose} onSelect={id=>{void(window.desktop as any)?.mediaWindow?.selectCountdown(id)}}/></main>;
+  if(countdownsOpen&&!isAudio)return <main className="cloud-media-browser countdown-mode"><header className="media-window-header"><h1>{tx("Countdown-Bibliothek")}</h1><button onClick={()=>setCountdownsOpen(false)}>{tx("Zurück zu Medien")}</button></header><CountdownPresetBrowser purpose={purpose} onSelect={id=>(window.desktop as any)?.mediaWindow?.selectCountdown(id)??false}/></main>;
   return (
     <main
       className={`cloud-media-browser ${isAudio ? "audio-browser" : ""} ${generatorOpen ? "generator-active" : ""}`}

@@ -111,3 +111,5 @@
 .event-loop-surface.event-design-table>strong {
  padding:calc(1 * var(--output-layout-unit, 1cqw)) calc(.833333 * var(--output-layout-unit, 1cqw));
 }
+
+.event-loop-surface.event-design-table .event-table-status .event-table-title{font-size:calc(1.145833 * var(--output-layout-unit,1cqw));font-weight:500;line-height:1.35}.event-table-row [data-cancelled=true]>.event-table-title-viewport{text-decoration:line-through}

@@ -13163,6 +13163,132 @@
       "context": "property:socialNetworks",
       "text": "Soziale Netzwerke",
       "reason": "Registered DE/EN and31-region operator copy or canonical stored element title; selector/editor consumers use tx and saved presentation titles retain their own text."
+    },
+    "source.3915f2890db8802a8f8a.1": {
+      "source": "src/CountdownPresetBrowser.tsx",
+      "context": "CallExpression",
+      "text": "COUNTDOWN_NOT_ADDED",
+      "reason": "Internal diagnostic error identifier; never displayed as a visitor message."
+    },
+    "source.107dda73d8405dbdc7a4.1": {
+      "source": "src/ServiceOnAirReminder.tsx",
+      "context": "CallExpression",
+      "text": "ON_AIR_REMINDER",
+      "reason": "Internal diagnostic error identifier; never displayed as a visitor message."
+    },
+    "source.bb86650639ee22238f9c.1": {
+      "source": "src/dynamicEventSlide.ts",
+      "context": "ConditionalExpression",
+      "text": "Fällt aus",
+      "reason": "Public visitor event-status labels (delay, cancellation, location change); independent of operator locale."
+    },
+    "source.fa6d90ad2489c5dd0603.1": {
+      "source": "src/dynamicEventSlide.ts",
+      "context": "BinaryExpression",
+      "text": "Verspätet",
+      "reason": "Public visitor event-status labels (delay, cancellation, location change); independent of operator locale."
+    },
+    "source.cca6d68db1182ddc9d8c.1": {
+      "source": "src/dynamicEventSlide.ts",
+      "context": "BinaryExpression",
+      "text": "Raumwechsel",
+      "reason": "Public visitor event-status labels (delay, cancellation, location change); independent of operator locale."
+    },
+    "source.9222c4350a4a3ac49206.3": {
+      "source": "src/events.ts",
+      "context": "CallExpression",
+      "text": "EVENT_UPDATE_UNAVAILABLE",
+      "reason": "Internal diagnostic error identifier; never displayed as a visitor message."
+    },
+    "source.9222c4350a4a3ac49206.4": {
+      "source": "src/events.ts",
+      "context": "CallExpression",
+      "text": "EVENT_UPDATE_UNAVAILABLE",
+      "reason": "Internal diagnostic error identifier; never displayed as a visitor message."
+    },
+    "source.9565b11fc24fcb5dde29.1": {
+      "source": "src/loopDomain.ts",
+      "context": "property:socialHeading",
+      "text": "Folge uns",
+      "reason": "Default visitor-facing editable social-slide heading; congregation content independent of operator region."
+    },
+    "source.1015114eddc8afba443d.1": {
+      "source": "src/loopItemFactory.ts",
+      "context": "property:socialHeading",
+      "text": "Folge uns",
+      "reason": "Default visitor-facing editable social-slide heading; congregation content independent of operator region."
+    },
+    "source.1ec4a017fa901455dc43.1": {
+      "source": "src/screenQuiz/ScreenQuizFrame.tsx",
+      "context": "jsx-attribute:alt",
+      "text": "Philippus Gemeinde",
+      "reason": "Visitor-only native quiz identity, congregation-logo alt text and countdown caption; questions themselves remain supplied public content."
+    },
+    "source.5385171dc4517ed3bb22.1": {
+      "source": "src/screenQuiz/ScreenQuizFrame.tsx",
+      "context": "jsx-text:div",
+      "text": "Screenquiz",
+      "reason": "Visitor-only native quiz identity, congregation-logo alt text and countdown caption; questions themselves remain supplied public content."
+    },
+    "source.826c9c0f29ca6fc03447.1": {
+      "source": "src/screenQuiz/ScreenQuizFrame.tsx",
+      "context": "jsx-text:span",
+      "text": "Beginn in",
+      "reason": "Visitor-only native quiz identity, congregation-logo alt text and countdown caption; questions themselves remain supplied public content."
+    },
+    "source.8f40b05c8f06ecb4aa49.1": {
+      "source": "src/screenQuiz/catalog.ts",
+      "context": "CallExpression",
+      "text": "SCREEN_QUIZ_READ",
+      "reason": "Internal diagnostic error identifier; never displayed as a visitor message."
+    },
+    "source.8d5511d3a85f1d56a4b1.1": {
+      "source": "src/socialNetworks/SocialNetworksView.tsx",
+      "context": "BinaryExpression",
+      "text": "Folge uns",
+      "reason": "Default visitor-facing editable social-slide heading; congregation content independent of operator region."
+    },
+    "source.899d262a31ffd70aedba.1": {
+      "source": "src/socialNetworks/model.ts",
+      "context": "ConditionalExpression",
+      "text": "Folge uns",
+      "reason": "Default visitor-facing editable social-slide heading; congregation content independent of operator region."
+    },
+    "source.a56e2284bc84f9603f33.1": {
+      "source": "src/socialNetworks/model.ts",
+      "context": "BinaryExpression",
+      "text": "Folge uns",
+      "reason": "Default visitor-facing editable social-slide heading; congregation content independent of operator region."
+    },
+    "source.3f22aba1ecd887cc2945.1": {
+      "source": "electron/LocalEmergencyPolicy.ts",
+      "context": "PropertyAccessExpression",
+      "text": "auth:login auth:2fa:verify auth:2fa:cancel auth:restore auth:logout auth:connection auth:local-status auth:local-start\npresentation:list presentation:load presentation:recovery presentation:session-start presentation:mark-clean\ndevice:get window-preferences:get window:toggle-fullscreen window:fullscreen-state window:control platform:appearance\nservice-reminder:show service-reminder:close community:quiz-read community:start community:sermons-read community:delay-reasons weather-warnings:read external-loop:read external-loop:weather-locations\nannouncements:settings-read announcements:engine-status announcements:indicator-get announcements:cancel announcements:indicator-set\nregional:selection-read spelling:set-language device-settings:osb-read device-settings:banner-position-read device-settings:output-displays-read\nmedia:list media:mark-used media:legacy-list media:cloud-list media:online-list media:online-status media-window:open media-window:close media-window:select media-window:select-audio media-window:select-countdown media-window:select-advertising\nradio:metadata-start radio:metadata-stop advertising:read spotify:resolve spotify:open spotify:status\ntranslation-packs:list storage:snapshot history-window:open history-window:close service-context:open slide-export:copy slide-export:save screen-test:export\nremote:get remote:next-get remote:next-ready remote:next-thumbnail remote:share-output-ready remote:share-relay\noutputs:off-air outputs:get-state outputs:get-app-mode outputs:paint-report outputs:preview-paint-report outputs:timings outputs:screen-test-report outputs:screen-test-restore\npowerpoint:thumbnail powerpoint:stop powerpoint:receiver-boot local-slides:status local-slides:cancel local-images:status local-images:discard local-models:status\nupdates:current-version updates:status updates:metadata updates:check updates:download updates:cancel-download updates:previous external:open displays:list",
+      "reason": "Explicit technical IPC channel allowlist; no operator-facing content or new cloud write capability."
+    },
+    "source.50f79c371cc6d12f24f5.1": {
+      "source": "electron/OnAirReminderDialog.ts",
+      "context": "BinaryExpression",
+      "text": "Escape",
+      "reason": "Sandboxed native-window HTML/CSP/style template, keyboard key names, and escaped localized interpolation only. Actual prose comes from the registered renderer copy."
+    },
+    "source.e48078d3fca76bd74873.1": {
+      "source": "electron/OnAirReminderDialog.ts",
+      "context": "BinaryExpression",
+      "text": "F4",
+      "reason": "Sandboxed native-window HTML/CSP/style template, keyboard key names, and escaped localized interpolation only. Actual prose comes from the registered renderer copy."
+    },
+    "source.82acb308fcb7286675a2.1": {
+      "source": "electron/OnAirReminderDialog.ts",
+      "context": "VariableDeclaration",
+      "text": "<!doctype html><html><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; form-action https://regie-reminder.invalid\"><title>{expression1}</title><style>body{margin:0;padding:28px;font:16px system-ui,sans-serif;background:#1d252c;color:#f4f6f7}h1{font-size:21px;margin:0 0 16px}p{line-height:1.55}footer{display:flex;justify-content:flex-end;gap:12px;margin-top:24px}button{font:inherit;padding:10px 14px;border:1px solid #87969e;border-radius:8px;color:inherit;background:#34434b;cursor:pointer}form:last-child button{background:#608f9a;color:#fff}button:focus-visible{outline:3px solid #b6bec3;outline-offset:3px}</style><h1>{expression2}</h1><p>{expression3}</p><footer><form action=\"https://regie-reminder.invalid/dismiss\"><button autofocus>{expression4}</button></form><form action=\"https://regie-reminder.invalid/on-air\"><button>{expression5}</button></form></footer></html>",
+      "reason": "Sandboxed native-window HTML/CSP/style template, keyboard key names, and escaped localized interpolation only. Actual prose comes from the registered renderer copy."
+    },
+    "source.b90162bff4aff2c49417.1": {
+      "source": "electron/main.ts",
+      "context": "CallExpression",
+      "text": "QUIZ_READ_FAILED",
+      "reason": "Internal diagnostic error identifier; never displayed as a visitor message."
     }
   },
   "reviewedTechnicalFiles": {
@@ -13227,8 +13353,8 @@
       "reason": "Manually reviewed 2026-10-16: font-family proper names, CSS stacks and font-probing metadata must retain their technical identities. User-facing missing-font warnings live in separate components and remain in scope. The hash is over LF-normalized source; any content change requires a fresh review."
     },
     "src/EventOverviewTable.tsx": {
-      "sha256": "b1a468fb6f36aaa977bbd15d4ec5c34abc47c52c2c22d22af2616fdd27620676",
-      "reason": "Reviewed entire module: visitor event-table headings, supplied public event content and title scrolling only; no operator controls. Presentation output remains independent of regional operator selection."
+      "sha256": "09e4f1084209a5bf752aa4db51de7fde2f0469224ca774864535c8b9f043b7ba",
+      "reason": "Reviewed entire module: visitor event-table headings, supplied public event content and title scrolling only; no operator controls. Presentation output remains independent of regional operator selection. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced."
     },
     "src/EventScrollViewport.tsx": {
       "sha256": "9b0f2bd567d3fe47ceab66d711616da5871fb8a5611a79c67a434f252c15917c",
@@ -13239,8 +13365,8 @@
       "reason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/CountdownView.tsx": {
-      "sha256": "adb80f592e8731fe167a7d06373d307db00117cccc0a44d194c24fb6ff7bfc58",
-      "reason": "Manually read in full 2026-10-19: Public countdown output with fixed visitor greeting and numeric timer; not operator-interface prose. Any source content change revokes this exact review."
+      "sha256": "d1f2996e0154840ac173a6fd7ad3eb2e5344b466d0dedd5c3d5d207e2d441a9a",
+      "reason": "Manually read in full 2026-10-19: Public countdown output with fixed visitor greeting and numeric timer; not operator-interface prose. Any source content change revokes this exact review. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced."
     },
     "src/AnnouncementBanner.tsx": {
       "sha256": "3751534c7bd16e675af56eaf3b704748f239e8d2dd1126886b74c56d741b35a2",
@@ -13335,8 +13461,8 @@
       "reason": "Reviewed entire module: visitor announcement scroll composition, supplied public content and geometry only. No settings or other operator controls in this module. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/SlideRenderer.tsx": {
-      "sha256": "603245a00d9f5799c7777d7b8a570e6cd2535010aa79f6b7a09b564c00874f63",
-      "reason": "Reviewed 0.99.26 additions: typed visitor loop dispatch for sermons and PGB mottos only. Existing visitor content, geometry and media tokens retain their canonical presentation purpose; no operator controls were added here. Reviewed 2026-12-06 diff: only the local SocialNetworksView import and loop dispatch were added; no renderer-owned literal or geometry changed."
+      "sha256": "51e0c423f64f28bd8c643413da9c9e0e0d607d47d8d8b16441dbe02a1da140a2",
+      "reason": "Reviewed 0.99.26 additions: typed visitor loop dispatch for sermons and PGB mottos only. Existing visitor content, geometry and media tokens retain their canonical presentation purpose; no operator controls were added here. Reviewed 2026-12-06 diff: only the local SocialNetworksView import and loop dispatch were added; no renderer-owned literal or geometry changed. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced."
     },
     "src/languageCatalog.ts": {
       "sha256": "f01c17273e48b2e62eabca71cd1a3f7b5c7d7fe69cc0c8a042f5df36006e7a31",

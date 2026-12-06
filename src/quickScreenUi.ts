@@ -1,3 +1,4 @@
+import {quizTakeProperties,refreshQuizQuestions} from './screenQuiz/catalog';
 import {matchesShortcut,type KeyboardShortcuts} from './shortcuts';
 import type {QuickScreenType,QuickScreenConfig} from './preferences';
 import {AppClock} from './community/AppClock';
@@ -17,8 +18,9 @@ export function shouldRenderOperatorQuick(mode:'edit'|'preview',type:QuickScreen
 export function quickOverridesRoomNotice(quick:QuickScreenConfig|null):boolean{return quick?.type==='screenTest'||quick?.id==='technical-issue'}
 export async function applyQuickScreen(quick:QuickScreenConfig|null,actions:{onAir:boolean;openBible:()=>void;setQuick:(quick:QuickScreenConfig|null)=>void;sendQuick:(roles:string[],quick:QuickScreenConfig|null)=>Promise<unknown>;now?:()=>number}){
   if(quick?.type==='bible'&&!quick.pages?.some(page=>page.some(line=>line.trim()))&&!quick.text?.trim()){actions.openBible();return}
+  if(quick?.type==='countdown'&&quick.screenQuiz)await refreshQuizQuestions();
   const now=(actions.now??(()=>AppClock.now().getTime()))();
-  const next=quick?.id==='technical-issue'&&quick.type==='custom'?{...quick,activatedAtMs:typeof quick.activatedAtMs==='number'&&Number.isFinite(quick.activatedAtMs)&&quick.activatedAtMs>=0&&quick.activatedAtMs<=now+60000?quick.activatedAtMs:now}:quick?.type==='countdown'?{...quick,startedAtMs:now}:quick;
+  const next=quick?.id==='technical-issue'&&quick.type==='custom'?{...quick,activatedAtMs:typeof quick.activatedAtMs==='number'&&Number.isFinite(quick.activatedAtMs)&&quick.activatedAtMs>=0&&quick.activatedAtMs<=now+60000?quick.activatedAtMs:now}:quick?.type==='countdown'?{...quick,startedAtMs:now,...(quick.screenQuiz?{screenQuizTake:quizTakeProperties(now)}:{})}:quick;
   actions.setQuick(next);
   if(actions.onAir)await actions.sendQuick(next?.targets??['main'],next);
 }

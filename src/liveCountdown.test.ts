@@ -1,7 +1,8 @@
-import {beforeEach,expect,it} from 'vitest';
+import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 import {createServiceItem,usePresentation,finishLiveCountdown,firstServiceContentTarget} from './store';
 
-beforeEach(()=>usePresentation.getState().newDocument('Countdown'));
+beforeEach(()=>{vi.useFakeTimers();vi.setSystemTime(new Date('2026-12-06T10:30:00'));usePresentation.getState().newDocument('Countdown','2026-12-06')});
+afterEach(()=>vi.useRealTimers());
 it('takes the first enabled service content after an arrival countdown, not the next warmup item',()=>{
  const countdown=createServiceItem('countdown',{id:'count',sectionId:'warmup'}),
   warmup=createServiceItem('content',{id:'later-warmup',sectionId:'warmup'}),

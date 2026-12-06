@@ -2,7 +2,7 @@ import type {LocalEmergencyAccess} from './LocalEmergencyAccess';
 const reads=new Set(`auth:login auth:2fa:verify auth:2fa:cancel auth:restore auth:logout auth:connection auth:local-status auth:local-start
 presentation:list presentation:load presentation:recovery presentation:session-start presentation:mark-clean
 device:get window-preferences:get window:toggle-fullscreen window:fullscreen-state window:control platform:appearance
-community:start community:sermons-read community:delay-reasons weather-warnings:read external-loop:read external-loop:weather-locations
+service-reminder:show service-reminder:close community:quiz-read community:start community:sermons-read community:delay-reasons weather-warnings:read external-loop:read external-loop:weather-locations
 announcements:settings-read announcements:engine-status announcements:indicator-get announcements:cancel announcements:indicator-set
 regional:selection-read spelling:set-language device-settings:osb-read device-settings:banner-position-read device-settings:output-displays-read
 media:list media:mark-used media:legacy-list media:cloud-list media:online-list media:online-status media-window:open media-window:close media-window:select media-window:select-audio media-window:select-countdown media-window:select-advertising

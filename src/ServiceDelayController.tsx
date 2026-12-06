@@ -37,7 +37,7 @@ export function ServiceDelayController({quick=null,canSync=false,showOperatorNot
     if(started&&state.onAir&&committedAtMs===undefined)committedAtMs=now;
     const scheduledAtMs=times?.effectiveAtMs,plannedAtMs=times?.plannedAtMs,old=state.serviceSession;
     if(state.onAir){
-     const deferred=(old?.deferred===true||returnedFromQuick&&!started&&scheduledAtMs!==undefined&&now>=scheduledAtMs)&&!(scheduledAtMs!==undefined&&scheduledAtMs>now);
+     const deferred=old?.deferred===true||returnedFromQuick&&!started&&plannedAtMs!==undefined&&now>=plannedAtMs;
      if(old?.started!==started||old?.scheduledAtMs!==scheduledAtMs||old?.plannedAtMs!==plannedAtMs||old?.deferred!==deferred)usePresentation.setState({serviceSession:{...old,started,scheduledAtMs,plannedAtMs,deferred,...(old?.scheduledAtMs!==scheduledAtMs?{countdownComplete:false}:{})}});
     }
     const preService=!started&&context?.liveSection!=='post',visible=times&&serviceDelayText({...times,revision:0},now);

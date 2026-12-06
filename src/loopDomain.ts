@@ -95,7 +95,7 @@ export function isLoopItemType(type: string): type is LoopItemType {
 
 export function createLoopItemDefaults(type: LoopItemType): Record<string, string | number | boolean> {
   const base = { itemCategory: 'loop' as const, placementPolicy: 'loopOnly' as const, autoAdvance: true };
-  if (type === 'socialNetworks') return { ...base, socialHeading:'Folgen Sie uns',socialLinks:'[]',durationMs:20000 };
+  if (type === 'socialNetworks') return { ...base, socialHeading:'Folge uns',socialLinks:'[]',durationMs:20000 };
   if (type === 'losung') return { ...base, source:'external', externalKind:'losung', losungMode:'random', losungYear:0, losungExcludeTag:false, durationSeconds:30, durationMs:30000 };
   if (type === 'sermons') return { ...base, source:'firebase', sermonLayout:'single', sermonCount:4, durationMs:60000 };
   if (type === 'screenQuiz') return { ...base, source: 'original-web', durationMs: SCREEN_QUIZ_ROUND_SECONDS*1000 };

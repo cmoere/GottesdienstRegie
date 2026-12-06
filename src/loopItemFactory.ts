@@ -51,7 +51,7 @@ export function createLoopItem(
   const metadata: Record<string, string | number | boolean> = {
     source: ['announcement', 'birthday', 'event'].includes(type) ? 'firebase' : 'local',
   };
-  if(type==='socialNetworks'){Object.assign(metadata,{socialHeading:'Folgen Sie uns',socialLinks:'[]'});
+  if(type==='socialNetworks'){Object.assign(metadata,{socialHeading:'Folge uns',socialLinks:'[]'});
   } else if(type==='losung'){
     Object.assign(metadata,{source:'external',externalKind:'losung',losungMode:'random',losungYear:0,losungExcludeTag:false,durationSeconds:30});
   } else if(type==='sermons'){

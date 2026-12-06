@@ -2847,7 +2847,14 @@
     "socialNetworksV1_303f58506bc5": "Netzwerk entfernen",
     "socialNetworksV1_4cf705467122": "Netzwerk hinzufügen",
     "socialNetworksV1_6093e0d15870": "Bitte einen gültigen öffentlichen HTTPS-Link ohne Zugangsdaten eingeben.",
-    "socialNetworksV1_6e4c942c0a6a": "Bis zu zwölf Links pro Folie. Nur gültige Links erscheinen mit QR-Code; leere Folien werden im Ablauf übersprungen."
+    "socialNetworksV1_6e4c942c0a6a": "Bis zu zwölf Links pro Folie. Nur gültige Links erscheinen mit QR-Code; leere Folien werden im Ablauf übersprungen.",
+    "liveMediaDelay_4b412c201510": "Symbole anzeigen",
+    "liveMediaDelay_74d39d896fb6": "Bestätigen und schließen",
+    "liveMediaDelay_5fd5eb6d44ed": "Bestätigen und ON AIR gehen",
+    "liveMediaDelay_5c8f830d7cf8": "Der Countdown konnte nicht hinzugefügt werden. Bitte den Zielbereich erneut auswählen.",
+    "liveMediaDelay_b9dd12982908": "Screenquiz ist eine eigenständige Folie. Fragen und Antworten werden aus den Gemeindedaten geladen; MAIN und Vorschau zeigen dieselbe Runde.",
+    "liveMediaDelay_74d2782e3ec6": "Eine Runde dauert 30 Sekunden: 17 Sekunden Frage und 13 Sekunden Auflösung. Neue Fragen werden automatisch geladen.",
+    "liveMediaDelay_6bb91cbf1b40": "Die Fragen bleiben während einer Runde unverändert. Miniaturen zeigen eine statische Vorschau."
   },
   "native": {
     "updateAvailableTitle": "Niege Verschoon is dor",

@@ -5,6 +5,7 @@ export type LatestPublicEvent = {
   effectiveEnd?: string;
   effectiveLocation?: string;
   coverUrl?: string;
+  plannedStart?:string;plannedEnd?:string;plannedLocation?:string;delayed?:boolean;cancelled?:boolean;locationChanged?:boolean;delayReason?:string;
 };
 export const EVENT_SLIDE_DESIGNS = [
   "table",
@@ -62,12 +63,15 @@ function formatted(event: LatestPublicEvent) {
   const date = validStart ? `${fullDay(start)}${validEnd && dayFormatter.format(start)!==dayFormatter.format(end)?` – ${fullDay(end)}`:''}` : "";
   const time = validStart ? `${timeFormatter.format(start)}${validEnd?`–${timeFormatter.format(end)}`:''}` : "";
   const location = event.effectiveLocation?.trim() ?? "";
+  const planned=new Date(event.plannedStart??''),plannedTime=Number.isFinite(planned.getTime())?timeFormatter.format(planned):'';
+  const status=event.cancelled?'Fällt aus':[event.delayed?'Verspätet'+(plannedTime?' · '+plannedTime+' → '+(validStart?timeFormatter.format(start):''):''):'',event.delayed?event.delayReason:'',event.locationChanged?'Raumwechsel'+(event.plannedLocation?' · '+event.plannedLocation+' → '+location:''):''].filter(Boolean).join(' · ');
   return {
+    status,cancelled:event.cancelled===true,
     title: event.title.trim(),
     date,
     time,
     location,
-    details: [date, time, location]
+    details: [date, time, location, status]
       .filter(Boolean)
       .join(" · "),
     coverUrl: event.coverUrl ?? "",

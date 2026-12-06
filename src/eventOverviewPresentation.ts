@@ -5,11 +5,11 @@ import {EVENT_TABLE_TITLE_WIDTH,eventOverviewTitleWidth} from './autoSlideLayout
 export function prepareEventOverview(properties:Record<string,unknown>){
  const items=eventSlideItems(properties),{design}=normalizeEventSlideSettings(properties);
  if(design==='table'){
-  const horizontalOverflow=Math.max(0,...items.map(item=>eventTextWidth(item.title,34,500)-EVENT_TABLE_TITLE_WIDTH));
+  const horizontalOverflow=Math.max(0,...items.map(item=>Math.max(eventTextWidth(item.title,34,500),eventTextWidth(item.status,22,500))-EVENT_TABLE_TITLE_WIDTH));
   const plan=prepareEventScrollPlan({contentHeight:items.length*136,viewportHeight:700,horizontalOverflow});
   if(plan.distance>0&&horizontalOverflow>0){
    // Every fully visible row must have time for its own horizontal title motion.
-   const firstOverflow=Math.max(0,...items.slice(0,5).map(item=>eventTextWidth(item.title,34,500)-EVENT_TABLE_TITLE_WIDTH));
+   const firstOverflow=Math.max(0,...items.slice(0,5).map(item=>Math.max(eventTextWidth(item.title,34,500),eventTextWidth(item.status,22,500))-EVENT_TABLE_TITLE_WIDTH));
    plan.startPauseMs=Math.max(5000,firstOverflow>0?firstOverflow/35*1000+10000:5000);
    plan.travelMs=Math.max(plan.travelMs,plan.distance/564*plan.endPauseMs);
    plan.minDurationMs=plan.startPauseMs+plan.travelMs+plan.endPauseMs;

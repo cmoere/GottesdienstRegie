@@ -6,12 +6,12 @@ import {EventService,type ChurchEvent} from './community/EventService';
 import {getCommunityRuntimeSnapshot,startCommunityRuntime,subscribeCommunityRuntime} from './community/communityRuntime';
 import './service-on-air-reminder.css';
 
-/** Operator-only reminder. Never starts output or bypasses the ON-AIR preflight. */
-export function ServiceOnAirReminder(){
- const {t}=useI18n(),onAir=usePresentation(state=>state.onAir),eventKey=usePresentation(state=>state.eventLink?.eventKey);
+/** Operator-only reminder; the explicit action enters the regular ON-AIR preflight. */
+export function ServiceOnAirReminder({onGoOnAir}:{onGoOnAir?:()=>void}={}){
+ const {t,tx}=useI18n(),onAir=usePresentation(state=>state.onAir),eventKey=usePresentation(state=>state.eventLink?.eventKey);
  const [events,setEvents]=useState(()=>getCommunityRuntimeSnapshot().events);
  const [now,setNow]=useState(()=>AppClock.now().getTime()),[visibleKey,setVisibleKey]=useState('');
- const delivered=useRef(new Set<string>());
+ const delivered=useRef(new Set<string>()),goLive=useRef(onGoOnAir),activeKey=useRef('');goLive.current=onGoOnAir;
  useEffect(()=>{startCommunityRuntime();const refresh=()=>setEvents(getCommunityRuntimeSnapshot().events);refresh();return subscribeCommunityRuntime(refresh)},[]);
  useEffect(()=>{if(onAir||!eventKey)return;const tick=()=>setNow(AppClock.now().getTime());tick();const timer=setInterval(tick,1000);return()=>clearInterval(timer)},[eventKey,onAir]);
  const service=useMemo(()=>new EventService(events as ChurchEvent[]),[events]);
@@ -20,10 +20,18 @@ export function ServiceOnAirReminder(){
  const remaining=typeof startsAt==='number'?startsAt-now:NaN;
  const due=!onAir&&remaining>0&&remaining<=20*60*1000;
  const key=due?JSON.stringify([eventKey,startsAt]):'';
+ activeKey.current=key;
  useEffect(()=>{
   if(!key){setVisibleKey('');return;}
-  if(!delivered.current.has(key)){delivered.current.add(key);setVisibleKey(key);}
+  if(!delivered.current.has(key)){
+   delivered.current.add(key);
+   const api=window.desktop?.serviceReminder;
+   if(!api){setVisibleKey(key);return}
+   let cancelled=false,settled=false;
+   void api.show({title:t('onAirReminderTitle'),body:t('onAirReminderBody',{minutes:Math.ceil(remaining/60000)}),dismiss:tx('Bestätigen und schließen'),onAir:tx('Bestätigen und ON AIR gehen')}).then(action=>{settled=true;if(!cancelled&&activeKey.current===key&&!usePresentation.getState().onAir&&action==='on-air')goLive.current?.()}).catch(error=>{console.error('ON_AIR_REMINDER',error);if(!cancelled&&activeKey.current===key)setVisibleKey(key)});
+   return()=>{cancelled=true;if(!settled)delivered.current.delete(key);void api.close().catch(()=>{})};
+  }
  },[key]);
  if(!due||visibleKey!==key)return null;
- return <aside className="service-on-air-reminder" role="status"><strong>{t('onAirReminderTitle')}</strong><p>{t('onAirReminderBody',{minutes:Math.ceil(remaining/60000)})}</p><button type="button" onClick={()=>setVisibleKey('')}>{t('confirm')}</button></aside>;
+ return <aside className="service-on-air-reminder" role="alertdialog" aria-modal="true" aria-label={t('onAirReminderTitle')}><strong>{t('onAirReminderTitle')}</strong><p>{t('onAirReminderBody',{minutes:Math.ceil(remaining/60000)})}</p><button type="button" onClick={()=>setVisibleKey('')}>{tx('Bestätigen und schließen')}</button><button type="button" onClick={()=>{setVisibleKey('');if(!usePresentation.getState().onAir)goLive.current?.()}}>{tx('Bestätigen und ON AIR gehen')}</button></aside>;
 }
