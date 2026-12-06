@@ -38,8 +38,14 @@ export function remoteUpcomingSlides(state: PresentationState, forecast?: Foreca
  return upcoming;
 }
 
+/** Deviation reference for operator views: the announced start if one was confirmed, otherwise the planned start. Hidden in the post-program. */
+export function serviceTimingFor(state:PresentationState,currentItem?:ServiceItem){
+ const session=state.serviceSession,reference=Number.isFinite(session?.announcedAtMs)?session!.announcedAtMs!:session?.plannedAtMs;
+ if(!state.onAir||currentItem?.sectionId==='post'||reference===undefined||!Number.isFinite(reference))return undefined;
+ return {plannedAtMs:reference,...(Number.isFinite(session?.startedAtMs)?{startedAtMs:session!.startedAtMs!}:{})};
+}
 export function remoteLiveMetadata(state:PresentationState,events:Record<string,unknown>[],forecast?:Forecast,context:PreviewContext={}){
  const currentItem=state.items.find(item=>item.id===state.liveItemId),current=currentItem?.slides.find(slide=>slide.id===state.liveSlideId)??null;
  const upcoming = remoteUpcomingSlides(state, forecast,context);
- return{title:state.title,onAir:state.onAir,lightingColorsAllowed:currentItem?.sectionId!=='pre'&&currentItem?.sectionId!=='post',serviceTime:state.serviceTime,serviceCountdownAtMs:prepareServiceCountdown({enabled:true,sectionId:'pre',eventKey:state.eventLink?.eventKey,date:state.date,serviceTime:state.serviceTime},events),annotationTakeId:annotationTakeId(state),current,upcoming,nextSourceHash:upcoming[0]?.sourceHash,next:upcoming[0]?.slide??null,notes:[currentItem?.notes,current?.notes].filter(Boolean).join('\n\n'),order:state.items.filter(item=>item.enabled&&!item.disabled).sort((a,b)=>a.order-b.order).map(item=>item.title)};
+ return{title:state.title,onAir:state.onAir,lightingColorsAllowed:currentItem?.sectionId!=='pre'&&currentItem?.sectionId!=='post',serviceTime:state.serviceTime,serviceTiming:serviceTimingFor(state,currentItem),serviceCountdownAtMs:prepareServiceCountdown({enabled:true,sectionId:'pre',eventKey:state.eventLink?.eventKey,date:state.date,serviceTime:state.serviceTime},events),annotationTakeId:annotationTakeId(state),current,upcoming,nextSourceHash:upcoming[0]?.sourceHash,next:upcoming[0]?.slide??null,notes:[currentItem?.notes,current?.notes].filter(Boolean).join('\n\n'),order:state.items.filter(item=>item.enabled&&!item.disabled).sort((a,b)=>a.order-b.order).map(item=>item.title)};
 }

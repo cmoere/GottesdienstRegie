@@ -7996,6 +7996,7 @@ function AppShell({
     previewQuick,
     loopForecast,
     state.date,state.liveLoopRound,state.liveTransitionRevision,state.eventLink,state.testPostProgramScenario,
+    state.serviceSession?.plannedAtMs,state.serviceSession?.startedAtMs,
   ]);
   useEffect(() => {
     if (

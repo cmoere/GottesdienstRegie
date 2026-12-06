@@ -1,5 +1,5 @@
 /** Public display state only; never an event record or authored slide. */
-export type ServiceSession={started?:boolean;delayEpoch?:number;deferred?:boolean;plannedAtMs?:number;scheduledAtMs?:number;countdownComplete?:boolean};
+export type ServiceSession={started?:boolean;startedAtMs?:number;announcedAtMs?:number;delayEpoch?:number;deferred?:boolean;plannedAtMs?:number;scheduledAtMs?:number;countdownComplete?:boolean};
 export type ServiceDelaySnapshot={revision:number;plannedAtMs:number;effectiveAtMs:number;reason:string;reasonEn?:string;cycleStartedAtMs?:number};
 export function readServiceDelaySnapshot(value:unknown):ServiceDelaySnapshot|null|undefined{
  if(value===null)return null;if(!value||typeof value!=='object'||Array.isArray(value))return;

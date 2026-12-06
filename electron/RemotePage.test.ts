@@ -21,3 +21,15 @@ it('retains the viewer’s explicit English language without applying German reg
  expect(copy).not.toHaveBeenCalled();
  expect(html).toContain('<footer hidden>');
 });
+it('embeds the service timing badge with colored backgrounds and a server clock offset',()=>{
+ const html=remotePage('remote','Tablet','de','token');
+ expect(html).toContain('<div id="timing" role="timer" hidden></div>');
+ expect(html).toContain('#timing[data-tone=late]{background:#d70015');
+ expect(html).toContain('#timing[data-tone=early]{background:#d6006f');
+ expect(html).toContain('#timing[data-tone=on-time]{background:#699f3e');
+ const script=html.match(/<script>([\s\S]*?)<\/script>/)![1];
+ expect(script).toContain('serverOffsetMs=state.serverNowMs-Date.now()');
+ expect(script).toContain('const timingBadge=(');
+ expect(script).toContain('now>timing.startedAtMs+limit');
+ expect(()=>new Function(script)).not.toThrow();
+});

@@ -139,3 +139,18 @@ it('serves the read-only lighting view at a fixed path without a device code',as
 it('migrates the lighting path without changing an existing monitor identity',async()=>{
  const file=path.join(await mkdtemp(path.join(tmpdir(),'regie-lighting-path-')),'devices.json'),token='a'.repeat(32);await writeFile(file,JSON.stringify({monitors:[{id:'existing',name:'Lichtoperator',profile:'lighting',slug:'old-name',sourceType:'stage',token,enabled:true,layout:'lighting'}],remotes:[]}));const restored=new RemoteServer(file,vi.fn());await restored.start();expect(restored.get().monitors[0]).toMatchObject({id:'existing',token,slug:'lichtoperator',sourceType:'main'});
 });
+it('sends the service start deviation only to the lighting operator, remote controls and stage monitors while on air',async()=>{
+ const request=await startRemote(path.join(await mkdtemp(path.join(tmpdir(),'regie-timing-')),'devices.json'),vi.fn());
+ const base={defaultLanguage:'de' as const,showCurrent:true,showNext:true,showClock:true,showCountdown:true,showNotes:false,showOrderOfService:false,enabled:true};
+ await server.saveMonitor({...base,id:'lighting',name:'Lichtoperator',slug:'lichtoperator',profile:'lighting',sourceType:'main',layout:'lighting'});
+ const stage=await server.saveMonitor({...base,id:'stage',name:'Prediger',slug:'prediger',profile:'personal',sourceType:'stage',layout:'current-next'});
+ const main=await server.saveMonitor({...base,id:'main',name:'Saal',slug:'saal',profile:'personal',sourceType:'main',layout:'mirror'});
+ const remote=await server.createSession({name:'Tablet',permissionRole:'view',preferredLanguage:'de',permissions:['remote.view']});
+ const timing={plannedAtMs:Date.parse('2026-12-06T09:30:00Z'),startedAtMs:Date.parse('2026-12-06T09:32:10Z')};
+ server.updateLive({onAir:true,serviceTiming:{...timing,extra:'ignored'}} as any);
+ for(const token of ['lighting','monitor:'+stage.token,remote.token]){const state=await(await request('/api/state?token='+token)).json();expect(state.serviceTiming).toEqual(timing);expect(typeof state.serverNowMs).toBe('number')}
+ expect((await(await request('/api/state?token=monitor:'+main.token)).json()).serviceTiming).toBeUndefined();
+ expect((await(await request('/api/state?token=monitor:'+stage.token)).json()).serviceTimingVisibleAfterStartMs).toBe(120000);for(const token of ['lighting',remote.token])expect((await(await request('/api/state?token='+token)).json()).serviceTimingVisibleAfterStartMs).toBeUndefined();
+ server.updateLive({serviceTiming:{plannedAtMs:'invalid'}} as any);expect((await(await request('/api/state?token='+remote.token)).json()).serviceTiming).toBeUndefined();
+ server.updateLive({onAir:false,serviceTiming:timing} as any);for(const token of ['lighting','monitor:'+stage.token,remote.token])expect((await(await request('/api/state?token='+token)).json()).serviceTiming).toBeUndefined();
+});

@@ -74,3 +74,16 @@ it('uses forecast times and the configured service start for later loop previews
  expect(result[0].slide.id).toBe(b.slides[0].id);expect(result[1].slide.id).toBe(state.items[2].slides[0].id);
  expect(remoteLiveMetadata(presentation(),[]).lightingColorsAllowed).toBe(true);
 });
+it('shares the planned and actual service start only while on air',()=>{
+ const state={...presentation(),onAir:true,serviceSession:{started:true,plannedAtMs:1000,startedAtMs:5000}} as any;
+ expect(remoteLiveMetadata(state,[]).serviceTiming).toEqual({plannedAtMs:1000,startedAtMs:5000});
+ expect(remoteLiveMetadata({...state,serviceSession:{plannedAtMs:1000}},[]).serviceTiming).toEqual({plannedAtMs:1000});
+ expect(remoteLiveMetadata({...state,onAir:false},[]).serviceTiming).toBeUndefined();
+ expect(remoteLiveMetadata({...state,serviceSession:undefined},[]).serviceTiming).toBeUndefined();
+});
+it('uses the announced start as reference and hides the deviation in the post-program',()=>{
+ const base=presentation();const state={...base,onAir:true,serviceSession:{plannedAtMs:1000,announcedAtMs:4000,startedAtMs:5000}} as any;
+ expect(remoteLiveMetadata(state,[]).serviceTiming).toEqual({plannedAtMs:4000,startedAtMs:5000});
+ const post=createServiceItem('content',{sectionId:'post'});const inPost={...state,items:[...state.items,post],liveItemId:post.id,liveSlideId:post.slides[0].id};
+ expect(remoteLiveMetadata(inPost,[]).serviceTiming).toBeUndefined();
+});

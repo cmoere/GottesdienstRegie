@@ -19,7 +19,7 @@ export function ServiceDelayController({quick=null,canSync=false,showOperatorNot
  useEffect(()=>{
   const initial=getCommunityRuntimeSnapshot();let events=initial.events,connectionMode=initial.mode;let rawKey='',rawEvents=events,rawCache:ReturnType<typeof serviceDelayTimes>=null;
   let busy=false,disposed=false,key='',localPlan:number|undefined,lastLocal='',override:number|undefined,overrideEventTime:number|undefined,revision=0,signature='';
-  let cycleStartedAtMs:number|undefined,syncing=false,syncError='',retryAt=0,lastWritten='',operatorSignature='';let committedAtMs:number|undefined,lastQuickCountdown=false,endSyncing=false,endRetryAt=0,lastEndWritten='';
+  let cycleStartedAtMs:number|undefined,syncing=false,syncError='',retryAt=0,lastWritten='',operatorSignature='';let committedAtMs:number|undefined,announcedAtMs:number|undefined,announceKey='',lastQuickCountdown=false,endSyncing=false,endRetryAt=0,lastEndWritten='';
   const publish=(next:Omit<ServiceDelaySnapshot,'revision'>|null)=>{const value=JSON.stringify(next);if(value===signature)return;signature=value;const state=next?{...next,revision:++revision}:null;useServiceDelay.setState({state});void window.desktop?.sendServiceDelay?.(state)?.catch(()=>{})};
   const tick=()=>{
    if(busy||disposed)return;busy=true;
@@ -36,9 +36,14 @@ export function ServiceDelayController({quick=null,canSync=false,showOperatorNot
     const started=state.serviceSession?.started===true||(state.onAir&&!quick&&context?.liveSection==='service'&&!context.countdownActive&&!['pre','warmup'].includes(state.items.find(i=>i.id===state.liveItemId)?.sectionId??''));
     if(started&&state.onAir&&committedAtMs===undefined)committedAtMs=now;
     const scheduledAtMs=times?.effectiveAtMs,plannedAtMs=times?.plannedAtMs,old=state.serviceSession;
+    const nextAnnounceKey=JSON.stringify([state.presentationId,state.eventLink?.eventKey,state.date,state.liveSessionStartedAtMs]);if(nextAnnounceKey!==announceKey){announceKey=nextAnnounceKey;announcedAtMs=undefined}
+    // The announced start is the later start confirmed before the planned start was reached, or a later manual change in
+    // the control room. Five-minute steps written automatically after the planned start never move it.
+    if(times){const confirmed=Math.max(times.plannedAtMs,times.effectiveAtMs);if(override!==undefined)announcedAtMs=Math.max(times.plannedAtMs,override);else if(now<times.plannedAtMs||announcedAtMs===undefined)announcedAtMs=confirmed}else announcedAtMs=undefined;
     if(state.onAir){
      const deferred=old?.deferred===true||returnedFromQuick&&!started&&plannedAtMs!==undefined&&now>=plannedAtMs;
-     if(old?.started!==started||old?.scheduledAtMs!==scheduledAtMs||old?.plannedAtMs!==plannedAtMs||old?.deferred!==deferred)usePresentation.setState({serviceSession:{...old,started,scheduledAtMs,plannedAtMs,deferred,...(old?.scheduledAtMs!==scheduledAtMs?{countdownComplete:false}:{})}});
+     const startedAtMs=started?(old?.started&&old.startedAtMs!==undefined?old.startedAtMs:committedAtMs??now):undefined;
+     if(old?.started!==started||old?.startedAtMs!==startedAtMs||old?.announcedAtMs!==announcedAtMs||old?.scheduledAtMs!==scheduledAtMs||old?.plannedAtMs!==plannedAtMs||old?.deferred!==deferred)usePresentation.setState({serviceSession:{...old,started,startedAtMs,announcedAtMs,scheduledAtMs,plannedAtMs,deferred,...(old?.scheduledAtMs!==scheduledAtMs?{countdownComplete:false}:{})}});
     }
     const preService=!started&&context?.liveSection!=='post',visible=times&&serviceDelayText({...times,revision:0},now);
     const operator=preService&&visible?{minutes:serviceDelayMinutes(times!,now),reason:times!.reason,syncError,syncing}:null;
