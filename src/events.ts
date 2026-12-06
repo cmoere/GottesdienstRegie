@@ -54,5 +54,16 @@ export async function updateEventDelayAt(eventKey:string,observedAtMs:number,isC
  if(effective&&effective.getTime()>=start.getTime()&&reason===undefined)return false;
  const api=bridge();if(!api)throw Error('EVENT_UPDATE_UNAVAILABLE');
  if(!isCurrent())return false;
- await new EventCommandService((key,patch)=>api.updateEvent(key,patch)).updateEffectiveServiceTime(eventKey,{start,end:new Date(end.getTime()+start.getTime()-planned.getTime()),reason});return true;
+ await new EventCommandService((key,patch)=>api.updateEvent(key,patch)).updateEffectiveServiceTime(eventKey,{start,end:new Date(Math.max(end.getTime()+start.getTime()-planned.getTime(),service.getEffectiveEnd(event)?.getTime()??0)),reason});return true;
+}
+/** While service content is still running at the saved end, move only the effective end to the next five-minute step after now. */
+export async function updateEventEndAt(eventKey:string,observedAtMs:number,isCurrent:()=>boolean=()=>true){
+ const event=await getChurchEvent(eventKey);if(!isCurrent())return false;
+ if(!event||service.isCancelled(event)||service.isTrashed(event))throw Error('EVENT_UPDATE_UNAVAILABLE');
+ const end=service.getEffectiveEnd(event)?.getTime();
+ if(!Number.isFinite(observedAtMs)||end===undefined||!Number.isFinite(end))throw Error('EVENT_TIME_INVALID');
+ if(observedAtMs<end)return false;
+ const next=new Date(end+(Math.floor((observedAtMs-end)/300000)+1)*300000),api=bridge();if(!api)throw Error('EVENT_UPDATE_UNAVAILABLE');
+ if(!isCurrent())return false;
+ await new EventCommandService((key,patch)=>api.updateEvent(key,patch)).updateEffectiveServiceEnd(eventKey,next);return true;
 }

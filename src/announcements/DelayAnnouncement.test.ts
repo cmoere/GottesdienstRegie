@@ -3,8 +3,8 @@ import {DelayAnnouncementGate,buildDelayAnnouncement} from './DelayAnnouncement'
 const now=new Date('2026-12-06T09:30:00Z').getTime();
 const times={plannedAtMs:now,effectiveAtMs:now+15*60_000,reason:'Organisatorische Gründe'};
 describe('automatic delay announcement',()=>{
- it('uses the confirmed time and literal reason without a Grund prefix',()=>{
-  expect(buildDelayAnnouncement(times,now)?.text).toBe('Unser Gottesdienst beginnt voraussichtlich um 10:45 Uhr. Bitte haben Sie noch einen Moment Geduld. Organisatorische Gründe');
+ it('names no clock time and appends the literal reason without a Grund prefix',()=>{
+  expect(buildDelayAnnouncement(times,now)?.text).toBe('Unser Gottesdienst beginnt etwas später. Bitte haben Sie noch einen Moment Geduld. Organisatorische Gründe');
   expect(buildDelayAnnouncement({...times,reason:''},now)?.text).not.toContain('Grund');
  });
  it('detects an overdue planned start but does not announce an on-time future service',()=>{

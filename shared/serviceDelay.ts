@@ -7,11 +7,11 @@ export function readServiceDelaySnapshot(value:unknown):ServiceDelaySnapshot|nul
  if(state.reasonEn!==undefined&&(typeof state.reasonEn!=='string'||state.reasonEn.length>2000)||state.cycleStartedAtMs!==undefined&&(!Number.isSafeInteger(state.cycleStartedAtMs)||state.cycleStartedAtMs<0))return;
  return {...state};
 }
+/** Visitors are told that the service starts later, never a computed or saved clock time. */
 export function serviceDelayText(state:ServiceDelaySnapshot|null|undefined,nowMs:number,language:'de'|'en'='de'):string|null{
  if(!state||!Number.isFinite(nowMs))return null;
- if(language==='en'){if(state.effectiveAtMs>state.plannedAtMs&&state.effectiveAtMs>nowMs)return 'Our service is expected to begin at '+new Date(state.effectiveAtMs).toLocaleTimeString('en-GB',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit'})+'.';return nowMs>=state.plannedAtMs?'Our service will begin a little later. Thank you for your patience.':null}
- if(state.effectiveAtMs>state.plannedAtMs&&state.effectiveAtMs>nowMs)return 'Unser Gottesdienst beginnt voraussichtlich um '+new Date(state.effectiveAtMs).toLocaleTimeString('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit'})+' Uhr.';
- return nowMs>=state.plannedAtMs?'Unser Gottesdienst beginnt etwas später. Bitte haben Sie noch einen Moment Geduld.':null;
+ const delayed=nowMs>=state.plannedAtMs||state.effectiveAtMs>state.plannedAtMs&&state.effectiveAtMs>nowMs;if(!delayed)return null;
+ return language==='en'?'Our service will begin a little later. Thank you for your patience.':'Unser Gottesdienst beginnt etwas später. Bitte haben Sie noch einen Moment Geduld.';
 }
 
 export function serviceDelayMinutes(state:Pick<ServiceDelaySnapshot,'plannedAtMs'|'effectiveAtMs'>,nowMs:number){return Math.max(0,Math.floor((Math.max(nowMs,state.effectiveAtMs)-state.plannedAtMs)/60000))}

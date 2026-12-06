@@ -13289,6 +13289,36 @@
       "context": "CallExpression",
       "text": "QUIZ_READ_FAILED",
       "reason": "Internal diagnostic error identifier; never displayed as a visitor message."
+    },
+    "source.bf3c5e670d24be879d15.2": {
+      "source": "src/community/EventCommandService.ts",
+      "context": "NewExpression",
+      "text": "EVENT_KEY_REQUIRED",
+      "reason": "Reviewed fixed internal error code in the bounded catalog loader or event validation; no untranslated operator action caption. User-visible errors are wrapped in existing localized dialog copy."
+    },
+    "source.3f950c7975b5da74e3d6.2": {
+      "source": "src/community/EventCommandService.ts",
+      "context": "NewExpression",
+      "text": "EVENT_TIME_INVALID",
+      "reason": "Reviewed fixed internal error code in the bounded catalog loader or event validation; no untranslated operator action caption. User-visible errors are wrapped in existing localized dialog copy."
+    },
+    "source.9222c4350a4a3ac49206.5": {
+      "source": "src/events.ts",
+      "context": "CallExpression",
+      "text": "EVENT_UPDATE_UNAVAILABLE",
+      "reason": "Internal diagnostic error identifier; never displayed as a visitor message."
+    },
+    "source.9222c4350a4a3ac49206.6": {
+      "source": "src/events.ts",
+      "context": "CallExpression",
+      "text": "EVENT_UPDATE_UNAVAILABLE",
+      "reason": "Internal diagnostic error identifier; never displayed as a visitor message."
+    },
+    "source.ab9fd919a5e139f96c8f.2": {
+      "source": "src/events.ts",
+      "context": "CallExpression",
+      "text": "EVENT_TIME_INVALID",
+      "reason": "Internal event-write error identifier; the operator sees the separately localized synchronization error wrapper."
     }
   },
   "reviewedTechnicalFiles": {

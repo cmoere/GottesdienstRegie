@@ -1,6 +1,6 @@
 import {act,cleanup,render} from '@testing-library/react';import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 const backend=vi.hoisted(()=>({events:[] as any[],notify:()=>{},write:vi.fn(async(_eventKey:string,_at:number,_current:()=>boolean)=>true)} ));vi.mock('./community/communityRuntime',()=>({getCommunityRuntimeSnapshot:()=>({events:backend.events,mode:'online'}),subscribeCommunityRuntime:(fn:()=>void)=>{backend.notify=fn;return()=>{backend.notify=()=>{}}}}));
-vi.mock('./events',()=>({updateEventDelayAt:backend.write}));
+vi.mock('./events',()=>({updateEventDelayAt:backend.write,updateEventEndAt:vi.fn(async()=>false)}));
 import {ServiceDelayController,useServiceDelay} from './ServiceDelayController';import {usePresentation,createServiceItem} from './store';import {useLiveOutputPreview} from './liveOutputPreview';
 const event={eventKey:'event',titel:'Gottesdienst',start_datum:'2026-11-30',start_uhrzeit:'10:30',ende_datum:'2026-11-30',ende_uhrzeit:'12:00',Verspaetungsanfangsuhrzeit:'10:45',delayReasonDe:'Technische Störung'};
 const output=(section:'pre'|'warmup'|'service'|'post')=>{const item=createServiceItem('content',{sectionId:section});return {...item.slides[0],bannerContext:{liveSection:section,countdownActive:section==='warmup'}}};

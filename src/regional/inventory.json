@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "complete": true,
-  "sourceFingerprint": "17cd1186d8a9f9d5e149fdbfb17d41108acd780b5d0f4391cf5871d24551937c",
-  "note": "Release 0.99.32 documentation for delay detection after returning through the arrival section; complete 31-region resource audit.",
+  "sourceFingerprint": "032c4aceb082d2a7424955f6cb35a0878bb8b6afa73c649d02691b4ced95b8b8",
+  "note": "Release 0.99.33 documentation for the delay notice without a clock time and the automatic delayed end; complete 31-region resource audit.",
   "preserveLiteral": [
     "TESTBETRIEB",
     "GottesdienstRegie",
@@ -26455,10 +26455,21 @@
       "technicalReviewHash": "aab22104c8fffefba699034e6b73a4548004a7d3638a0819698f6db6410bce8b"
     },
     {
+      "key": "source.38fc1a71d6bbcd402373.1",
+      "text": "Die Veranstaltung konnte nicht synchronisiert werden.\n\n{value1}",
+      "source": "src/ServiceDelayController.tsx",
+      "line": 76,
+      "context": "operator-copy-resource",
+      "status": "excluded",
+      "resourceKey": "ui.operatorSource_f7271e8b309b5e8f",
+      "exclusionReason": "Explicit operator-copy binding resolves canonical resource ui.operatorSource_f7271e8b309b5e8f; locale coverage is validated against that resource.",
+      "technicalReviewHash": "e7f2fd53edf2f5796df493886ff9e4c830a1c9d017540dd7dfc49aacf95c27fc"
+    },
+    {
       "key": "source.be9a10e15de2479402e3.1",
       "text": "Gottesdienst verspätet",
       "source": "src/ServiceDelayController.tsx",
-      "line": 67,
+      "line": 77,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.serviceDelayLive_6e03c3603a24",
@@ -26469,7 +26480,7 @@
       "key": "source.dbbffe676124bc7f238b.1",
       "text": "Min.",
       "source": "src/ServiceDelayController.tsx",
-      "line": 67,
+      "line": 77,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_7c6fff45646ef3b4",
@@ -26477,10 +26488,10 @@
       "technicalReviewHash": "4233af6dc150dc0671039c49a49e89ff371ce38064419448832c1aaee96f1cf5"
     },
     {
-      "key": "source.38fc1a71d6bbcd402373.1",
+      "key": "source.38fc1a71d6bbcd402373.2",
       "text": "Die Veranstaltung konnte nicht synchronisiert werden.\n\n{value1}",
       "source": "src/ServiceDelayController.tsx",
-      "line": 67,
+      "line": 77,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_f7271e8b309b5e8f",
@@ -35427,6 +35438,26 @@
       "technicalReviewHash": "bb861248303915bcac122be69f951b1726bf7f2de43ca4a52a44b1cb8b57d30e"
     },
     {
+      "key": "source.bf3c5e670d24be879d15.2",
+      "text": "EVENT_KEY_REQUIRED",
+      "source": "src/community/EventCommandService.ts",
+      "line": 15,
+      "context": "NewExpression",
+      "status": "excluded",
+      "exclusionReason": "Reviewed fixed internal error code in the bounded catalog loader or event validation; no untranslated operator action caption. User-visible errors are wrapped in existing localized dialog copy.",
+      "technicalReviewHash": "60e3694c0631b85fd807a005cbc6d9ba0ef8ce8b6efc6c4d22e76ffe8640c171"
+    },
+    {
+      "key": "source.3f950c7975b5da74e3d6.2",
+      "text": "EVENT_TIME_INVALID",
+      "source": "src/community/EventCommandService.ts",
+      "line": 16,
+      "context": "NewExpression",
+      "status": "excluded",
+      "exclusionReason": "Reviewed fixed internal error code in the bounded catalog loader or event validation; no untranslated operator action caption. User-visible errors are wrapped in existing localized dialog copy.",
+      "technicalReviewHash": "f35909dbdc03e68bd2503c249859fd71ff9e4b6886d21f08f3eff6a5f55f79ca"
+    },
+    {
       "key": "source.45085ceeca319cc1b255.1",
       "text": "Raum",
       "source": "src/community/EventService.ts",
@@ -36285,6 +36316,36 @@
       "status": "excluded",
       "exclusionReason": "Internal diagnostic error identifier; never displayed as a visitor message.",
       "technicalReviewHash": "7567ea6c2b33e7441466d632f49f02e646fe9e877f70e2dd3247573420c0c45e"
+    },
+    {
+      "key": "source.9222c4350a4a3ac49206.5",
+      "text": "EVENT_UPDATE_UNAVAILABLE",
+      "source": "src/events.ts",
+      "line": 62,
+      "context": "CallExpression",
+      "status": "excluded",
+      "exclusionReason": "Internal diagnostic error identifier; never displayed as a visitor message.",
+      "technicalReviewHash": "5054735c9bef31583fe6e8f0ee0a103d6c3e3847571a6aae32bc217d40f07870"
+    },
+    {
+      "key": "source.ab9fd919a5e139f96c8f.2",
+      "text": "EVENT_TIME_INVALID",
+      "source": "src/events.ts",
+      "line": 64,
+      "context": "CallExpression",
+      "status": "excluded",
+      "exclusionReason": "Internal event-write error identifier; the operator sees the separately localized synchronization error wrapper.",
+      "technicalReviewHash": "2c02ba187ca3a8974074ef6613da74d9d06e9c0d1d9155aebe4f635df291a0eb"
+    },
+    {
+      "key": "source.9222c4350a4a3ac49206.6",
+      "text": "EVENT_UPDATE_UNAVAILABLE",
+      "source": "src/events.ts",
+      "line": 66,
+      "context": "CallExpression",
+      "status": "excluded",
+      "exclusionReason": "Internal diagnostic error identifier; never displayed as a visitor message.",
+      "technicalReviewHash": "064cdee92d9cf9f8dd67845d9d70cb4303c374741b87ce609cb1a851f480ab91"
     },
     {
       "key": "source.251f629907d15b4be8fc.1",
@@ -63083,6 +63144,216 @@
       "status": "excluded",
       "exclusionReason": "Reviewed 2026-10-29 against its concrete AST usage: Stable exception protocol code passed to Error, not a human-language sentence. It must remain exact for error matching; surrounding operator explanation is inventoried separately.",
       "technicalReviewHash": "3f339f0fa63f9118449008515b1dfaec92e86ff4556ba33d31296220889d01b3"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].overview.label",
+      "text": "Verspätungshinweis und Veranstaltungsende",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].overview.text",
+      "text": "Bei einer Verspätung heißt es wieder „Unser Gottesdienst beginnt etwas später“, ohne Uhrzeit. Läuft der Gottesdienst über sein gespeichertes Ende hinaus, verlängert die Regie im echten ON AIR das Verspätungsende der Veranstaltung automatisch.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.new.0.label",
+      "text": "Verspätungsende bei überzogenem Gottesdienst",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.new.0.text",
+      "text": "Zeigt MAIN zum gespeicherten Ende der verknüpften Veranstaltung noch Gottesdienstinhalte, verschiebt die Regie das Verspätungsende in Fünf-Minuten-Schritten, zum Beispiel bei einem geplanten Ende um 12:00 Uhr auf 12:05 Uhr und danach weiter, solange der Gottesdienst läuft. Geschrieben werden nur Verspaetungsenddatum und Verspaetungsenduhrzeit; geplante Zeiten, Verspätungsbeginn und Grund bleiben unverändert, und ein bereits verlängertes Ende wird bei einer späteren Startverspätung nicht verkürzt. Das geschieht nur im berechtigten echten ON AIR, nicht im Testbetrieb, in einem Nachprogramm-Testszenario oder im lokalen Notbetrieb, und endet mit dem Wechsel ins Nachprogramm. Schreibfehler werden der Regie angezeigt und nach 15 Sekunden erneut versucht. Die Saalscreen-Seite wertet ein gesetztes Verspätungsende als Verspätung der Veranstaltung.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.fixed.0.label",
+      "text": "Verspätungshinweis ohne Uhrzeit",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.fixed.0.text",
+      "text": "Der Besucherhinweis und die Verspätungsansage lauten wieder „Unser Gottesdienst beginnt etwas später. Bitte haben Sie noch einen Moment Geduld.“ und nennen keine Uhrzeit mehr. Seit 0.99.31 wurde aus den in Fünf-Minuten-Schritten gespeicherten Verspätungen eine voraussichtliche Uhrzeit angezeigt. Die Speicherung in der Veranstaltung, der Verspätungsgrund, die Sprachwechsel und die Wiederholung alle drei Minuten bleiben unverändert.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.0.label",
+      "text": "Hinweise zum Live-Betrieb",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.0.text",
+      "text": "Der Monitorwechsel ist bei PowerPoint-Originalwiedergabe und aktiver Bildschirmfreigabe gesperrt. KI-Modelle werden bei OFF AIR vorbereitet. Bei knappem Arbeitsspeicher bleibt der Textentwurf verfügbar.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.1.label",
+      "text": "Originalgetreue PowerPoint-Wiedergabe",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.1.text",
+      "text": "Die originalgetreue Wiedergabe benötigt weiterhin Windows und installiertes Microsoft PowerPoint. Die neuen Vorbereitungs- und Diagnosefunktionen ersetzen diesen Wiedergabeweg nicht.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.2.label",
+      "text": "Bildrate im lokalen Netzwerk",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.2.text",
+      "text": "Die tatsächliche Bildrate hängt von Ausgabeleistung, Browser und Netzwerk ab. Die Prüfungen umfassen einen lokalen Browser-Bildstrom und die native Bildaufnahme; sie ersetzen keine Prüfung im jeweiligen Saalnetz.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.3.label",
+      "text": "Erreichbarkeit der Lichtoperator-Ansicht",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.3.text",
+      "text": "Solange der Lichtoperator aktiviert ist, kann jedes Gerät mit Zugriff auf den lokalen Regieserver seine ON-AIR-Inhalte über die feste Adresse sehen. Die Ansicht erlaubt keine Steuerbefehle. Lichtempfehlungen sind Vorschläge und ersetzen keine Prüfung am eingesetzten Scheinwerfer.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.4.label",
+      "text": "Lokales Netzwerk und Vertrauen des Zertifikats",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.4.text",
+      "text": "regie.local benötigt ein gemeinsames lokales Netzwerk, das mDNS zulässt. Die erfolgreiche Anmeldung ist keine Prüfung aller verbundenen Geräte. Beim ersten Öffnen kann es nötig sein, das erneuerte lokale Zertifikat anhand des angezeigten Fingerabdrucks zu bestätigen. Die Anwendung installiert kein Vertrauen automatisch. Ein zweites Gerät im tatsächlichen Saalnetz wurde hier nicht geprüft.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.5.label",
+      "text": "Räumliche Darstellung und lokale Farbpaletten",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.5.text",
+      "text": "Die räumlichen Objekte verwenden projizierte SVG-Geometrie mit Schattierung. Eigene Farben, Favoriten und zuletzt verwendete Einträge werden lokal am jeweiligen Regie-PC beziehungsweise Browser gespeichert. Die Verfügbarkeit der Pipette hängt vom Browser und Betriebssystem ab.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.6.label",
+      "text": "Feste Haltestelle und regionale Fachbegriffe",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.6.text",
+      "text": "Die ÖPNV-Anbindung ist auf Bielefeld, Beckhausstraße und die dort unterstützten Linien begrenzt. Eine freie Haltestellensuche ist nicht enthalten. Neue ÖPNV-Bedientexte verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Der vorhandene Worker und seine Verwaltungsoberfläche werden durch dieses Update nicht verändert.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.7.label",
+      "text": "Originalquiz und fachliche Schreibweisen",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.7.text",
+      "text": "Die unveränderte Quiz-Webseite benötigt eine Internetverbindung und wählt ihre Fragen je geöffnetem Fenster selbst zufällig. Getrennte Ausgaben können deshalb unterschiedliche Fragen zeigen. Neue Bedienbegriffe und Versionshinweise verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Radiotitel können nur angezeigt werden, wenn der Sender passende Metadaten bereitstellt.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.8.label",
+      "text": "Verfügbarkeit und Textqualität der Losungs-API",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.8.text",
+      "text": "Die Losungsfolie benötigt eine erreichbare PGB Losungs-API und gültige aktuelle Daten. Nicht verfügbare Endpunkte und veraltete Tageslosungen werden übersprungen. Einzelne Monatssprüche können bereits in der API einen Satzteil in der Bibelstellenzeile enthalten. Die Software übernimmt diese Quelldaten, ohne den Worker oder den Bibeltext stillschweigend zu verändern.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.9.label",
+      "text": "Lokale Freischaltung nach dem Update einrichten",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.9.text",
+      "text": "Auf diesem PC muss nach dem Update zunächst einmal eine vollständige Anmeldung mit erfolgreicher 2FA erfolgen. Alte gespeicherte Anmeldungen enthalten keinen ausreichenden Nachweis und werden nicht automatisch freigeschaltet. Die Freigabe benötigt einen geschützten Betriebssystemspeicher und gilt für das jeweilige OS-Benutzerprofil. Nicht lokal gespeicherte Cloud-Medien und Funktionen mit Cloudänderungen stehen im Notbetrieb nicht zur Verfügung.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.10.label",
+      "text": "Voraussetzungen für die Live-Speicherung",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.10.text",
+      "text": "Die automatische Speicherung benötigt eine verknüpfte, verfügbare Veranstaltung mit gültigen Zeiten, eine Berechtigung für ON AIR, eine Online-Verbindung und Schreibzugriff auf die vorhandenen Veranstaltungsfelder. Testbetrieb, lokaler Notbetrieb und OFF AIR schreiben keine automatischen Verspätungen in die Gemeindedaten. Die Firebase-Struktur und ihre Zugriffsregeln werden durch dieses Update nicht umgestellt.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.11.label",
+      "text": "Erster Download und Prüfung englischer Texte",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.33].sections.known.11.text",
+      "text": "Für die erste automatische Übersetzung eines fehlenden englischen Texts wird das lokale Übersetzungsmodell einmalig aus dem Internet geladen. Vorlagen und bereits gespeicherte englische Texte benötigen dieses Modell nicht. Automatische Übersetzungen können redaktionelle Nacharbeit benötigen; eine eigene englische Fassung bleibt vorrangig. Die mitgelieferten Ansagenstimmen benötigen keine separate Installation.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
     },
     {
       "key": "release.versions[0.99].builds[0.99.32].overview.label",

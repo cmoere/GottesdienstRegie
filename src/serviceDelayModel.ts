@@ -10,3 +10,8 @@ export function serviceDelayTimes(input:{date:string;serviceTime:string;eventKey
  if(!Number.isFinite(plannedAtMs)||!Number.isFinite(effectiveAtMs))return null;
  return {plannedAtMs:plannedAtMs!,effectiveAtMs:effectiveAtMs!,reason:event?readDelayReason(event).slice(0,2000):'',...(event&&readDelayReasonFields(event).delayReasonEn?{reasonEn:readDelayReasonFields(event).delayReasonEn.slice(0,2000)}:{})};
 }
+/** Effective end of the linked event, or undefined when it is missing, cancelled or has no end. */
+export function serviceEventEndAtMs(eventKey:string|undefined,events:Array<Record<string,unknown>>){
+ if(!eventKey)return undefined;const service=new EventService(events as ChurchEvent[]),event=service.getByKey(eventKey);
+ if(!event||service.isCancelled(event)||service.isTrashed(event))return undefined;const end=service.getEffectiveEnd(event)?.getTime();return end!==undefined&&Number.isFinite(end)?end:undefined;
+}

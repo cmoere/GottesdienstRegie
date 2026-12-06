@@ -77,7 +77,7 @@ describe('single control shell announcement owner',()=>{
   events([event]);usePresentation.setState({eventLink:{eventKey:'linked'},date:'2026-10-24',serviceTime:'12:00',testPostProgramScenario});
   const spoken:string[]=[];window.desktop!.announcements!.synthesize=async(text,language)=>{if(language!=='en')spoken.push(text);return new Uint8Array([1])};
   render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});
-  await act(async()=>{await vi.advanceTimersByTimeAsync(5000)});expect(spoken).toHaveLength(1);expect(spoken[0]).toContain('12:15 Uhr');
+  await act(async()=>{await vi.advanceTimersByTimeAsync(5000)});expect(spoken).toHaveLength(1);expect(spoken[0]).toContain('etwas später');expect(spoken[0]).not.toMatch(/\d\d:\d\d/);
   await act(async()=>{await vi.advanceTimersByTimeAsync(10_000)});expect(spoken).toHaveLength(1);
   act(()=>events([{...event,delayReasonDe:'Technische Störung'}]));await act(async()=>{await vi.advanceTimersByTimeAsync(3000)});expect(spoken).toHaveLength(2);
   act(()=>usePresentation.setState({serviceSession:{started:true}}));act(()=>events([{...event,Verspaetungsanfangsuhrzeit:'12:30'}]));
@@ -96,7 +96,7 @@ describe('single control shell announcement owner',()=>{
   const spoken:string[]=[];window.desktop!.announcements!.synthesize=async(text,language)=>{if(language!=='en')spoken.push(text);return new Uint8Array([1])};
   render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});
   act(()=>usePresentation.setState({serviceTime:'12:20'}));await act(async()=>{await vi.advanceTimersByTimeAsync(3000)});
-  expect(spoken).toHaveLength(1);expect(spoken[0]).toContain('12:20 Uhr');
+  expect(spoken).toHaveLength(1);expect(spoken[0]).toContain('etwas später');
   act(()=>events([event]));await act(async()=>{await vi.advanceTimersByTimeAsync(3000)});expect(spoken).toHaveLength(1);
   act(()=>events([{...event,Verspaetungsanfangsuhrzeit:'12:20'}]));await act(async()=>{await vi.advanceTimersByTimeAsync(3000)});expect(spoken).toHaveLength(1);
  });
@@ -114,7 +114,7 @@ describe('single control shell announcement owner',()=>{
   usePresentation.setState({eventLink:{eventKey:'new-event'},date:'2026-10-24',serviceTime:'12:00'});
   const spoken:string[]=[];window.desktop!.announcements!.synthesize=async(text,language)=>{if(language!=='en')spoken.push(text);return new Uint8Array([1])};
   render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{await vi.advanceTimersByTimeAsync(3000)});
-  expect(spoken[0]).toContain('12:15 Uhr');expect(spoken[0]).toContain('Aktueller Grund');expect(spoken[0]).not.toContain('Alter Termin');
+  expect(spoken[0]).toContain('etwas später');expect(spoken[0]).toContain('Aktueller Grund');expect(spoken[0]).not.toContain('Alter Termin');
  });
  it('does not interrupt a normal live announcement when an unrelated special text is saved',async()=>{
   boundary.hold=true;render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{await vi.advanceTimersByTimeAsync(60_000)});
