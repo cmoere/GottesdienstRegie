@@ -178,6 +178,7 @@ import {TimingReportDialog} from './TimingReportDialog';
 import {useSlideTiming} from './slideTimingStore';
 import {sermonEndsAtMs} from './serviceTimingContext';
 import {sermonPreacherFor} from './sermonPreacher';
+import {markSermonBoundary,useSermonSession} from './sermonRecording';
 import {getCommunityRuntimeSnapshot,subscribeCommunityRuntime} from './community/communityRuntime';
 import {AdvertisingController} from './advertising/controller';
 import {advertisingDurationMs,advertisingRuntime,advertisingSlide,isAdvertising} from './advertising/model';
@@ -1193,6 +1194,8 @@ function SortableItem({
     stageMessage: "speaker_notes",
     quickScreen: "bolt",
     liveQuiz: "quiz",
+    sermonRecordingStart: "record_voice_over",
+    sermonRecordingEnd: "stop_circle",
     birthday: "cake",
     event: "event",
     weather: "cloud",
@@ -1595,6 +1598,18 @@ export function AddPopover({
       label: tx("Schnellanzeige"),
       title: "Neue Schnellanzeige",
       icon: "bolt",
+    },
+    {
+      type: "sermonRecordingStart",
+      label: tx("Predigt-Aufnahme Start"),
+      title: "Predigt-Aufnahme Start",
+      icon: "record_voice_over",
+    },
+    {
+      type: "sermonRecordingEnd",
+      label: tx("Predigt-Aufnahme Ende"),
+      title: "Predigt-Aufnahme Ende",
+      icon: "stop_circle",
     },
   ];
   const loopOptions: { type: ItemType; label: string; title: string; icon: string }[] = [
@@ -2416,6 +2431,7 @@ export function OrderOfService({
     event: React.MouseEvent | React.KeyboardEvent,
     item: ServiceItem,
   ) {
+    if(state.onAir&&state.mode==='preview'&&'detail' in event&&event.detail===1&&markSermonBoundary(item))return;
     if(state.onAir&&state.mode==='preview'&&'detail' in event&&event.detail===1){const first=item.slides.find(slide=>slide.enabled);if(first){state.goLive(item.id,first.id);return}}
     if ("ctrlKey" in event && (event.ctrlKey || event.metaKey)) {
       const next = state.selectedServiceItemIds.includes(item.id)
@@ -2703,7 +2719,7 @@ export function OrderOfService({
                         canEdit={canEdit}
                         audioTimeline={audioTimeline[item.id]}
                         onSelect={(event) => selectItem(event, item)}
-                        onTake={()=>{const first=item.slides.find(slide=>slide.enabled);if(state.onAir&&first)state.goLive(item.id,first.id)}}
+                        onTake={()=>{if(markSermonBoundary(item))return;const first=item.slides.find(slide=>slide.enabled);if(state.onAir&&first)state.goLive(item.id,first.id)}}
                         onAudio={(event) =>
                           openAudio(
                             event,
@@ -7975,7 +7991,7 @@ function AppShell({
     });
     return dispose;
   }, []);
-  const timingHistory=useSlideTiming(s=>s.history),timingAi=useSlideTiming(s=>s.ai);
+  const timingHistory=useSlideTiming(s=>s.history),timingAi=useSlideTiming(s=>s.ai),sermonSessionState=useSermonSession(s=>s.session);
   useEffect(() => {
     const update=()=>{
       const announcements=announcementController.current.forkPreview(),external=externalController.current.forkPreview(),post=postProgramNoticeController.current.forkPreview();
@@ -7989,7 +8005,7 @@ function AppShell({
         if(item.itemCategory==='loop'&&!isAnnouncementLoop(item)&&!isExternalLoop(item))prepared.timing={...prepared.timing,durationSeconds:Math.ceil(Math.max(loopDurationMs(item),eventOverviewMinimumDuration(prepared),isPostProgramSystemItem(item)?post.current()?.minDurationMs??60000:0)/1000)};
         return prepared;
       }});
-      const timing=useSlideTiming.getState(),sermonEndsAt=sermonEndsAtMs(state,getCommunityRuntimeSnapshot().events,{history:timing.history,ai:timing.ai,sermonPreacher:sermonPreacherFor(state.date)},now);
+      const timing=useSlideTiming.getState(),sermonSession=useSermonSession.getState().session,sermonEndsAt=sermonEndsAtMs(state,getCommunityRuntimeSnapshot().events,{history:timing.history,ai:timing.ai,sermonPreacher:sermonPreacherFor(state.date),sermonStartedAtMs:sermonSession.endedAtMs===undefined?sermonSession.startedAtMs:undefined},now);
       void(window.desktop as any)?.remote?.updateLive({...metadata,quickActive:Boolean(previewQuick),sermonEndsAtMs:sermonEndsAt??null});
     };
     update();const offCommunity=subscribeCommunityRuntime(update),offExternal=externalController.current.subscribe(update);return()=>{offCommunity();offExternal()};
@@ -8004,7 +8020,7 @@ function AppShell({
     previewQuick,
     loopForecast,
     state.date,state.liveLoopRound,state.liveTransitionRevision,state.eventLink,state.testPostProgramScenario,
-    state.serviceSession?.plannedAtMs,state.serviceSession?.startedAtMs,state.serviceSession?.announcedAtMs,timingHistory,timingAi,
+    state.serviceSession?.plannedAtMs,state.serviceSession?.startedAtMs,state.serviceSession?.announcedAtMs,timingHistory,timingAi,sermonSessionState,
   ]);
   useEffect(() => {
     if (

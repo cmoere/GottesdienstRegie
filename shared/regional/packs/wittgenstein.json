@@ -2864,7 +2864,10 @@
     "operatorSource_dbbae30b567c7f78": "Geplant",
     "operatorSource_e42dd912b94425b2": "Wirklich",
     "operatorSource_f172ef3a1ad1a6d2": "Abweichung",
-    "operatorSource_a36bce47fdac8f55": "Gesamt"
+    "operatorSource_a36bce47fdac8f55": "Gesamt",
+    "operatorSource_b020e9a863e881f3": "Predigt",
+    "operatorSource_51479437888f4247": "Predigt-Ufnahme Start",
+    "operatorSource_feac76ec00e7b342": "Predigt-Ufnahme Eng"
   },
   "native": {
     "updateAvailableTitle": "Neie Version äss do",

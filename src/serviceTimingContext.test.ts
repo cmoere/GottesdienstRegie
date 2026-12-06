@@ -15,3 +15,10 @@ it('tells the preacher monitor when the live sermon item should end, only for se
  expect(sermonEndsAtMs({...state,liveItemId:song.id,liveSlideId:song.slides[0].id},[event],{history:{},ai:{}},start)).toBeUndefined();
  expect(sermonEndsAtMs({...state,onAir:false},[event],{history:{},ai:{}},start)).toBeUndefined();
 });
+it('counts the sermon time on the preacher monitor from the marked start, independent of the live slide',()=>{
+ const song=createServiceItem('song',{sectionId:'service',title:'Lied'}),sermon=createServiceItem('content',{sectionId:'service',title:'Predigt'});sermon.plannedDuration=900000;
+ const state={...usePresentation.getState(),onAir:true,items:[song,sermon],liveItemId:song.id,liveSlideId:song.slides[0].id,liveTakenAtMs:0,eventLink:undefined,serviceSession:undefined} as any;
+ const start=new Date('2026-12-06T10:50:00').getTime();
+ expect(sermonEndsAtMs(state,[],{history:{},ai:{},sermonStartedAtMs:start},start+5000)).toBe(start+900000);
+ expect(sermonEndsAtMs(state,[],{history:{},ai:{}},start)).toBeUndefined();
+});

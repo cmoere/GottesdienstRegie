@@ -2864,7 +2864,10 @@
     "operatorSource_dbbae30b567c7f78": "Plaant",
     "operatorSource_e42dd912b94425b2": "Würklich",
     "operatorSource_f172ef3a1ad1a6d2": "Afwieken",
-    "operatorSource_a36bce47fdac8f55": "Totaal"
+    "operatorSource_a36bce47fdac8f55": "Totaal",
+    "operatorSource_b020e9a863e881f3": "Preddigt",
+    "operatorSource_51479437888f4247": "Preddigt-Opnahm Start",
+    "operatorSource_feac76ec00e7b342": "Preddigt-Opnahm Enn"
   },
   "native": {
     "updateAvailableTitle": "Niege Verschoon to hebben",

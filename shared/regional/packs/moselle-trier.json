@@ -2864,7 +2864,10 @@
     "operatorSource_dbbae30b567c7f78": "Geplangt",
     "operatorSource_e42dd912b94425b2": "Tatsächlech",
     "operatorSource_f172ef3a1ad1a6d2": "Ofwäichung",
-    "operatorSource_a36bce47fdac8f55": "Total"
+    "operatorSource_a36bce47fdac8f55": "Total",
+    "operatorSource_b020e9a863e881f3": "Priedegt",
+    "operatorSource_51479437888f4247": "Priedegt-Opnam Start",
+    "operatorSource_feac76ec00e7b342": "Priedegt-Opnam Enn"
   },
   "native": {
     "updateAvailableTitle": "Neie Version is do",

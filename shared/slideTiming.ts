@@ -11,7 +11,7 @@ export type TimingHistory=Record<string,number[]>;
 export type TimingContext={category?:string;preacher?:string};
 export type AiTimingEstimates=Record<string,number>;
 
-const MIN_SECONDS=5,MAX_SECONDS=1800;
+const MIN_SECONDS=5,MAX_SECONDS=3600;
 const clamp=(value:number)=>Math.min(MAX_SECONDS,Math.max(MIN_SECONDS,Math.round(value)));
 
 /** Visible text of a slide without markup, used for estimates and stable keys. */
@@ -64,6 +64,14 @@ export function contextSamples(history:TimingHistory|undefined,key:string,item:P
  return history?.[key]??[];
 }
 
+/** Key for the measured length of the whole sermon between the sermon recording elements. */
+export const SERMON_TOTAL_KEY='v1:'+hash('sermon-total');
+export const SERMON_TOTAL_ITEM={title:'Predigt'};
+/** Expected length of the whole sermon from measured sermons (preacher, then kind of service, then all), if any. */
+export function expectedSermonSeconds(history:TimingHistory|undefined,context?:TimingContext){
+ const samples=contextSamples(history,SERMON_TOTAL_KEY,SERMON_TOTAL_ITEM,context);return samples.length?blendExperience(samples):undefined;
+}
+
 /** Rule-of-thumb duration when there is neither experience nor an AI estimate. */
 export function heuristicSlideSeconds(item:Pick<TimingItem,'type'|'notes'>,slide:TimingSlide){
  const content=slideContent(item,slide),spoken=content.noteWords?content.noteWords/2.2:0;
@@ -110,6 +118,10 @@ export function estimateServiceSlides(items:TimingItem[],sources:{history?:Timin
    entries.push({itemId:item.id,slideId:slide.id,key,aiKey,seconds:fixed?Math.max(1,Math.round(seconds)):clamp(seconds),source,fixed,needsAi:(source==='estimate'||source==='history')&&!(Number(sources.ai?.[aiKey])>0)});
   }
  }
+ // A measured whole sermon is spread over the slides of the sermon items that have no manual or fixed length.
+ const sermonTotal=expectedSermonSeconds(sources.history,sources.context);
+ if(sermonTotal!==undefined){const sermonItems=new Set(items.filter(item=>isSermonItem(item)).map(item=>item.id)),flexible=entries.filter(entry=>sermonItems.has(entry.itemId)&&!entry.fixed&&entry.source!=='manual');
+  if(flexible.length){const share=sermonTotal/flexible.length;for(const entry of flexible){entry.seconds=clamp(share);entry.source='history'}}}
  return entries;
 }
 

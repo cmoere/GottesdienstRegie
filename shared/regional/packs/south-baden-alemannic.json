@@ -2864,7 +2864,10 @@
     "operatorSource_dbbae30b567c7f78": "Gplant",
     "operatorSource_e42dd912b94425b2": "Tatsächlich",
     "operatorSource_f172ef3a1ad1a6d2": "Abwiichig",
-    "operatorSource_a36bce47fdac8f55": "Gsamt"
+    "operatorSource_a36bce47fdac8f55": "Gsamt",
+    "operatorSource_b020e9a863e881f3": "Predig",
+    "operatorSource_51479437888f4247": "Predig-Ufnahm Start",
+    "operatorSource_feac76ec00e7b342": "Predig-Ufnahm End"
   },
   "native": {
     "updateAvailableTitle": "Neui Version verfügbar",

@@ -9,3 +9,4 @@
 .timing-report-deviation span{display:inline-block;padding:2px 8px;border-radius:6px;font-weight:650}
 .timing-report-deviation span[data-tone=late]{background:#d70015;color:#fff}.timing-report-deviation span[data-tone=early]{background:#d6006f;color:#fff}.timing-report-deviation span[data-tone=on-time]{background:#699f3e;color:#0b1a05}
 .timing-report-actions{display:flex;justify-content:flex-end;margin-top:18px}
+.timing-report-sermon th,.timing-report-sermon td{background:#1f3a5f33}

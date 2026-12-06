@@ -9,6 +9,7 @@ export const loopOnlyItemTypes = [
 export const standardItemTypes = [
   'content', 'image', 'video', 'videoInput', 'audio', 'song', 'bible', 'web',
   'pdf', 'timer', 'countdown', 'slideshow', 'stageMessage', 'quickScreen', 'liveQuiz',
+  'sermonRecordingStart', 'sermonRecordingEnd',
 ] as const satisfies readonly ItemType[];
 
 const loopTypes = new Set<ItemType>(loopOnlyItemTypes);
