@@ -369,8 +369,10 @@ selectServiceItems:(ids,primary)=>set(state=>{const selectedServiceItemIds=[...n
     const sectionId=workingItems.find(item=>item.id===liveItemId)?.sectionId;
     const previousSection=state.items.find(item=>item.id===state.liveItemId)?.sectionId;
     const serviceAt=state.serviceSession?.plannedAtMs??state.serviceSession?.scheduledAtMs??new Date(state.date+'T'+state.serviceTime.padStart(5,'0')+':00').getTime();
-    const returnedToPre=!automatic&&state.onAir&&sectionId==='pre'&&previousSection==='service';
-    const deferred=!automatic&&state.onAir&&(!state.serviceSession?.started||returnedToPre)&&sectionId==='pre'&&(previousSection==='warmup'||previousSection==='service'||previous?.type==='countdown'||previous?.type==='loopCountdown')&&Number.isFinite(serviceAt)&&now>=serviceAt;
+    // Leaving service content for the pre loop or the arrival section reopens the
+    // pre-service phase, so a reached delay is detected again on every output.
+    const returnedToPre=!automatic&&state.onAir&&(sectionId==='pre'||sectionId==='warmup')&&previousSection==='service';
+    const deferred=!automatic&&state.onAir&&(returnedToPre?Number.isFinite(serviceAt)&&now>=serviceAt:!state.serviceSession?.started&&sectionId==='pre'&&(previousSection==='warmup'||previousSection==='service'||previous?.type==='countdown'||previous?.type==='loopCountdown')&&Number.isFinite(serviceAt)&&now>=serviceAt);
     const serviceSession=returnedToPre?{...state.serviceSession,started:false,deferred,delayEpoch:(state.serviceSession?.delayEpoch??0)+1,countdownComplete:false}:deferred?{...state.serviceSession,deferred:true}:state.onAir&&sectionId==='warmup'&&previousSection!=='warmup'&&state.serviceSession?.countdownComplete?{...state.serviceSession,countdownComplete:false}:state.serviceSession;
     const liveLoopRound=sectionId==='pre'||sectionId==='post'?loopRound??(sectionId===previousSection?state.liveLoopRound??1:loopRoundInterval(workingItems.find(item=>item.id===liveItemId)!)):undefined;
     return {serviceSession,postProgramPendingTarget:pending,...(workingItems!==state.items?{items:workingItems}:{}),liveItemId,liveSlideId,liveLoopRound,liveTransitionRevision:(state.liveTransitionRevision??0)+1,liveTakenAtMs:now+100,liveTimerPausedSlideId:undefined,liveProtectedUntilMs:finalSameTake?state.liveProtectedUntilMs:state.onAir&&!state.testPostProgramScenario&&isPostProgramSystemItem(workingItems.find(item=>item.id===liveItemId))?now+60100:undefined};

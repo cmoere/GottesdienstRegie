@@ -33,7 +33,7 @@ export function ServiceDelayController({quick=null,canSync=false,showOperatorNot
     if(override!==undefined&&raw&&(raw.effectiveAtMs===override||raw.effectiveAtMs!==overrideEventTime))override=undefined;
     const times=raw&&override!==undefined?{...raw,effectiveAtMs:override}:raw;
     const quickCountdown=quick?.type==='countdown',returnedFromQuick=lastQuickCountdown&&!quickCountdown&&state.items.find(i=>i.id===state.liveItemId)?.sectionId==='pre';lastQuickCountdown=quickCountdown;
-    const started=state.serviceSession?.started===true||(state.onAir&&!quick&&context?.liveSection==='service'&&!context.countdownActive&&state.items.find(i=>i.id===state.liveItemId)?.sectionId!=='pre');
+    const started=state.serviceSession?.started===true||(state.onAir&&!quick&&context?.liveSection==='service'&&!context.countdownActive&&!['pre','warmup'].includes(state.items.find(i=>i.id===state.liveItemId)?.sectionId??''));
     if(started&&state.onAir&&committedAtMs===undefined)committedAtMs=now;
     const scheduledAtMs=times?.effectiveAtMs,plannedAtMs=times?.plannedAtMs,old=state.serviceSession;
     if(state.onAir){
