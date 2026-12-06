@@ -2859,7 +2859,12 @@
     "operatorSource_cbea7d1e72762aec": "Puffer bis zum Enn",
     "operatorSource_ec97a3056181f77b": "Foliendauer mat KI schätzen",
     "operatorSource_43f2f88c82587b3e": "Foliendauere ginn geschat …",
-    "operatorSource_2e6586b4cda51245": "Foliendauere geschat"
+    "operatorSource_2e6586b4cda51245": "Foliendauere geschat",
+    "operatorSource_ae7648bedfa80caf": "Zäitauswäertung",
+    "operatorSource_dbbae30b567c7f78": "Geplangt",
+    "operatorSource_e42dd912b94425b2": "Tatsächlech",
+    "operatorSource_f172ef3a1ad1a6d2": "Ofwäichung",
+    "operatorSource_a36bce47fdac8f55": "Total"
   },
   "native": {
     "updateAvailableTitle": "Neie Version is do",

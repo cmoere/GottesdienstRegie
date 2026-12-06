@@ -97,3 +97,20 @@ export function nextSermonRefreshAt(raw:unknown,now:number):number{
  for(const [,value] of entries(raw)){const sermon=record(value);for(const boundary of [firstValue(sermon.scheduledPublishAt,sermon.publishAt),firstValue(record(sermon.access).expiresAt,sermon.expiresAt)]){const time=instant(boundary);if(time>now)next=Math.min(next,time)}}
  return next;
 }
+/**
+ * Identity of the preacher(s) of the sermon planned for a service date, for operator-side timing only. It includes
+ * unpublished sermons because the sermon is usually released after the service, so callers must only ever pass on a
+ * one-way hash of it and never show it on visitor screens.
+ */
+export function sermonPreacherIdentity(raw:unknown,date:string):string|undefined{
+ const wanted=dateISO(date);if(!wanted)return undefined;let best:{rank:number;id:string;identity:string}|undefined;
+ for(const [id,value] of entries(raw)){
+  const sermon=record(value),type=(text(sermon.type)||text(sermon.art)).toLowerCase();
+  if(!['predigt','sermon'].includes(type)||sermon.deleted===true||sermon.trash===true||sermon.trashAt||(dateISO(sermon.date)||dateISO(sermon.datum))!==wanted)continue;
+  const speakers=sermon.prediger,identity=typeof speakers==='string'?text(speakers).toLowerCase():Object.entries(record(speakers)).map(([key,entry])=>{const person=record(entry);return text(person.id)||key||[person.first,person.middle,person.last].map(text).filter(Boolean).join(' ').toLowerCase()}).filter(Boolean).sort().join('|');
+  if(!identity)continue;
+  const rank=[sermon.updatedAt,sermon.updated,sermon.createdAt,sermon.created].map(instant).find(Number.isFinite)??0;
+  if(!best||rank>best.rank||rank===best.rank&&id>best.id)best={rank,id,identity};
+ }
+ return best?.identity;
+}

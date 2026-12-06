@@ -2859,7 +2859,12 @@
     "operatorSource_cbea7d1e72762aec": "Puffer bis zum End",
     "operatorSource_ec97a3056181f77b": "Foliendauer mit KI schätze",
     "operatorSource_43f2f88c82587b3e": "Foliendauern wern geschätzt …",
-    "operatorSource_2e6586b4cda51245": "Foliendauern geschätzt"
+    "operatorSource_2e6586b4cda51245": "Foliendauern geschätzt",
+    "operatorSource_ae7648bedfa80caf": "Zeitauswertung",
+    "operatorSource_dbbae30b567c7f78": "Geplant",
+    "operatorSource_e42dd912b94425b2": "Tatsächlich",
+    "operatorSource_f172ef3a1ad1a6d2": "Abweichung",
+    "operatorSource_a36bce47fdac8f55": "Gesamt"
   },
   "native": {
     "updateAvailableTitle": "Neie Version verfügbar",

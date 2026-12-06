@@ -174,6 +174,10 @@ import {LiveAnnotationsController} from './LiveAnnotations';
 import {remoteLiveMetadata} from './remoteLiveMetadata';
 import {SlideTimingRecorder} from './SlideTimingRecorder';
 import {ServiceTimingAdvice} from './ServiceTimingAdvice';
+import {TimingReportDialog} from './TimingReportDialog';
+import {useSlideTiming} from './slideTimingStore';
+import {sermonEndsAtMs} from './serviceTimingContext';
+import {sermonPreacherFor} from './sermonPreacher';
 import {getCommunityRuntimeSnapshot,subscribeCommunityRuntime} from './community/communityRuntime';
 import {AdvertisingController} from './advertising/controller';
 import {advertisingDurationMs,advertisingRuntime,advertisingSlide,isAdvertising} from './advertising/model';
@@ -7971,6 +7975,7 @@ function AppShell({
     });
     return dispose;
   }, []);
+  const timingHistory=useSlideTiming(s=>s.history),timingAi=useSlideTiming(s=>s.ai);
   useEffect(() => {
     const update=()=>{
       const announcements=announcementController.current.forkPreview(),external=externalController.current.forkPreview(),post=postProgramNoticeController.current.forkPreview();
@@ -7984,7 +7989,8 @@ function AppShell({
         if(item.itemCategory==='loop'&&!isAnnouncementLoop(item)&&!isExternalLoop(item))prepared.timing={...prepared.timing,durationSeconds:Math.ceil(Math.max(loopDurationMs(item),eventOverviewMinimumDuration(prepared),isPostProgramSystemItem(item)?post.current()?.minDurationMs??60000:0)/1000)};
         return prepared;
       }});
-      void(window.desktop as any)?.remote?.updateLive({...metadata,quickActive:Boolean(previewQuick)});
+      const timing=useSlideTiming.getState(),sermonEndsAt=sermonEndsAtMs(state,getCommunityRuntimeSnapshot().events,{history:timing.history,ai:timing.ai,sermonPreacher:sermonPreacherFor(state.date)},now);
+      void(window.desktop as any)?.remote?.updateLive({...metadata,quickActive:Boolean(previewQuick),sermonEndsAtMs:sermonEndsAt??null});
     };
     update();const offCommunity=subscribeCommunityRuntime(update),offExternal=externalController.current.subscribe(update);return()=>{offCommunity();offExternal()};
   }, [
@@ -7998,7 +8004,7 @@ function AppShell({
     previewQuick,
     loopForecast,
     state.date,state.liveLoopRound,state.liveTransitionRevision,state.eventLink,state.testPostProgramScenario,
-    state.serviceSession?.plannedAtMs,state.serviceSession?.startedAtMs,
+    state.serviceSession?.plannedAtMs,state.serviceSession?.startedAtMs,state.serviceSession?.announcedAtMs,timingHistory,timingAi,
   ]);
   useEffect(() => {
     if (
@@ -8998,7 +9004,8 @@ function AppShell({
       <AutomaticAnnouncements quick={previewQuick}/>
       <WeatherWarningsController quick={previewQuick}/>
       <ServiceDelayController showOperatorNotice={false} quick={previewQuick} canSync={can('presentationLive')&&!session.localEmergency&&appMode.mode==='normal'}/>
-      <SlideTimingRecorder canSync={can('presentationLive')&&!session.localEmergency&&appMode.mode==='normal'}/>
+      <TimingReportDialog/>
+      <SlideTimingRecorder quick={previewQuick} canSync={can('presentationLive')&&!session.localEmergency&&appMode.mode==='normal'}/>
       <ScreenSharingController/><LiveAnnotationsController quickActive={Boolean(previewQuick)}/><AdvertisingController/>
       {screenTest.dialog}
       <QuizCatalogController/>

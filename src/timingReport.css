@@ -1,0 +1,11 @@
+.timing-report-dialog{width:min(720px,92vw);max-height:88vh;overflow:auto;margin:auto;padding:24px;border:1px solid #3a3a3c;border-radius:12px;background:#1c1c1e;color:#f2f2f7;box-shadow:0 12px 48px #0008}
+.timing-report-dialog::backdrop{background:#0009}
+.timing-report-dialog h2{margin:0 0 16px;font-size:22px;font-weight:650}
+.timing-report-dialog table{width:100%;border-collapse:collapse;font-size:14px}
+.timing-report-dialog th,.timing-report-dialog td{padding:8px 10px;border-bottom:1px solid #2c2c2e;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.timing-report-dialog th:first-child{text-align:left;white-space:normal;overflow-wrap:anywhere;font-weight:500}
+.timing-report-dialog thead th{color:#aeaeb2;font-weight:600}
+.timing-report-dialog tfoot th,.timing-report-dialog tfoot td{font-weight:700;border-bottom:0}
+.timing-report-deviation span{display:inline-block;padding:2px 8px;border-radius:6px;font-weight:650}
+.timing-report-deviation span[data-tone=late]{background:#d70015;color:#fff}.timing-report-deviation span[data-tone=early]{background:#d6006f;color:#fff}.timing-report-deviation span[data-tone=on-time]{background:#699f3e;color:#0b1a05}
+.timing-report-actions{display:flex;justify-content:flex-end;margin-top:18px}

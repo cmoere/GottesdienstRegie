@@ -1,26 +1,19 @@
 import {useEffect,useMemo,useRef,useState,useSyncExternalStore} from 'react';
 import {usePresentation} from './store';
 import {AppClock} from './community/AppClock';
-import {EventService,type ChurchEvent} from './community/EventService';
 import {getCommunityRuntimeSnapshot,subscribeCommunityRuntime} from './community/communityRuntime';
 import {bufferTone,estimateServiceSlides,planServiceTiming,slideContent,timingText,type SlideTimingEntry} from '../shared/slideTiming';
 import {TIMING_ESTIMATE_BATCH} from '../shared/localTimingEstimate';
 import {useSlideTiming} from './slideTimingStore';
+import {serviceTimingContext,serviceTimingEndAtMs} from './serviceTimingContext';
+import {sermonPreacherFor,useSermonPreacher} from './sermonPreacher';
+export {serviceTimingEndAtMs} from './serviceTimingContext';
 import {useI18n} from './i18n';
 
-type State=ReturnType<typeof usePresentation.getState>;
-/** Planned end shifted by an announced later start; automatic end extensions are deliberately ignored. */
-export function serviceTimingEndAtMs(state:Pick<State,'eventLink'|'serviceSession'>,events:Array<Record<string,unknown>>){
- const key=state.eventLink?.eventKey;if(!key)return undefined;
- const service=new EventService(events as ChurchEvent[]),event=service.getByKey(key);if(!event||service.isCancelled(event))return undefined;
- const end=service.getPlannedEnd(event)?.getTime();if(end===undefined||!Number.isFinite(end))return undefined;
- const planned=state.serviceSession?.plannedAtMs,announced=state.serviceSession?.announcedAtMs;
- return planned!==undefined&&announced!==undefined&&announced>planned?end+announced-planned:end;
-}
 /** Request payload for slides that still only have a rule-of-thumb estimate, without duplicates. */
 function estimateRequestSlides(pending:SlideTimingEntry[]){
  const items=usePresentation.getState().items;
- const slides=pending.map(entry=>{const item=items.find(candidate=>candidate.id===entry.itemId),slide=item?.slides.find(candidate=>candidate.id===entry.slideId);if(!item||!slide)return null;const content=slideContent(item,slide);return {key:entry.aiKey,type:/^[A-Za-z]{1,32}$/.test(item.type)?item.type:'content',title:item.title.slice(0,200),text:content.text.slice(0,1200),...(content.notes?{notes:content.notes.slice(0,1500)}:{}),facts:{words:content.words,lines:content.lines,noteWords:content.noteWords,images:content.images,videos:content.videos,qrCodes:content.qrCodes,songParts:content.songParts,hasChorus:content.hasChorus,bibleReference:content.bibleReference}}}).filter((slide):slide is NonNullable<typeof slide>=>Boolean(slide));
+ const slides=pending.map(entry=>{const item=items.find(candidate=>candidate.id===entry.itemId),slide=item?.slides.find(candidate=>candidate.id===entry.slideId);if(!item||!slide)return null;const content=slideContent(item,slide);return {key:entry.aiKey,type:/^[A-Za-z]{1,32}$/.test(item.type)?item.type:'content',title:item.title.slice(0,200),text:content.text.slice(0,1200),...(content.notes?{notes:content.notes.slice(0,1500)}:{}),facts:{words:content.words,lines:content.lines,noteWords:content.noteWords,images:content.images,videos:content.videos,qrCodes:content.qrCodes,songParts:content.songParts,repeats:content.repeats,hasChorus:content.hasChorus,bibleReference:content.bibleReference}}}).filter((slide):slide is NonNullable<typeof slide>=>Boolean(slide));
  return [...new Map(slides.map(slide=>[slide.key,slide])).values()];
 }
 export const LIVE_ESTIMATE_BATCH=8,LIVE_ESTIMATE_RETRY_MS=600000;
@@ -53,7 +46,9 @@ export function ServiceTimingAdvice(){
  const {tx}=useI18n();
  const onAir=usePresentation(s=>s.onAir),items=usePresentation(s=>s.items),liveItemId=usePresentation(s=>s.liveItemId),liveSlideId=usePresentation(s=>s.liveSlideId),liveTakenAtMs=usePresentation(s=>s.liveTakenAtMs),serviceSession=usePresentation(s=>s.serviceSession),eventLink=usePresentation(s=>s.eventLink);
  const history=useSlideTiming(s=>s.history),ai=useSlideTiming(s=>s.ai),events=useSyncExternalStore(subscribeEvents,eventsSnapshot);
- const entries=useMemo(()=>estimateServiceSlides(items,{history,ai}),[items,history,ai]);
+ const date=usePresentation(s=>s.date),knownPreacher=useSermonPreacher(s=>s.byDate[date]);
+ const eventKey=eventLink?.eventKey,context=useMemo(()=>serviceTimingContext(eventKey,events,knownPreacher??sermonPreacherFor(date)),[eventKey,events,knownPreacher,date]);
+ const entries=useMemo(()=>estimateServiceSlides(items,{history,ai,context}),[items,history,ai,context]);
  const [now,setNow]=useState(()=>AppClock.now().getTime());
  const inService=onAir&&items.find(item=>item.id===liveItemId)?.sectionId==='service';
  useLiveTimingEstimates(onAir,entries,liveSlideId);

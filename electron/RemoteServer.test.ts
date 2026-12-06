@@ -151,6 +151,8 @@ it('sends the service start deviation only to the lighting operator, remote cont
  for(const token of ['lighting','monitor:'+stage.token,remote.token]){const state=await(await request('/api/state?token='+token)).json();expect(state.serviceTiming).toEqual(timing);expect(typeof state.serverNowMs).toBe('number')}
  expect((await(await request('/api/state?token=monitor:'+main.token)).json()).serviceTiming).toBeUndefined();
  expect((await(await request('/api/state?token=monitor:'+stage.token)).json()).serviceTimingVisibleAfterStartMs).toBe(120000);for(const token of ['lighting',remote.token])expect((await(await request('/api/state?token='+token)).json()).serviceTimingVisibleAfterStartMs).toBeUndefined();
+ server.updateLive({sermonEndsAtMs:123456} as any);expect((await(await request('/api/state?token=monitor:'+stage.token)).json()).sermonEndsAtMs).toBe(123456);for(const token of ['lighting',remote.token,'monitor:'+main.token])expect((await(await request('/api/state?token='+token)).json()).sermonEndsAtMs).toBeUndefined();
+ server.updateLive({sermonEndsAtMs:null} as any);expect((await(await request('/api/state?token=monitor:'+stage.token)).json()).sermonEndsAtMs).toBeUndefined();
  server.updateLive({serviceTiming:{plannedAtMs:'invalid'}} as any);expect((await(await request('/api/state?token='+remote.token)).json()).serviceTiming).toBeUndefined();
  server.updateLive({onAir:false,serviceTiming:timing} as any);for(const token of ['lighting','monitor:'+stage.token,remote.token])expect((await(await request('/api/state?token='+token)).json()).serviceTiming).toBeUndefined();
 });

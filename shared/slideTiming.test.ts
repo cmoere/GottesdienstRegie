@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {blendExperience,bufferTone,estimateServiceSlides,plausibleSamples,slideContent,slideContentKey,heuristicSlideSeconds,planServiceTiming,readAiTimingEstimates,readTimingHistory,recordTimingSample,slideText,slideTimingKey,timingText,type TimingItem} from './slideTiming';
+import {blendExperience,bufferTone,estimateServiceSlides,plausibleSamples,slideContent,slideContentKey,serviceCategory,songRepeats,timingContextFor,timingHistoryKeys,heuristicSlideSeconds,planServiceTiming,readAiTimingEstimates,readTimingHistory,recordTimingSample,slideText,slideTimingKey,timingText,type TimingItem} from './slideTiming';
 
 const slide=(id:string,text:string,extra:Record<string,unknown>={})=>({id,enabled:true,elements:[{type:'text',properties:{text}}],...extra});
 const item=(id:string,type:string,slides:ReturnType<typeof slide>[],extra:Partial<TimingItem>={}):TimingItem=>({id,type,title:'Titel '+id,sectionId:'service',enabled:true,plannedDuration:0,slides,...extra});
@@ -30,7 +30,7 @@ describe('live timing plan',()=>{
  const start=1_000_000;
  it('stretches flexible slides when there is spare time and keeps media fixed',()=>{
   const plan=planServiceTiming(entries,{currentSlideId:'a1',slideStartedAtMs:start,nowMs:start+10_000,endAtMs:start+420_000})!;
-  expect(plan.slideTargetMs).toBe(120_000);expect(plan.slideRemainingMs).toBe(110_000);expect(plan.bufferMs).toBe(180_000);
+  expect(plan.slideTargetMs).toBe(120_000);expect(plan.slideRemainingMs).toBe(110_000);expect(plan.bufferMs).toBe(180_000);expect(plan.itemRemainingMs).toBe(230_000);
   expect(planServiceTiming(entries,{currentSlideId:'v1',slideStartedAtMs:start,nowMs:start,endAtMs:start+100_000})!.slideTargetMs).toBe(60_000);
  });
  it('shortens flexible slides when running late and reports a negative buffer',()=>{
@@ -38,7 +38,7 @@ describe('live timing plan',()=>{
   expect(plan.slideTargetMs).toBe(40_000);expect(plan.slideRemainingMs).toBe(-30_000);expect(plan.bufferMs).toBe(-70_000);
  });
  it('falls back to the plain estimate without an end and ignores unknown slides',()=>{
-  expect(planServiceTiming(entries,{currentSlideId:'b1',slideStartedAtMs:start,nowMs:start+5000})).toEqual({slideTargetMs:60_000,slideRemainingMs:55_000,restPlannedMs:0});
+  expect(planServiceTiming(entries,{currentSlideId:'b1',slideStartedAtMs:start,nowMs:start+5000})).toEqual({slideTargetMs:60_000,slideRemainingMs:55_000,itemRemainingMs:55_000,restPlannedMs:0});
   expect(planServiceTiming(entries,{currentSlideId:'missing',slideStartedAtMs:start,nowMs:start})).toBeNull();
  });
  it('formats signed times and shares the badge tones',()=>{
@@ -99,5 +99,30 @@ describe('slide content analysis',()=>{
   expect(slideTimingKey(noted,noted.slides[0])).toBe(slideTimingKey(base,base.slides[0]));
   expect(slideContentKey(noted,noted.slides[0])).not.toBe(slideContentKey(base,base.slides[0]));
   expect(slideContentKey(base,{...base.slides[0],elements:[...base.slides[0].elements,{type:'image',properties:{}}]})).not.toBe(slideContentKey(base,base.slides[0]));
+ });
+});
+
+describe('kind of service, preacher and song repeats',()=>{
+ it('recognises the kind of service from the event title and keeps the preacher of the event',()=>{
+  expect(serviceCategory('Familiengottesdienst')).toBe('familie');expect(serviceCategory('Gottesdienst mit Abendmahl')).toBe('abendmahl');expect(serviceCategory('Gottesdienst')).toBeUndefined();
+  expect(timingContextFor({titel:'Taufgottesdienst',prediger:' Pastor Meier '})).toEqual({category:'taufe',preacher:'Pastor Meier'});expect(timingContextFor(null)).toEqual({});
+ });
+ it('stores sermons per preacher and every slide per kind of service, without names in the keys',()=>{
+  const key='v1:0123456789abcdef',keys=timingHistoryKeys(key,{title:'Predigt'},{category:'familie',preacher:'Pastor Meier'});
+  expect(keys[0]).toBe(key);expect(keys).toContain(key+'@a:familie');expect(keys.some(entry=>/@p:[0-9a-f]{8}$/.test(entry))).toBe(true);expect(keys.join()).not.toContain('Meier');
+  expect(timingHistoryKeys(key,{title:'Lied'},{category:'familie',preacher:'Pastor Meier'})).toEqual([key,key+'@a:familie']);
+ });
+ it('prefers the preacher, then the kind of service, once there are two measurements',()=>{
+  const sermon=item('s','content',[slide('s1','Predigt')],{title:'Predigt'}),key=slideTimingKey(sermon,sermon.slides[0]);
+  const [, kind,preacher]=timingHistoryKeys(key,sermon,{category:'familie',preacher:'Pastor Meier'}).length===3?[key,key+'@a:familie',timingHistoryKeys(key,sermon,{preacher:'Pastor Meier'})[1]]:[];
+  const history={[key]:[600,600],[kind]:[900,900],[preacher]:[1200,1200]};
+  expect(estimateServiceSlides([sermon],{history,context:{category:'familie',preacher:'Pastor Meier'}})[0].seconds).toBe(1200);
+  expect(estimateServiceSlides([sermon],{history,context:{category:'familie',preacher:'Pastorin Neu'}})[0].seconds).toBe(900);
+  expect(estimateServiceSlides([sermon],{history:{...history,[preacher]:[1200]},context:{category:'familie',preacher:'Pastor Meier'}})[0].seconds).toBe(900);
+  expect(estimateServiceSlides([sermon],{history})[0].seconds).toBe(600);
+ });
+ it('reads repeat markers in song texts and lengthens the rule of thumb',()=>{
+  expect(songRepeats('Halleluja (2x)')).toBe(2);expect(songRepeats('Amen x3')).toBe(3);expect(songRepeats('Ehre sei Gott 4×')).toBe(4);expect(songRepeats('Refrain Wdh.')).toBe(2);expect(songRepeats('Strophe 2')).toBe(1);
+  expect(heuristicSlideSeconds({type:'song'},slide('a','A\nB\nC\nD\nE\nF (3x)'))).toBe(90);
  });
 });

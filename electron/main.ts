@@ -79,6 +79,7 @@ import {handleExternalLoopRead,handleWeatherLocationSearch} from './externalLoop
 import {CommunitySnapshotCache} from './CommunitySnapshotCache';
 import {SermonCatalog} from '../shared/SermonCatalog';
 import {createSermonSource} from './SermonSource';
+import {sermonPreacherIdentity} from '../shared/sermons';
 import {sendToLiveWindow} from './windowSafety';
 import {updatePromptAction} from './updatePromptModel';
 import {loginItemSettings,resolveLoginStartup,runBackgroundUpdateCheck,validateLoginPreferences,shouldCheckAfterWorkspace} from './loginStartup';
@@ -310,6 +311,8 @@ app.whenReady().then(async() => {
   let quizCache:QuizQuestion[]=[],quizAt=0,quizRead:Promise<QuizQuestion[]>|undefined;
   ipcMain.handle('community:quiz-read',()=>{if(quizRead)return quizRead;if(quizAt&&Date.now()-quizAt<25000)return quizCache;quizRead=fetch('https://philippusgemeindebie-default-rtdb.europe-west1.firebasedatabase.app/quizQuestions.json',{signal:AbortSignal.timeout(6000),cache:'no-store'}).then(async response=>{if(!response.ok)throw Error('QUIZ_READ_FAILED');const raw=await response.json();quizCache=normalizeQuizQuestions(raw);quizAt=Date.now();return quizCache}).finally(()=>{quizRead=undefined});return quizRead});
   ipcMain.handle('community:sermons-read',()=>{sermonCatalog.start();return sermonCatalog.read()});
+  // Only a one-way hash leaves the main process, so unpublished sermon details are never exposed.
+  ipcMain.handle('community:sermon-preacher',(_event,date:unknown)=>{sermonCatalog.start();if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date))return null;const identity=sermonPreacherIdentity(sermonCatalog.rawSermons(),date);return identity?'sp-'+createHash('sha256').update('gottesdienstregie-preacher\u0000'+identity).digest('hex').slice(0,16):null});
   app.once('will-quit',()=>sermonCatalog.dispose());
   const communityStops=new Map<number,Array<()=>void>>();
   const externalLoopService=new ExternalLoopService({cacheDirectory:path.join(app.getPath('userData'),'cache','external-loop')});

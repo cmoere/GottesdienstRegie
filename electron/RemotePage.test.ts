@@ -31,5 +31,6 @@ it('embeds the service timing badge with colored backgrounds and a server clock 
  expect(script).toContain('serverOffsetMs=state.serverNowMs-Date.now()');
  expect(script).toContain('const timingBadge=(');
  expect(script).toContain('now>timing.startedAtMs+limit');
+ expect(html).toContain('<div id="sermon-timer" role="timer" hidden><svg');expect(html).toContain('#sermon-timer[data-overrun=true]{background:#d70015}');expect(script).toContain('function showSermonTimer()');
  expect(()=>new Function(script)).not.toThrow();
 });

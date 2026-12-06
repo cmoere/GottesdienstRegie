@@ -8,6 +8,8 @@ export class SermonCatalog{
  private snapshot:SermonSnapshot={revision:0,state:'loading',slots:[],nextRefreshAt:0};
  constructor(private source:SermonSource,private clock=()=>Date.now()){}
  read(){return this.snapshot}
+ /** Raw sermon records for internal, operator-side lookups; never send them to a renderer. */
+ rawSermons(){return this.raw}
  subscribe(listener:(snapshot:SermonSnapshot)=>void){this.listeners.add(listener);listener(this.snapshot);return()=>{this.listeners.delete(listener)}}
  start(){
   if(this.started)return;this.started=true;
