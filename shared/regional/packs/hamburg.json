@@ -2885,7 +2885,13 @@
     "operatorSource_038b78751d96116d": "YouTube is noch nich verbunnen.",
     "operatorSource_cffb24cd7c5c4bf2": "Google-Togangsdatei laden",
     "operatorSource_c278e202ead37e28": "Nochmal verbinnen",
-    "operatorSource_8e4d258251950ffa": "Mit YouTube verbinnen"
+    "operatorSource_8e4d258251950ffa": "Mit YouTube verbinnen",
+    "operatorSource_99280ba21d5f9bc2": "Teel vun de Opnahm",
+    "operatorSource_21d017c40a91c157": "PC",
+    "operatorSource_c5552f6a9bebb0a2": "Beid",
+    "operatorSource_c800ec1834ba8f76": "De Opnahm blifft blots op dissen PC.",
+    "operatorSource_9e11109a78f2e9b1": "De Opnahm warrt na'n Gottsdeenst hoochladen; de Datei op'n PC warrt eerst na den bestätigten Upload wegdaan.",
+    "operatorSource_c9b347afb60860f0": "De Opnahm blifft op dissen PC un warrt na'n Gottsdeenst ok noch hoochladen."
   },
   "native": {
     "updateAvailableTitle": "Niege Verschoon is dor",
@@ -3054,8 +3060,10 @@
     "remoteResetLiveDone": "Die Liveansicht wird neu verbunden.",
     "remoteShowOrder": "Ablauf anzeigen",
     "remoteLightingNoColor": "Keine farbige Lichtempfehlung",
-    "importWarning_410d86729d50": "Bewerkbore Kopie mit Layout, Biller, Formen un Formateren. Animationen, Effekte un nich installeerte Schriften köönt vun dat Original afwieken. För de originalgetreue Weddergaav in dat PowerPoint-Element „Original wiedergeben“ wählen; installeert PowerPoint ünner Windows is nödig.",
-    "importWarning_30c10b36b633": "En paar Biller sünd in en Format, dat nich wiest warrn kann (to'n Bispeel EMF/WMF), oder sünd to groot; de sünd utlaten worrn.",
-    "importWarning_5dc4a6ab0cff": "Tabellen sünd as Text övernahmen worrn; Diagramme, SmartArt un inbett'te Objekten fehlt in de bewerkbore Kopie."
+    "importWarning_361c5143c415": "Bewerkbore Kopie mit Layout, Biller, Formen un Formateren. Effekte, Bewegungspadden un nich installeerte Schriften köönt vun dat Original afwieken. För de originalgetreue Weddergaav in dat PowerPoint-Element „Original wiedergeben“ wählen; installeert PowerPoint ünner Windows is nödig.",
+    "importWarning_f7d804dcc809": "En paar Biller sünd in en Format, dat nich wiest warrn kann, oder sünd to groot; de sünd utlaten worrn.",
+    "importWarning_3dd46895e2de": "En paar Diagramme, SmartArt-Grafiken oder inbett'te Objekten kunnen nich nabuut warrn un fehlt in de bewerkbore Kopie.",
+    "importWarning_4bb1ed82d63c": "Klick-Animationen sünd as enkelte Folienschreed övernahmen worrn.",
+    "importWarning_07632f486afd": "Bi en paar Folien kunnen Layout oder Master nich leest warrn; de sünd ahn ehr Vörgaven övernahmen worrn."
   }
 }

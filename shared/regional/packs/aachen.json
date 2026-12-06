@@ -2885,7 +2885,13 @@
     "operatorSource_038b78751d96116d": "YouTube es noch nit verbonge.",
     "operatorSource_cffb24cd7c5c4bf2": "Google-Zojangsdatei laade",
     "operatorSource_c278e202ead37e28": "Neu verbinge",
-    "operatorSource_8e4d258251950ffa": "Met YouTube verbinge"
+    "operatorSource_8e4d258251950ffa": "Met YouTube verbinge",
+    "operatorSource_99280ba21d5f9bc2": "Ziel vun dä Opnahm",
+    "operatorSource_21d017c40a91c157": "PC",
+    "operatorSource_c5552f6a9bebb0a2": "Beids",
+    "operatorSource_c800ec1834ba8f76": "De Opnahm bliev nur op däm PC.",
+    "operatorSource_9e11109a78f2e9b1": "De Opnahm weed nohm Jottesdeens huhjelade; de Datei op däm PC weed eets nohm bestätichte Upload fottjemaht.",
+    "operatorSource_c9b347afb60860f0": "De Opnahm bliev op däm PC un weed nohm Jottesdeens zosätzlich huhjelade."
   },
   "native": {
     "updateAvailableTitle": "En neue Version es do",
@@ -3054,8 +3060,10 @@
     "remoteResetLiveDone": "Die Liveansicht wird neu verbunden.",
     "remoteShowOrder": "Ablauf anzeigen",
     "remoteLightingNoColor": "Keine farbige Lichtempfehlung",
-    "importWarning_410d86729d50": "Bearbeitbare Kopie met Layout, Belder, Forme un Formatierung. Animatione, Effekte un nit installierte Schrifte künne vum Orijinal avwiche. För de orijinaljetreue Wiederjab em PowerPoint-Element „Original wiedergeben“ uuswähle; installiertes PowerPoint unger Windows es nüüdisch.",
-    "importWarning_30c10b36b633": "Paar Belder sin en enem Format, dat mer nit aanzeije kann (zum Beispill EMF/WMF), oder sin ze jroß; die sin usjelooße woode.",
-    "importWarning_5dc4a6ab0cff": "Tabelle sin als Text övvernomme woode; Diagramme, SmartArt un enjebettete Objekte fähle en dä bearbeitbare Kopie."
+    "importWarning_361c5143c415": "Bearbeitbare Kopie met Layout, Belder, Forme un Formatierung. Effekte, Bewäjungspfade un nit installierte Schrifte künne vum Orijinal avwiche. För de orijinaljetreue Wiederjab em PowerPoint-Element „Original wiedergeben“ uuswähle; installiertes PowerPoint unger Windows es nüüdisch.",
+    "importWarning_f7d804dcc809": "Paar Belder sin en enem Format, dat mer nit aanzeije kann, oder sin ze jroß; die sin usjelooße woode.",
+    "importWarning_3dd46895e2de": "Paar Diagramme, SmartArt-Jrafike oder enjebettete Objekte kunnte nit nohjebaut wääde un fähle en dä bearbeitbare Kopie.",
+    "importWarning_4bb1ed82d63c": "Klick-Animatione sin als einzelne Folieschrette övvernomme woode.",
+    "importWarning_07632f486afd": "Bei paar Folie kunnte Layout oder Master nit jelese wääde; die sin ohne dä ehr Vorjabe övvernomme woode."
   }
 }

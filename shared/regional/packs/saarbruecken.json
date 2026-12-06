@@ -2885,7 +2885,13 @@
     "operatorSource_038b78751d96116d": "YouTube is noch net verbonn.",
     "operatorSource_cffb24cd7c5c4bf2": "Google-Zugangsdatei laade",
     "operatorSource_c278e202ead37e28": "Nomol verbinne",
-    "operatorSource_8e4d258251950ffa": "Mit YouTube verbinne"
+    "operatorSource_8e4d258251950ffa": "Mit YouTube verbinne",
+    "operatorSource_99280ba21d5f9bc2": "Ziel vun da Ufnahm",
+    "operatorSource_21d017c40a91c157": "PC",
+    "operatorSource_c5552f6a9bebb0a2": "Beides",
+    "operatorSource_c800ec1834ba8f76": "Die Ufnahm bleibt nur uff dem PC.",
+    "operatorSource_9e11109a78f2e9b1": "Die Ufnahm gebbt nom Gottesdienscht hochgelaad; die Datei uffm PC gebbt erscht nom bestätischde Upload gelöscht.",
+    "operatorSource_c9b347afb60860f0": "Die Ufnahm bleibt uffm PC un gebbt nom Gottesdienscht zusätzlich hochgelaad."
   },
   "native": {
     "updateAvailableTitle": "Neie Version is do",
@@ -3054,8 +3060,10 @@
     "remoteResetLiveDone": "Die Liveansicht wird neu verbunden.",
     "remoteShowOrder": "Ablauf anzeigen",
     "remoteLightingNoColor": "Keine farbige Lichtempfehlung",
-    "importWarning_410d86729d50": "Bearbeitbar Kopie mit Layout, Bilder, Forme un Formatierung. Animatione, Effekte un net installiert Schrifte kinne vum Original abweiche. Fa die originalgetreie Wiedergab im PowerPoint-Element „Original wiedergeben“ wähle; installiertes PowerPoint unner Windows is nedich.",
-    "importWarning_30c10b36b633": "E paar Bilder sinn in emme Format, wo ma net aanzeije kann (zum Beispiel EMF/WMF), odda sinn se groß; die sinn wegjelass wor.",
-    "importWarning_5dc4a6ab0cff": "Tabelle sinn als Text iwwanomm wor; Diagramme, SmartArt un ingebett Objekte fehle in da bearbeitbar Kopie."
+    "importWarning_361c5143c415": "Bearbeitbar Kopie mit Layout, Bilder, Forme un Formatierung. Effekte, Bewegungspfade un net installiert Schrifte kinne vum Original abweiche. Fa die originalgetreie Wiedergab im PowerPoint-Element „Original wiedergeben“ wähle; installiertes PowerPoint unner Windows is nedich.",
+    "importWarning_f7d804dcc809": "E paar Bilder sinn in emme Format, wo ma net aanzeije kann, odda sinn se groß; die sinn wegjelass wor.",
+    "importWarning_3dd46895e2de": "E paar Diagramme, SmartArt-Grafike odda ingebett Objekte hann net nohgebaut gin kinne un fehle in da bearbeitbar Kopie.",
+    "importWarning_4bb1ed82d63c": "Klick-Animatione sinn als einzelne Folieschritte iwwanomm wor.",
+    "importWarning_07632f486afd": "Bei e paar Folie hann Layout odda Master net gelees gin kinne; die sinn ohne ihr Vorgab iwwanomm wor."
   }
 }

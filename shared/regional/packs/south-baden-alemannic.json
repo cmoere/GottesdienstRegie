@@ -2885,7 +2885,13 @@
     "operatorSource_038b78751d96116d": "YouTube isch no nit verbunde.",
     "operatorSource_cffb24cd7c5c4bf2": "Google-Zuegangsdatei lade",
     "operatorSource_c278e202ead37e28": "Nomol verbinde",
-    "operatorSource_8e4d258251950ffa": "Mit YouTube verbinde"
+    "operatorSource_8e4d258251950ffa": "Mit YouTube verbinde",
+    "operatorSource_99280ba21d5f9bc2": "Ziil vu dr Ufnahm",
+    "operatorSource_21d017c40a91c157": "PC",
+    "operatorSource_c5552f6a9bebb0a2": "Beides",
+    "operatorSource_c800ec1834ba8f76": "D Ufnahm blibt nur uf däm PC.",
+    "operatorSource_9e11109a78f2e9b1": "D Ufnahm wird noch em Gottesdienscht ufeglade; d Datei uf em PC wird erscht noch em bstätigte Upload glöscht.",
+    "operatorSource_c9b347afb60860f0": "D Ufnahm blibt uf däm PC und wird noch em Gottesdienscht zuesätzlich ufeglade."
   },
   "native": {
     "updateAvailableTitle": "Neui Version verfügbar",
@@ -3054,8 +3060,10 @@
     "remoteResetLiveDone": "Die Liveansicht wird neu verbunden.",
     "remoteShowOrder": "Ablauf anzeigen",
     "remoteLightingNoColor": "Keine farbige Lichtempfehlung",
-    "importWarning_410d86729d50": "Bearbeitbari Kopie mit Layout, Bilder, Forme und Formatierig. Animatione, Effekt und nit installierti Schrifte chönne vum Original abwiiche. Für d originalgetreui Wiedergab im PowerPoint-Element „Original wiedergeben“ uswähle; installierts PowerPoint unter Windows isch nötig.",
-    "importWarning_30c10b36b633": "E paar Bilder sin in emme Format, wo mer nit aazeige cha (zum Biispiil EMF/WMF), oder sin z groß; die sin wegglo worre.",
-    "importWarning_5dc4a6ab0cff": "Tabelle sin als Text übernumme worre; Diagramm, SmartArt und iibetteti Objekt fehle in dr bearbeitbare Kopie."
+    "importWarning_361c5143c415": "Bearbeitbari Kopie mit Layout, Bilder, Forme und Formatierig. Effekt, Bewegigspfad und nit installierti Schrifte chönne vum Original abwiiche. Für d originalgetreui Wiedergab im PowerPoint-Element „Original wiedergeben“ uswähle; installierts PowerPoint unter Windows isch nötig.",
+    "importWarning_f7d804dcc809": "E paar Bilder sin in emme Format, wo mer nit aazeige cha, oder sin z groß; die sin wegglo worre.",
+    "importWarning_3dd46895e2de": "E paar Diagramm, SmartArt-Grafike oder iibetteti Objekt hän nit nochebaut werre chönne und fehle in dr bearbeitbare Kopie.",
+    "importWarning_4bb1ed82d63c": "Klick-Animatione sin als einzelni Folieschritt übernumme worre.",
+    "importWarning_07632f486afd": "Bi e paar Folie hän Layout oder Master nit glese werre chönne; die sin ohni ihri Vorgabe übernumme worre."
   }
 }

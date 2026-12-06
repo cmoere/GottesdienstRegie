@@ -2885,7 +2885,13 @@
     "operatorSource_038b78751d96116d": "YouTube ass nach net verbonnen.",
     "operatorSource_cffb24cd7c5c4bf2": "Google-Zougangsfichier lueden",
     "operatorSource_c278e202ead37e28": "Nach eng Kéier verbannen",
-    "operatorSource_8e4d258251950ffa": "Mat YouTube verbannen"
+    "operatorSource_8e4d258251950ffa": "Mat YouTube verbannen",
+    "operatorSource_99280ba21d5f9bc2": "Zil vun der Opnam",
+    "operatorSource_21d017c40a91c157": "PC",
+    "operatorSource_c5552f6a9bebb0a2": "Béides",
+    "operatorSource_c800ec1834ba8f76": "D'Opnam bleift nëmmen op dësem PC.",
+    "operatorSource_9e11109a78f2e9b1": "D'Opnam gëtt nom Gottesdéngscht eropgelueden; de Fichier um PC gëtt eréischt nom confirméierten Upload geläscht.",
+    "operatorSource_c9b347afb60860f0": "D'Opnam bleift op dësem PC a gëtt nom Gottesdéngscht zousätzlech eropgelueden."
   },
   "native": {
     "updateAvailableTitle": "Neie Version is do",
@@ -3054,8 +3060,10 @@
     "remoteResetLiveDone": "Die Liveansicht wird neu verbunden.",
     "remoteShowOrder": "Ablauf anzeigen",
     "remoteLightingNoColor": "Keine farbige Lichtempfehlung",
-    "importWarning_410d86729d50": "Bearbeitbar Kopie mat Layout, Biller, Formen a Formatéierung. Animatiounen, Effekter an net installéiert Schrëften kënne vum Original ofwäichen. Fir déi originalgetrei Erëmgi am PowerPoint-Element „Original wiedergeben“ auswielen; installéiert PowerPoint ënner Windows ass néideg.",
-    "importWarning_30c10b36b633": "E puer Biller sinn an engem Format, dat net ugewise ka ginn (zum Beispill EMF/WMF), oder si ze grouss; si goufen ausgelooss.",
-    "importWarning_5dc4a6ab0cff": "Tabelle goufen als Text iwwerholl; Diagrammer, SmartArt an agebett Objeten feelen an der bearbeitbarer Kopie."
+    "importWarning_361c5143c415": "Bearbeitbar Kopie mat Layout, Biller, Formen a Formatéierung. Effekter, Beweegungsweeër an net installéiert Schrëften kënne vum Original ofwäichen. Fir déi originalgetrei Erëmgi am PowerPoint-Element „Original wiedergeben“ auswielen; installéiert PowerPoint ënner Windows ass néideg.",
+    "importWarning_f7d804dcc809": "E puer Biller sinn an engem Format, dat net ugewise ka ginn, oder si ze grouss; si goufen ausgelooss.",
+    "importWarning_3dd46895e2de": "E puer Diagrammer, SmartArt-Grafiken oder agebett Objeten konnten net nogebaut ginn a feelen an der bearbeitbarer Kopie.",
+    "importWarning_4bb1ed82d63c": "Klick-Animatiounen goufen als eenzel Folieschrëtt iwwerholl.",
+    "importWarning_07632f486afd": "Bei e puer Folie konnten Layout oder Master net gelies ginn; si goufen ouni hir Virgaben iwwerholl."
   }
 }

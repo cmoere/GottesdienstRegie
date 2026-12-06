@@ -2885,7 +2885,13 @@
     "operatorSource_038b78751d96116d": "YouTube is noch net verbunne.",
     "operatorSource_cffb24cd7c5c4bf2": "Google-Zugangsdatei lade",
     "operatorSource_c278e202ead37e28": "Nochemol verbinne",
-    "operatorSource_8e4d258251950ffa": "Mit YouTube verbinne"
+    "operatorSource_8e4d258251950ffa": "Mit YouTube verbinne",
+    "operatorSource_99280ba21d5f9bc2": "Ziel vun de Aufnahm",
+    "operatorSource_21d017c40a91c157": "PC",
+    "operatorSource_c5552f6a9bebb0a2": "Beides",
+    "operatorSource_c800ec1834ba8f76": "Die Aufnahm bleibt nur uff dem PC.",
+    "operatorSource_9e11109a78f2e9b1": "Die Aufnahm werd nachm Gottesdienst hochgelade; die Datei uffm PC werd erst nach em bestätigte Upload gelöscht.",
+    "operatorSource_c9b347afb60860f0": "Die Aufnahm bleibt uffm PC un werd nachm Gottesdienst zusätzlich hochgelade."
   },
   "native": {
     "updateAvailableTitle": "Neie Version verfügbar",
@@ -3054,8 +3060,10 @@
     "remoteResetLiveDone": "Die Liveansicht wird neu verbunden.",
     "remoteShowOrder": "Ablauf anzeigen",
     "remoteLightingNoColor": "Keine farbige Lichtempfehlung",
-    "importWarning_410d86729d50": "Bearbeitbare Kopie mit Layout, Bilder, Forme un Formatierung. Animatione, Effekte un net installierte Schrifte könne vom Original abweiche. Für die originalgetreue Wiedergabe im PowerPoint-Element „Original wiedergeben“ wähle; installiertes PowerPoint unner Windows is nötig.",
-    "importWarning_30c10b36b633": "E paar Bilder sin in em Format, des mer net aazeische kann (zum Beispiel EMF/WMF), oder sin zu groß; die sin weggelasse worn.",
-    "importWarning_5dc4a6ab0cff": "Tabelle sin als Text übernomme worn; Diagramme, SmartArt un eingebettete Objekte fehle in de bearbeitbare Kopie."
+    "importWarning_361c5143c415": "Bearbeitbare Kopie mit Layout, Bilder, Forme un Formatierung. Effekte, Bewegungspfade un net installierte Schrifte könne vom Original abweiche. Für die originalgetreue Wiedergabe im PowerPoint-Element „Original wiedergeben“ wähle; installiertes PowerPoint unner Windows is nötig.",
+    "importWarning_f7d804dcc809": "E paar Bilder sin in em Format, des mer net aazeische kann, oder sin zu groß; die sin weggelasse worn.",
+    "importWarning_3dd46895e2de": "E paar Diagramme, SmartArt-Grafike oder eingebettete Objekte konnte net nachgebaut wern un fehle in de bearbeitbare Kopie.",
+    "importWarning_4bb1ed82d63c": "Klick-Animatione sin als einzelne Folieschritte übernomme worn.",
+    "importWarning_07632f486afd": "Bei e paar Folie konnte Layout oder Master net gelese wern; die sin ohne dene ihr Vorgabe übernomme worn."
   }
 }

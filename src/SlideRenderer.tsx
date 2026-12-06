@@ -26,6 +26,7 @@ import {remainingCountdownMs} from './countdownClock';
 import {AppClock} from './community/AppClock';
 import type { Slide, SlideElement } from "./store";
 import { fontStack } from "./fonts";
+import {readTextRuns,TextRunsContent} from './textRuns';
 import {
   applyAudioRoute,
   defaultAudioRouting,
@@ -76,6 +77,7 @@ export function elementStyle(element: SlideElement): CSSProperties {
     letterSpacing: outputLength(Number(value.letterSpacing ?? 0) / 19.2),
     textAlign: (value.align ?? "center") as CSSProperties["textAlign"],
     textShadow: shadows,
+    textDecoration: value.textDecoration==="underline"?"underline":undefined,
     WebkitTextStroke: String(value.textOutline ?? "") || undefined,
     padding: outputLength(Number(value.padding ?? 0) / 19.2),
     alignItems:
@@ -538,7 +540,7 @@ function RenderElement({
       className={`slide-renderer-element text ${properties.animation === "fade-in" && (mode === "live"||mode==='mirror') ? "element-animation-fade-in" : ""}`}
       style={properties.preparedAnnouncementText===true?{...style,display:'block',whiteSpace:'pre',overflow:'hidden'}:style}
     >
-      {Number(properties.announcementScrollHeight)>0?<AnnouncementScrollingText properties={properties} startedAtMs={startedAtMs} live={mode==='live'||mode==='mirror'}/>:properties.preparedAnnouncementText===true?<AnnouncementRichText value={properties.announcementRichLines} text={String(properties.text??'')}/>:String(properties.text ?? "")}
+      {Number(properties.announcementScrollHeight)>0?<AnnouncementScrollingText properties={properties} startedAtMs={startedAtMs} live={mode==='live'||mode==='mirror'}/>:properties.preparedAnnouncementText===true?<AnnouncementRichText value={properties.announcementRichLines} text={String(properties.text??'')}/>:<ImportedTextContent properties={properties}/>}
     </div>
   );
 }
@@ -759,3 +761,9 @@ export const SlideRenderer=memo(function SlideRenderer({
     </div>
   );
 });
+
+/** Plain element text, or the formatted parts of an imported PowerPoint text while the text is unchanged. */
+function ImportedTextContent({properties}:{properties:SlideElement["properties"]}){
+  const text=String(properties.text ?? ""),runs=useMemo(()=>readTextRuns(properties.textRuns,text),[properties.textRuns,text]);
+  return runs?<TextRunsContent runs={runs}/>:<>{text}</>;
+}

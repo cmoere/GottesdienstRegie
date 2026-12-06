@@ -13,7 +13,7 @@ async function setup(options:{onAir?:boolean;private?:boolean;release?:number}={
   if(u.endsWith('/releases'))return new Response(JSON.stringify({id:7,assets:[]}),{status:201});
   return new Response('{}',{status:500})}) as unknown as typeof fetch;
  const upload=vi.fn(async()=>{});let onAir=options.onAir??false;
- const service=new SermonRecordingService({settings:path.join(dir,'s.json'),queue:path.join(dir,'q.json')},{enabled:true,folder,target:'github',repository:'cmoere/GottesdienstRegie-Predigten',audioDeviceId:''},async()=>'token',()=>onAir,request,upload);services.push(service);
+ const service=new SermonRecordingService({settings:path.join(dir,'s.json'),queue:path.join(dir,'q.json')},{enabled:true,folder,destination:'both' as const,target:'github',repository:'cmoere/GottesdienstRegie-Predigten',audioDeviceId:''},async()=>'token',()=>onAir,request,upload);services.push(service);
  await service.initialize();return {service,folder,calls,upload,setOnAir:(value:boolean)=>{onAir=value}};
 }
 describe('sermon recording files',()=>{
@@ -31,8 +31,8 @@ describe('sermon recording files',()=>{
   await service.configure({enabled:true});await service.begin({date:'2026-12-06',startedAtMs:0});expect(await service.finish()).toBeNull();expect((await readdir(folder)).filter(f=>f.endsWith('.part'))).toEqual([]);
  });
  it('validates settings',()=>{
-  const fallback={enabled:false,folder:'/x',target:'youtube' as const,repository:'a/b',audioDeviceId:''};
-  expect(readSermonRecordingSettings({enabled:true,folder:'relativ',repository:'bad repo',audioDeviceId:'mic'},fallback)).toEqual({enabled:true,folder:'/x',target:'youtube',repository:'a/b',audioDeviceId:'mic'});
+  const fallback={enabled:false,folder:'/x',destination:'both' as const,target:'youtube' as const,repository:'a/b',audioDeviceId:''};
+  expect(readSermonRecordingSettings({enabled:true,folder:'relativ',repository:'bad repo',audioDeviceId:'mic'},fallback)).toEqual({enabled:true,folder:'/x',destination:'both',target:'youtube',repository:'a/b',audioDeviceId:'mic'});
  });
 });
 describe('sermon recording upload',()=>{

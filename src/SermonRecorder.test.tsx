@@ -5,7 +5,7 @@ const track=(kind:string)=>({kind,stop:vi.fn()});
 let api:any;
 beforeEach(()=>{FakeRecorder.instances=[];(globalThis as any).MediaRecorder=FakeRecorder;(globalThis as any).MediaStream=class{constructor(public tracks:any[]){}getTracks(){return this.tracks}};
  Object.defineProperty(navigator,'mediaDevices',{configurable:true,value:{getUserMedia:vi.fn(async(c:any)=>({getVideoTracks:()=>c.video?[track('video')]:[],getAudioTracks:()=>c.audio?[track('audio')]:[],getTracks:()=>[track(c.video?'video':'audio')]}))}});
- api={status:vi.fn(async()=>({settings:{enabled:true,folder:'/x',target:'youtube',repository:'a/b',audioDeviceId:'mic-1'},recording:false,pending:0})),source:vi.fn(async()=>'window:1'),begin:vi.fn(async()=>({file:'/x/a.webm'})),append:vi.fn(async()=>({full:false})),finish:vi.fn(async()=>({file:'/x/a.webm'}))};
+ api={status:vi.fn(async()=>({settings:{enabled:true,folder:'/x',destination:'both',target:'youtube',repository:'a/b',audioDeviceId:'mic-1'},recording:false,pending:0})),source:vi.fn(async()=>'window:1'),begin:vi.fn(async()=>({file:'/x/a.webm'})),append:vi.fn(async()=>({full:false})),finish:vi.fn(async()=>({file:'/x/a.webm'}))};
  window.desktop={sermonRecording:api} as any;usePresentation.getState().newDocument('P','2026-12-06');useSermonSession.getState().reset();useSermonRecordingState.setState({recording:false,error:undefined});act(()=>usePresentation.getState().setOnAir(true))});
 afterEach(()=>{cleanup();act(()=>usePresentation.getState().setOnAir(false));delete window.desktop});
 it('records PC audio and the MAIN picture while the sermon runs and finishes the file at the end',async()=>{
@@ -19,7 +19,7 @@ it('records PC audio and the MAIN picture while the sermon runs and finishes the
 });
 it('does not record in test operation or when recording is disabled',async()=>{
  const view=render(<SermonRecorder canSync={false}/>);await act(async()=>{useSermonSession.getState().start(1000);await new Promise(resolve=>setTimeout(resolve,0))});expect(api.begin).not.toHaveBeenCalled();
- useSermonSession.getState().reset();api.status.mockResolvedValue({settings:{enabled:false,folder:'/x',target:'youtube',repository:'a/b',audioDeviceId:''},recording:false,pending:0});view.rerender(<SermonRecorder canSync/>);
+ useSermonSession.getState().reset();api.status.mockResolvedValue({settings:{enabled:false,folder:'/x',destination:'both',target:'youtube',repository:'a/b',audioDeviceId:''},recording:false,pending:0});view.rerender(<SermonRecorder canSync/>);
  await act(async()=>{useSermonSession.getState().start(2000);await new Promise(resolve=>setTimeout(resolve,0))});expect(api.begin).not.toHaveBeenCalled();
 });
 it('records audio only when MAIN is not available',async()=>{

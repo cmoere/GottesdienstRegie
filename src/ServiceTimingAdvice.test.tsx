@@ -21,16 +21,19 @@ it('shifts the planned end by an announced later start but ignores automatic end
  expect(serviceTimingEndAtMs({eventLink:{eventKey:'event'},serviceSession:{plannedAtMs:planned}},[event])).toBe(end);
  expect(serviceTimingEndAtMs({eventLink:undefined,serviceSession:undefined},[event])).toBeUndefined();
 });
-it('estimates slides without experience with the local AI outside ON AIR and stores the answers',async()=>{
+it('estimates slides automatically outside ON AIR once editing has settled, without a button, and stores the answers',async()=>{
  usePresentation.getState().addItem('song',{sectionId:'service',section:'',title:'Lied',body:'Strophe eins'});const song=usePresentation.getState().items.find(i=>i.title==='Lied')!;const key=slideContentKey(song,song.slides[0]);
  const estimate=vi.fn(async(request:any)=>Object.fromEntries(request.slides.map((s:any)=>[s.key,180])));window.desktop={localTiming:{estimate,cancel:vi.fn()}} as any;
- render(<ServiceTimingAdvice/>);await act(async()=>{fireEvent.click(screen.getByRole('button',{name:'Foliendauer mit KI schätzen'}))});
+ render(<ServiceTimingAdvice/>);expect(screen.queryByRole('button')).toBeNull();
+ await act(async()=>{await vi.advanceTimersByTimeAsync(3000)});expect(estimate).not.toHaveBeenCalled();
+ await act(async()=>{await vi.advanceTimersByTimeAsync(1100)});
  expect(estimate).toHaveBeenCalledTimes(1);expect(estimate.mock.calls[0][0].slides.some((s:any)=>s.key===key&&s.type==='song')).toBe(true);expect(useSlideTiming.getState().ai[key]).toBe(180);
- expect(screen.getByRole('status').textContent).toBe('Foliendauern geschätzt');
+ await act(async()=>{await vi.advanceTimersByTimeAsync(10000)});expect(estimate).toHaveBeenCalledTimes(1);
 });
-it('reports an unavailable model without affecting anything else',async()=>{
- usePresentation.getState().addItem('content',{sectionId:'service',section:'',title:'Gebet',body:'Herr'});window.desktop={localTiming:{estimate:vi.fn(async()=>{throw Error('SLIDE_DRAFT_BUSY')}),cancel:vi.fn()}} as any;
- render(<ServiceTimingAdvice/>);await act(async()=>{fireEvent.click(screen.getByRole('button',{name:'Foliendauer mit KI schätzen'}))});expect(screen.getByRole('alert').textContent).toBe('Nicht verfügbar');expect(useSlideTiming.getState().ai).toEqual({});
+it('waits ten minutes after an unavailable model outside ON AIR without affecting anything else',async()=>{
+ usePresentation.getState().addItem('content',{sectionId:'service',section:'',title:'Gebet',body:'Herr'});const estimate=vi.fn(async()=>{throw Error('SLIDE_DRAFT_BUSY')});window.desktop={localTiming:{estimate,cancel:vi.fn()}} as any;
+ render(<ServiceTimingAdvice/>);await act(async()=>{await vi.advanceTimersByTimeAsync(4100)});expect(estimate).toHaveBeenCalledTimes(1);expect(useSlideTiming.getState().ai).toEqual({});
+ await act(async()=>{at('10:35:00');await vi.advanceTimersByTimeAsync(5*60_000)});expect(estimate).toHaveBeenCalledTimes(1);
 });
 it('keeps estimating during ON AIR in the background, starting at the live slide, in small batches',async()=>{
  for(let i=1;i<=10;i++)usePresentation.getState().addItem('content',{sectionId:'service',section:'',title:'Teil '+i,body:'Text '+i});

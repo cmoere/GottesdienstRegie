@@ -2885,7 +2885,13 @@
     "operatorSource_038b78751d96116d": "YouTube is no ned verbundn.",
     "operatorSource_cffb24cd7c5c4bf2": "Google-Zuagangsdatei lodn",
     "operatorSource_c278e202ead37e28": "No amoi verbindn",
-    "operatorSource_8e4d258251950ffa": "Mit YouTube verbindn"
+    "operatorSource_8e4d258251950ffa": "Mit YouTube verbindn",
+    "operatorSource_99280ba21d5f9bc2": "Ziel vo da Aufnahm",
+    "operatorSource_21d017c40a91c157": "PC",
+    "operatorSource_c5552f6a9bebb0a2": "Beides",
+    "operatorSource_c800ec1834ba8f76": "De Aufnahm bleibt nur auf dem PC.",
+    "operatorSource_9e11109a78f2e9b1": "De Aufnahm werd nachm Gottesdienst hochglodn; de Datei aufm PC werd erst nach dem bstätigtn Upload glöscht.",
+    "operatorSource_c9b347afb60860f0": "De Aufnahm bleibt aufm PC und werd nachm Gottesdienst zusätzlich hochglodn."
   },
   "native": {
     "updateAvailableTitle": "Neie Version verfügbar",
@@ -3054,8 +3060,10 @@
     "remoteResetLiveDone": "Die Liveansicht wird neu verbunden.",
     "remoteShowOrder": "Ablauf anzeigen",
     "remoteLightingNoColor": "Keine farbige Lichtempfehlung",
-    "importWarning_410d86729d50": "Bearbeitbare Kopie mit Layout, Buidl, Formen und Formatierung. Animationen, Effekte und ned installierte Schriftn kenna vom Original abweichn. Für de originaltreue Wiedergabe im PowerPoint-Element „Original wiedergeben“ auswähln; installiertes PowerPoint unter Windows is erforderlich.",
-    "importWarning_30c10b36b633": "A paar Buidl san in am Format, des ma ned ozeign ko (zum Beispui EMF/WMF), oder san z'groß; de san weggelassn wordn.",
-    "importWarning_5dc4a6ab0cff": "Tabellen san ois Text übernomma wordn; Diagramme, SmartArt und eibettete Objekte fehln in da bearbeitbarn Kopie."
+    "importWarning_361c5143c415": "Bearbeitbare Kopie mit Layout, Buidl, Formen und Formatierung. Effekte, Bewegungspfad und ned installierte Schriftn kenna vom Original abweichn. Für de originaltreue Wiedergabe im PowerPoint-Element „Original wiedergeben“ auswähln; installiertes PowerPoint unter Windows is erforderlich.",
+    "importWarning_f7d804dcc809": "A paar Buidl san in am Format, des ma ned ozeign ko, oder san z'groß; de san weggelassn wordn.",
+    "importWarning_3dd46895e2de": "A paar Diagramme, SmartArt-Grafikn oder eibettete Objekte hamma ned nachbaun kenna; de fehln in da bearbeitbarn Kopie.",
+    "importWarning_4bb1ed82d63c": "Klick-Animationen san ois einzelne Folienschritt übernomma wordn.",
+    "importWarning_07632f486afd": "Bei a paar Folien hamma Layout oder Master ned lesn kenna; de san ohne eana Vorgabn übernomma wordn."
   }
 }

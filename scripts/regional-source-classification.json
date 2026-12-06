@@ -13751,6 +13751,156 @@
       "context": "ConditionalExpression",
       "text": "Bearbeitbare Textkopie: Layout, Bilder und Originalanimationen werden nicht originalgetreu wiedergegeben. Für Originalwiedergabe im PowerPoint-Element „Original wiedergeben“ wählen; installiertes PowerPoint unter Windows ist erforderlich.",
       "reason": "2026-12-06: Import warning of the PowerPoint editable copy. The persisted import report keeps the German source sentence; the native presentation:import handler shows it through localizeImportWarning(warning,nativeText), backed by an authored importWarningTemplates resource in all 31 packs."
+    },
+    "source.9ad51b507dc9e5e9fcdf.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "property:images",
+      "text": "Einige Bilder liegen in einem Format vor, das nicht angezeigt werden kann, oder sind zu groß; sie wurden ausgelassen.",
+      "reason": "2026-12-07: Import warning of the PowerPoint editable copy. The persisted import report keeps the German source sentence; the native presentation:import handler shows it through localizeImportWarning(warning,nativeText), backed by an authored importWarningTemplates resource in all 31 packs."
+    },
+    "source.4870b1b39c62c462e2ca.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "property:frames",
+      "text": "Einige Diagramme, SmartArt-Grafiken oder eingebettete Objekte konnten nicht nachgebaut werden und fehlen in der bearbeitbaren Kopie.",
+      "reason": "2026-12-07: Import warning of the PowerPoint editable copy. The persisted import report keeps the German source sentence; the native presentation:import handler shows it through localizeImportWarning(warning,nativeText), backed by an authored importWarningTemplates resource in all 31 packs."
+    },
+    "source.f8989000a1604e116eab.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "property:builds",
+      "text": "Klick-Animationen wurden als einzelne Folienschritte übernommen.",
+      "reason": "2026-12-07: Import warning of the PowerPoint editable copy. The persisted import report keeps the German source sentence; the native presentation:import handler shows it through localizeImportWarning(warning,nativeText), backed by an authored importWarningTemplates resource in all 31 packs."
+    },
+    "source.9586020116b9dd813cf8.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "property:standalone",
+      "text": "Bei einigen Folien konnten Layout oder Master nicht gelesen werden; sie wurden ohne deren Vorgaben übernommen.",
+      "reason": "2026-12-07: Import warning of the PowerPoint editable copy. The persisted import report keeps the German source sentence; the native presentation:import handler shows it through localizeImportWarning(warning,nativeText), backed by an authored importWarningTemplates resource in all 31 packs."
+    },
+    "source.ae5e41937b234e2539b6.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "property:text",
+      "text": "{expression1}",
+      "reason": "2026-12-07: Imported document data: default series name and step titles of the editable copy are persisted presentation content in the document language, like other imported titles; not operator interface text."
+    },
+    "source.ac764be79d14d6addd5a.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "BinaryExpression",
+      "text": "Reihe {expression1}",
+      "reason": "2026-12-07: Imported document data: default series name and step titles of the editable copy are persisted presentation content in the document language, like other imported titles; not operator interface text."
+    },
+    "source.d18367c4b020adfabd26.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "CallExpression",
+      "text": "<text x=\"{expression1}\" y=\"{expression2}\" font-size=\"{expression3}\" text-anchor=\"middle\" font-weight=\"600\">{expression4}</text>",
+      "reason": "2026-12-07: SVG markup template of the chart picture generated from cached chart values; attribute syntax and numbers only, the visible labels come from the presentation file (document data), not operator prose."
+    },
+    "source.23b83337018a5159594a.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "CallExpression",
+      "text": "<rect x=\"{expression1}\" y=\"{expression2}\" width=\"{expression3}\" height=\"{expression4}\" fill=\"{expression5}\"/><text x=\"{expression6}\" y=\"{expression7}\" font-size=\"{expression8}\">{expression9}</text>",
+      "reason": "2026-12-07: SVG markup template of the chart picture generated from cached chart values; attribute syntax and numbers only, the visible labels come from the presentation file (document data), not operator prose."
+    },
+    "source.a7693a18e008b4dad03a.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "ConditionalExpression",
+      "text": "<circle cx=\"{expression1}\" cy=\"{expression2}\" r=\"{expression3}\" fill=\"{expression4}\"/>",
+      "reason": "2026-12-07: SVG markup template of the chart picture generated from cached chart values; attribute syntax and numbers only, the visible labels come from the presentation file (document data), not operator prose."
+    },
+    "source.1841be607834c4602ca1.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "ConditionalExpression",
+      "text": "<path d=\"M{expression1} A{expression2},{expression3} 0 {expression4} 1 {expression5} L{expression6} Z\" fill=\"{expression7}\" stroke=\"#fff\" stroke-width=\"1\"/>",
+      "reason": "2026-12-07: SVG markup template of the chart picture generated from cached chart values; attribute syntax and numbers only, the visible labels come from the presentation file (document data), not operator prose."
+    },
+    "source.a53273b8e857d302b914.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "CallExpression",
+      "text": "<circle cx=\"{expression1}\" cy=\"{expression2}\" r=\"{expression3}\" fill=\"#fff\"/>",
+      "reason": "2026-12-07: SVG markup template of the chart picture generated from cached chart values; attribute syntax and numbers only, the visible labels come from the presentation file (document data), not operator prose."
+    },
+    "source.0378ef6cc9512935a367.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "CallExpression",
+      "text": "<line x1=\"{expression1}\" y1=\"{expression2}\" x2=\"{expression3}\" y2=\"{expression4}\" stroke=\"{expression5}\" stroke-opacity=\"0.15\"/><text x=\"{expression6}\" y=\"{expression7}\" font-size=\"{expression8}\" text-anchor=\"middle\">{expression9}</text>",
+      "reason": "2026-12-07: SVG markup template of the chart picture generated from cached chart values; attribute syntax and numbers only, the visible labels come from the presentation file (document data), not operator prose."
+    },
+    "source.ca2b3c51b7205db9aca2.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "CallExpression",
+      "text": "<line x1=\"{expression1}\" y1=\"{expression2}\" x2=\"{expression3}\" y2=\"{expression4}\" stroke=\"{expression5}\" stroke-opacity=\"0.15\"/><text x=\"{expression6}\" y=\"{expression7}\" font-size=\"{expression8}\" text-anchor=\"end\">{expression9}</text>",
+      "reason": "2026-12-07: SVG markup template of the chart picture generated from cached chart values; attribute syntax and numbers only, the visible labels come from the presentation file (document data), not operator prose."
+    },
+    "source.d308b9b2f4e494b8d53c.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "ConditionalExpression",
+      "text": "<text x=\"{expression1}\" y=\"{expression2}\" font-size=\"{expression3}\" text-anchor=\"end\">{expression4}</text>",
+      "reason": "2026-12-07: SVG markup template of the chart picture generated from cached chart values; attribute syntax and numbers only, the visible labels come from the presentation file (document data), not operator prose."
+    },
+    "source.2328041c0a4560e5dbdc.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "ConditionalExpression",
+      "text": "<text x=\"{expression1}\" y=\"{expression2}\" font-size=\"{expression3}\" text-anchor=\"middle\">{expression4}</text>",
+      "reason": "2026-12-07: SVG markup template of the chart picture generated from cached chart values; attribute syntax and numbers only, the visible labels come from the presentation file (document data), not operator prose."
+    },
+    "source.91fcb78352e42e820fa6.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "ConditionalExpression",
+      "text": "<rect x=\"{expression1}\" y=\"{expression2}\" width=\"{expression3}\" height=\"{expression4}\" fill=\"{expression5}\"/>",
+      "reason": "2026-12-07: SVG markup template of the chart picture generated from cached chart values; attribute syntax and numbers only, the visible labels come from the presentation file (document data), not operator prose."
+    },
+    "source.91fcb78352e42e820fa6.2": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "ConditionalExpression",
+      "text": "<rect x=\"{expression1}\" y=\"{expression2}\" width=\"{expression3}\" height=\"{expression4}\" fill=\"{expression5}\"/>",
+      "reason": "2026-12-07: SVG markup template of the chart picture generated from cached chart values; attribute syntax and numbers only, the visible labels come from the presentation file (document data), not operator prose."
+    },
+    "source.fe24ed924d5b0b956691.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "ConditionalExpression",
+      "text": "<polygon points=\"{expression1},{expression2} {expression3} {expression4},{expression5}\" fill=\"{expression6}\" fill-opacity=\"0.6\"/>",
+      "reason": "2026-12-07: SVG markup template of the chart picture generated from cached chart values; attribute syntax and numbers only, the visible labels come from the presentation file (document data), not operator prose."
+    },
+    "source.1133efde9c513c77f0d5.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "ConditionalExpression",
+      "text": "<polyline points=\"{expression1}\" fill=\"none\" stroke=\"{expression2}\" stroke-width=\"{expression3}\"/>",
+      "reason": "2026-12-07: SVG markup template of the chart picture generated from cached chart values; attribute syntax and numbers only, the visible labels come from the presentation file (document data), not operator prose."
+    },
+    "source.ad0f8551684490028420.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "CallExpression",
+      "text": "<line x1=\"{expression1}\" y1=\"{expression2}\" x2=\"{expression3}\" y2=\"{expression4}\" stroke=\"{expression5}\" stroke-opacity=\"0.5\"/>",
+      "reason": "2026-12-07: SVG markup template of the chart picture generated from cached chart values; attribute syntax and numbers only, the visible labels come from the presentation file (document data), not operator prose."
+    },
+    "source.f76357c60e28a9ac62fc.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "ReturnStatement",
+      "text": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{expression1}\" height=\"{expression2}\" viewBox=\"0 0 {expression3} {expression4}\" font-family=\"Segoe UI, Arial, sans-serif\" fill=\"{expression5}\">{expression6}</svg>",
+      "reason": "2026-12-07: SVG markup template of the chart picture generated from cached chart values; attribute syntax and numbers only, the visible labels come from the presentation file (document data), not operator prose."
+    },
+    "source.b89e4547920cdef6d505.1": {
+      "source": "electron/PresentationRepository.ts",
+      "context": "ConditionalExpression",
+      "text": "Bearbeitbare Kopie mit Layout, Bildern, Formen und Formatierung. Effekte, Bewegungspfade und nicht installierte Schriften können vom Original abweichen. Für die originalgetreue Wiedergabe im PowerPoint-Element „Original wiedergeben“ wählen; installiertes PowerPoint unter Windows ist erforderlich.",
+      "reason": "2026-12-07: Import warning of the PowerPoint editable copy. The persisted import report keeps the German source sentence; the native presentation:import handler shows it through localizeImportWarning(warning,nativeText), backed by an authored importWarningTemplates resource in all 31 packs."
+    },
+    "source.24c79d3b69ca3456c980.1": {
+      "source": "electron/PresentationRepository.ts",
+      "context": "CallExpression",
+      "text": "Originalanimationen",
+      "reason": "2026-12-07: Internal warning prefix compared to filter the stored import report; never shown on its own."
+    },
+    "source.beaa36038b0849da4b3c.1": {
+      "source": "electron/powerPointSteps.ts",
+      "context": "property:title",
+      "text": "{expression1} (1/{expression2})",
+      "reason": "2026-12-07: Imported document data: default series name and step titles of the editable copy are persisted presentation content in the document language, like other imported titles; not operator interface text."
+    },
+    "source.9f944d4c03801726ab8f.1": {
+      "source": "electron/powerPointSteps.ts",
+      "context": "property:title",
+      "text": "{expression1} ({expression2}/{expression3})",
+      "reason": "2026-12-07: Imported document data: default series name and step titles of the editable copy are persisted presentation content in the document language, like other imported titles; not operator interface text."
     }
   },
   "reviewedTechnicalFiles": {
@@ -13923,8 +14073,8 @@
       "reason": "Reviewed entire module: visitor announcement scroll composition, supplied public content and geometry only. No settings or other operator controls in this module. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/SlideRenderer.tsx": {
-      "sha256": "51e0c423f64f28bd8c643413da9c9e0e0d607d47d8d8b16441dbe02a1da140a2",
-      "reason": "Reviewed 0.99.26 additions: typed visitor loop dispatch for sermons and PGB mottos only. Existing visitor content, geometry and media tokens retain their canonical presentation purpose; no operator controls were added here. Reviewed 2026-12-06 diff: only the local SocialNetworksView import and loop dispatch were added; no renderer-owned literal or geometry changed. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced."
+      "sha256": "a584bce00bb4c1ff7716ac75d9baefe6548e41fbe1099b8a12f836f6341dd882",
+      "reason": "Reviewed 0.99.26 additions: typed visitor loop dispatch for sermons and PGB mottos only. Existing visitor content, geometry and media tokens retain their canonical presentation purpose; no operator controls were added here. Reviewed 2026-12-06 diff: only the local SocialNetworksView import and loop dispatch were added; no renderer-owned literal or geometry changed. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. Reviewed 2026-12-07 diff: only the text-runs import, a textDecoration style value and the ImportedTextContent wrapper that renders imported PowerPoint text runs; no operator-visible text was added."
     },
     "src/languageCatalog.ts": {
       "sha256": "f01c17273e48b2e62eabca71cd1a3f7b5c7d7fe69cc0c8a042f5df36006e7a31",

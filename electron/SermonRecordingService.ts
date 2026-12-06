@@ -5,8 +5,10 @@ import https from 'node:https';
 import type {YouTubeStatus,YouTubeVideo} from './YouTubeUpload';
 
 export type SermonCloudTarget='youtube'|'github';
-export type SermonRecordingSettings={enabled:boolean;folder:string;target:SermonCloudTarget;repository:string;audioDeviceId:string};
-export type SermonUpload={file:string;date:string;attempts:number;nextAtMs:number;lastError?:string;session?:string};
+/** Where a finished recording goes: only the folder on the PC, only the cloud (local file removed after the upload is confirmed) or both. */
+export type SermonDestination='local'|'cloud'|'both';
+export type SermonRecordingSettings={enabled:boolean;folder:string;destination:SermonDestination;target:SermonCloudTarget;repository:string;audioDeviceId:string};
+export type SermonUpload={file:string;date:string;attempts:number;nextAtMs:number;lastError?:string;session?:string;keepLocal?:boolean};
 export type SermonRecordingStatus={settings:SermonRecordingSettings;recording:boolean;pending:number;lastError?:string;lastFile?:string;youtube?:YouTubeStatus};
 /** YouTube side of the upload; see YouTubeAccount. */
 export type YouTubeTarget={status:()=>YouTubeStatus;upload:(video:YouTubeVideo,saveSession:(session:string|undefined)=>Promise<void>)=>Promise<string>};
@@ -23,6 +25,7 @@ export function readSermonRecordingSettings(value:unknown,fallback:SermonRecordi
  const data=value&&typeof value==='object'?value as Record<string,unknown>:{};
  return {enabled:typeof data.enabled==='boolean'?data.enabled:fallback.enabled,
   folder:typeof data.folder==='string'&&path.isAbsolute(data.folder)&&data.folder.length<1000?data.folder:fallback.folder,
+  destination:data.destination==='local'||data.destination==='cloud'||data.destination==='both'?data.destination:fallback.destination,
   target:data.target==='youtube'||data.target==='github'?data.target:fallback.target,
   repository:typeof data.repository==='string'&&REPOSITORY.test(data.repository)?data.repository:fallback.repository,
   audioDeviceId:typeof data.audioDeviceId==='string'&&data.audioDeviceId.length<300?data.audioDeviceId:fallback.audioDeviceId};
@@ -35,7 +38,7 @@ export class SermonRecordingService{
  constructor(private readonly files:{settings:string;queue:string},defaults:SermonRecordingSettings,private readonly token:(owner:string)=>Promise<string|null>,private readonly onAir:()=>boolean,private readonly request:Fetch=fetch,private readonly upload:Uploader=uploadAsset,private readonly youtube?:YouTubeTarget){this.settings=defaults}
  async initialize(){
   this.settings=readSermonRecordingSettings(await readJson(this.files.settings),this.settings);
-  const queue=await readJson(this.files.queue);this.queue=Array.isArray(queue)?queue.filter((entry):entry is SermonUpload=>Boolean(entry)&&typeof entry.file==='string'&&path.isAbsolute(entry.file)&&typeof entry.date==='string'&&DATE.test(entry.date)).map(entry=>({file:entry.file,date:entry.date,attempts:Number(entry.attempts)||0,nextAtMs:Number(entry.nextAtMs)||0,...(typeof entry.session==='string'&&entry.session.startsWith('https://www.googleapis.com/')?{session:entry.session}:{})})):[];
+  const queue=await readJson(this.files.queue);this.queue=Array.isArray(queue)?queue.filter((entry):entry is SermonUpload=>Boolean(entry)&&typeof entry.file==='string'&&path.isAbsolute(entry.file)&&typeof entry.date==='string'&&DATE.test(entry.date)).map(entry=>({file:entry.file,date:entry.date,attempts:Number(entry.attempts)||0,nextAtMs:Number(entry.nextAtMs)||0,...(typeof entry.session==='string'&&entry.session.startsWith('https://www.googleapis.com/')?{session:entry.session}:{}),...(entry.keepLocal===false?{keepLocal:false}:{})})):[];
   this.schedule(5000);
  }
  status():SermonRecordingStatus{return {settings:{...this.settings},recording:Boolean(this.current),pending:this.queue.length,...(this.lastError?{lastError:this.lastError}:{}),...(this.lastFile?{lastFile:this.lastFile}:{}),...(this.youtube?{youtube:this.youtube.status()}:{})}}
@@ -60,7 +63,8 @@ export class SermonRecordingService{
   await new Promise<void>(resolve=>current.stream.end(()=>resolve()));
   if(current.bytes===0){await fsp.rm(current.part,{force:true});return null}
   await fsp.rename(current.part,current.target);this.lastFile=current.target;
-  this.queue.push({file:current.target,date:current.date,attempts:0,nextAtMs:0});await writeJson(this.files.queue,this.queue);this.schedule(1000);
+  // The destination is fixed when the recording ends, so later setting changes never delete a file the operator meant to keep.
+  if(this.settings.destination!=='local'){this.queue.push({file:current.target,date:current.date,attempts:0,nextAtMs:0,...(this.settings.destination==='cloud'?{keepLocal:false}:{})});await writeJson(this.files.queue,this.queue);this.schedule(1000)}
   return {file:current.target};
  }
  /** Uploads run only outside ON AIR so the service keeps its bandwidth. */
@@ -69,7 +73,7 @@ export class SermonRecordingService{
   if(this.uploading)return;if(this.onAir()){this.schedule(60000);return}
   const next=this.queue.find(entry=>entry.nextAtMs<=now);if(!next){if(this.queue.length)this.schedule(Math.max(1000,Math.min(...this.queue.map(entry=>entry.nextAtMs))-now));return}
   this.uploading=true;
-  try{await this.uploadOne(next);this.queue=this.queue.filter(entry=>entry!==next);this.lastError=undefined}
+  try{await this.uploadOne(next);this.queue=this.queue.filter(entry=>entry!==next);this.lastError=undefined;if(next.keepLocal===false)await fsp.rm(next.file,{force:true}).catch(()=>{})}
   catch(error){next.attempts++;next.lastError=error instanceof Error?error.message:String(error);next.nextAtMs=now+Math.min(6*3600000,60000*2**Math.min(8,next.attempts));this.lastError=next.lastError}
   finally{this.uploading=false;await writeJson(this.files.queue,this.queue).catch(()=>{});if(this.queue.length)this.schedule(1000)}
  }

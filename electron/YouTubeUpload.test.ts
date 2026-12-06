@@ -61,10 +61,25 @@ describe('YouTube upload',()=>{
  });
  it('is used by the recording service outside ON AIR and keeps the session in the queue',async()=>{
   const dir=await mkdtemp(path.join(tmpdir(),'yt-svc-'));let onAir=true;const upload=vi.fn(async(_video:any,save:any):Promise<string>=>{await save('https://www.googleapis.com/upload/youtube/v3/videos?upload_id=Q');throw Error('NET')});
-  const service=new SermonRecordingService({settings:path.join(dir,'s.json'),queue:path.join(dir,'q.json')},{enabled:true,folder:path.join(dir,'A'),target:'youtube',repository:'a/b',audioDeviceId:''},async()=>null,()=>onAir,fetch,vi.fn(),{status:()=>({client:true,connected:true}),upload});services.push(service);await service.initialize();
+  const service=new SermonRecordingService({settings:path.join(dir,'s.json'),queue:path.join(dir,'q.json')},{enabled:true,folder:path.join(dir,'A'),destination:'both',target:'youtube',repository:'a/b',audioDeviceId:''},async()=>null,()=>onAir,fetch,vi.fn(),{status:()=>({client:true,connected:true}),upload});services.push(service);await service.initialize();
   await service.begin({date:'2026-12-06',startedAtMs:0});await service.append(new Uint8Array([1]));await service.finish();await service.processQueue();expect(upload).not.toHaveBeenCalled();
   onAir=false;await service.processQueue();expect(upload).toHaveBeenCalledTimes(1);expect((upload.mock.calls[0] as any)[0]).toMatchObject({date:'2026-12-06',size:1});
   const queue=JSON.parse(await readFile(path.join(dir,'q.json'),'utf8'));expect(queue[0].session).toContain('upload_id=Q');expect(service.status()).toMatchObject({pending:1,lastError:'NET',youtube:{connected:true}});
   upload.mockImplementationOnce(async(video:any)=>{expect(video.session).toContain('upload_id=Q');return 'vid'});service.retryNow();await service.processQueue();expect(service.status().pending).toBe(0);
+ });
+ it('follows the chosen destination: only the PC, only the cloud (local file removed after the confirmed upload) or both',async()=>{
+  const {existsSync}=await import('node:fs');
+  for(const destination of ['local','cloud','both'] as const){
+   const dir=await mkdtemp(path.join(tmpdir(),'yt-dest-'));const upload=vi.fn(async()=>'vid');
+   const service=new SermonRecordingService({settings:path.join(dir,'s.json'),queue:path.join(dir,'q.json')},{enabled:true,folder:path.join(dir,'A'),destination,target:'youtube',repository:'a/b',audioDeviceId:''},async()=>null,()=>false,fetch,vi.fn(),{status:()=>({client:true,connected:true}),upload});services.push(service);await service.initialize();
+   await service.begin({date:'2026-12-06',startedAtMs:0});await service.append(new Uint8Array([1]));const file=(await service.finish())!.file;await service.processQueue();
+   expect(upload).toHaveBeenCalledTimes(destination==='local'?0:1);expect(existsSync(file)).toBe(destination!=='cloud');expect(service.status().pending).toBe(0);
+  }
+ });
+ it('keeps the local file when the cloud upload fails, even for the cloud-only destination',async()=>{
+  const {existsSync}=await import('node:fs');const dir=await mkdtemp(path.join(tmpdir(),'yt-keep-'));const upload=vi.fn(async():Promise<string>=>{throw Error('NET')});
+  const service=new SermonRecordingService({settings:path.join(dir,'s.json'),queue:path.join(dir,'q.json')},{enabled:true,folder:path.join(dir,'A'),destination:'cloud',target:'youtube',repository:'a/b',audioDeviceId:''},async()=>null,()=>false,fetch,vi.fn(),{status:()=>({client:true,connected:true}),upload});services.push(service);await service.initialize();
+  await service.begin({date:'2026-12-06',startedAtMs:0});await service.append(new Uint8Array([1]));const file=(await service.finish())!.file;await service.processQueue();
+  expect(existsSync(file)).toBe(true);expect(service.status().pending).toBe(1);
  });
 });

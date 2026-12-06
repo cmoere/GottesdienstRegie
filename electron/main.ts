@@ -380,7 +380,7 @@ app.whenReady().then(async() => {
   const textDraftBusy=()=>localSlideService.busy||liveSlideService.busy;
   // Sermon recordings: local file first, upload to a private GitHub repository only outside ON AIR.
   const youtubeAccount=new YouTubeAccount(path.join(app.getPath('userData'),'youtube-account.bin'),{available:()=>safeStorage.isEncryptionAvailable(),encrypt:value=>safeStorage.encryptString(value),decrypt:value=>safeStorage.decryptString(value)},url=>shell.openExternal(url));
-  const sermonRecording=new SermonRecordingService({settings:path.join(app.getPath('userData'),'sermon-recording.json'),queue:path.join(app.getPath('userData'),'sermon-recording-uploads.json')},{enabled:false,folder:path.join(app.getPath('videos'),'GottesdienstRegie Predigten'),target:'youtube',repository:'cmoere/GottesdienstRegie-Predigten',audioDeviceId:''},createGitHubCredentialReader(),draftingBlocked,undefined,undefined,youtubeAccount);
+  const sermonRecording=new SermonRecordingService({settings:path.join(app.getPath('userData'),'sermon-recording.json'),queue:path.join(app.getPath('userData'),'sermon-recording-uploads.json')},{enabled:false,folder:path.join(app.getPath('videos'),'GottesdienstRegie Predigten'),destination:'both',target:'youtube',repository:'cmoere/GottesdienstRegie-Predigten',audioDeviceId:''},createGitHubCredentialReader(),draftingBlocked,undefined,undefined,youtubeAccount);
   void youtubeAccount.initialize([app.getPath('downloads')]).finally(()=>void sermonRecording.initialize());app.once('will-quit',()=>sermonRecording.dispose());
   const imageModelPack=new SlideModelPack(path.join(app.getPath('userData'),'local-image-models'),localImageModel);
   const liveImageModelPack=new SlideModelPack(path.join(app.getPath('userData'),'local-image-models'),liveImageModel);
@@ -412,7 +412,9 @@ app.whenReady().then(async() => {
   ipcMain.handle('device-settings:osb-write',(_event,value)=>deviceSettings.writeOsb(value));
   const sessionFile = path.join(app.getPath('userData'), 'community-session.bin');
   const legacyPresentationFile=path.join(app.getPath('userData'),'presentations','default-presentation.json');
-  const presentationRepository=new PresentationRepository(path.join(app.getPath('userData'),'library'),new DocumentImportService(app.isPackaged?path.join(process.resourcesPath,'document-import'):path.join(app.getAppPath(),'work/document-import',process.platform+'-'+process.arch)));
+  // Imported PowerPoint pictures: large photos are scaled to at most 3840×2160 and other formats converted where the OS can decode them.
+  const transcodeImportedImage=async(bytes:Buffer,mime:string)=>{const image=nativeImage.createFromBuffer(bytes);if(image.isEmpty())return null;const size=image.getSize(),scale=Math.min(1,3840/Math.max(1,size.width),2160/Math.max(1,size.height));const resized=scale<1?image.resize({width:Math.round(size.width*scale),height:Math.round(size.height*scale),quality:'best'}):image;if(mime==='image/png'){const png=resized.toPNG();if(png.length<=8*1024*1024)return{bytes:png,mime:'image/png'}}return{bytes:resized.toJPEG(88),mime:'image/jpeg'}};
+  const presentationRepository=new PresentationRepository(path.join(app.getPath('userData'),'library'),new DocumentImportService(app.isPackaged?path.join(process.resourcesPath,'document-import'):path.join(app.getAppPath(),'work/document-import',process.platform+'-'+process.arch)),transcodeImportedImage);
   const originalRuntime=installPowerPointOutputRuntime({
     ipc:ipcMain,
     libraryRoot:path.join(app.getPath('userData'),'library'),

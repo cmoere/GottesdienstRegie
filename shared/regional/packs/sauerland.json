@@ -2885,7 +2885,13 @@
     "operatorSource_038b78751d96116d": "YouTube is noch nich verbunnen.",
     "operatorSource_cffb24cd7c5c4bf2": "Google-Taugangsdatei laden",
     "operatorSource_c278e202ead37e28": "Nochmaol verbinnen",
-    "operatorSource_8e4d258251950ffa": "Met YouTube verbinnen"
+    "operatorSource_8e4d258251950ffa": "Met YouTube verbinnen",
+    "operatorSource_99280ba21d5f9bc2": "Ziel van de Opnahme",
+    "operatorSource_21d017c40a91c157": "PC",
+    "operatorSource_c5552f6a9bebb0a2": "Beides",
+    "operatorSource_c800ec1834ba8f76": "De Opnahme bliww blaos up düssen PC.",
+    "operatorSource_9e11109a78f2e9b1": "De Opnahme wäert nao'n Gottesdeenst hochladen; de Datei up'n PC wäert äerst nao'n bestätigten Upload wegmaakt.",
+    "operatorSource_c9b347afb60860f0": "De Opnahme bliww up düssen PC un wäert nao'n Gottesdeenst äok noch hochladen."
   },
   "native": {
     "updateAvailableTitle": "Nigge Version te kriegen",
@@ -3054,8 +3060,10 @@
     "remoteResetLiveDone": "Die Liveansicht wird neu verbunden.",
     "remoteShowOrder": "Ablauf anzeigen",
     "remoteLightingNoColor": "Keine farbige Lichtempfehlung",
-    "importWarning_410d86729d50": "Bearbeitbare Kopie met Layout, Biller, Formen un Formateerung. Animatschonen, Effekte un nich installeerte Schriften küent van't Original afwieken. För de originaltrüe Wiedergaw im PowerPoint-Element „Original wiedergeben“ wählen; installeert PowerPoint unner Windows is nödig.",
-    "importWarning_30c10b36b633": "Ein paar Biller sind in en Format, dat nich anzeigt weern kann (to'n Bispiel EMF/WMF), oder sind to graut; de sind utlaoten wuorn.",
-    "importWarning_5dc4a6ab0cff": "Tabellen sind as Text üöwernuommen wuorn; Diagramme, SmartArt un inbettede Objekte fehlt in de bearbeitbare Kopie."
+    "importWarning_361c5143c415": "Bearbeitbare Kopie met Layout, Biller, Formen un Formateerung. Effekte, Bewiägungspäde un nich installeerte Schriften küent van't Original afwieken. För de originaltrüe Wiedergaw im PowerPoint-Element „Original wiedergeben“ wählen; installeert PowerPoint unner Windows is nödig.",
+    "importWarning_f7d804dcc809": "Ein paar Biller sind in en Format, dat nich anzeigt weern kann, oder sind to graut; de sind utlaoten wuorn.",
+    "importWarning_3dd46895e2de": "Ein paar Diagramme, SmartArt-Grafiken oder inbettede Objekte konnen nich naobaut wäern un fehlt in de bearbeitbare Kopie.",
+    "importWarning_4bb1ed82d63c": "Klick-Animatschonen sind as einzelne Folienschritte üöwernuommen wuorn.",
+    "importWarning_07632f486afd": "Bi ein paar Folien konnen Layout oder Master nich liäsen wäern; de sind sunner äöhre Vüörgaben üöwernuommen wuorn."
   }
 }

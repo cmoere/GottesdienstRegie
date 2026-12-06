@@ -12,3 +12,9 @@
 .sermon-recording-youtube p{margin:0}
 .sermon-recording-ok{color:#8fc46a}
 .sermon-recording-actions{display:flex;gap:8px;flex-wrap:wrap}
+.sermon-recording-destination{display:grid;gap:6px}
+.sermon-recording-destination small{opacity:.75}
+.segmented-switch{display:inline-flex;padding:2px;border-radius:9px;background:rgba(118,118,128,.24);gap:2px;width:max-content}
+.segmented-switch button{border:0;background:transparent;color:inherit;padding:5px 16px;border-radius:7px;font:inherit;font-weight:500;cursor:pointer}
+.segmented-switch button.active{background:#608f9a;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.segmented-switch button:focus-visible{outline:2px solid #699f3e;outline-offset:1px}
