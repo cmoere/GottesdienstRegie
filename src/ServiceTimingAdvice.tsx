@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useRef,useState,useSyncExternalStore} from 'react';
+import {useEffect,useMemo,useRef,useState} from 'react';
 import {usePresentation} from './store';
 import {AppClock} from './community/AppClock';
 import {getCommunityRuntimeSnapshot,subscribeCommunityRuntime} from './community/communityRuntime';
@@ -38,14 +38,18 @@ function useLiveTimingEstimates(onAir:boolean,entries:SlideTimingEntry[],liveSli
  // eslint-disable-next-line react-hooks/exhaustive-deps
  },[onAir,signature,tick]);
 }
-const subscribeEvents=(callback:()=>void)=>subscribeCommunityRuntime(callback);
-const eventsSnapshot=()=>getCommunityRuntimeSnapshot().events;
+/** The community snapshot is a fresh copy on every read, so it must not be used as a useSyncExternalStore snapshot (endless re-render). */
+function useCommunityEvents(){
+ const [events,setEvents]=useState(()=>getCommunityRuntimeSnapshot().events);
+ useEffect(()=>{const refresh=()=>setEvents(getCommunityRuntimeSnapshot().events);refresh();return subscribeCommunityRuntime(refresh)},[]);
+ return events;
+}
 
 /** Advisory timing for the operator only. It reads the live take and never changes it. */
 export function ServiceTimingAdvice(){
  const {tx}=useI18n();
  const onAir=usePresentation(s=>s.onAir),items=usePresentation(s=>s.items),liveItemId=usePresentation(s=>s.liveItemId),liveSlideId=usePresentation(s=>s.liveSlideId),liveTakenAtMs=usePresentation(s=>s.liveTakenAtMs),serviceSession=usePresentation(s=>s.serviceSession),eventLink=usePresentation(s=>s.eventLink);
- const history=useSlideTiming(s=>s.history),ai=useSlideTiming(s=>s.ai),events=useSyncExternalStore(subscribeEvents,eventsSnapshot);
+ const history=useSlideTiming(s=>s.history),ai=useSlideTiming(s=>s.ai),events=useCommunityEvents();
  const date=usePresentation(s=>s.date),knownPreacher=useSermonPreacher(s=>s.byDate[date]);
  const eventKey=eventLink?.eventKey,context=useMemo(()=>serviceTimingContext(eventKey,events,knownPreacher??sermonPreacherFor(date)),[eventKey,events,knownPreacher,date]);
  const entries=useMemo(()=>estimateServiceSlides(items,{history,ai,context}),[items,history,ai,context]);

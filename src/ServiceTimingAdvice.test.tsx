@@ -1,6 +1,6 @@
 import {act,cleanup,fireEvent,render,screen} from '@testing-library/react';import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 const runtime=vi.hoisted(()=>({events:[] as any[]}));
-vi.mock('./community/communityRuntime',()=>({getCommunityRuntimeSnapshot:()=>({events:runtime.events,mode:'online'}),subscribeCommunityRuntime:()=>()=>{}}));
+vi.mock('./community/communityRuntime',()=>({getCommunityRuntimeSnapshot:()=>({events:[...runtime.events],mode:'online'}),subscribeCommunityRuntime:()=>()=>{}}));
 import {ServiceTimingAdvice,serviceTimingEndAtMs} from './ServiceTimingAdvice';import {usePresentation} from './store';import {useSlideTiming} from './slideTimingStore';import {slideContentKey,slideTimingKey} from '../shared/slideTiming';
 const event={eventKey:'event',titel:'Gottesdienst',start_datum:'2026-12-06',start_uhrzeit:'10:30',ende_datum:'2026-12-06',ende_uhrzeit:'10:40'};
 const at=(time:string)=>vi.setSystemTime(new Date('2026-12-06T'+time));
