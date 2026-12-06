@@ -3053,6 +3053,9 @@
     "remoteResetLiveHelp": "Nur diese Ansicht wird neu verbunden. Die laufende Präsentation bleibt unverändert.",
     "remoteResetLiveDone": "Die Liveansicht wird neu verbunden.",
     "remoteShowOrder": "Ablauf anzeigen",
-    "remoteLightingNoColor": "Keine farbige Lichtempfehlung"
+    "remoteLightingNoColor": "Keine farbige Lichtempfehlung",
+    "importWarning_410d86729d50": "Bearbeitbare Kopie mit Layout, Buidl, Formen und Formatierung. Animationen, Effekte und ned installierte Schriftn kenna vom Original abweichn. Für de originaltreue Wiedergabe im PowerPoint-Element „Original wiedergeben“ auswähln; installiertes PowerPoint unter Windows is erforderlich.",
+    "importWarning_30c10b36b633": "A paar Buidl san in am Format, des ma ned ozeign ko (zum Beispui EMF/WMF), oder san z'groß; de san weggelassn wordn.",
+    "importWarning_5dc4a6ab0cff": "Tabellen san ois Text übernomma wordn; Diagramme, SmartArt und eibettete Objekte fehln in da bearbeitbarn Kopie."
   }
 }

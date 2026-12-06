@@ -3,15 +3,15 @@ import type {Readable} from 'node:stream';
 import JSZip from 'jszip';
 import {SaxesParser} from 'saxes';
 
-const P='http://schemas.openxmlformats.org/presentationml/2006/main';
-const A='http://schemas.openxmlformats.org/drawingml/2006/main';
-const R='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+export const P='http://schemas.openxmlformats.org/presentationml/2006/main';
+export const A='http://schemas.openxmlformats.org/drawingml/2006/main';
+export const R='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
 const PACKAGE_R='http://schemas.openxmlformats.org/package/2006/relationships';
 const LIMIT=32*1024*1024,TOTAL=256*1024*1024;
-type Xml={name:string;uri:string;attrs:Record<string,string>;namespaces:Record<string,string>;children:Xml[];text:string};
+export type Xml={name:string;uri:string;attrs:Record<string,string>;namespaces:Record<string,string>;children:Xml[];text:string};
 const MC='http://schemas.openxmlformats.org/markup-compatibility/2006';
 const supportedNamespaces=new Set([P,A,R,'http://schemas.microsoft.com/office/powerpoint/2010/main']);
-function children(node:Xml):Xml[]{
+export function children(node:Xml):Xml[]{
  if(node.uri!==MC||node.name!=='AlternateContent')return node.children;
  const choice=node.children.find(n=>n.uri===MC&&n.name==='Choice'&&n.attrs.Requires?.trim().split(/\s+/).every(prefix=>supportedNamespaces.has(n.namespaces[prefix])));
  return (choice??node.children.find(n=>n.uri===MC&&n.name==='Fallback'))?.children??[];
@@ -24,7 +24,7 @@ export interface PowerPointSlide {
 export interface PowerPointInspection {
  slides:PowerPointSlide[];size:{width:number;height:number};originalBlockers:string[];warnings:string[];
 }
-function xmlTree(xml:string):Xml {
+export function xmlTree(xml:string):Xml {
  if(/<!\s*(?:DOCTYPE|ENTITY)/i.test(xml))throw Error('Ungültige PowerPoint-XML-Datei.');
  const parser=new SaxesParser({xmlns:true}),stack:Xml[]=[];let root:Xml|undefined,count=0;
  parser.on('doctype',()=>{throw Error('Ungültige PowerPoint-XML-Datei.')});
@@ -37,7 +37,7 @@ function xmlTree(xml:string):Xml {
  parser.on('text',text);parser.on('cdata',text);parser.on('closetag',()=>{stack.pop()});parser.write(xml).close();
  if(!root)throw Error('Leere PowerPoint-XML-Datei.');return root;
 }
-function descendants(node:Xml,name:string,uri:string):Xml[]{const result:Xml[]=[];const visit=(value:Xml)=>{if(value.name===name&&value.uri===uri)result.push(value);for(const child of children(value))visit(child)};visit(node);return result}
+export function descendants(node:Xml,name:string,uri:string):Xml[]{const result:Xml[]=[];const visit=(value:Xml)=>{if(value.name===name&&value.uri===uri)result.push(value);for(const child of children(value))visit(child)};visit(node);return result}
 function paragraphs(root:Xml,notes=false):string[]{
  const result:string[]=[];
  const visit=(node:Xml)=>{
@@ -50,13 +50,13 @@ function paragraphs(root:Xml,notes=false):string[]{
   for(const child of children(node))visit(child);
  };visit(root);if(result.join('\n').length>200000)throw Error('PowerPoint-Folientext ist zu lang.');return result;
 }
-type Relation={id:string;type:string;target:string;external:boolean};
-function resolvePart(part:string,target:string):string {
+export type Relation={id:string;type:string;target:string;external:boolean};
+export function resolvePart(part:string,target:string):string {
  if(!target||target.includes('\\')||target.includes(':')||/[?#%\u0000-\u001f]/.test(target))throw Error('Ungültige PowerPoint-Verknüpfung.');
  const value=path.posix.normalize(target.startsWith('/')?target.slice(1):path.posix.join(path.posix.dirname(part),target));
  if(value==='..'||value.startsWith('../')||value.startsWith('/'))throw Error('Ungültige PowerPoint-Verknüpfung.');return value;
 }
-function relations(tree:Xml):Relation[]{
+export function relations(tree:Xml):Relation[]{
  if(tree.uri!==PACKAGE_R||tree.name!=='Relationships')throw Error('Ungültige PowerPoint-Verknüpfungen.');const ids=new Set<string>();
  return tree.children.filter(n=>n.uri===PACKAGE_R&&n.name==='Relationship').map(n=>{const {Id:id,Type:type,Target:target,TargetMode}=n.attrs;if(!id||!type||!target||ids.has(id))throw Error('Ungültige PowerPoint-Verknüpfung.');ids.add(id);return{id,type,target,external:TargetMode==='External'}});
 }

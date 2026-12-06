@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import JSZip from 'jszip';
+import {readPowerPointLayouts} from './PowerPointLayout';
 import {sanitizeRecoveryDocument} from '../src/presentationRecovery';
 import {atomicRename} from './atomicRename';
 import{readSecurityZone}from'./fileSecurityZone';
@@ -114,15 +115,16 @@ export class PresentationRepository {
   async setFlag(id:string,flag:'archived'|'trashed',value:boolean){const doc=await this.read(id);if(!doc)throw new Error('PRESENTATION_NOT_FOUND');doc[flag]=value;await this.save(doc);return this.summary(doc)}
   async importDocument(sourcePath:string){const extension=path.extname(sourcePath).toLowerCase(),title=path.basename(sourcePath,extension);if(extension==='.pptx'){
  const stat=await fs.stat(sourcePath);if(!stat.isFile()||stat.size>128*1024*1024)throw Error('Die PowerPoint-Datei ist zu groß oder ungültig.');
- const source=await this.powerPointSources.putFile(sourcePath),result=source.inspection,template=importedPresentation(title,result.slides.map(({title,body,hidden})=>({title,body,hidden})),'pptx'),item=template.items[0];
+ const source=await this.powerPointSources.putFile(sourcePath),result=source.inspection,layouts=await readPowerPointLayouts(await fs.readFile(sourcePath),result.slides.map(slide=>slide.part)).catch(()=>({slides:[],warnings:['Eine Folie konnte nicht vollständig gelesen werden.']})),template=importedPresentation(title,result.slides.map(({title,body,hidden})=>({title,body,hidden})),'pptx'),item=template.items[0];
  item.timing.slideDurationSeconds=0;
- item.slides=result.slides.map((source,index)=>{
+ item.slides=result.slides.map((source,index):any=>{
   const supported=source.transition&&['fade','cut','dissolve','push','pull','wipe'].includes(source.transition.kind),kind=source.transition?.kind;
   const transition:ImportedTransition|undefined=supported?{type:kind==='push'||kind==='pull'?'slide':kind as ImportedTransition['type'],durationMs:source.transition!.durationMs,direction:source.transition?.direction??'left',easing:'standard',reverseOnPrevious:true}:undefined;
-  return{...item.slides[index],sourceSlideId:source.sourceId,notes:source.notes,timing:source.advanceAfterSeconds===undefined?{}:{durationSeconds:source.advanceAfterSeconds},transitionOverride:transition??null};
+  const visual=layouts.slides[index],elements=visual?.elements.length?visual.elements.map(element=>({...element,id:randomUUID()})):undefined;
+  return{...item.slides[index],...(visual?{background:visual.background,...(visual.backgroundImage?{backgroundImage:visual.backgroundImage,backgroundFit:'cover' as const}:{})}:{}),...(elements?{elements}:{}),sourceSlideId:source.sourceId,notes:source.notes,timing:source.advanceAfterSeconds===undefined?{}:{durationSeconds:source.advanceAfterSeconds},transitionOverride:transition??null};
  });
  Object.assign(item.metadata,{importMode:'editable-copy',powerPointSourceHash:source.id,powerPointSourceTiming:JSON.stringify(result.slides.map(s=>({sourceId:s.sourceId,advanceOnClick:s.advanceOnClick,advanceAfterSeconds:s.advanceAfterSeconds}))) });
- const warnings=['Bearbeitbare Textkopie: Layout, Bilder und Originalanimationen werden nicht originalgetreu wiedergegeben. Für Originalwiedergabe im PowerPoint-Element „Original wiedergeben“ wählen; installiertes PowerPoint unter Windows ist erforderlich.','Originalzeiten sind hinterlegt; die Kopie startet zur sicheren Prüfung mit manueller Navigation.',...result.warnings];
+ const warnings=[layouts.slides.some(slide=>slide.elements.length)?'Bearbeitbare Kopie mit Layout, Bildern, Formen und Formatierung. Animationen, Effekte und nicht installierte Schriften können vom Original abweichen. Für die originalgetreue Wiedergabe im PowerPoint-Element „Original wiedergeben“ wählen; installiertes PowerPoint unter Windows ist erforderlich.':'Bearbeitbare Textkopie: Layout, Bilder und Originalanimationen werden nicht originalgetreu wiedergegeben. Für Originalwiedergabe im PowerPoint-Element „Original wiedergeben“ wählen; installiertes PowerPoint unter Windows ist erforderlich.','Originalzeiten sind hinterlegt; die Kopie startet zur sicheren Prüfung mit manueller Navigation.',...result.warnings,...layouts.warnings.filter(warning=>!result.warnings.includes(warning))];
  if(result.originalBlockers.length)warnings.push('Die Quelle enthält Medien, aktive Inhalte oder externe Verknüpfungen. Diese werden beim Textimport nicht ausgeführt.');
  return this.create({title,template:{...template,importReport:{sourceFormat:'pptx',sourcePages:result.slides.length,generatedSlides:item.slides.length,sourceSize:result.size,originalBlockers:result.originalBlockers,warnings}}});
  }if(extension==='.key'){

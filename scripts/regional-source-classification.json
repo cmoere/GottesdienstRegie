@@ -13679,6 +13679,78 @@
       "context": "CallExpression",
       "text": "YOUTUBE_CLIENT_INVALID",
       "reason": "Internal diagnostic error identifier of the sermon recording / YouTube upload; the operator sees only the localized upload error wrapper in the recording settings."
+    },
+    "source.b525b1baf4ee2dab5284.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "property:images",
+      "text": "Einige Bilder liegen in einem Format vor, das nicht angezeigt werden kann (zum Beispiel EMF/WMF), oder sind zu groß; sie wurden ausgelassen.",
+      "reason": "2026-12-06: Import warning of the PowerPoint editable copy. The persisted import report keeps the German source sentence; the native presentation:import handler shows it through localizeImportWarning(warning,nativeText), backed by an authored importWarningTemplates resource in all 31 packs."
+    },
+    "source.2b5875b2071930232581.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "property:frames",
+      "text": "Tabellen wurden als Text übernommen; Diagramme, SmartArt und eingebettete Objekte fehlen in der bearbeitbaren Kopie.",
+      "reason": "2026-12-06: Import warning of the PowerPoint editable copy. The persisted import report keeps the German source sentence; the native presentation:import handler shows it through localizeImportWarning(warning,nativeText), backed by an authored importWarningTemplates resource in all 31 packs."
+    },
+    "source.6ce55063d28355b08dbe.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "CallExpression",
+      "text": "Ein benötigter PowerPoint-Dateiteil fehlt.",
+      "reason": "2026-12-06: Reviewed PowerPoint layout parser: Error literal is a validation failure caught by the presentation:import path (per-slide catch or the native handler), which shows translated generic import help; never shown as operator text."
+    },
+    "source.c3705f5ba21d61db4630.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "CallExpression",
+      "text": "Entpackte PowerPoint-Datei ist zu groß.",
+      "reason": "2026-12-06: Reviewed PowerPoint layout parser: Error literal is a validation failure caught by the presentation:import path (per-slide catch or the native handler), which shows translated generic import help; never shown as operator text."
+    },
+    "source.253d6a47ca1d254cae35.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "BinaryExpression",
+      "text": "Cera Pro",
+      "reason": "2026-12-06: Registered font-family identifier used as fallback for imported PowerPoint text; remains a font identifier in every interface language."
+    },
+    "source.c379de3f10e37e05b587.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "ConditionalExpression",
+      "text": "{expression1}",
+      "reason": "2026-12-06: Template placeholder produced by the inventory for a conditional font-family expression (theme major/minor font names from the PowerPoint file); document data, not operator prose."
+    },
+    "source.253d6a47ca1d254cae35.2": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "BinaryExpression",
+      "text": "Cera Pro",
+      "reason": "2026-12-06: Registered font-family identifier used as fallback for imported PowerPoint text; remains a font identifier in every interface language."
+    },
+    "source.c2b6c259f332664d9abb.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "CallExpression",
+      "text": "Ungültige PowerPoint-Präsentation.",
+      "reason": "2026-12-06: Reviewed PowerPoint layout parser: Error literal is a validation failure caught by the presentation:import path (per-slide catch or the native handler), which shows translated generic import help; never shown as operator text."
+    },
+    "source.3e9ba1d59daba8f8956e.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "CallExpression",
+      "text": "Eine Folie konnte nicht vollständig gelesen werden.",
+      "reason": "2026-12-06: Reviewed PowerPoint layout parser: Error literal is a validation failure caught by the presentation:import path (per-slide catch or the native handler), which shows translated generic import help; never shown as operator text."
+    },
+    "source.a4cb65d403965f2826e7.1": {
+      "source": "electron/PresentationRepository.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Eine Folie konnte nicht vollständig gelesen werden.",
+      "reason": "2026-12-06: Import warning of the PowerPoint editable copy. The persisted import report keeps the German source sentence; the native presentation:import handler shows it through localizeImportWarning(warning,nativeText), backed by an authored importWarningTemplates resource in all 31 packs."
+    },
+    "source.664f15cd41f7b77f8d55.1": {
+      "source": "electron/PresentationRepository.ts",
+      "context": "ConditionalExpression",
+      "text": "Bearbeitbare Kopie mit Layout, Bildern, Formen und Formatierung. Animationen, Effekte und nicht installierte Schriften können vom Original abweichen. Für die originalgetreue Wiedergabe im PowerPoint-Element „Original wiedergeben“ wählen; installiertes PowerPoint unter Windows ist erforderlich.",
+      "reason": "2026-12-06: Import warning of the PowerPoint editable copy. The persisted import report keeps the German source sentence; the native presentation:import handler shows it through localizeImportWarning(warning,nativeText), backed by an authored importWarningTemplates resource in all 31 packs."
+    },
+    "source.a24a64c785914d49767a.1": {
+      "source": "electron/PresentationRepository.ts",
+      "context": "ConditionalExpression",
+      "text": "Bearbeitbare Textkopie: Layout, Bilder und Originalanimationen werden nicht originalgetreu wiedergegeben. Für Originalwiedergabe im PowerPoint-Element „Original wiedergeben“ wählen; installiertes PowerPoint unter Windows ist erforderlich.",
+      "reason": "2026-12-06: Import warning of the PowerPoint editable copy. The persisted import report keeps the German source sentence; the native presentation:import handler shows it through localizeImportWarning(warning,nativeText), backed by an authored importWarningTemplates resource in all 31 packs."
     }
   },
   "reviewedTechnicalFiles": {

@@ -3053,6 +3053,9 @@
     "remoteResetLiveHelp": "Nur diese Ansicht wird neu verbunden. Die laufende Präsentation bleibt unverändert.",
     "remoteResetLiveDone": "Die Liveansicht wird neu verbunden.",
     "remoteShowOrder": "Ablauf anzeigen",
-    "remoteLightingNoColor": "Keine farbige Lichtempfehlung"
+    "remoteLightingNoColor": "Keine farbige Lichtempfehlung",
+    "importWarning_410d86729d50": "Bearbeitbare Kopie met Layout, Belder, Forme en Formatierung. Animatione, Effekte en nit installierte Schrifte könne vom Original afwieke. För de originalgetreue Wiedergabe em PowerPoint-Element „Original wiedergeben“ wähle; installiertes PowerPoint onger Windows es nödig.",
+    "importWarning_30c10b36b633": "Paar Belder sind en enem Format, dat nit angezeigt wäde kann (zum Beispiel EMF/WMF), oder sind te groot; die sind utgelaote wode.",
+    "importWarning_5dc4a6ab0cff": "Tabelle sind als Text övvernomme wode; Diagramme, SmartArt en engebettete Objekte fehle en de bearbeitbare Kopie."
   }
 }

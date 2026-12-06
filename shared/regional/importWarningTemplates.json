@@ -11,5 +11,8 @@
   "importWarning_1cbb5b107f72": "Bearbeitbare Textkopie: Layout, Bilder und Originalanimationen werden nicht originalgetreu wiedergegeben. Für Originalwiedergabe im PowerPoint-Element „Original wiedergeben“ wählen; installiertes PowerPoint unter Windows ist erforderlich.",
   "importWarning_18603f408114": "Originalzeiten sind hinterlegt; die Kopie startet zur sicheren Prüfung mit manueller Navigation.",
   "importWarning_dbc2fb07d92d": "Die Quelle enthält Medien, aktive Inhalte oder externe Verknüpfungen. Diese werden beim Textimport nicht ausgeführt.",
-  "importWarning_8264ceb95af5": "Eingebettete Bilder wurden als zusätzliche Bildfolien übernommen."
+  "importWarning_8264ceb95af5": "Eingebettete Bilder wurden als zusätzliche Bildfolien übernommen.",
+  "importWarning_410d86729d50": "Bearbeitbare Kopie mit Layout, Bildern, Formen und Formatierung. Animationen, Effekte und nicht installierte Schriften können vom Original abweichen. Für die originalgetreue Wiedergabe im PowerPoint-Element „Original wiedergeben“ wählen; installiertes PowerPoint unter Windows ist erforderlich.",
+  "importWarning_30c10b36b633": "Einige Bilder liegen in einem Format vor, das nicht angezeigt werden kann (zum Beispiel EMF/WMF), oder sind zu groß; sie wurden ausgelassen.",
+  "importWarning_5dc4a6ab0cff": "Tabellen wurden als Text übernommen; Diagramme, SmartArt und eingebettete Objekte fehlen in der bearbeitbaren Kopie."
 }
