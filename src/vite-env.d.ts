@@ -134,6 +134,7 @@ interface Window {
             reportPreview?: (receipt: import('../shared/outputTiming').OutputPaintReceipt) => Promise<boolean>;
             get: () => Promise<import('../shared/outputTiming').OutputTimingSummary[]>;
         };
+        localTiming?: {estimate:(request:import('../shared/localTimingEstimate').TimingEstimateRequest)=>Promise<Record<string,number>>;cancel:()=>Promise<void>};
         localSlides?: {
             status: () => Promise<import('../electron/localSlides/SlideModelPack').SlidePackStatus & {busy:boolean}>;
             download: () => Promise<void>;

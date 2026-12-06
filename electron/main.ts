@@ -755,6 +755,17 @@ app.whenReady().then(async() => {
     try{return request.clarify?await service.clarify(request):await service.generate(live?{...request,design:false}:request)}
     finally{event.sender.removeListener('destroyed',cancel);localModels.resume()}
   });
+  ipcMain.handle('local-timing:estimate',async(event,value:unknown)=>{
+    requireDraftOperator(event);
+    if(localImageService.busy||textDraftBusy())throw Error('SLIDE_DRAFT_BUSY');
+    // During ON AIR the smaller live model runs single-threaded at below-normal priority, as for live slide drafts.
+    const service=draftingBlocked()?liveSlideService:localSlideService;
+    localModels.pause();
+    const cancel=()=>service.cancel();
+    event.sender.once('destroyed',cancel);
+    try{return await service.estimateTiming(value)}
+    finally{event.sender.removeListener('destroyed',cancel);localModels.resume()}
+  });
   ipcMain.handle('local-slides:cancel',event=>{requireDraftOperator(event);localSlideService.cancel();liveSlideService.cancel()});
   ipcMain.handle('local-images:status',async event=>{requireDraftOperator(event);return{...await imagePackForMode().status(),busy:localImageService.busy,progress:imageProgress}});
   ipcMain.handle('local-images:generate',async(event,prompt:unknown)=>{requireDraftOperator(event);localModels.pause();imageProgress=0;const cancel=()=>localImageService.cancel();event.sender.once('destroyed',cancel);try{return await localImageService.generate(prompt)}finally{event.sender.removeListener('destroyed',cancel);localModels.resume()}});

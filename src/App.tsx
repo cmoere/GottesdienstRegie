@@ -172,6 +172,8 @@ import {useLiveOutputPreview} from './liveOutputPreview';
 import{WeatherWarningsController}from'./weatherWarnings/controller';
 import {LiveAnnotationsController} from './LiveAnnotations';
 import {remoteLiveMetadata} from './remoteLiveMetadata';
+import {SlideTimingRecorder} from './SlideTimingRecorder';
+import {ServiceTimingAdvice} from './ServiceTimingAdvice';
 import {getCommunityRuntimeSnapshot,subscribeCommunityRuntime} from './community/communityRuntime';
 import {AdvertisingController} from './advertising/controller';
 import {advertisingDurationMs,advertisingRuntime,advertisingSlide,isAdvertising} from './advertising/model';
@@ -8996,6 +8998,7 @@ function AppShell({
       <AutomaticAnnouncements quick={previewQuick}/>
       <WeatherWarningsController quick={previewQuick}/>
       <ServiceDelayController showOperatorNotice={false} quick={previewQuick} canSync={can('presentationLive')&&!session.localEmergency&&appMode.mode==='normal'}/>
+      <SlideTimingRecorder canSync={can('presentationLive')&&!session.localEmergency&&appMode.mode==='normal'}/>
       <ScreenSharingController/><LiveAnnotationsController quickActive={Boolean(previewQuick)}/><AdvertisingController/>
       {screenTest.dialog}
       <QuizCatalogController/>
@@ -9164,7 +9167,7 @@ function AppShell({
       </button>
       <CloudHealth status={mediaStorage} />
       <div className="toolbar">
-        <div className="operator-toolbar-notice"><OperatorServiceDelayNotice/></div>
+        <div className="operator-toolbar-notice"><OperatorServiceDelayNotice/><ServiceTimingAdvice/></div>
         <EditorModeControl />
         {testStartOpen&&<TestStartDialog onClose={()=>setTestStartOpen(false)} onStart={scenario=>{setTestStartOpen(false);void air(false,undefined,'test',scenario)}}/>}
         <div className="live-session-controls">

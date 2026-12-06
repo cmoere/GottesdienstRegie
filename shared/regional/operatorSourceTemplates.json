@@ -1859,5 +1859,10 @@
   "operatorSource_e2938f5c59f9ce25": "+ Lichtoperator",
   "operatorSource_de2f37dd41d42ebc": "Lichtoperator",
   "operatorSource_d8a7cc0ead10bcdb": "Aktuelle Folie mit vier Vorschauen rechts",
-  "operatorSource_d197f34cb9fc89bd": "Aktuelle Folie mit Vorschau-Raster"
+  "operatorSource_d197f34cb9fc89bd": "Aktuelle Folie mit Vorschau-Raster",
+  "operatorSource_50a80e57d960d978": "Folie",
+  "operatorSource_cbea7d1e72762aec": "Puffer bis Ende",
+  "operatorSource_ec97a3056181f77b": "Foliendauer mit KI schätzen",
+  "operatorSource_43f2f88c82587b3e": "Foliendauern werden geschätzt …",
+  "operatorSource_2e6586b4cda51245": "Foliendauern geschätzt"
 }

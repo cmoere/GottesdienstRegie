@@ -1,6 +1,7 @@
 import {readSlideDraftRequest,parseSlideDraft,parseSlideQuestions,type SlideDraftRequest} from '../../shared/localSlideDraft';
+import {readTimingEstimateRequest,parseTimingEstimate,type TimingEstimateRequest} from '../../shared/localTimingEstimate';
 type ModelPack={verifiedDirectory:(signal?:AbortSignal)=>Promise<string>};
-type Runner=(directory:string,request:SlideDraftRequest,signal:AbortSignal)=>Promise<string>;
+type Runner=(directory:string,request:SlideDraftRequest|TimingEstimateRequest,signal:AbortSignal)=>Promise<string>;
 export class LocalSlideService{
  private controller?:AbortController;
  constructor(private readonly pack:ModelPack,private readonly run:Runner,private readonly startingOutput:()=>boolean){}
@@ -20,7 +21,13 @@ export class LocalSlideService{
   if(!request)throw Error('SLIDE_DRAFT_REQUEST_INVALID');
   return this.infer({...request,clarify:true,design:false},parseSlideQuestions);
  }
- private async infer<T>(request:SlideDraftRequest,parse:(text:string)=>T){
+ /** Estimate how long service slides stay live; advisory only and never during output start or ON AIR. */
+ async estimateTiming(value:unknown){
+  const request=readTimingEstimateRequest(value);
+  if(!request)throw Error('TIMING_ESTIMATE_REQUEST_INVALID');
+  return this.infer(request,text=>parseTimingEstimate(text,request));
+ }
+ private async infer<T>(request:SlideDraftRequest|TimingEstimateRequest,parse:(text:string)=>T){
   if(this.startingOutput())throw Error('SLIDE_DRAFT_ON_AIR');
   if(this.controller)throw Error('SLIDE_DRAFT_BUSY');
   const controller=new AbortController();this.controller=controller;

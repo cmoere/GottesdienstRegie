@@ -2854,7 +2854,12 @@
     "liveMediaDelay_5c8f830d7cf8": "Der Countdown konnte nicht hinzugefügt werden. Bitte den Zielbereich erneut auswählen.",
     "liveMediaDelay_b9dd12982908": "Screenquiz ist eine eigenständige Folie. Fragen und Antworten werden aus den Gemeindedaten geladen; MAIN und Vorschau zeigen dieselbe Runde.",
     "liveMediaDelay_74d2782e3ec6": "Eine Runde dauert 30 Sekunden: 17 Sekunden Frage und 13 Sekunden Auflösung. Neue Fragen werden automatisch geladen.",
-    "liveMediaDelay_6bb91cbf1b40": "Die Fragen bleiben während einer Runde unverändert. Miniaturen zeigen eine statische Vorschau."
+    "liveMediaDelay_6bb91cbf1b40": "Die Fragen bleiben während einer Runde unverändert. Miniaturen zeigen eine statische Vorschau.",
+    "operatorSource_50a80e57d960d978": "Folie",
+    "operatorSource_cbea7d1e72762aec": "Puffer bis zum Ende",
+    "operatorSource_ec97a3056181f77b": "Foliendauer mit KI schätzen",
+    "operatorSource_43f2f88c82587b3e": "Foliendauern wern geschätzt …",
+    "operatorSource_2e6586b4cda51245": "Foliendauern geschätzt"
   },
   "native": {
     "updateAvailableTitle": "Neie Version is da",

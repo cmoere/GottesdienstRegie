@@ -28,3 +28,13 @@ describe('local drafting does not acquire live output ownership',()=>{
   expect(await pending).toEqual([{title:'Danke sagen',body:'Wem möchtest du heute danken?'}]);
  });
 });
+describe('local slide timing estimates',()=>{
+ const request={timingEstimate:true,slides:[{key:'v1:0123456789abcdef',type:'song',title:'Lied',text:'Strophe'}]};
+ it('returns parsed seconds from the shared text model and refuses work during output start or ON AIR',async()=>{
+  const run=vi.fn(async()=>'{"s1":120}'),service=new LocalSlideService({verifiedDirectory:async()=>'/owned/model'},run,()=>false);
+  await expect(service.estimateTiming(request)).resolves.toEqual({'v1:0123456789abcdef':120});expect(run.mock.calls[0][1]).toEqual(request);
+  const blocked=new LocalSlideService({verifiedDirectory:async()=>'/owned/model'},run,()=>true);
+  await expect(blocked.estimateTiming(request)).rejects.toThrow('SLIDE_DRAFT_ON_AIR');
+  await expect(service.estimateTiming({timingEstimate:true,slides:[]})).rejects.toThrow('TIMING_ESTIMATE_REQUEST_INVALID');
+ });
+});
