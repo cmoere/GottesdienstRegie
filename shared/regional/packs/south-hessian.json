@@ -2867,7 +2867,17 @@
     "operatorSource_a36bce47fdac8f55": "Gesamt",
     "operatorSource_b020e9a863e881f3": "Predigt",
     "operatorSource_51479437888f4247": "Predigt-Uffnahm Start",
-    "operatorSource_feac76ec00e7b342": "Predigt-Uffnahm End"
+    "operatorSource_feac76ec00e7b342": "Predigt-Uffnahm End",
+    "operatorSource_6072ecc97cabee04": "Predigtuffnahm",
+    "operatorSource_dadaa2e669ef6dd1": "Ton unn Beamerbild vun de Predigt uffnemme",
+    "operatorSource_3f2a517cd9c2c953": "Audioeingang",
+    "operatorSource_db6cf71cd0342d7b": "Systemstandard",
+    "operatorSource_b7667dc1bc5cb987": "Speicherordner",
+    "operatorSource_d5ef05d10fe12489": "Ordner aussuche",
+    "operatorSource_09cde380c82b9724": "Privates GitHub-Repository für die Cloud",
+    "operatorSource_7e1136ba84adb1ca": "Predigtuffnahm läuft",
+    "operatorSource_0b8fea60825b16c6": "Ausstehende Uploads: {value1}",
+    "operatorSource_7f8a8f660cb96843": "Hochlade hot net geklappt: {value1}"
   },
   "native": {
     "updateAvailableTitle": "Neie Version verfügbar",

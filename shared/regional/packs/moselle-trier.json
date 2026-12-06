@@ -2867,7 +2867,17 @@
     "operatorSource_a36bce47fdac8f55": "Total",
     "operatorSource_b020e9a863e881f3": "Priedegt",
     "operatorSource_51479437888f4247": "Priedegt-Opnam Start",
-    "operatorSource_feac76ec00e7b342": "Priedegt-Opnam Enn"
+    "operatorSource_feac76ec00e7b342": "Priedegt-Opnam Enn",
+    "operatorSource_6072ecc97cabee04": "Priedegtopnam",
+    "operatorSource_dadaa2e669ef6dd1": "Toun a Beamerbild vun der Priedegt ophuelen",
+    "operatorSource_3f2a517cd9c2c953": "Audioagang",
+    "operatorSource_db6cf71cd0342d7b": "Systemstandard",
+    "operatorSource_b7667dc1bc5cb987": "Späicherdossier",
+    "operatorSource_d5ef05d10fe12489": "Dossier auswielen",
+    "operatorSource_09cde380c82b9724": "Privat GitHub-Repository fir d'Cloud",
+    "operatorSource_7e1136ba84adb1ca": "Priedegtopnam leeft",
+    "operatorSource_0b8fea60825b16c6": "Ausstoend Uploads: {value1}",
+    "operatorSource_7f8a8f660cb96843": "Eroplueden huet net geklappt: {value1}"
   },
   "native": {
     "updateAvailableTitle": "Neie Version is do",

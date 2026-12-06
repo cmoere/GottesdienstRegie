@@ -13379,6 +13379,144 @@
       "context": "property:sermonRecordingEnd",
       "text": "Predigt-Aufnahme Ende",
       "reason": "Reviewed 2026-10-28 in the presentation store: persisted document/slide/layer/section default content, authored example song/sermon content, or its font family. These values become editable presentation data and may reach visitor output; regional operator selection must not rewrite them. Operator controls that display or edit these records are inventoried separately."
+    },
+    "source.7f20b5d5ab0ab812b043.1": {
+      "source": "src/SermonRecorder.tsx",
+      "context": "CallExpression",
+      "text": "SERMON_RECORDING_NO_SOURCE",
+      "reason": "Internal diagnostic error identifier of the sermon recording; the operator sees only the localized recording status or upload error wrapper."
+    },
+    "source.c1228917276bd5e72879.1": {
+      "source": "src/SermonRecorder.tsx",
+      "context": "property:label",
+      "text": "Predigt",
+      "reason": "Persisted file name, default folder name or GitHub release name/description for the sermon recording archive; stored data, not operator interface prose."
+    },
+    "source.9e236ac995df96a557c9.1": {
+      "source": "src/SermonRecordingSettings.tsx",
+      "context": "jsx-attribute:placeholder",
+      "text": "owner/repository",
+      "reason": "Technical format example for a GitHub repository name in an input placeholder; not prose."
+    },
+    "source.33cf05cd7351015ca763.1": {
+      "source": "electron/SermonRecordingService.ts",
+      "context": "CallExpression",
+      "text": "NFKD",
+      "reason": "Internal diagnostic error identifier of the sermon recording; the operator sees only the localized recording status or upload error wrapper."
+    },
+    "source.e140de37a1755ca901c6.1": {
+      "source": "electron/SermonRecordingService.ts",
+      "context": "BinaryExpression",
+      "text": "Predigt",
+      "reason": "Persisted file name, default folder name or GitHub release name/description for the sermon recording archive; stored data, not operator interface prose."
+    },
+    "source.b5c26c56f95ad111cd7c.1": {
+      "source": "electron/SermonRecordingService.ts",
+      "context": "CallExpression",
+      "text": "SERMON_RECORDING_BUSY",
+      "reason": "Internal diagnostic error identifier of the sermon recording; the operator sees only the localized recording status or upload error wrapper."
+    },
+    "source.ba87fd9568ee3123c60a.1": {
+      "source": "electron/SermonRecordingService.ts",
+      "context": "CallExpression",
+      "text": "SERMON_RECORDING_DISABLED",
+      "reason": "Internal diagnostic error identifier of the sermon recording; the operator sees only the localized recording status or upload error wrapper."
+    },
+    "source.fe52d26807cfbe517c25.1": {
+      "source": "electron/SermonRecordingService.ts",
+      "context": "CallExpression",
+      "text": "SERMON_RECORDING_INVALID",
+      "reason": "Internal diagnostic error identifier of the sermon recording; the operator sees only the localized recording status or upload error wrapper."
+    },
+    "source.eea1f93d18815afac52f.1": {
+      "source": "electron/SermonRecordingService.ts",
+      "context": "CallExpression",
+      "text": "{expression1} {expression2} {expression3}.webm",
+      "reason": "Persisted file name, default folder name or GitHub release name/description for the sermon recording archive; stored data, not operator interface prose."
+    },
+    "source.7967febf0c65c501ad66.1": {
+      "source": "electron/SermonRecordingService.ts",
+      "context": "CallExpression",
+      "text": "{expression1} {expression2} {expression3} {expression4}.webm",
+      "reason": "Persisted file name, default folder name or GitHub release name/description for the sermon recording archive; stored data, not operator interface prose."
+    },
+    "source.b0bc2078b551a947001c.1": {
+      "source": "electron/SermonRecordingService.ts",
+      "context": "CallExpression",
+      "text": "SERMON_RECORDING_NOT_STARTED",
+      "reason": "Internal diagnostic error identifier of the sermon recording; the operator sees only the localized recording status or upload error wrapper."
+    },
+    "source.ee1e91cbaf8e39ae055a.1": {
+      "source": "electron/SermonRecordingService.ts",
+      "context": "CallExpression",
+      "text": "GITHUB_LOGIN_REQUIRED",
+      "reason": "Internal diagnostic error identifier of the sermon recording; the operator sees only the localized recording status or upload error wrapper."
+    },
+    "source.b6cf2c88031a76bc04eb.1": {
+      "source": "electron/SermonRecordingService.ts",
+      "context": "property:authorization",
+      "text": "Bearer {expression1}",
+      "reason": "Technical protocol value for the GitHub API or Unicode normalisation; never displayed."
+    },
+    "source.5d25058f2e9e6cbca440.1": {
+      "source": "electron/SermonRecordingService.ts",
+      "context": "CallExpression",
+      "text": "REPOSITORY_NOT_PRIVATE",
+      "reason": "Internal diagnostic error identifier of the sermon recording; the operator sees only the localized recording status or upload error wrapper."
+    },
+    "source.75f3b4169ed5f7b1377d.1": {
+      "source": "electron/SermonRecordingService.ts",
+      "context": "CallExpression",
+      "text": "RECORDING_TOO_LARGE",
+      "reason": "Internal diagnostic error identifier of the sermon recording; the operator sees only the localized recording status or upload error wrapper."
+    },
+    "source.8bada334e605b1062423.1": {
+      "source": "electron/SermonRecordingService.ts",
+      "context": "property:method",
+      "text": "POST",
+      "reason": "Internal diagnostic error identifier of the sermon recording; the operator sees only the localized recording status or upload error wrapper."
+    },
+    "source.a7d7560419ec08fd70d9.1": {
+      "source": "electron/SermonRecordingService.ts",
+      "context": "property:name",
+      "text": "Predigt {expression1}",
+      "reason": "Persisted file name, default folder name or GitHub release name/description for the sermon recording archive; stored data, not operator interface prose."
+    },
+    "source.672bcc5f0be1b8c5c0fb.1": {
+      "source": "electron/SermonRecordingService.ts",
+      "context": "property:body",
+      "text": "Predigtaufnahme aus GottesdienstRegie.",
+      "reason": "Persisted file name, default folder name or GitHub release name/description for the sermon recording archive; stored data, not operator interface prose."
+    },
+    "source.8bada334e605b1062423.2": {
+      "source": "electron/SermonRecordingService.ts",
+      "context": "property:method",
+      "text": "POST",
+      "reason": "Internal diagnostic error identifier of the sermon recording; the operator sees only the localized recording status or upload error wrapper."
+    },
+    "source.b6cf2c88031a76bc04eb.2": {
+      "source": "electron/SermonRecordingService.ts",
+      "context": "property:authorization",
+      "text": "Bearer {expression1}",
+      "reason": "Technical protocol value for the GitHub API or Unicode normalisation; never displayed."
+    },
+    "source.259eb6a13ba8270b433e.1": {
+      "source": "electron/SermonRecordingService.ts",
+      "context": "CallExpression",
+      "text": "UPLOAD_TIMEOUT",
+      "reason": "Internal diagnostic error identifier of the sermon recording; the operator sees only the localized recording status or upload error wrapper."
+    },
+    "source.70739e090a158208770e.1": {
+      "source": "electron/main.ts",
+      "context": "CallExpression",
+      "text": "GottesdienstRegie Predigten",
+      "reason": "Persisted file name, default folder name or GitHub release name/description for the sermon recording archive; stored data, not operator interface prose."
+    },
+    "source.a7fec7d0c68e24081710.1": {
+      "source": "electron/main.ts",
+      "context": "CallExpression",
+      "text": "SERMON_RECORDING_INVALID",
+      "reason": "Internal diagnostic error identifier of the sermon recording; the operator sees only the localized recording status or upload error wrapper."
     }
   },
   "reviewedTechnicalFiles": {

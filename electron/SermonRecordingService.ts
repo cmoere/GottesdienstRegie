@@ -1,0 +1,97 @@
+import fs from 'node:fs';
+import fsp from 'node:fs/promises';
+import path from 'node:path';
+import https from 'node:https';
+
+export type SermonRecordingSettings={enabled:boolean;folder:string;repository:string;audioDeviceId:string};
+export type SermonUpload={file:string;date:string;attempts:number;nextAtMs:number;lastError?:string};
+export type SermonRecordingStatus={settings:SermonRecordingSettings;recording:boolean;pending:number;lastError?:string;lastFile?:string};
+type Fetch=typeof fetch;
+type Uploader=(input:{url:string;token:string;file:string;size:number})=>Promise<void>;
+
+/** GitHub release assets must stay below 2 GiB; recordings stop growing well before that. */
+export const MAX_RECORDING_BYTES=1900*1024*1024;
+const REPOSITORY=/^[A-Za-z0-9_.-]{1,100}\/[A-Za-z0-9_.-]{1,100}$/;
+const DATE=/^\d{4}-\d{2}-\d{2}$/;
+const safe=(value:string)=>value.normalize('NFKD').replace(/[^A-Za-z0-9 ._-]+/g,'').replace(/\s+/g,' ').trim().slice(0,80)||'Predigt';
+
+export function readSermonRecordingSettings(value:unknown,fallback:SermonRecordingSettings):SermonRecordingSettings{
+ const data=value&&typeof value==='object'?value as Record<string,unknown>:{};
+ return {enabled:typeof data.enabled==='boolean'?data.enabled:fallback.enabled,
+  folder:typeof data.folder==='string'&&path.isAbsolute(data.folder)&&data.folder.length<1000?data.folder:fallback.folder,
+  repository:typeof data.repository==='string'&&REPOSITORY.test(data.repository)?data.repository:fallback.repository,
+  audioDeviceId:typeof data.audioDeviceId==='string'&&data.audioDeviceId.length<300?data.audioDeviceId:fallback.audioDeviceId};
+}
+
+/** Streams the sermon recording to disk and uploads finished files as release assets of a private GitHub repository. */
+export class SermonRecordingService{
+ private settings:SermonRecordingSettings;private queue:SermonUpload[]=[];private current?:{stream:fs.WriteStream;part:string;target:string;date:string;bytes:number};
+ private uploading=false;private lastError?:string;private lastFile?:string;private timer?:ReturnType<typeof setTimeout>;
+ constructor(private readonly files:{settings:string;queue:string},defaults:SermonRecordingSettings,private readonly token:(owner:string)=>Promise<string|null>,private readonly onAir:()=>boolean,private readonly request:Fetch=fetch,private readonly upload:Uploader=uploadAsset){this.settings=defaults}
+ async initialize(){
+  this.settings=readSermonRecordingSettings(await readJson(this.files.settings),this.settings);
+  const queue=await readJson(this.files.queue);this.queue=Array.isArray(queue)?queue.filter((entry):entry is SermonUpload=>Boolean(entry)&&typeof entry.file==='string'&&path.isAbsolute(entry.file)&&typeof entry.date==='string'&&DATE.test(entry.date)).map(entry=>({file:entry.file,date:entry.date,attempts:Number(entry.attempts)||0,nextAtMs:Number(entry.nextAtMs)||0})):[];
+  this.schedule(5000);
+ }
+ status():SermonRecordingStatus{return {settings:{...this.settings},recording:Boolean(this.current),pending:this.queue.length,...(this.lastError?{lastError:this.lastError}:{}),...(this.lastFile?{lastFile:this.lastFile}:{})}}
+ async configure(value:unknown){this.settings=readSermonRecordingSettings(value,this.settings);await writeJson(this.files.settings,this.settings);return this.status()}
+ async begin(input:{date:string;label?:string;startedAtMs:number}){
+  if(this.current)throw Error('SERMON_RECORDING_BUSY');if(!this.settings.enabled)throw Error('SERMON_RECORDING_DISABLED');if(!DATE.test(input.date))throw Error('SERMON_RECORDING_INVALID');
+  await fsp.mkdir(this.settings.folder,{recursive:true});
+  const time=new Date(input.startedAtMs).toLocaleTimeString('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit'}).replace(':','-');
+  let target=path.join(this.settings.folder,`${input.date} ${time} ${safe(input.label??'Predigt')}.webm`),index=2;
+  while(await exists(target)||await exists(target+'.part'))target=path.join(this.settings.folder,`${input.date} ${time} ${safe(input.label??'Predigt')} ${index++}.webm`);
+  const part=target+'.part';this.current={stream:fs.createWriteStream(part,{flags:'wx'}),part,target,date:input.date,bytes:0};return {file:target};
+ }
+ async append(chunk:Uint8Array){
+  const current=this.current;if(!current)throw Error('SERMON_RECORDING_NOT_STARTED');
+  if(current.bytes+chunk.byteLength>MAX_RECORDING_BYTES)return {full:true};
+  current.bytes+=chunk.byteLength;await new Promise<void>((resolve,reject)=>current.stream.write(Buffer.from(chunk),error=>error?reject(error):resolve()));return {full:false};
+ }
+ async finish(){
+  const current=this.current;if(!current)return null;this.current=undefined;
+  await new Promise<void>(resolve=>current.stream.end(()=>resolve()));
+  if(current.bytes===0){await fsp.rm(current.part,{force:true});return null}
+  await fsp.rename(current.part,current.target);this.lastFile=current.target;
+  this.queue.push({file:current.target,date:current.date,attempts:0,nextAtMs:0});await writeJson(this.files.queue,this.queue);this.schedule(1000);
+  return {file:current.target};
+ }
+ /** Uploads run only outside ON AIR so the service keeps its bandwidth. */
+ private schedule(delay:number){clearTimeout(this.timer);this.timer=setTimeout(()=>void this.processQueue(),delay);this.timer.unref?.()}
+ async processQueue(now=Date.now()){
+  if(this.uploading)return;if(this.onAir()){this.schedule(60000);return}
+  const next=this.queue.find(entry=>entry.nextAtMs<=now);if(!next){if(this.queue.length)this.schedule(Math.max(1000,Math.min(...this.queue.map(entry=>entry.nextAtMs))-now));return}
+  this.uploading=true;
+  try{await this.uploadOne(next);this.queue=this.queue.filter(entry=>entry!==next);this.lastError=undefined}
+  catch(error){next.attempts++;next.lastError=error instanceof Error?error.message:String(error);next.nextAtMs=now+Math.min(6*3600000,60000*2**Math.min(8,next.attempts));this.lastError=next.lastError}
+  finally{this.uploading=false;await writeJson(this.files.queue,this.queue).catch(()=>{});if(this.queue.length)this.schedule(1000)}
+ }
+ private async uploadOne(entry:SermonUpload){
+  const [owner]=this.settings.repository.split('/'),token=await this.token(owner);if(!token)throw Error('GITHUB_LOGIN_REQUIRED');
+  const api=`https://api.github.com/repos/${this.settings.repository}`,headers={accept:'application/vnd.github+json',authorization:`Bearer ${token}`,'user-agent':'GottesdienstRegie-SermonRecording','x-github-api-version':'2022-11-28'};
+  const repository=await this.request(api,{headers,signal:AbortSignal.timeout(15000)});if(!repository.ok)throw Error(`REPOSITORY_HTTP_${repository.status}`);
+  // Recordings may contain unpublished sermons: never upload to a public repository.
+  if((await repository.json() as {private?:boolean}).private!==true)throw Error('REPOSITORY_NOT_PRIVATE');
+  const stat=await fsp.stat(entry.file).catch(()=>null);if(!stat){return}
+  if(stat.size>=2*1024**3)throw Error('RECORDING_TOO_LARGE');
+  const tag=`predigt-${entry.date}`;let release=await this.request(`${api}/releases/tags/${tag}`,{headers,signal:AbortSignal.timeout(15000)});
+  if(release.status===404)release=await this.request(`${api}/releases`,{method:'POST',headers:{...headers,'content-type':'application/json'},body:JSON.stringify({tag_name:tag,name:`Predigt ${entry.date}`,body:'Predigtaufnahme aus GottesdienstRegie.',draft:false,prerelease:false}),signal:AbortSignal.timeout(15000)});
+  if(!release.ok)throw Error(`RELEASE_HTTP_${release.status}`);
+  const {id,assets}=await release.json() as {id:number;assets?:Array<{name:string}>},name=path.basename(entry.file).replace(/[^A-Za-z0-9._-]+/g,'-');
+  if(assets?.some(asset=>asset.name===name))return;
+  await this.upload({url:`https://uploads.github.com/repos/${this.settings.repository}/releases/${id}/assets?name=${encodeURIComponent(name)}`,token,file:entry.file,size:stat.size});
+ }
+ dispose(){clearTimeout(this.timer);const current=this.current;this.current=undefined;current?.stream.end()}
+}
+
+async function exists(file:string){return fsp.access(file).then(()=>true,()=>false)}
+async function readJson(file:string){try{return JSON.parse(await fsp.readFile(file,'utf8'))}catch{return undefined}}
+async function writeJson(file:string,value:unknown){const temporary=`${file}.${process.pid}.tmp`;await fsp.writeFile(temporary,JSON.stringify(value,null,2),'utf8');await fsp.rename(temporary,file)}
+/** Streams the file to GitHub's upload endpoint without loading it into memory. */
+function uploadAsset({url,token,file,size}:{url:string;token:string;file:string;size:number}){
+ return new Promise<void>((resolve,reject)=>{
+  const request=https.request(url,{method:'POST',headers:{authorization:`Bearer ${token}`,'content-type':'video/webm','content-length':size,'user-agent':'GottesdienstRegie-SermonRecording',accept:'application/vnd.github+json'},timeout:3600000},response=>{response.resume();response.on('end',()=>response.statusCode&&response.statusCode<300?resolve():reject(Error(`UPLOAD_HTTP_${response.statusCode}`)))});
+  request.on('error',reject);request.on('timeout',()=>request.destroy(Error('UPLOAD_TIMEOUT')));
+  fs.createReadStream(file).on('error',reject).pipe(request);
+ });
+}

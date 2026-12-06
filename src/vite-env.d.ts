@@ -134,6 +134,7 @@ interface Window {
             reportPreview?: (receipt: import('../shared/outputTiming').OutputPaintReceipt) => Promise<boolean>;
             get: () => Promise<import('../shared/outputTiming').OutputTimingSummary[]>;
         };
+        sermonRecording?: {status:()=>Promise<import('../electron/SermonRecordingService').SermonRecordingStatus>;configure:(settings:import('../electron/SermonRecordingService').SermonRecordingSettings)=>Promise<import('../electron/SermonRecordingService').SermonRecordingStatus>;chooseFolder:()=>Promise<import('../electron/SermonRecordingService').SermonRecordingStatus>;source:()=>Promise<string|null>;begin:(input:{date:string;label?:string;startedAtMs:number})=>Promise<{file:string}>;append:(chunk:Uint8Array)=>Promise<{full:boolean}>;finish:()=>Promise<{file:string}|null>};
         localTiming?: {estimate:(request:import('../shared/localTimingEstimate').TimingEstimateRequest)=>Promise<Record<string,number>>;cancel:()=>Promise<void>};
         localSlides?: {
             status: () => Promise<import('../electron/localSlides/SlideModelPack').SlidePackStatus & {busy:boolean}>;

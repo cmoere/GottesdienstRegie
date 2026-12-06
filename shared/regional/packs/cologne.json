@@ -2867,7 +2867,17 @@
     "operatorSource_a36bce47fdac8f55": "Jesamp",
     "operatorSource_b020e9a863e881f3": "Predig",
     "operatorSource_51479437888f4247": "Predig-Opnahm Start",
-    "operatorSource_feac76ec00e7b342": "Predig-Opnahm Engk"
+    "operatorSource_feac76ec00e7b342": "Predig-Opnahm Engk",
+    "operatorSource_6072ecc97cabee04": "Predigopnahm",
+    "operatorSource_dadaa2e669ef6dd1": "Ton un Beamerbild vun dr Predig opnemme",
+    "operatorSource_3f2a517cd9c2c953": "Audioinjang",
+    "operatorSource_db6cf71cd0342d7b": "Systemstandard",
+    "operatorSource_b7667dc1bc5cb987": "Spiecherordner",
+    "operatorSource_d5ef05d10fe12489": "Ordner ussöke",
+    "operatorSource_09cde380c82b9724": "Privat GitHub-Repository för de Cloud",
+    "operatorSource_7e1136ba84adb1ca": "Predigopnahm läuf",
+    "operatorSource_0b8fea60825b16c6": "Usstehnde Uploads: {value1}",
+    "operatorSource_7f8a8f660cb96843": "Hochlade hät nit jeklapp: {value1}"
   },
   "native": {
     "updateAvailableTitle": "En neue Version es do",

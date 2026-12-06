@@ -79,6 +79,8 @@ import {handleExternalLoopRead,handleWeatherLocationSearch} from './externalLoop
 import {CommunitySnapshotCache} from './CommunitySnapshotCache';
 import {SermonCatalog} from '../shared/SermonCatalog';
 import {createSermonSource} from './SermonSource';
+import {SermonRecordingService} from './SermonRecordingService';
+import {createGitHubCredentialReader} from './storage/gitCredential';
 import {sermonPreacherIdentity} from '../shared/sermons';
 import {sendToLiveWindow} from './windowSafety';
 import {updatePromptAction} from './updatePromptModel';
@@ -375,6 +377,9 @@ app.whenReady().then(async() => {
   const localSlideService=new LocalSlideService(slideModelPack,runSlideWorker,draftingBlocked);
   const liveSlideService=new LocalSlideService(liveSlideModelPack,(directory,request,signal)=>runSlideWorker(directory,request,signal,true),()=>outputStarting);
   const textDraftBusy=()=>localSlideService.busy||liveSlideService.busy;
+  // Sermon recordings: local file first, upload to a private GitHub repository only outside ON AIR.
+  const sermonRecording=new SermonRecordingService({settings:path.join(app.getPath('userData'),'sermon-recording.json'),queue:path.join(app.getPath('userData'),'sermon-recording-uploads.json')},{enabled:false,folder:path.join(app.getPath('videos'),'GottesdienstRegie Predigten'),repository:'cmoere/GottesdienstRegie-Predigten',audioDeviceId:''},createGitHubCredentialReader(),draftingBlocked);
+  void sermonRecording.initialize();app.once('will-quit',()=>sermonRecording.dispose());
   const imageModelPack=new SlideModelPack(path.join(app.getPath('userData'),'local-image-models'),localImageModel);
   const liveImageModelPack=new SlideModelPack(path.join(app.getPath('userData'),'local-image-models'),liveImageModel);
   const imagePackForMode=()=>draftingBlocked()?liveImageModelPack:imageModelPack;
@@ -769,6 +774,13 @@ app.whenReady().then(async() => {
     try{return await service.estimateTiming(value)}
     finally{event.sender.removeListener('destroyed',cancel);localModels.resume()}
   });
+  ipcMain.handle('sermon-recording:status',event=>{requireLocalControl(event);return sermonRecording.status()});
+  ipcMain.handle('sermon-recording:configure',(event,value:unknown)=>{requireLocalControl(event);return sermonRecording.configure(value)});
+  ipcMain.handle('sermon-recording:choose-folder',async event=>{requireLocalControl(event);const picked=await dialog.showOpenDialog(controlWindow!,{properties:['openDirectory','createDirectory']});return picked.canceled||!picked.filePaths[0]?sermonRecording.status():sermonRecording.configure({...sermonRecording.status().settings,folder:picked.filePaths[0]})});
+  ipcMain.handle('sermon-recording:source',event=>{requireLocalControl(event);const main=outputManager.getNativeCompositionWindows().find(entry=>entry.role==='main');return main&&!main.window.isDestroyed()?main.window.getMediaSourceId():null});
+  ipcMain.handle('sermon-recording:begin',(event,value:{date?:unknown;label?:unknown;startedAtMs?:unknown})=>{requireLocalControl(event);return sermonRecording.begin({date:String(value?.date??''),label:typeof value?.label==='string'?value.label:undefined,startedAtMs:Number(value?.startedAtMs)||Date.now()})});
+  ipcMain.handle('sermon-recording:append',(event,chunk:unknown)=>{requireLocalControl(event);if(!(chunk instanceof Uint8Array)||chunk.byteLength>64*1024*1024)throw Error('SERMON_RECORDING_INVALID');return sermonRecording.append(chunk)});
+  ipcMain.handle('sermon-recording:finish',event=>{requireLocalControl(event);return sermonRecording.finish()});
   ipcMain.handle('local-slides:cancel',event=>{requireDraftOperator(event);localSlideService.cancel();liveSlideService.cancel()});
   ipcMain.handle('local-images:status',async event=>{requireDraftOperator(event);return{...await imagePackForMode().status(),busy:localImageService.busy,progress:imageProgress}});
   ipcMain.handle('local-images:generate',async(event,prompt:unknown)=>{requireDraftOperator(event);localModels.pause();imageProgress=0;const cancel=()=>localImageService.cancel();event.sender.once('destroyed',cancel);try{return await localImageService.generate(prompt)}finally{event.sender.removeListener('destroyed',cancel);localModels.resume()}});

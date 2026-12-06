@@ -2867,7 +2867,17 @@
     "operatorSource_a36bce47fdac8f55": "Totaal",
     "operatorSource_b020e9a863e881f3": "Preddigt",
     "operatorSource_51479437888f4247": "Preddigt-Opnahm Start",
-    "operatorSource_feac76ec00e7b342": "Preddigt-Opnahm Enn"
+    "operatorSource_feac76ec00e7b342": "Preddigt-Opnahm Enn",
+    "operatorSource_6072ecc97cabee04": "Preddigtopnahm",
+    "operatorSource_dadaa2e669ef6dd1": "Toon un Beamerbild vun de Preddigt opnehmen",
+    "operatorSource_3f2a517cd9c2c953": "Audioingang",
+    "operatorSource_db6cf71cd0342d7b": "Systemstandard",
+    "operatorSource_b7667dc1bc5cb987": "Spiekerordner",
+    "operatorSource_d5ef05d10fe12489": "Ordner utsöken",
+    "operatorSource_09cde380c82b9724": "Privaat GitHub-Repository för de Cloud",
+    "operatorSource_7e1136ba84adb1ca": "Preddigtopnahm löppt",
+    "operatorSource_0b8fea60825b16c6": "Utstahn Uploads: {value1}",
+    "operatorSource_7f8a8f660cb96843": "Hoochladen hett nich klappt: {value1}"
   },
   "native": {
     "updateAvailableTitle": "Niege Verschoon tau krigen",

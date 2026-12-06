@@ -175,6 +175,8 @@ import {remoteLiveMetadata} from './remoteLiveMetadata';
 import {SlideTimingRecorder} from './SlideTimingRecorder';
 import {ServiceTimingAdvice} from './ServiceTimingAdvice';
 import {TimingReportDialog} from './TimingReportDialog';
+import {SermonRecorder,SermonRecordingIndicator} from './SermonRecorder';
+import {SermonRecordingSettings} from './SermonRecordingSettings';
 import {useSlideTiming} from './slideTimingStore';
 import {sermonEndsAtMs} from './serviceTimingContext';
 import {sermonPreacherFor} from './sermonPreacher';
@@ -5725,6 +5727,7 @@ export function SettingsModal({
                   <LiveViewResetSettings />
                   <SectionInfoSettings canEdit={canEditPresentation}/>
                   <LocalModelSettings />
+                  <SermonRecordingSettings />
                   <PresentationTransitionSettings />
                   <TimelineSettings />
                   <AnnouncementBannerSettings />
@@ -9021,6 +9024,7 @@ function AppShell({
       <WeatherWarningsController quick={previewQuick}/>
       <ServiceDelayController showOperatorNotice={false} quick={previewQuick} canSync={can('presentationLive')&&!session.localEmergency&&appMode.mode==='normal'}/>
       <TimingReportDialog/>
+      <SermonRecorder canSync={can('presentationLive')&&!session.localEmergency&&appMode.mode==='normal'}/>
       <SlideTimingRecorder quick={previewQuick} canSync={can('presentationLive')&&!session.localEmergency&&appMode.mode==='normal'}/>
       <ScreenSharingController/><LiveAnnotationsController quickActive={Boolean(previewQuick)}/><AdvertisingController/>
       {screenTest.dialog}
@@ -9190,7 +9194,7 @@ function AppShell({
       </button>
       <CloudHealth status={mediaStorage} />
       <div className="toolbar">
-        <div className="operator-toolbar-notice"><OperatorServiceDelayNotice/><ServiceTimingAdvice/></div>
+        <div className="operator-toolbar-notice"><OperatorServiceDelayNotice/><ServiceTimingAdvice/><SermonRecordingIndicator/></div>
         <EditorModeControl />
         {testStartOpen&&<TestStartDialog onClose={()=>setTestStartOpen(false)} onStart={scenario=>{setTestStartOpen(false);void air(false,undefined,'test',scenario)}}/>}
         <div className="live-session-controls">

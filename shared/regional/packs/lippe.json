@@ -2867,7 +2867,17 @@
     "operatorSource_a36bce47fdac8f55": "Gesamt",
     "operatorSource_b020e9a863e881f3": "Priärigt",
     "operatorSource_51479437888f4247": "Priärigt-Opnahme Start",
-    "operatorSource_feac76ec00e7b342": "Priärigt-Opnahme Enne"
+    "operatorSource_feac76ec00e7b342": "Priärigt-Opnahme Enne",
+    "operatorSource_6072ecc97cabee04": "Priärigtopnahme",
+    "operatorSource_dadaa2e669ef6dd1": "Toon un Beamerbild van de Priärigt opniärmen",
+    "operatorSource_3f2a517cd9c2c953": "Audioingang",
+    "operatorSource_db6cf71cd0342d7b": "Systemstandard",
+    "operatorSource_b7667dc1bc5cb987": "Spiekerordner",
+    "operatorSource_d5ef05d10fe12489": "Ordner utsöiken",
+    "operatorSource_09cde380c82b9724": "Privat GitHub-Repository för de Cloud",
+    "operatorSource_7e1136ba84adb1ca": "Priärigtopnahme löpp",
+    "operatorSource_0b8fea60825b16c6": "Utstoahnde Uploads: {value1}",
+    "operatorSource_7f8a8f660cb96843": "Hochladen hät nich klappt: {value1}"
   },
   "native": {
     "updateAvailableTitle": "Nüje Version teo krüigen",
