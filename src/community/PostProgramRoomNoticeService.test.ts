@@ -90,3 +90,11 @@ it('keeps the automatic header color for a presentation across sessions and cont
  const service=new PostProgramRoomNoticeService(new EventService()),first=new PostProgramRoomNoticeController(service,()=>0),second=new PostProgramRoomNoticeController(service,()=>.99);
  first.prepare({presentationId:'random-presentation-123'},new Date());const color=first.beginTransition()!.headerColor;first.leavePostProgram();first.prepare({presentationId:'random-presentation-123'},new Date());expect(first.beginTransition()!.headerColor).toBe(color);second.prepare({presentationId:'random-presentation-123'},new Date());expect(second.beginTransition()!.headerColor).toBe(color);expect(['#608F9A','#699F3E']).toContain(color);
 });
+describe('room notice change markers',()=>{
+ it('keeps the planned time of a shifted event so it can be struck through like on the event slide',()=>{
+  const notice=service([event('current','09:00'),event('later','10:20',{Verspaetungsanfangsdatum:'2026-10-04',Verspaetungsanfangsuhrzeit:'10:40',Verspaetungsenddatum:'2026-10-04',Verspaetungsenduhrzeit:'13:20'})]).compute({linkedEventKey:'current'},now);
+  expect(notice?.type).toBe('next-events');
+  const row=notice?.type==='next-events'?notice.events[0]:undefined;
+  expect(row).toMatchObject({id:'later',status:'delayed'});expect(new Date(row!.plannedStart!).getHours()).toBe(10);expect(new Date(row!.plannedStart!).getMinutes()).toBe(20);expect(new Date(row!.start).getMinutes()).toBe(40);
+ });
+});

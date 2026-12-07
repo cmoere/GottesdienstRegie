@@ -17,3 +17,13 @@
 .post-program-body[data-reduced-motion="true"] .post-program-row{height:auto;min-height:calc(5.4 * var(--output-layout-unit, 1cqw));align-items:start}
 .post-program-body[data-reduced-motion="true"] .post-program-cell,.post-program-body[data-reduced-motion="true"] .post-program-cell>span{white-space:pre-wrap;overflow:visible;overflow-wrap:anywhere;animation:none;transform:none}
 @media(prefers-reduced-motion:reduce){.post-program-scroll{animation:none}}
+/* Room notice: same change markers as the event slide, white on black. */
+.post-program-change{display:flex;flex-direction:column;justify-content:center;line-height:1.15;white-space:nowrap;overflow:hidden}
+.post-program-change s{color:#d8dde0;font-weight:600;text-decoration-thickness:.09em}
+.post-program-change b{color:#ff4d4d;font-weight:800}
+.post-program-title-cell{display:flex;flex-direction:column;justify-content:center;min-width:0;gap:.1em}
+.post-program-title-cell>.post-program-title{display:block}
+.post-program-reason{color:#aab4b9;font-size:.62em;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.post-program-struck{color:#ff4d4d;text-decoration:line-through;text-decoration-thickness:.09em}
+.post-program-row[data-cancelled=true] .post-program-struck span{text-decoration:line-through}
+.post-program-cancelled{align-self:flex-start;padding:.05em .4em;border-radius:.25em;background:#d40000;color:#fff;font-size:.55em;font-style:normal;font-weight:800;letter-spacing:.04em;text-transform:uppercase}

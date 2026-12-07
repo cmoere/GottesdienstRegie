@@ -6,10 +6,10 @@ import {usePreferences} from './preferences';
 import {createServiceItem} from './store';
 import {SlideRenderer} from './SlideRenderer';
 const preferences=usePreferences.getState();afterEach(()=>{cleanup();usePreferences.setState(preferences,true)});
-it('offers exactly 300 unique identified objects with 60 projected solids',()=>{
- expect(shapeCatalog).toHaveLength(300);expect(new Set(shapeCatalog.map(s=>s.kind)).size).toBe(300);
- expect(new Set(shapeCatalog.map(s=>s.path)).size).toBe(300);
- expect(shapeCatalog.filter(s=>s.dimension==='3d')).toHaveLength(60);
+it('offers 459 unique identified objects with 73 projected solids and 146 line icons',()=>{
+ expect(shapeCatalog).toHaveLength(459);expect(new Set(shapeCatalog.map(s=>s.kind)).size).toBe(459);
+ expect(new Set(shapeCatalog.map(s=>s.path)).size).toBe(459);
+ expect(shapeCatalog.filter(s=>s.dimension==='3d')).toHaveLength(73);expect(shapeCatalog.filter(s=>s.category==='Icons'&&s.stroke)).toHaveLength(146);
  for(const [category,count]of Object.entries({Grundformen:60,Pfeile:50,Rahmen:40,Banner:40}))expect(shapeCatalog.filter(s=>s.category===category)).toHaveLength(count);
  expect(shapeCatalog.filter(s=>['Symbole','Kirche','Weihnachten','Ostern'].includes(s.category))).toHaveLength(50);
 });
@@ -23,7 +23,7 @@ it('filters the library to 3D objects and selects a canonical object',()=>{
  usePreferences.setState({language:'de',germanRegion:null});const selected:string[]=[];
  render(<ShapeGallery onSelect={kind=>selected.push(kind)}/>);fireEvent.click(screen.getByRole('button',{name:'Objekte'}));
  const dialog=screen.getByRole('dialog');fireEvent.change(within(dialog).getByLabelText('Darstellung'),{target:{value:'3d'}});
- expect(dialog.querySelectorAll('.shape-gallery-choice')).toHaveLength(60);
+ expect(dialog.querySelectorAll('.shape-gallery-choice')).toHaveLength(73);
  fireEvent.click(dialog.querySelector('.shape-gallery-choice')!);expect(selected).toHaveLength(1);expect(screen.queryByRole('dialog')).toBeNull();
 });
 it('renders isolated gradient definitions with transparent fill and contour controls',()=>{

@@ -1921,5 +1921,20 @@
   "operatorSource_491dc64a66bfd357": "Italienisch",
   "operatorSource_7c7855beb76faf49": "Polnisch",
   "operatorSource_bb77446e0d9532c5": "Ukrainisch",
-  "operatorSource_617ed9b321c32a52": "Schweizerdeutsch"
+  "operatorSource_617ed9b321c32a52": "Schweizerdeutsch",
+  "operatorSource_b23951e1e1e32d88": "Feueralarm jetzt auf MAIN anzeigen?",
+  "operatorSource_4c5eec795ab70781": "Amokalarm jetzt auf MAIN anzeigen?",
+  "operatorSource_9d6f8dd7ee700c6a": "Liedtext einfügen",
+  "operatorSource_0c5a2ce58c7c26c0": "Ganzen Liedtext einfügen. Überschriften wie [Strophe 1], Refrain: oder V1: werden zu Abschnitten; ein wiederholter Refrain wird nur einmal gespeichert.",
+  "operatorSource_13e5930410ebe165": "Liedtext",
+  "operatorSource_8b58b507a7f81441": "Den bisherigen Liedtext dieses Songs ersetzen?",
+  "operatorSource_41d994b03ff2de06": "Im eingefügten Text wurde kein Liedtext gefunden.",
+  "operatorSource_909dd4071375ef61": "Abschnitte übernehmen",
+  "operatorSource_4ce03c375d1ec9a5": "Gottesdienst beginnt früher",
+  "operatorSource_84e71a1ddda69028": "Früherer Beginn:",
+  "operatorSource_4469d96b5204c960": "Geschätzte Dauer",
+  "operatorSource_1a97b202b4de62e2": "{value1} Folien",
+  "operatorSource_41425e36bbf36d6b": "Geschätzte Lesedauer",
+  "operatorSource_21dc521841312d20": "Feueralarm",
+  "operatorSource_f80ba2f3cdb42334": "Amokalarm"
 }

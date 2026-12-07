@@ -11,10 +11,13 @@ export type AudioEqualizerMode='standard'|'custom';
 export interface AudioEqualizerSettings{mode:AudioEqualizerMode;bands:number[]}
 export interface PublicInterestSettings{enabled:boolean;preLoop:boolean;postLoop:boolean;durationSeconds:number;interval:3|5|10;showQr:boolean;categories:string[]}
 export interface VideoInputSource{id:string;deviceId:string;name:string;enabled:boolean;width:number;height:number;frameRate:number;audioEnabled:boolean;audioDeviceId:string;volume:number;monitoring:'off'|'operator'|'live';fit:VideoFit;crop:{left:number;right:number;top:number;bottom:number};brightness:number;contrast:number;saturation:number;hue:number}
-export type QuickScreenType='logo'|'black'|'empty'|'noText'|'amen'|'countdown'|'bible'|'custom'|'quizJoin'|'screenTest';
+export type QuickScreenType='logo'|'black'|'empty'|'noText'|'amen'|'countdown'|'bible'|'custom'|'quizJoin'|'screenTest'|'fireAlarm'|'amokAlarm';
 export interface QuickScreenConfig{id:string;type:QuickScreenType;name:string;enabled:boolean;targets:string[];text?:string;background?:string;duration?:number;screenQuiz?:boolean;screenQuizTake?:{screenQuizQuestionsJson:string;screenQuizStartedAtMs:number};startedAtMs?:number;activatedAtMs?:number;technicalIssueEnglishText?:string;endText?:string;order:number;imageUrl?:string;joinUrl?:string;joinCode?:string;pages?:string[][];pageIndex?:number;reference?:string;translation?:string;osb?:import('./osb/types').OsbSettings;testPattern?:import('./screenTest').ScreenTestPatternId;testRunId?:string}
 const screenTestQuickScreen:QuickScreenConfig={id:'screen-test',type:'screenTest',name:'Bildschirmtest',enabled:true,targets:['main'],testPattern:'bars',order:8};
 const technicalIssueQuickScreen:QuickScreenConfig={id:'technical-issue',type:'custom',name:'Technische Störung',text:'Technische Störung\nWir bitten um etwas Geduld.',enabled:true,targets:['main'],background:'#000000',order:7};
+/** Emergency screens for MAIN; texts stay editable in the quick screen settings. */
+export const fireAlarmQuickScreen:QuickScreenConfig={id:'fire-alarm',type:'fireAlarm',name:'Feueralarm',text:'FEUERALARM\nBitte verlassen Sie das Gebäude ruhig über die gekennzeichneten Notausgänge. Folgen Sie den Anweisungen der Ordner.',technicalIssueEnglishText:'FIRE ALARM\nPlease leave the building calmly through the marked emergency exits. Follow the stewards’ instructions.',enabled:true,targets:['main'],background:'#c8102e',order:9};
+export const amokAlarmQuickScreen:QuickScreenConfig={id:'amok-alarm',type:'amokAlarm',name:'Amokalarm',text:'AMOKALARM\nRuhe bewahren. Türen schließen und verriegeln, von Türen und Fenstern fernhalten, in Deckung gehen. Handys lautlos. Den Raum erst auf Anweisung der Polizei verlassen.',technicalIssueEnglishText:'LOCKDOWN ALERT\nStay calm. Close and lock the doors, keep away from doors and windows, take cover. Silence your phones. Only leave when the police tell you to.',enabled:true,targets:['main'],background:'#0b1f4d',order:10};
 const defaultQuickScreens:QuickScreenConfig[]=[
   {id:'logo',type:'logo',name:'Logo',enabled:true,targets:['main'],background:'#000000',order:0},
   {id:'black',type:'black',name:'Schwarz',enabled:true,targets:['main'],order:1},
@@ -23,7 +26,7 @@ const defaultQuickScreens:QuickScreenConfig[]=[
   {id:'amen',type:'amen',name:'Amen',enabled:true,targets:['main'],text:'Amen!',background:'#162d36',duration:6,order:4},
   {id:'countdown',type:'countdown',name:'Countdown',enabled:true,targets:['main'],duration:300,endText:'Wir beginnen gleich',background:'#000000',order:5},
   {id:'bible',type:'bible',name:'Bibel einblenden',enabled:true,targets:['main'],order:6},
-  technicalIssueQuickScreen,screenTestQuickScreen
+  technicalIssueQuickScreen,screenTestQuickScreen,fireAlarmQuickScreen,amokAlarmQuickScreen
 ];
 
 export interface PreferencesState {
@@ -150,7 +153,7 @@ export function migratePreferencesForV84(persisted:unknown){
     ? persisted as Record<string,unknown> : {};
   const quickScreens=Array.isArray(previous.quickScreens)?previous.quickScreens:undefined;
   const normalized=quickScreens?[...quickScreens]:undefined;
-  if(normalized)for(const item of [technicalIssueQuickScreen,screenTestQuickScreen])if(!normalized.some(quick=>quick?.id===item.id))normalized.push({...item,order:normalized.length});
+  if(normalized)for(const item of [technicalIssueQuickScreen,screenTestQuickScreen,fireAlarmQuickScreen,amokAlarmQuickScreen])if(!normalized.some(quick=>quick?.id===item.id))normalized.push({...item,order:normalized.length});
   return {...previous,germanRegion:normalizeReleasedGermanRegion(previous.germanRegion),...(normalized?{quickScreens:normalized}:{})};
 }
 

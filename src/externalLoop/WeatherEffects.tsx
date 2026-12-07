@@ -18,7 +18,9 @@ export function WeatherEffects({code,wind,elapsed=0,reduced=false,isDay=true}:{c
  const rain=['rain','freezing-rain','thunder'].includes(kind),drizzle=kind==='drizzle',hail=kind==='hail',snow=kind==='snow',fog=kind==='fog';
  const cloudy=['cloud','partly-cloudy','thunder','rain','drizzle','freezing-rain','hail','snow'].includes(kind)||windy,clear=kind==='sun'||kind==='partly-cloudy',storm=kind==='thunder'||kind==='hail';
  const speed=Math.max(0,Math.min(90,wind)),slant=Math.round(speed/90*260),cloudColor=storm?'#56606b':isDay?'#e6edf1':'#7e93a6';
- const drops=rain?54:drizzle?40:0,flakes=snow?46:0,stones=hail?34:0;
+ const heavy=[65,67,75,82,86,99].includes(code),showers=[80,81,82].includes(code),freezing=kind==='freezing-rain'||[56,57,66,67].includes(code);
+ const drops=rain?(heavy?74:54):drizzle?40:0,flakes=snow?(heavy?72:46):0,stones=hail?34:0;
+ const leaves=windy&&!rain&&!drizzle&&!snow&&!hail&&!fog,motes=isDay&&kind==='sun'&&!windy;
  return <svg className="weather-effect-layer" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-weather-effect={kind} data-is-day={isDay} data-reduced-motion={reduced} style={style({'--weather-phase':Math.max(0,elapsed)+'ms','--weather-wind':speed/90,'--weather-slant':slant+'px'})}>
   <defs>
    <radialGradient id={id+'-halo'}><stop stopColor={isDay?'#ffe2a3':'#dfe9f2'} stopOpacity=".95"/><stop offset=".35" stopColor={isDay?'#ffc864':'#a9c3d8'} stopOpacity=".4"/><stop offset="1" stopColor={isDay?'#ffc864':'#a9c3d8'} stopOpacity="0"/></radialGradient>
@@ -51,5 +53,11 @@ export function WeatherEffects({code,wind,elapsed=0,reduced=false,isDay=true}:{c
    {r>5?<g transform={`translate(${x} 0)`} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" opacity=".85">{[0,60,120].map(angle=><path key={angle} d={`M${-r*1.4} 0H${r*1.4}`} transform={`rotate(${angle})`}/>)}</g>:<circle cx={x} cy="0" r={r.toFixed(1)} fill="currentColor" opacity={.5+seeded(i,24)*.4}/>}
   </g>})}
   {stones>0&&Array.from({length:stones},(_,i)=><g key={i} className="weather-effect-hail" style={style({'--particle-offset':Math.round(seeded(i,25)*2000)+'ms','--particle-speed':(0.7+seeded(i,26)*.4).toFixed(2)+'s'})}><circle cx={Math.round(seeded(i,27)*1900+10)} cy="0" r={(3+seeded(i,28)*4).toFixed(1)} fill="#f2f6f8" opacity=".9"/></g>)}
+ {isDay&&showers&&<g className="weather-effect-rainbow" fill="none" strokeWidth="26" opacity=".55">{['#e84a4a','#f39a3d','#f5d547','#6cc06a','#4a9ee8','#7a5bd6'].map((color,i)=><path key={color} d={`M${260+i*26} 1080A${700-i*26} ${700-i*26} 0 0 1 ${1660-i*26} 1080`} stroke={color}/>)}</g>}
+  {snow&&<path className="weather-effect-drift" d="M0 1080V1012Q240 968 480 1004T960 996T1440 1006T1920 990V1080Z" fill="#f4f8fa" opacity=".85"/>}
+  {freezing&&<g className="weather-effect-frost">{[[0,0,1],[1920,0,-1]].map(([x,,dir])=><path key={x} d={`M${x} 0h${dir*360}q${-dir*90} 40 ${-dir*150} 20t${-dir*120} 70t${-dir*90} 120V0Z`} fill="#dff3fb" opacity=".35"/>)}{Array.from({length:18},(_,i)=><path key={i} className="weather-effect-crystal" d="M0 -9V9M-8 -4.5L8 4.5M-8 4.5L8 -4.5" transform={`translate(${Math.round(seeded(i,30)*1880+20)} ${Math.round(seeded(i,31)*900+60)}) scale(${(.8+seeded(i,32)*1.4).toFixed(2)})`} stroke="#eaf8ff" strokeWidth="1.6" strokeLinecap="round" style={style({'--particle-offset':Math.round(seeded(i,33)*4000)+'ms'})}/>)}</g>}
+  {leaves&&Array.from({length:16},(_,i)=><g key={i} className="weather-effect-leaf" style={style({'--particle-offset':Math.round(seeded(i,34)*9000)+'ms','--particle-speed':(6+seeded(i,35)*5).toFixed(1)+'s','--leaf-y':Math.round(seeded(i,36)*820+60)+'px'})}><path d="M0 0C8 -10 22 -8 26 0C22 8 8 10 0 0Z" fill={['#c9772e','#a35a23','#d9a441','#7d8f3a'][i%4]} opacity=".85"/></g>)}
+  {!isDay&&clear&&<g className="weather-effect-meteor"><path d="M1500 120L1260 220" stroke="#f4f8ff" strokeWidth="3" strokeLinecap="round"/></g>}
+  {motes&&Array.from({length:22},(_,i)=><circle key={i} className="weather-effect-mote" cx={Math.round(seeded(i,37)*1880+20)} cy={Math.round(seeded(i,38)*900+100)} r={(2+seeded(i,39)*3).toFixed(1)} fill="#fff4cf" style={style({'--particle-offset':Math.round(seeded(i,40)*12000)+'ms','--particle-speed':(9+seeded(i,41)*8).toFixed(1)+'s'})}/>)}
  </svg>;
 }

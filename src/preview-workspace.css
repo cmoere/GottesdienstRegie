@@ -88,3 +88,16 @@
 @keyframes amen-breathe{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
 @keyframes amen-out{to{opacity:0;transform:scale(1.04)}}
 @media(prefers-reduced-motion:reduce){.amen-v2 *,.amen-v2{animation:none!important}.amen-v2-word>span{color:#fff}}
+/* Fire alarm (red) and lockdown alarm (dark blue with yellow) quick screens. */
+.quick-overlay.alarm{display:grid!important;place-items:center!important;background:var(--quick-bg)!important;overflow:hidden;container-type:inline-size}
+.alarm-quick-screen{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqw;width:100%;height:100%;padding:5cqw 8cqw;text-align:center;font-family:Inter,"Segoe UI",system-ui,sans-serif;border:1.4cqw solid transparent}
+.alarm-quick-icon svg{width:11cqw;height:11cqw}
+.alarm-quick-screen h1{margin:0;font-size:9cqw;line-height:1;font-weight:900;letter-spacing:.03em}
+.alarm-quick-screen p{margin:0;max-width:78cqw;font-size:3.3cqw;line-height:1.3;font-weight:650;white-space:pre-line}
+.alarm-fire{color:#fff;background:#c8102e;animation:alarm-fire-pulse 1.2s ease-in-out infinite}
+.alarm-amok{color:#ffd400;background:#0b1f4d;border-color:#ffd400}.alarm-amok p{color:#fff}
+.alarm-amok .alarm-quick-icon{animation:alarm-amok-blink 1.6s steps(2,end) infinite}
+@keyframes alarm-fire-pulse{0%,100%{background:#c8102e;border-color:#ff6b6b}50%{background:#8f0016;border-color:#fff}}
+@keyframes alarm-amok-blink{50%{opacity:.35}}
+.alarm-quick-screen[data-reduced-motion=true],.alarm-quick-screen[data-reduced-motion=true] .alarm-quick-icon{animation:none}
+@media(prefers-reduced-motion:reduce){.alarm-quick-screen,.alarm-quick-screen .alarm-quick-icon{animation:none}}

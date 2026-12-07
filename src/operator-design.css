@@ -458,3 +458,11 @@
 .service-item.sermon-marker-end{color:#b6bec3}.service-item.sermon-marker-end .sermon-marker-label{background:rgba(182,190,195,.12);border:1px solid rgba(182,190,195,.45)}
 .service-item.sermon-marker.active .sermon-marker-label{outline:2px solid var(--accent);outline-offset:1px}
 .service-item.sermon-marker svg{width:13px}
+/* The running order fills the remaining height below the event header and title, so the last element can always be scrolled into view. */
+.production-app aside.service{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.production-app aside.service>header,.production-app aside.service>.presentation-event-header{flex:none}
+.production-app aside.service>.service-list{flex:1 1 auto;height:auto!important;min-height:0;overflow:auto;padding-bottom:24px;scroll-padding-bottom:24px}
+/* One accent for every interactive state: hover, pressed, selected and focused controls and slides use the church blue. */
+.production-app{--operator-accent:#608f9a}
+.production-app input[type=checkbox],.production-app input[type=radio],.production-app input[type=range]{accent-color:#608f9a}
+.production-app .filmstrip>div>button.active,.production-app .grid-slides button.selected{border-color:#608f9a}

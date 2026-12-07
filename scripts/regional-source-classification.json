@@ -14339,12 +14339,198 @@
       "context": "CallExpression",
       "text": "Durchsage abgebrochen.",
       "reason": "2026-12-07: Reviewed speech worker validation paths for extra languages. Native errors are not displayed verbatim; AutomaticAnnouncements converts failures to authored operator messages."
+    },
+    "source.5a649d011c215c4b4b3e.1": {
+      "source": "src/AlarmQuickScreen.tsx",
+      "context": "JsxAttribute",
+      "text": "M32 4c4 12 16 18 16 34a16 16 0 0 1-32 0c0-8 4-13 8-17 0 7 3 10 6 11-2-11 0-20 2-28Z",
+      "reason": "2026-12-07: SVG icon geometry of the emergency quick screens; no text."
+    },
+    "source.76413ea4edd1c9fdb0d0.1": {
+      "source": "src/AlarmQuickScreen.tsx",
+      "context": "JsxAttribute",
+      "text": "M32 4 58 54H6Z",
+      "reason": "2026-12-07: SVG icon geometry of the emergency quick screens; no text."
+    },
+    "source.11035e6ef4d243961088.1": {
+      "source": "src/AlarmQuickScreen.tsx",
+      "context": "JsxAttribute",
+      "text": "M32 22v16",
+      "reason": "2026-12-07: SVG icon geometry of the emergency quick screens; no text."
+    },
+    "source.24c80cb2f83eab0c59a4.1": {
+      "source": "src/PostProgramRoomNotice.tsx",
+      "context": "jsx-attribute:aria-label",
+      "text": "Nachprogramm-Raumhinweis",
+      "reason": "2026-12-07: Reviewed visitor room notice on MAIN: headings, column captions and the cancelled badge are public output content in German like the event slide; operator UI language must not rewrite visitor screens."
+    },
+    "source.c0b208c6d3341e21ea6f.1": {
+      "source": "src/PostProgramRoomNotice.tsx",
+      "context": "ConditionalExpression",
+      "text": "Ihre nächsten Veranstaltungen",
+      "reason": "2026-12-07: Reviewed visitor room notice on MAIN: headings, column captions and the cancelled badge are public output content in German like the event slide; operator UI language must not rewrite visitor screens."
+    },
+    "source.c6b3749d1bd49fc20cbf.1": {
+      "source": "src/PostProgramRoomNotice.tsx",
+      "context": "ArrayLiteralExpression",
+      "text": "Datum",
+      "reason": "2026-12-07: Reviewed visitor room notice on MAIN: headings, column captions and the cancelled badge are public output content in German like the event slide; operator UI language must not rewrite visitor screens."
+    },
+    "source.24c8a80ff403aff8590f.1": {
+      "source": "src/PostProgramRoomNotice.tsx",
+      "context": "ArrayLiteralExpression",
+      "text": "Uhrzeit",
+      "reason": "2026-12-07: Reviewed visitor room notice on MAIN: headings, column captions and the cancelled badge are public output content in German like the event slide; operator UI language must not rewrite visitor screens."
+    },
+    "source.94d6019a74780c3feaff.1": {
+      "source": "src/PostProgramRoomNotice.tsx",
+      "context": "ArrayLiteralExpression",
+      "text": "Veranstaltung",
+      "reason": "2026-12-07: Reviewed visitor room notice on MAIN: headings, column captions and the cancelled badge are public output content in German like the event slide; operator UI language must not rewrite visitor screens."
+    },
+    "source.b05aed5ea5a7394d33d5.1": {
+      "source": "src/PostProgramRoomNotice.tsx",
+      "context": "ArrayLiteralExpression",
+      "text": "Raum",
+      "reason": "2026-12-07: Reviewed visitor room notice on MAIN: headings, column captions and the cancelled badge are public output content in German like the event slide; operator UI language must not rewrite visitor screens."
+    },
+    "source.9db670209304814b322e.1": {
+      "source": "src/PostProgramRoomNotice.tsx",
+      "context": "jsx-text:i",
+      "text": "Fällt aus",
+      "reason": "2026-12-07: Reviewed visitor room notice on MAIN: headings, column captions and the cancelled badge are public output content in German like the event slide; operator UI language must not rewrite visitor screens."
+    },
+    "source.c7565d31c91f1aac3f4f.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "ConditionalExpression",
+      "text": "Früherer Gottesdienstbeginn",
+      "reason": "2026-12-07: Internal titles of spoken announcement rows; never displayed or read aloud."
+    },
+    "source.2972ae0ca2eab819fd40.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "ConditionalExpression",
+      "text": "Verspätung des Gottesdienstes",
+      "reason": "2026-12-07: Internal titles of spoken announcement rows; never displayed or read aloud."
+    },
+    "source.cc954c553f919bfe4087.1": {
+      "source": "src/dynamicEventSlide.ts",
+      "context": "ConditionalExpression",
+      "text": "Früher",
+      "reason": "2026-12-07: Visitor event slide status words (earlier/delayed), public output content like the existing status labels."
+    },
+    "source.e545f0ca957bcab985e6.1": {
+      "source": "src/dynamicEventSlide.ts",
+      "context": "ConditionalExpression",
+      "text": "Verspätet",
+      "reason": "2026-12-07: Visitor event slide status words (earlier/delayed), public output content like the existing status labels."
+    },
+    "source.79c1981c4eeeb5e46131.1": {
+      "source": "src/externalLoop/WeatherEffects.tsx",
+      "context": "JsxExpression",
+      "text": "M{expression1} 1080A{expression2} {expression3} 0 0 1 {expression4} 1080",
+      "reason": "2026-12-07: SVG geometry and transforms of the decorative weather ambience; no readable text."
+    },
+    "source.897dd855f4edb6b61c9f.1": {
+      "source": "src/externalLoop/WeatherEffects.tsx",
+      "context": "JsxAttribute",
+      "text": "M0 1080V1012Q240 968 480 1004T960 996T1440 1006T1920 990V1080Z",
+      "reason": "2026-12-07: SVG geometry and transforms of the decorative weather ambience; no readable text."
+    },
+    "source.5c5913e18a0c2067adee.1": {
+      "source": "src/externalLoop/WeatherEffects.tsx",
+      "context": "JsxExpression",
+      "text": "M{expression1} 0h{expression2}q{expression3} 40 {expression4} 20t{expression5} 70t{expression6} 120V0Z",
+      "reason": "2026-12-07: SVG geometry and transforms of the decorative weather ambience; no readable text."
+    },
+    "source.bb4f59c510ea7b6cce2d.1": {
+      "source": "src/externalLoop/WeatherEffects.tsx",
+      "context": "JsxAttribute",
+      "text": "M0 -9V9M-8 -4.5L8 4.5M-8 4.5L8 -4.5",
+      "reason": "2026-12-07: SVG geometry and transforms of the decorative weather ambience; no readable text."
+    },
+    "source.b4621cebab47e6f5a0ff.2": {
+      "source": "src/externalLoop/WeatherEffects.tsx",
+      "context": "JsxExpression",
+      "text": "translate({expression1} {expression2}) scale({expression3})",
+      "reason": "2026-12-07: SVG geometry and transforms of the decorative weather ambience; no readable text."
+    },
+    "source.be42e4cd6f3ed82bda6e.1": {
+      "source": "src/externalLoop/WeatherEffects.tsx",
+      "context": "JsxAttribute",
+      "text": "M0 0C8 -10 22 -8 26 0C22 8 8 10 0 0Z",
+      "reason": "2026-12-07: SVG geometry and transforms of the decorative weather ambience; no readable text."
+    },
+    "source.2224a559f0147657d9ae.1": {
+      "source": "src/externalLoop/WeatherEffects.tsx",
+      "context": "JsxAttribute",
+      "text": "M1500 120L1260 220",
+      "reason": "2026-12-07: SVG geometry and transforms of the decorative weather ambience; no readable text."
+    },
+    "source.9f29b3dd47ca1d81af37.1": {
+      "source": "src/localSlides/draftInsertion.ts",
+      "context": "PropertyAccessExpression",
+      "text": "{expression1} {expression2}",
+      "reason": "2026-12-07: Word-count expression for the reading-time estimate; no text."
+    },
+    "source.0c4fd8bf1e6e0a0a03f7.1": {
+      "source": "src/preferences.ts",
+      "context": "property:name",
+      "text": "Feueralarm",
+      "reason": "2026-12-07: Default texts of the fire and lockdown alarm quick screens are editable visitor output content (German with English alternate by design); quick screen names are canonical saved names localized for operators via operatorQuickScreenName."
+    },
+    "source.7b4b864e5e92c00b0dcf.1": {
+      "source": "src/preferences.ts",
+      "context": "property:text",
+      "text": "FEUERALARM\nBitte verlassen Sie das Gebäude ruhig über die gekennzeichneten Notausgänge. Folgen Sie den Anweisungen der Ordner.",
+      "reason": "2026-12-07: Default texts of the fire and lockdown alarm quick screens are editable visitor output content (German with English alternate by design); quick screen names are canonical saved names localized for operators via operatorQuickScreenName."
+    },
+    "source.fbb45d8037e4d446bbb6.1": {
+      "source": "src/preferences.ts",
+      "context": "property:technicalIssueEnglishText",
+      "text": "FIRE ALARM\nPlease leave the building calmly through the marked emergency exits. Follow the stewards’ instructions.",
+      "reason": "2026-12-07: Default texts of the fire and lockdown alarm quick screens are editable visitor output content (German with English alternate by design); quick screen names are canonical saved names localized for operators via operatorQuickScreenName."
+    },
+    "source.27019ffc06235a801de5.1": {
+      "source": "src/preferences.ts",
+      "context": "property:name",
+      "text": "Amokalarm",
+      "reason": "2026-12-07: Default texts of the fire and lockdown alarm quick screens are editable visitor output content (German with English alternate by design); quick screen names are canonical saved names localized for operators via operatorQuickScreenName."
+    },
+    "source.7f1ed6dd305b0ec81a34.1": {
+      "source": "src/preferences.ts",
+      "context": "property:text",
+      "text": "AMOKALARM\nRuhe bewahren. Türen schließen und verriegeln, von Türen und Fenstern fernhalten, in Deckung gehen. Handys lautlos. Den Raum erst auf Anweisung der Polizei verlassen.",
+      "reason": "2026-12-07: Default texts of the fire and lockdown alarm quick screens are editable visitor output content (German with English alternate by design); quick screen names are canonical saved names localized for operators via operatorQuickScreenName."
+    },
+    "source.b947c82b31d845b8822b.1": {
+      "source": "src/preferences.ts",
+      "context": "property:technicalIssueEnglishText",
+      "text": "LOCKDOWN ALERT\nStay calm. Close and lock the doors, keep away from doors and windows, take cover. Silence your phones. Only leave when the police tell you to.",
+      "reason": "2026-12-07: Default texts of the fire and lockdown alarm quick screens are editable visitor output content (German with English alternate by design); quick screen names are canonical saved names localized for operators via operatorQuickScreenName."
+    },
+    "source.478264545afda59b5a59.1": {
+      "source": "src/quickScreenUi.ts",
+      "context": "property:\"fire-alarm\"",
+      "text": "Feueralarm",
+      "reason": "2026-12-07: Canonical built-in quick screen names, resolved through registered operator resources by operatorQuickScreenName."
+    },
+    "source.377b3be39d0163b7057a.1": {
+      "source": "src/quickScreenUi.ts",
+      "context": "property:\"amok-alarm\"",
+      "text": "Amokalarm",
+      "reason": "2026-12-07: Canonical built-in quick screen names, resolved through registered operator resources by operatorQuickScreenName."
+    },
+    "source.161dfcd57668dac9c6ce.1": {
+      "source": "src/songStructure.ts",
+      "context": "VariableDeclaration",
+      "text": "Strophe {expression1}",
+      "reason": "2026-12-07: Default section label written into the song document when pasted text has no headings; persisted presentation content, not UI copy."
     }
   },
   "reviewedTechnicalFiles": {
     "src/shapeCatalog.ts": {
-      "sha256": "f1fa8fc49d9beb369083789b2668496549cd36a67c64404d3ddb3ccab3ad7603",
-      "reason": "Reviewed stable document shape IDs, canonical catalog names, dimensions, original/projected SVG geometry and visitor paint rendering. Operator labels are separately registered in shapeControlTemplates including generated expandedShapeLabels. These canonical metadata and geometry values must not be translated."
+      "sha256": "0f0eabc438ed0e98c38c0ba7da4463a36ccb807fa347d3f853ac3bfce43e533b",
+      "reason": "Reviewed stable document shape IDs, canonical catalog names, dimensions, original/projected SVG geometry and visitor paint rendering. Operator labels are separately registered in shapeControlTemplates including generated expandedShapeLabels. These canonical metadata and geometry values must not be translated. 2026-12-07: Added the Icons category and stroke flag; canonical document names unchanged."
     },
     "src/bible/provider.ts": {
       "sha256": "797162a27bfa46998d7113583bdf3812a9c45aae09c144ce78f25defb0cb353b",
@@ -14559,8 +14745,8 @@
       "reason": "Reviewed stable document shape IDs, canonical catalog names, dimensions, original/projected SVG geometry and visitor paint rendering. Operator labels are separately registered in shapeControlTemplates including generated expandedShapeLabels. These canonical metadata and geometry values must not be translated."
     },
     "src/spatialShapes.ts": {
-      "sha256": "0bbe9447b0c8f215d3bd57adcc3b148510103cd0e7ed41d05726d44339831dd8",
-      "reason": "Reviewed stable document shape IDs, canonical catalog names, dimensions, original/projected SVG geometry and visitor paint rendering. Operator labels are separately registered in shapeControlTemplates including generated expandedShapeLabels. These canonical metadata and geometry values must not be translated."
+      "sha256": "ab71da25756658597721f7e0f92234433a6b0163897b51ea9798279dbc22c35d",
+      "reason": "Reviewed stable document shape IDs, canonical catalog names, dimensions, original/projected SVG geometry and visitor paint rendering. Operator labels are separately registered in shapeControlTemplates including generated expandedShapeLabels. These canonical metadata and geometry values must not be translated. 2026-12-07: Added 13 extruded everyday objects with canonical German/English document names; operator labels come from generated shapeExtended resources."
     },
     "src/objectGeometry.ts": {
       "sha256": "bb9374c301a1f2f1159bfef73a2fba5dbf79044fae5fb9f7687da9c658146b45",
@@ -14575,8 +14761,8 @@
       "reason": "Reviewed canonical color parsing, CSS/SVG paint expressions, scoped gradient IDs, alpha and projected-solid shading. Contains geometry/style values only; no operator prose. Actual color/library controls are separately localized."
     },
     "src/ShapeVector.tsx": {
-      "sha256": "879f1a5b88d68868a3c3d2715f11f6bfdeafd244441698bd69e09595be76bd2f",
-      "reason": "Reviewed canonical color parsing, CSS/SVG paint expressions, scoped gradient IDs, alpha and projected-solid shading. Contains geometry/style values only; no operator prose. Actual color/library controls are separately localized."
+      "sha256": "8063224eebb9e836f9ce0b4fa439c876eb931deed3f036f09c9da43a3be35d2e",
+      "reason": "Reviewed canonical color parsing, CSS/SVG paint expressions, scoped gradient IDs, alpha and projected-solid shading. Contains geometry/style values only; no operator prose. Actual color/library controls are separately localized. 2026-12-07: Stroke rendering for line icons (preserveAspectRatio value is technical)."
     },
     "src/externalLoop/TransitView.tsx": {
       "sha256": "dc8ffbe5f555813813dfe10a5beb46b5df24326efe7734a10a5311bf0ca57b23",
@@ -14601,6 +14787,18 @@
     "shared/operatorTypography.ts": {
       "sha256": "3d4a1b462cb068700e214a2c8aeca429fd300c2310a99af353d7a593b5add0b7",
       "reason": "Reviewed operator typography implementation. Preserves PC and digit-prefixed technical acronyms such as 2FA while retaining the existing normalization of uppercase operator templates. No new UI captions or user-authored text processing."
+    },
+    "src/iconShapeData.ts": {
+      "sha256": "848dba674860c4ca0b52feeb3df3f1af52e11c60c0a8de372ff0c97a48105936",
+      "reason": "2026-12-07: Generated Lucide (ISC) line icon geometry with canonical German document names; operator labels come from shapeNameKeys resources (shapeExtended_icon_*). No UI captions."
+    },
+    "src/iconShapes.ts": {
+      "sha256": "a84bb7fa09883473fd3bb05b3bc0d2178a2fddd0ef8a1ccefc096107e17a13a3",
+      "reason": "2026-12-07: Icon catalog adapter; 'Icons' is the stable category id, the visible caption is the shapeCategoryIcons resource."
+    },
+    "src/announcements/LanguageFlag.tsx": {
+      "sha256": "09b8ef50ce8f7203b65c53e635e0412a8bfbfdae8371493aa1191c2cef5fcc53",
+      "reason": "2026-12-07: Decorative SVG flag geometry and colours beside announcement language checkboxes; aria-hidden, no text."
     }
   }
 }

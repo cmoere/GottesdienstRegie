@@ -23,6 +23,8 @@ import { lyricPacket } from "./lyricScrolling";
 import { LyricScrollRenderer } from "./LyricScrollRenderer";
 import {
   autoSplitSongSection,
+  parseLyricSheet,
+  songSectionKind,
   readSong,
   songPatch,
   shortSection,
@@ -324,6 +326,19 @@ function TransitionControls({
   );
 }
 
+/** Paste a complete song text; headings like [Strophe 1], Refrain: or V1: become sections, repeats become the order. */
+function SongLyricImport({onApply}:{onApply:(text:string)=>boolean}){
+  const {tx}=useI18n(),[open,setOpen]=useState(false),[text,setText]=useState(""),[error,setError]=useState("");
+  const preview=useMemo(()=>text.trim()?parseLyricSheet(text):null,[text]);
+  if(!open)return <button type="button" className="song-lyric-import-toggle" onClick={()=>setOpen(true)}>{tx("Liedtext einfügen")}</button>;
+  return <section className="song-lyric-import" aria-label={tx("Liedtext einfügen")}>
+    <p>{tx("Ganzen Liedtext einfügen. Überschriften wie [Strophe 1], Refrain: oder V1: werden zu Abschnitten; ein wiederholter Refrain wird nur einmal gespeichert.")}</p>
+    <textarea value={text} rows={8} maxLength={20000} onChange={event=>{setText(event.target.value);setError("")}} aria-label={tx("Liedtext")}/>
+    {preview&&<div className="song-lyric-import-preview">{preview.order.map((key,index)=>{const section=preview.sections.find(entry=>entry.key===key)!;return <span key={index} data-kind={songSectionKind(section.label)}>{shortSection(section.label)}</span>})}</div>}
+    {error&&<p role="alert">{error}</p>}
+    <footer><button type="button" onClick={()=>{setOpen(false);setText("");setError("")}}>{tx("Abbrechen")}</button><button type="button" className="primary" disabled={!preview?.sections.length} onClick={()=>{if(!window.confirm(tx("Den bisherigen Liedtext dieses Songs ersetzen?")))return;if(onApply(text)){setOpen(false);setText("")}else setError(tx("Im eingefügten Text wurde kein Liedtext gefunden."))}}>{tx("Abschnitte übernehmen")}</button></footer>
+  </section>;
+}
 export function SongEditor({
   item,
   canEdit,
@@ -700,6 +715,8 @@ export function SongEditor({
           <button
             key={`${section?.id}-${index}`}
             className={selectedSongPage>=start&&selectedSongPage<end?"active":""}
+            data-kind={songSectionKind(section?.label||"")}
+            title={section?.label}
             onClick={()=>state.select(item.id,item.slides[start]?.id)}
           >
             {shortSection(section?.label||"")}
@@ -1013,6 +1030,13 @@ export function SongEditor({
           <small>{tx("Der Livestream erhält sein eigenes Layout und bleibt mit derselben Songposition synchron.")}</small>
         </section>
       )}
+      {tab === "content" && canEdit && <SongLyricImport onApply={(text)=>{
+        const parsed=parseLyricSheet(text);if(!parsed.sections.length)return false;
+        const template=structuredClone(item.slides[0]);
+        const sections=parsed.sections.map(entry=>{const slide=structuredClone(template);slide.id=crypto.randomUUID();slide.body=entry.body;delete slide.translation;slide.elements=slide.elements.map((element,index)=>index===0?{...element,properties:{...element.properties,text:entry.body}}:element);const section={id:crypto.randomUUID(),label:entry.label,slides:[slide]};return {key:entry.key,section:autoSplitSongSection(section,lyricCapacity(template).maxLines)}});
+        commitSong({sections:sections.map(entry=>entry.section),order:parsed.order.map(key=>sections.find(entry=>entry.key===key)!.section.id)});
+        return true;
+      }}/>}
       {tab === "content" && (
         <div className="lyrics-editor">
           {structure.sections
@@ -1022,6 +1046,7 @@ export function SongEditor({
             .map(({ section, slide, part }, index) => (
               <section
                 key={`${section.id}-${part}`}
+                data-kind={songSectionKind(section.label)}
                 className={`${generatedId(slide.id) === state.selectedSlideId ? "active" : ""}${lyricSlideHasOverflow(slide) ? " overflow" : ""}`}
                 onClick={() => state.select(item.id, generatedId(slide.id))}
               >

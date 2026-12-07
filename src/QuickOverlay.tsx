@@ -1,3 +1,4 @@
+import {AlarmQuickScreen} from './AlarmQuickScreen';
 import {UiIcon} from './icons/UiIcon';
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import {remainingCountdownMs} from './countdownClock';
@@ -22,9 +23,10 @@ export function QuickOverlay({quick,staticPreview=false,onScreenTestResult}:{qui
   const startedAtMs=rendered?.startedAtMs??fallbackStart;
   const left=Math.ceil(remainingCountdownMs((rendered?.duration??0)*1000,startedAtMs,staticPreview?startedAtMs:now)/1000);
   useEffect(()=>{if(quick){setRendered(quick);setLeaving(false);return}if(!rendered)return;if(reducedMotion){setRendered(null);setLeaving(false);return}setLeaving(true);const timer=setTimeout(()=>{setRendered(null);setLeaving(false)},460);return()=>clearTimeout(timer)},[quick,reducedMotion]);
-  useEffect(()=>{setNow(AppClock.now().getTime());if((rendered?.type!=='countdown'&&!(rendered?.id==='technical-issue'&&rendered.type==='custom'))||staticPreview)return;const timer=setInterval(()=>setNow(AppClock.now().getTime()),250);return()=>clearInterval(timer)},[rendered?.id,rendered?.duration,rendered?.type,startedAtMs,staticPreview]);
+  useEffect(()=>{setNow(AppClock.now().getTime());if((rendered?.type!=='countdown'&&!(rendered?.id==='technical-issue'&&rendered.type==='custom')&&rendered?.type!=='fireAlarm'&&rendered?.type!=='amokAlarm')||staticPreview)return;const timer=setInterval(()=>setNow(AppClock.now().getTime()),250);return()=>clearInterval(timer)},[rendered?.id,rendered?.duration,rendered?.type,startedAtMs,staticPreview]);
   if(!rendered||rendered.type==='noText')return null;
   if(rendered.type==='screenTest')return <div data-output-layout="fixed" className="quick-overlay screenTest"><ScreenTestPattern pattern={rendered.testPattern} runId={staticPreview?undefined:rendered.testRunId} onResult={onScreenTestResult}/></div>;
+  if(rendered.type==='fireAlarm'||rendered.type==='amokAlarm')return <div data-output-layout="fluid" className={`quick-overlay alarm${leaving?' leaving':''}`} style={{'--quick-bg':rendered.background??(rendered.type==='fireAlarm'?'#c8102e':'#0b1f4d')} as CSSProperties}><AlarmQuickScreen quick={rendered} now={now} staticPreview={staticPreview} reducedMotion={reducedMotion}/></div>;
   if(rendered.id==='technical-issue'&&rendered.type==='custom')return <div data-output-layout="fluid" className="quick-overlay custom" style={{'--quick-bg':rendered.background??'#000'} as CSSProperties}><TechnicalIssueScreen quick={rendered} now={now} staticPreview={staticPreview}/></div>;
   const minutes=Math.floor(left/60).toString().padStart(2,'0'),seconds=(left%60).toString().padStart(2,'0');
   if(rendered.type==='countdown'&&rendered.screenQuiz===true)return <div data-output-layout="fixed" className={`quick-overlay countdown screenquiz-countdown${leaving?' leaving':''}`}><ScreenQuizFrame properties={rendered.screenQuizTake} startedAtMs={startedAtMs} staticPreview={staticPreview} countdown={`${minutes}:${seconds}`}/></div>;

@@ -121,7 +121,7 @@ export function QuickScreenSettings() {
                 />
               </label>
             )}
-            {active.id==='technical-issue'&&active.type==='custom'&&<label>{tx("English text (automatischer Wechsel alle 8 Sekunden)")}<textarea value={active.technicalIssueEnglishText??'Technical difficulties\nThank you for your patience.'} maxLength={5000} onChange={event=>patch(active.id,{technicalIssueEnglishText:event.target.value})}/></label>}
+            {((active.id==='technical-issue'&&active.type==='custom')||active.type==='fireAlarm'||active.type==='amokAlarm')&&<label>{tx("English text (automatischer Wechsel alle 8 Sekunden)")}<textarea value={active.technicalIssueEnglishText??'Technical difficulties\nThank you for your patience.'} maxLength={5000} onChange={event=>patch(active.id,{technicalIssueEnglishText:event.target.value})}/></label>}
             {active.type === "logo" && (
               <>
                 <label>

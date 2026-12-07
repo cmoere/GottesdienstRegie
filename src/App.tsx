@@ -180,6 +180,7 @@ import {ServiceTimingAdvice} from './ServiceTimingAdvice';
 import {TimingReportDialog} from './TimingReportDialog';
 import {SermonRecorder,SermonRecordingIndicator} from './SermonRecorder';
 import {OfflineNotice} from './OfflineNotice';
+import {isAlarmQuickScreen} from './quickScreenUi';
 import {SermonRecordingSettings} from './SermonRecordingSettings';
 import {useSlideTiming} from './slideTimingStore';
 import {sermonEndsAtMs} from './serviceTimingContext';
@@ -8100,6 +8101,8 @@ function AppShell({
   };
   const applyQuick = async (quick: QuickScreenConfig | null) => {
     if(quick?.type==='screenTest'){screenTest.request();return}
+    // Emergency screens need a deliberate second confirmation so a slip of the mouse never shows an alarm.
+    if(isAlarmQuickScreen(quick)&&!window.confirm(quick!.type==='fireAlarm'?tx('Feueralarm jetzt auf MAIN anzeigen?'):tx('Amokalarm jetzt auf MAIN anzeigen?')))return;
     screenTest.interrupt(quick?.type==='bible'&&!quick.pages?.length&&!quick.text?.trim());
     await applyQuickScreen(quick,{onAir:usePresentation.getState().onAir,openBible:()=>setBibleTextOpen(true),setQuick:setPreviewQuick,sendQuick:async(roles,value)=>(window.desktop as any)?.sendQuick(roles,value)});
   };

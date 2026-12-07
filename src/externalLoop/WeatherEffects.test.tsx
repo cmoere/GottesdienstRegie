@@ -18,3 +18,10 @@ it('renders identical frames for the same phase on every output',()=>{
  const second=render(<WeatherEffects code={73} wind={50} elapsed={1234}/>).container.innerHTML.replace(/id="[^"]+"|url\(#[^)]+\)/g,'');
  expect(second).toBe(first);
 });
+it('adds a rainbow after daytime showers, a snow drift, frost, leaves in wind and meteors at night',()=>{
+ const view=render(<WeatherEffects code={81} wind={10} isDay elapsed={1000}/>);expect(view.container.querySelector('.weather-effect-rainbow')).not.toBeNull();
+ view.rerender(<WeatherEffects code={75} wind={10} elapsed={1000}/>);expect(view.container.querySelector('.weather-effect-drift')).not.toBeNull();expect(view.container.querySelectorAll('.weather-effect-snow')).toHaveLength(72);
+ view.rerender(<WeatherEffects code={66} wind={10} elapsed={1000}/>);expect(view.container.querySelector('.weather-effect-frost')).not.toBeNull();
+ view.rerender(<WeatherEffects code={3} wind={60} elapsed={1000}/>);expect(view.container.querySelectorAll('.weather-effect-leaf').length).toBeGreaterThan(0);
+ view.rerender(<WeatherEffects code={0} wind={2} isDay={false} elapsed={1000}/>);expect(view.container.querySelector('.weather-effect-meteor')).not.toBeNull();
+});

@@ -122,10 +122,9 @@ export function ServiceTimePopover({
       </div>
       {event && valid && (
         <div className="service-delay-summary">
-          <span>{tx("Verspätung:")}</span>
-          <b>
-            {delayMinutes >= 0 ? "+" : ""}
-            {delayMinutes} {tx("Min.")}</b>
+          <span>{delayMinutes < 0 ? tx("Früherer Beginn:") : tx("Verspätung:")}</span>
+          <b data-early={delayMinutes < 0}>
+            {delayMinutes < 0 ? "−" + Math.abs(delayMinutes) : "+" + delayMinutes} {tx("Min.")}</b>
           <span>{tx("Voraussichtliches Ende:")}</span>
           <b>
             {(() => {

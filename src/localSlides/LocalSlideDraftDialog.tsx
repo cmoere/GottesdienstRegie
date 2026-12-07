@@ -2,7 +2,8 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import {useI18n} from '../i18n';
 import {usePresentation} from '../store';
 import {SlideRenderer} from '../SlideRenderer';
-import {buildDraftItem,insertDraftItem,type DraftLayout} from './draftInsertion';
+import {buildDraftItem,estimateDraftSeconds,insertDraftItem,type DraftLayout} from './draftInsertion';
+import {formatDuration} from '../store';
 import type {SlideDraft} from '../../shared/localSlideDraft';
 import type {SlidePackStatus} from '../../electron/localSlides/SlideModelPack';
 import './localSlides.css';
@@ -121,8 +122,9 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
    </div>
    {error&&<p role="alert">{tx(error)}</p>}
    {item&&<><p>{tx('KI-Entwurf: Bitte Inhalt, Bibelstellen und Formulierungen vor der Übernahme prüfen. Alle Folien bleiben bearbeitbar.')}</p>
+    <p className="local-slide-duration" role="status">{tx('Geschätzte Dauer')}: <b>≈ {formatDuration(drafts.reduce((sum,draft)=>sum+estimateDraftSeconds(draft),0))}</b> · {tx('{value1} Folien',{value1:String(drafts.length)})}</p>
     <div className="local-slide-drafts">{item.slides.map((slide,index)=><article key={index}>
-     <div className="local-slide-preview"><SlideRenderer slide={slide} mode="thumbnail"/></div>
+     <div className="local-slide-preview"><SlideRenderer slide={slide} mode="thumbnail"/><span className="local-slide-seconds" title={tx('Geschätzte Lesedauer')}>≈ {formatDuration(estimateDraftSeconds(drafts[index]))}</span></div>
      <label>{tx('Titel')}<input value={drafts[index].title} maxLength={180} onChange={event=>update(index,'title',event.target.value)}/></label>
      <label>{tx('Text')}<textarea value={drafts[index].body} maxLength={1400} rows={4} onChange={event=>update(index,'body',event.target.value)}/></label>
     </article>)}</div>

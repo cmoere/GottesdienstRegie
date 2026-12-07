@@ -64,7 +64,8 @@ function formatted(event: LatestPublicEvent) {
   const time = validStart ? `${timeFormatter.format(start)}${validEnd?`–${timeFormatter.format(end)}`:''}` : "";
   const location = event.effectiveLocation?.trim() ?? "";
   const planned=new Date(event.plannedStart??''),plannedTime=Number.isFinite(planned.getTime())?timeFormatter.format(planned):'';
-  const status=event.cancelled?'Fällt aus':[event.delayed?'Verspätet'+(plannedTime?' · '+plannedTime+' → '+(validStart?timeFormatter.format(start):''):''):'',event.delayed?event.delayReason:'',event.locationChanged?'Raumwechsel'+(event.plannedLocation?' · '+event.plannedLocation+' → '+location:''):''].filter(Boolean).join(' · ');
+  const plannedMs=new Date(event.plannedStart??'').getTime(),earlier=Boolean(event.delayed&&validStart&&Number.isFinite(plannedMs)&&start.getTime()<plannedMs);
+  const status=event.cancelled?'Fällt aus':[event.delayed?(earlier?'Früher':'Verspätet')+(plannedTime?' · '+plannedTime+' → '+(validStart?timeFormatter.format(start):''):''):'',event.delayed?event.delayReason:'',event.locationChanged?'Raumwechsel'+(event.plannedLocation?' · '+event.plannedLocation+' → '+location:''):''].filter(Boolean).join(' · ');
   // Saalscreen view: the planned value is struck through and the effective one shown in red.
   const plannedEnd=new Date(event.plannedEnd??''),plannedRange=plannedTime?`${plannedTime}${Number.isFinite(plannedEnd.getTime())?`–${timeFormatter.format(plannedEnd)}`:''}`:'';
   const previousTime=event.delayed&&plannedRange&&plannedRange!==time?plannedRange:'',previousLocation=event.locationChanged&&event.plannedLocation?.trim()&&event.plannedLocation.trim()!==location?event.plannedLocation.trim():'';

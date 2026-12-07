@@ -1,16 +1,16 @@
 import type {ServiceDelaySnapshot} from '../../shared/serviceDelay';
-import {serviceDelayText} from '../../shared/serviceDelay';
+import {serviceDelayText,serviceStartsEarly} from '../../shared/serviceDelay';
 import type {SpokenAnnouncement} from './types';
 type Times=Omit<ServiceDelaySnapshot,'revision'>;
 export function buildDelayAnnouncement(times:Times|null,now:number):SpokenAnnouncement|null{
  if(!times||![times.plannedAtMs,times.effectiveAtMs,now].every(Number.isFinite))return null;
  const text=serviceDelayText({...times,revision:0},now);
  if(!text)return null;
- const reason=times.reason.trim();
+ const reason=times.reason.trim(),early=serviceStartsEarly(times);
  const englishBase=serviceDelayText({...times,revision:0},now,'en');
- const englishText=!reason||times.reasonEn?.trim()?[englishBase,englishBase?.includes('Thank you')?'':'Thank you for your patience.',times.reasonEn?.trim()].filter(Boolean).join(' '):undefined;
+ const englishText=!reason||times.reasonEn?.trim()?[englishBase,early||englishBase?.includes('Thank you')?'':'Thank you for your patience.',times.reasonEn?.trim()].filter(Boolean).join(' '):undefined;
  const revision=JSON.stringify([times.plannedAtMs,times.effectiveAtMs,reason,times.reasonEn]);
- return{id:'service-delay',title:'Verspätung des Gottesdienstes',text:[text,text.includes('Bitte haben Sie')?'':'Bitte haben Sie noch einen Moment Geduld.',reason].filter(Boolean).join(' '),...(englishText?{englishText}:{}),revision,priority:'normal'};
+ return{id:'service-delay',title:early?'Früherer Gottesdienstbeginn':'Verspätung des Gottesdienstes',text:[text,early||text.includes('Bitte haben Sie')?'':'Bitte haben Sie noch einen Moment Geduld.',reason].filter(Boolean).join(' '),...(englishText?{englishText}:{}),revision,priority:'normal'};
 }
 /** Separate from interval messages: settle changes and repeat an eligible notice every three minutes. */
 export class DelayAnnouncementGate{

@@ -17,8 +17,9 @@
 .segmented-switch{display:inline-flex;padding:2px;border-radius:9px;background:rgba(118,118,128,.24);gap:2px;width:max-content}
 .segmented-switch button{border:0;background:transparent;color:inherit;padding:5px 16px;border-radius:7px;font:inherit;font-weight:500;cursor:pointer}
 .segmented-switch button.active{background:#608f9a;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
-.segmented-switch button:focus-visible{outline:2px solid #699f3e;outline-offset:1px}
+.segmented-switch button:focus-visible{outline:2px solid #608f9a;outline-offset:1px}
 .offline-notice{display:inline-flex;align-items:center;gap:6px;flex:none;margin-inline-start:8px;padding:2px 4px 2px 8px;border-radius:6px;background:rgba(214,138,40,.18);border:1px solid rgba(214,138,40,.55);color:#ffd59a;font-size:12px;font-weight:650;white-space:nowrap}
 .offline-notice .ui-icon,.offline-notice svg{width:14px;height:14px}
 .offline-notice button{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:4px;color:inherit}
 .offline-notice button:hover{background:rgba(255,255,255,.12)}
+.operator-service-delay[data-early=true]{background:rgba(96,143,154,.22);border-color:rgba(96,143,154,.6)}

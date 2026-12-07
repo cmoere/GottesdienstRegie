@@ -9,7 +9,7 @@ it('provides a technical-issue MAIN quick screen in fresh and existing settings'
  expect(screen.getByText(/Wir bitten um etwas Geduld/)).toBeVisible();cleanup();
  const custom={id:'mine',type:'custom',text:'Unverändert',enabled:false};
  const migrated=migratePreferencesForV84({quickScreens:[custom]}) as {quickScreens:unknown[]};
- expect(migrated.quickScreens).toEqual([custom,expect.objectContaining({id:'technical-issue'}),expect.objectContaining({id:'screen-test'})]);
+ expect(migrated.quickScreens).toEqual([custom,expect.objectContaining({id:'technical-issue'}),expect.objectContaining({id:'screen-test'}),expect.objectContaining({id:'fire-alarm',type:'fireAlarm'}),expect.objectContaining({id:'amok-alarm',type:'amokAlarm'})]);
  expect(migratePreferencesForV84(migrated)).toEqual(migrated);
 });
 it('keeps the output usable if a saved test-pattern selection is invalid',()=>{

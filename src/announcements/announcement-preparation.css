@@ -17,7 +17,8 @@
 .announcement-extra-languages legend{font-weight:600;padding:0 6px}
 .announcement-language-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 16px}
 .announcement-language-grid label{display:flex;align-items:flex-start;gap:8px;line-height:1.35}
-.announcement-language-grid input{margin-top:3px;accent-color:#699f3e}
+.announcement-language-grid input{margin-top:3px;accent-color:#608f9a}
 .announcement-language-native{color:var(--muted,#b6bec3);font-size:.92em}
 .announcement-language-grid small{color:var(--muted,#b6bec3)}
 .announcement-language-unavailable{opacity:.6;grid-column:1/-1}
+.announcement-language-flag{flex:none;margin-top:3px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.18)}

@@ -84,3 +84,42 @@ export function transposeChords(text: string, from: string, to: string) {
     return '[' + notes[(pitch(root) + shift + 12) % 12] + bass + ']';
   });
 }
+
+export type SongSectionKind='verse'|'chorus'|'prechorus'|'bridge'|'intro'|'outro'|'tag'|'other';
+/** Section kind from its label (German and English names, short forms like V1, C, B). */
+export function songSectionKind(label:string):SongSectionKind{
+  const value=label.trim().toLowerCase();
+  if(/^(pre[- ]?chorus|pre[- ]?refrain|vorrefrain|pc\b)/.test(value))return 'prechorus';
+  if(/^(chorus|refrain|kehrvers|c\d*\b)/.test(value))return 'chorus';
+  if(/^(verse?|strophe|vers|v\d*\b)/.test(value))return 'verse';
+  if(/^(bridge|brücke|b\d*\b)/.test(value))return 'bridge';
+  if(/^(intro|einleitung|vorspiel)/.test(value))return 'intro';
+  if(/^(outro|schluss|ende|nachspiel|ending)/.test(value))return 'outro';
+  if(/^(tag|coda|zwischenspiel|interlude)/.test(value))return 'tag';
+  return 'other';
+}
+export interface ParsedLyricSheet{sections:Array<{key:string;label:string;body:string}>;order:string[]}
+const headingPattern=/^\s*(?:\[([^\]]{1,40})\]|\(([^)]{1,40})\)|((?:strophe|vers|verse|refrain|chorus|kehrvers|pre[- ]?chorus|vorrefrain|bridge|brücke|intro|outro|schluss|ende|tag|coda|zwischenspiel|interlude)\s*\d*[a-z]?)\s*:?|((?:v|c|b|pc)\d{0,2})\s*:)\s*$/i;
+/**
+ * Splits a pasted song text into sections. Headings like "[Strophe 1]", "Refrain:", "Chorus 2" or "V1:" start a
+ * section; a heading whose label was used before (or a chorus heading without text) repeats that section.
+ * Text without any heading becomes one verse per blank-line paragraph.
+ */
+export function parseLyricSheet(text:string):ParsedLyricSheet{
+  const lines=text.replace(/\r\n?/g,'\n').split('\n'),sections:ParsedLyricSheet['sections']=[],order:string[]=[];
+  const normalized=(label:string)=>label.trim().replace(/\s+/g,' ').replace(/:$/,'');
+  const keyOf=(label:string)=>normalized(label).toLowerCase();
+  let current:{label:string;lines:string[]}|null=null;const blocks:Array<{label:string;lines:string[]}>=[];
+  for(const line of lines){const match=line.match(headingPattern);if(match){current={label:normalized(match[1]??match[2]??match[3]??match[4]),lines:[]};blocks.push(current);continue}if(!current){current={label:'',lines:[]};blocks.push(current)}current.lines.push(line)}
+  let verse=0;
+  for(const block of blocks){
+    const body=block.lines.join('\n').replace(/^\n+|\n+$/g,'').replace(/\n{3,}/g,'\n\n');
+    if(!block.label){for(const paragraph of body.split(/\n\s*\n/).map(part=>part.trim()).filter(Boolean)){verse++;const label=`Strophe ${verse}`;sections.push({key:keyOf(label),label,body:paragraph});order.push(keyOf(label))}continue}
+    const key=keyOf(block.label),existing=sections.find(section=>section.key===key);
+    if(existing){if(!existing.body&&body)existing.body=body;order.push(key);continue}
+    if(!body){const chorus=songSectionKind(block.label)==='chorus'?sections.find(section=>songSectionKind(section.label)==='chorus'):undefined;if(chorus){order.push(chorus.key);continue}}
+    if(songSectionKind(block.label)==='verse')verse++;
+    sections.push({key,label:block.label,body});order.push(key);
+  }
+  return{sections:sections.filter(section=>section.body.trim()),order:order.filter(key=>sections.some(section=>section.key===key&&section.body.trim()))};
+}

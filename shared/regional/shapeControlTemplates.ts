@@ -2,7 +2,7 @@ import {expandedShapeGermanTemplates,expandedShapeEnglishTemplates,expandedShape
 /** Operator labels only. Document shape IDs, names and geometry stay canonical. */
 export const shapeControlGermanTemplates={
  ...expandedShapeGermanTemplates,
- shapeCategory3d:'3D-Körper',shapeAll:'Alle',shapeDimension:'Darstellung',shapeCategory:'Kategorie',shapeBrowse:'Sammlung',shapeFavorites:'Favoriten',shapeRecent:'Zuletzt verwendet',shapePreviewSize:'Vorschaugröße',shapeFavoriteAdd:'Als Favorit speichern',shapeFavoriteRemove:'Favorit entfernen',shapeClose:'Schließen',shapeEmpty:'Keine passenden Objekte',shapeDepth:'Tiefe',shapeProjection:'Projektionsrichtung',
+ shapeCategory3d:'3D-Körper',shapeCategoryIcons:'Icons',shapeAll:'Alle',shapeDimension:'Darstellung',shapeCategory:'Kategorie',shapeBrowse:'Sammlung',shapeFavorites:'Favoriten',shapeRecent:'Zuletzt verwendet',shapePreviewSize:'Vorschaugröße',shapeFavoriteAdd:'Als Favorit speichern',shapeFavoriteRemove:'Favorit entfernen',shapeClose:'Schließen',shapeEmpty:'Keine passenden Objekte',shapeDepth:'Tiefe',shapeProjection:'Projektionsrichtung',
  colorTitle:'Farbauswahl',colorPresets:'Gemeindefarben',colorRecent:'Zuletzt verwendet',colorFavorites:'Eigene Farben',colorFavorite:'Farbe als Favorit speichern',colorTransparency:'Transparenz (%)',colorMode:'Füllart',colorSolid:'Einfarbig',colorLinear:'Linearer Verlauf',colorRadial:'Radialer Verlauf',colorEnd:'Zweite Farbe',colorAngle:'Verlaufsrichtung',colorPipette:'Pipette',colorPipetteUnavailable:'Die Pipette wird auf diesem Gerät nicht unterstützt. HEX oder RGB kann direkt eingegeben werden.',colorInvalid:'Bitte eine gültige HEX-Farbe eingeben.',colorApply:'Übernehmen',colorCancel:'Abbrechen',colorReset:'Zurücksetzen',colorHex:'HEX',
  shapeNoFill:'Ohne Füllung',shapeFrameThickness:'Rahmenbreite (%)',
  shapeHeptagon:'Siebeneck',shapeDecagon:'Zehneck',shapeKite:'Drachenviereck',shapeRoundedDiamond:'Abgerundete Raute',shapeFrameDiamond:'Rautenrahmen',shapeFrameTriangle:'Dreiecksrahmen',shapeFrameOctagon:'Achteckrahmen',shapeFrameBrackets:'Klammerrahmen',shapeBannerFlag:'Fahnenbanner',shapeBannerTab:'Registerbanner',shapeBannerTicket:'Ticketbanner',shapeBannerFolded:'Gefaltetes Banner',
@@ -22,7 +22,7 @@ export const shapeControlGermanTemplates={
 } as const;
 export const shapeControlEnglishTemplates:Record<keyof typeof shapeControlGermanTemplates,string>={
  ...expandedShapeEnglishTemplates,
- shapeCategory3d:'3D solids',shapeAll:'All',shapeDimension:'Dimension',shapeCategory:'Category',shapeBrowse:'Collection',shapeFavorites:'Favorites',shapeRecent:'Recently used',shapePreviewSize:'Preview size',shapeFavoriteAdd:'Save as favorite',shapeFavoriteRemove:'Remove favorite',shapeClose:'Close',shapeEmpty:'No matching objects',shapeDepth:'Depth',shapeProjection:'Projection direction',
+ shapeCategory3d:'3D solids',shapeCategoryIcons:'Icons',shapeAll:'All',shapeDimension:'Dimension',shapeCategory:'Category',shapeBrowse:'Collection',shapeFavorites:'Favorites',shapeRecent:'Recently used',shapePreviewSize:'Preview size',shapeFavoriteAdd:'Save as favorite',shapeFavoriteRemove:'Remove favorite',shapeClose:'Close',shapeEmpty:'No matching objects',shapeDepth:'Depth',shapeProjection:'Projection direction',
  colorTitle:'Color selection',colorPresets:'Congregation colors',colorRecent:'Recently used',colorFavorites:'Custom colors',colorFavorite:'Save color as favorite',colorTransparency:'Transparency (%)',colorMode:'Fill type',colorSolid:'Solid',colorLinear:'Linear gradient',colorRadial:'Radial gradient',colorEnd:'Second color',colorAngle:'Gradient direction',colorPipette:'Eyedropper',colorPipetteUnavailable:'The eyedropper is unavailable on this device. Enter HEX or RGB directly.',colorInvalid:'Enter a valid HEX color.',colorApply:'Apply',colorCancel:'Cancel',colorReset:'Reset',colorHex:'HEX',
  shapeNoFill:'No fill',shapeFrameThickness:'Frame width (%)',
  shapeHeptagon:'Heptagon',shapeDecagon:'Decagon',shapeKite:'Kite',shapeRoundedDiamond:'Rounded diamond',shapeFrameDiamond:'Diamond frame',shapeFrameTriangle:'Triangular frame',shapeFrameOctagon:'Octagonal frame',shapeFrameBrackets:'Bracket frame',shapeBannerFlag:'Flag banner',shapeBannerTab:'Tab banner',shapeBannerTicket:'Ticket banner',shapeBannerFolded:'Folded banner',
@@ -54,7 +54,7 @@ export const shapeNameKeys:Readonly<Record<string,keyof typeof shapeControlGerma
  info:'shapeInfo',warning:'shapeWarning',cross:'shapeCross',fish:'shapeFish',church:'shapeChurch',bible:'shapeBible',candle:'shapeCandle',dove:'shapeDove',
 };
 export const shapeCategoryKeys:Readonly<Record<string,keyof typeof shapeControlGermanTemplates>>={
- '3D':'shapeCategory3d',
+ '3D':'shapeCategory3d',Icons:'shapeCategoryIcons',
  Rahmen:'shapeCategoryFrames',Banner:'shapeCategoryBanners',
  Weihnachten:'shapeCategoryChristmas',Ostern:'shapeCategoryEaster',Grundformen:'shapeCategoryBasic',Pfeile:'shapeCategoryArrows',Symbole:'shapeCategorySymbols',Kirche:'shapeCategoryChurch',
 };

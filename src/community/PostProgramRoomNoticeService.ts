@@ -4,7 +4,7 @@ import {EventService} from './EventService';
 import {createTestEvents,type TestEventScenario} from './postProgramTestData';
 
 export const LEAVE_ROOM_TEXT='Wir bitten alle Besucher, den Raum zu verlassen.';
-export type PostProgramEventRow={id:string;title:string;start:string;end?:string;room:string;status?:'normal'|'delayed'|'cancelled'|'room-changed';plannedStart?:string};
+export type PostProgramEventRow={id:string;title:string;start:string;end?:string;room:string;status?:'normal'|'delayed'|'cancelled'|'room-changed';plannedStart?:string;plannedEnd?:string;plannedRoom?:string;cancelled?:boolean;reason?:string};
 export type PostProgramRoomNotice=
   |{type:'next-events';events:PostProgramEventRow[]}
   |{type:'leave-room';text:typeof LEAVE_ROOM_TEXT};
@@ -15,7 +15,7 @@ export function preparePostEventPresentation(events:PostProgramEventRow[]){
  const horizontalOverflow=Math.max(0,...events.flatMap(event=>[new Date(event.start).toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}),`${new Date(event.start).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}${event.end?`–${new Date(event.end).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}`:''}`,postEventTitle(event),event.room].map((text,index)=>eventTextWidth(text,46.08)-widths[index])));
  const scrollPlan=prepareEventScrollPlan({contentHeight:events.length*103.68,viewportHeight:808.176,horizontalOverflow});
  const reducedMotionPages:PreparedPostRow[][]=[];let page:PreparedPostRow[]=[],usedHeight=0;
- for(const event of events){const titleLines=wrapEventText(postEventTitle(event),widths[2],46.08),roomLines=wrapEventText(event.room,widths[3],46.08);for(let offset=0;offset<Math.max(titleLines.length,roomLines.length);offset+=6){const title=titleLines.slice(offset,offset+6),room=roomLines.slice(offset,offset+6),lines=Math.max(1,title.length,room.length),height=Math.max(103.68,lines*64.512+39.4);if(usedHeight+height>808.176&&page.length){reducedMotionPages.push(page);page=[];usedHeight=0}page.push({...event,status:'normal',title:title.join('\n'),room:room.join('\n'),lines});usedHeight+=height}}
+ for(const event of events){const titleLines=wrapEventText(postEventTitle(event),widths[2],46.08),roomLines=wrapEventText(event.room,widths[3],46.08);for(let offset=0;offset<Math.max(titleLines.length,roomLines.length);offset+=6){const title=titleLines.slice(offset,offset+6),room=roomLines.slice(offset,offset+6),lines=Math.max(1,title.length,room.length),height=Math.max(103.68,lines*64.512+39.4);if(usedHeight+height>808.176&&page.length){reducedMotionPages.push(page);page=[];usedHeight=0}page.push({...event,status:event.status??'normal',title:title.join('\n'),room:room.join('\n'),lines});usedHeight+=height}}
  if(page.length)reducedMotionPages.push(page);
  return {scrollPlan,reducedMotionPages,minDurationMs:Math.max(scrollPlan.minDurationMs,reducedMotionPages.length*12000)};
 }
@@ -32,6 +32,7 @@ export class PostProgramRoomNoticeService{
     const linkedEventKey=presentation.linkedEventKey??presentation.eventLink?.eventKey,current=this.events.getByKey(linkedEventKey??''),currentLocation=current&&this.events.getEffectiveLocation(current);
     if(!current||currentLocation?.type!=='room'||!currentLocation.roomId)return{type:'leave-room',text:LEAVE_ROOM_TEXT};
     const nowMs=now.getTime(),endMs=nowMs+61*60_000;
+    // Events taking place in this room within the next hour; changed times and rooms are marked like on the event slide.
     const candidates=this.events.getAllEvents().flatMap(event=>{
       if(event.eventKey===current.eventKey||this.events.isCancelled(event)||this.events.isTrashed(event))return[];
       const start=this.events.getEffectiveStart(event),location=this.events.getEffectiveLocation(event);
@@ -39,7 +40,15 @@ export class PostProgramRoomNoticeService{
       return[{event,start,location}];
     }).sort((a,b)=>a.start.getTime()-b.start.getTime());
     if(!candidates.length)return{type:'leave-room',text:LEAVE_ROOM_TEXT};
-    return{type:'next-events',events:candidates.map(({event,start,location})=>({id:event.eventKey,title:String(event.titel??'').trim(),start:start.toISOString(),end:this.events.getEffectiveEnd(event)?.toISOString(),room:roomLabel(location)}))};
+    return{type:'next-events',events:candidates.map(({event,start,location})=>{
+      const plannedStart=this.events.getPlannedStart(event),plannedEnd=this.events.getPlannedEnd(event),planned=this.events.getPlannedLocation(event),cancelled=this.events.isCancelled(event);
+      const room=location?roomLabel(location):'',plannedRoom=planned?roomLabel(planned):'',moved=Boolean(plannedRoom&&plannedRoom!==room),shifted=Boolean(plannedStart&&plannedStart.getTime()!==start.getTime());
+      const reason=this.events.getDelayReason(event)?.trim();
+      return{id:event.eventKey,title:String(event.titel??'').trim(),start:start.toISOString(),end:this.events.getEffectiveEnd(event)?.toISOString(),room,
+        status:cancelled?'cancelled':shifted?'delayed':moved?'room-changed':'normal',
+        ...(shifted&&plannedStart?{plannedStart:plannedStart.toISOString(),...(plannedEnd?{plannedEnd:plannedEnd.toISOString()}:{})}:{}),
+        ...(moved?{plannedRoom}:{}),...(cancelled?{cancelled:true}:{}),...(reason&&!cancelled?{reason:reason.slice(0,300)}:{})} as PostProgramEventRow;
+    })};
   }
 }
 

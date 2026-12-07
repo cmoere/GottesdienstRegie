@@ -5,12 +5,12 @@ import {useLiveOutputPreview} from './liveOutputPreview';
 import {getCommunityRuntimeSnapshot,subscribeCommunityRuntime} from './community/communityRuntime';
 import {AppClock} from './community/AppClock';
 import {localServiceTime,serviceDelayTimes,serviceEventEndAtMs} from './serviceDelayModel';
-import {serviceDelayMinutes,serviceDelayText,type ServiceDelaySnapshot} from '../shared/serviceDelay';
+import {serviceDelayMinutes,serviceDelayText,serviceEarlyMinutes,serviceStartsEarly,type ServiceDelaySnapshot} from '../shared/serviceDelay';
 import {updateEventDelayAt,updateEventEndAt} from './events';
 import {useI18n} from './i18n';
 import type {QuickScreenConfig} from './preferences';
 import './serviceDelayOperator.css';
-type OperatorDelay={minutes:number;reason:string;syncError:string;syncing:boolean};
+type OperatorDelay={minutes:number;early?:boolean;reason:string;syncError:string;syncing:boolean};
 export const useServiceDelay=create<{state:ServiceDelaySnapshot|null;operator:OperatorDelay|null;endSyncError?:string}>(()=>({state:null,operator:null,endSyncError:''}));
 /** The shared clock observes lateness even when neither the slide nor the event changes. */
 export function ServiceDelayController({quick=null,canSync=false,showOperatorNotice=true}:{quick?:QuickScreenConfig|null;canSync?:boolean;showOperatorNotice?:boolean}){
@@ -42,14 +42,14 @@ export function ServiceDelayController({quick=null,canSync=false,showOperatorNot
     const nextAnnounceKey=JSON.stringify([state.presentationId,state.eventLink?.eventKey,state.date,state.liveSessionStartedAtMs]);if(nextAnnounceKey!==announceKey){announceKey=nextAnnounceKey;announcedAtMs=undefined}
     // The announced start is the later start confirmed before the planned start was reached, or a later manual change in
     // the control room. Five-minute steps written automatically after the planned start never move it.
-    if(times){const confirmed=Math.max(times.plannedAtMs,times.effectiveAtMs);if(override!==undefined)announcedAtMs=Math.max(times.plannedAtMs,override);else if(now<times.plannedAtMs||announcedAtMs===undefined)announcedAtMs=confirmed}else announcedAtMs=undefined;
+    if(times){const confirmed=serviceStartsEarly(times)?times.effectiveAtMs:Math.max(times.plannedAtMs,times.effectiveAtMs);if(override!==undefined)announcedAtMs=Math.max(times.plannedAtMs,override);else if(now<times.plannedAtMs||announcedAtMs===undefined)announcedAtMs=confirmed}else announcedAtMs=undefined;
     if(state.onAir){
      const deferred=old?.deferred===true||returnedFromQuick&&!started&&plannedAtMs!==undefined&&now>=plannedAtMs;
      const startedAtMs=started?(old?.started&&old.startedAtMs!==undefined?old.startedAtMs:committedAtMs??now):undefined;
      if(old?.started!==started||old?.startedAtMs!==startedAtMs||old?.announcedAtMs!==announcedAtMs||old?.scheduledAtMs!==scheduledAtMs||old?.plannedAtMs!==plannedAtMs||old?.deferred!==deferred)usePresentation.setState({serviceSession:{...old,started,startedAtMs,announcedAtMs,scheduledAtMs,plannedAtMs,deferred,...(old?.scheduledAtMs!==scheduledAtMs?{countdownComplete:false}:{})}});
     }
     const preService=!started&&context?.liveSection!=='post',visible=times&&serviceDelayText({...times,revision:0},now);
-    const operator=preService&&visible?{minutes:serviceDelayMinutes(times!,now),reason:times!.reason,syncError,syncing}:null;
+    const operator=preService&&visible?{...(serviceStartsEarly(times!)?{minutes:serviceEarlyMinutes(times!),early:true}:{minutes:serviceDelayMinutes(times!,now)}),reason:times!.reason,syncError,syncing}:null;
     const op=JSON.stringify(operator);if(op!==operatorSignature){operatorSignature=op;useServiceDelay.setState({operator})}
     const allowed=state.onAir&&Boolean(output)&&preService&&(!quick||quickCountdown)&&(context?.liveSection==='pre'||context?.liveSection==='warmup'||context?.countdownActive===true||quickCountdown);
     if(visible&&cycleStartedAtMs===undefined)cycleStartedAtMs=now;
@@ -82,5 +82,5 @@ export function ServiceDelayController({quick=null,canSync=false,showOperatorNot
 export function OperatorServiceDelayNotice(){
  const value=useServiceDelay(s=>s.operator),endSyncError=useServiceDelay(s=>s.endSyncError),{tx}=useI18n();
  if(!value)return endSyncError?<aside className="operator-service-delay" role="status"><span role="alert">{tx('Die Veranstaltung konnte nicht synchronisiert werden.\n\n{value1}',{value1:endSyncError})}</span></aside>:null;
- return <aside className="operator-service-delay" role="status"><strong>{tx('Gottesdienst verspätet')} · +{value.minutes} {tx('Min.')}</strong><span>{value.reason}</span>{value.syncError&&<span role="alert">{tx('Die Veranstaltung konnte nicht synchronisiert werden.\n\n{value1}',{value1:value.syncError})}</span>}</aside>;
+ return <aside className="operator-service-delay" data-early={value.early===true} role="status"><strong>{value.early?<>{tx('Gottesdienst beginnt früher')} · −{value.minutes} {tx('Min.')}</>:<>{tx('Gottesdienst verspätet')} · +{value.minutes} {tx('Min.')}</>}</strong><span>{value.reason}</span>{value.syncError&&<span role="alert">{tx('Die Veranstaltung konnte nicht synchronisiert werden.\n\n{value1}',{value1:value.syncError})}</span>}</aside>;
 }

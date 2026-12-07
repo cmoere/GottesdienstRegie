@@ -8,7 +8,7 @@ import {AnnouncementService} from '../community/AnnouncementService';
 import {AppClock} from '../community/AppClock';
 import {getCommunityAnnouncementRecords,getCommunityRuntimeSnapshot,subscribeCommunityRuntime} from '../community/communityRuntime';
 import {AnnouncementRun,AnnouncementScheduler,announcementFailure} from './AnnouncementRun';
-import {announcementGongPath,specialAnnouncementGongPath,normalizeAnnouncementSettings,isBundledAnnouncementVoice} from './settings';
+import {announcementGongPath,specialAnnouncementGongPath,delayAnnouncementGongPath,normalizeAnnouncementSettings,isBundledAnnouncementVoice} from './settings';
 import {playAnnouncementAudio} from './AnnouncementPlayer';
 import {useSpeechStatus} from './AnnouncementIndicator';
 import {generalAnnouncementProbe,registerAnnouncementTestController,registerSpecialAnnouncementController,type SpecialAnnouncementSelection} from './AnnouncementTestRequests';
@@ -76,7 +76,7 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
    duck:percent=>backgroundAudioEngine.setAnnouncementDucking(percent),indicator,
    play:async(kind,data,signal,playing)=>{
     if(!valid())return;
-    const url=kind==='gong'?new URL(special?specialAnnouncementGongPath:announcementGongPath,document.baseURI).href:URL.createObjectURL(new Blob([Uint8Array.from(data)],{type:'audio/wav'}));
+    const url=kind==='gong'?new URL(special?specialAnnouncementGongPath:delay?delayAnnouncementGongPath:announcementGongPath,document.baseURI).href:URL.createObjectURL(new Blob([Uint8Array.from(data)],{type:'audio/wav'}));
     try{await playAnnouncementAudio(url,signal,playing,usePreferences.getState().audioRouting)}finally{if(kind==='speech')URL.revokeObjectURL(url)}
    },
   });

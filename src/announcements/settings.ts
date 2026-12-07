@@ -4,6 +4,8 @@ import {validateSpecialAnnouncements,type SpecialAnnouncement} from './specialTe
 import {validateExtraLanguages,type AnnouncementLanguage,type ExtraAnnouncementLanguage} from './languages';
 export const announcementGongPath = 'audio/announcement-gong.wav';
 export const specialAnnouncementGongPath = 'audio/special-announcement-gong.wav';
+/** Two-tone gong for automatic delay and early-start announcements in the pre-programme loop. */
+export const delayAnnouncementGongPath = 'audio/delay-announcement-gong.wav';
 
 export interface AnnouncementSettings {
   enabled:boolean;
