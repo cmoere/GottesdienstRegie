@@ -19,7 +19,7 @@ export function ServiceDelayController({quick=null,canSync=false,showOperatorNot
  useEffect(()=>{
   const initial=getCommunityRuntimeSnapshot();let events=initial.events,connectionMode=initial.mode;let rawKey='',rawEvents=events,rawCache:ReturnType<typeof serviceDelayTimes>=null;
   let busy=false,disposed=false,key='',localPlan:number|undefined,lastLocal='',override:number|undefined,overrideEventTime:number|undefined,revision=0,signature='';
-  let cycleStartedAtMs:number|undefined,syncing=false,syncError='',retryAt=0,lastWritten='',operatorSignature='';let committedAtMs:number|undefined,announcedAtMs:number|undefined,announceKey='',lastQuickCountdown=false,endSyncing=false,endRetryAt=0,lastEndWritten='';
+  let held:{key:string;times:NonNullable<ReturnType<typeof serviceDelayTimes>>}|undefined;let cycleStartedAtMs:number|undefined,syncing=false,syncError='',retryAt=0,lastWritten='',operatorSignature='';let committedAtMs:number|undefined,announcedAtMs:number|undefined,announceKey='',lastQuickCountdown=false,endSyncing=false,endRetryAt=0,lastEndWritten='';
   const publish=(next:Omit<ServiceDelaySnapshot,'revision'>|null)=>{const value=JSON.stringify(next);if(value===signature)return;signature=value;const state=next?{...next,revision:++revision}:null;useServiceDelay.setState({state});void window.desktop?.sendServiceDelay?.(state)?.catch(()=>{})};
   const tick=()=>{
    if(busy||disposed)return;busy=true;
@@ -28,7 +28,10 @@ export function ServiceDelayController({quick=null,canSync=false,showOperatorNot
     const nextKey=JSON.stringify([state.presentationId,state.eventLink?.eventKey,state.date,state.liveSessionStartedAtMs,state.serviceSession?.delayEpoch]);
     if(nextKey!==key){key=nextKey;localPlan=localServiceTime(state.date,state.serviceTime);lastLocal=state.serviceTime;override=undefined;overrideEventTime=undefined;cycleStartedAtMs=undefined;lastWritten='';retryAt=0;syncError='';committedAtMs=undefined;lastEndWritten='';endRetryAt=0;useServiceDelay.setState({endSyncError:''})}
     if(localPlan===undefined)localPlan=localServiceTime(state.date,state.serviceTime);
-    const inputKey=JSON.stringify([key,state.serviceTime]);if(inputKey!==rawKey||events!==rawEvents){rawKey=inputKey;rawEvents=events;rawCache=serviceDelayTimes({date:state.date,serviceTime:state.serviceTime,eventKey:state.eventLink?.eventKey},events,localPlan)}const raw=rawCache;
+    const inputKey=JSON.stringify([key,state.serviceTime]);if(inputKey!==rawKey||events!==rawEvents){rawKey=inputKey;rawEvents=events;rawCache=serviceDelayTimes({date:state.date,serviceTime:state.serviceTime,eventKey:state.eventLink?.eventKey},events,localPlan)}
+    // Community events can be briefly unavailable (reconnect, refresh). Forgetting the later start would let the schedule fall back to the
+    // planned time and jump into the service; keep the last known times of the same linked event instead.
+    if(rawCache&&state.eventLink?.eventKey)held={key:inputKey,times:rawCache};const linkedKey=state.eventLink?.eventKey,missing=Boolean(linkedKey)&&!events.some(event=>(event as {eventKey?:string})?.eventKey===linkedKey);const raw=rawCache??(held?.key===inputKey&&missing?held.times:null);
     if(state.serviceTime!==lastLocal){lastLocal=state.serviceTime;override=localServiceTime(state.date,state.serviceTime);overrideEventTime=raw?.effectiveAtMs}
     if(override!==undefined&&raw&&(raw.effectiveAtMs===override||raw.effectiveAtMs!==overrideEventTime))override=undefined;
     const times=raw&&override!==undefined?{...raw,effectiveAtMs:override}:raw;

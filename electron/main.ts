@@ -81,6 +81,7 @@ import {SermonCatalog} from '../shared/SermonCatalog';
 import {createSermonSource} from './SermonSource';
 import {SermonRecordingService} from './SermonRecordingService';
 import {YouTubeAccount} from './YouTubeUpload';
+import {withEmbedReferrer} from './embedReferrer';
 import {createGitHubCredentialReader} from './storage/gitCredential';
 import {sermonPreacherIdentity} from '../shared/sermons';
 import {sendToLiveWindow} from './windowSafety';
@@ -308,6 +309,8 @@ app.whenReady().then(async() => {
   }});
   const ipcMain=guardLocalEmergencyIpc(nativeIpcMain,localAccess);
   electronSession.defaultSession.webRequest.onBeforeRequest((details,callback)=>callback({cancel:localAccess.restricted&&blockLocalAccountRequest(details.url)}));
+  // The app runs from a local file, which sends no referrer; YouTube and Vimeo refuse embedded players without one (YouTube error 153).
+  electronSession.defaultSession.webRequest.onBeforeSendHeaders({urls:['https://www.youtube-nocookie.com/embed/*','https://www.youtube.com/embed/*','https://player.vimeo.com/video/*']},(details,callback)=>callback({requestHeaders:withEmbedReferrer(details.requestHeaders)}));
   const communityService=new FirebaseGemeindeService(await createCommunityRealtimeAdapter(),new CommunitySnapshotCache(path.join(app.getPath('userData'),'community-snapshot.json')));
   const sermonCatalog=new SermonCatalog(await createSermonSource());
   sermonCatalog.subscribe(snapshot=>{for(const window of BrowserWindow.getAllWindows())sendToLiveWindow(window,'community:sermons',snapshot)});
@@ -803,7 +806,16 @@ app.whenReady().then(async() => {
     if(!controlWindow||controlWindow.isDestroyed()||event.sender.id!==controlWindow.webContents.id||event.senderFrame!==event.sender.mainFrame)return [];
     return outputManager.getTimings();
   });
-  ipcMain.handle('outputs:off-air',(event)=>{requireLocalControl(event);remoteServer.updateLive({onAir:false});return stopPresentationOutputs().finally(()=>localModels.resume())});
+  ipcMain.handle('outputs:off-air',(event)=>{requireLocalControl(event);remoteServer.updateLive({onAir:false});return stopPresentationOutputs().finally(()=>{localModels.resume();sermonRecording.retryNow()})});
+  // The sermon recording must reach its folder and the cloud before the app ends; the operator can still quit at once.
+  const waitForSermonUploads=async(owner:BrowserWindow)=>{
+   await sermonRecording.finalizeActive().catch(()=>{});
+   if(!sermonRecording.hasPendingWork())return;
+   sermonRecording.retryNow();
+   const controller=new AbortController(),idle=sermonRecording.whenIdle(controller.signal);
+   const prompt=dialog.showMessageBox(owner,{type:'info',title:nativeText('sermonUploadQuitTitle'),message:nativeText('sermonUploadQuitTitle'),detail:nativeText('sermonUploadQuitMessage'),buttons:[nativeText('sermonUploadQuitNow')],signal:controller.signal}).catch(()=>undefined);
+   await Promise.race([idle,prompt]);controller.abort();
+  };
   finishClose=async()=>{
     const owner=controlWindow;if(!owner||owner.isDestroyed())return;
     const document=await new Promise<unknown>((resolve,reject)=>{
@@ -816,6 +828,7 @@ app.whenReady().then(async() => {
       await stopPresentationOutputs();
       if(document)await presentationRepository.save(document);
       await presentationRepository.markClean();
+      await waitForSermonUploads(owner);
       await new Promise(resolve=>setTimeout(resolve,700));
     }catch(error){
       await dialog.showMessageBox(owner,{type:'error',title:nativeText('saveErrorTitle'),message:nativeText('saveErrorMessage'),detail:String(error)});

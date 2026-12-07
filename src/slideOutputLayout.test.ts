@@ -11,7 +11,7 @@ it('preserves media, original documents, source quiz and aspect-sensitive graphi
  const s=slide(),base={id:'x',name:'x',x:0,y:0,width:1920,height:1080,rotation:0,opacity:1,locked:false,visible:true,zIndex:0};
  for(const type of ['image','video','videoInput','web'] as const)expect(slideOutputLayout({...s,elements:[{...base,type,properties:{src:'file:///source'}}]})).toBe('fixed');
  expect(slideOutputLayout({...s,sourceSlideId:'ppt-original'})).toBe('fixed');
- expect(slideOutputLayout({...s,elements:[{...base,type:'loop',properties:{loopType:'screenQuiz'}}]})).toBe('fixed');
+ expect(slideOutputLayout({...s,elements:[{...base,type:'loop',properties:{loopType:'screenQuiz'}}]})).toBe('fluid');expect(slideOutputLayout({...s,elements:[{...base,type:'loop',properties:{loopType:'siteMap'}}]})).toBe('fixed');
  expect(slideOutputLayout({...s,elements:[{...base,type:'shape',properties:{shapeKind:'ellipse'}}]})).toBe('fixed');
  expect(slideOutputLayout({...s,elements:[{...base,type:'image',visible:false,properties:{src:'unused'}}]})).toBe('fluid');
 });

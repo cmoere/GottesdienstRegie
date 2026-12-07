@@ -1896,5 +1896,6 @@
   "operatorSource_c5552f6a9bebb0a2": "Beides",
   "operatorSource_c800ec1834ba8f76": "Die Aufnahme bleibt nur auf diesem PC.",
   "operatorSource_9e11109a78f2e9b1": "Die Aufnahme wird nach dem Gottesdienst hochgeladen; die Datei auf dem PC wird erst nach dem bestätigten Upload entfernt.",
-  "operatorSource_c9b347afb60860f0": "Die Aufnahme bleibt auf diesem PC und wird nach dem Gottesdienst zusätzlich hochgeladen."
+  "operatorSource_c9b347afb60860f0": "Die Aufnahme bleibt auf diesem PC und wird nach dem Gottesdienst zusätzlich hochgeladen.",
+  "operatorSource_bd693b6fe3fcdce5": "Videoquelle: Link einfügen (YouTube, Vimeo oder direkte Video-URL) oder „Datei“ eingeben"
 }

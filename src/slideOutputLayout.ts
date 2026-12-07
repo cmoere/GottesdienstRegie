@@ -8,7 +8,8 @@ export function slideOutputLayout(slide:Slide):'fluid'|'fixed'{
   if(element.rotation)return 'fixed';
   if(['video','videoInput','web'].includes(element.type))return 'fixed';
   if(element.type==='image'&&!element.id.endsWith('-announcement-info-mark')&&!element.id.endsWith('-community-logo'))return 'fixed';
-  if(element.type==='loop'&&['screenQuiz','siteMap'].includes(String(element.properties.loopType)))return 'fixed';
+  // The screen quiz lays itself out in its own container and uses the full output width; the site map keeps its canvas.
+  if(element.type==='loop'&&String(element.properties.loopType)==='siteMap')return 'fixed';
   if(element.type==='shape'&&!['rectangle','rounded','rounded-rectangle'].includes(String(element.properties.shapeKind??'rectangle')))return 'fixed';
  }
  return 'fluid';

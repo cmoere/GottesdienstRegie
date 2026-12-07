@@ -43,6 +43,12 @@ export class SermonRecordingService{
  }
  status():SermonRecordingStatus{return {settings:{...this.settings},recording:Boolean(this.current),pending:this.queue.length,...(this.lastError?{lastError:this.lastError}:{}),...(this.lastFile?{lastFile:this.lastFile}:{}),...(this.youtube?{youtube:this.youtube.status()}:{})}}
  async configure(value:unknown){this.settings=readSermonRecordingSettings(value,this.settings);await writeJson(this.files.settings,this.settings);this.schedule(1000);return this.status()}
+ /** Uploads still to do for this PC (recordings kept only locally never count). */
+ hasPendingWork(){return Boolean(this.current)||this.uploading||this.queue.length>0}
+ /** Closes a recording that is still open (the app quits while it runs): the file so far is kept and queued like a finished one. */
+ async finalizeActive(){if(this.current)await this.finish()}
+ /** Resolves once nothing is recording or waiting for upload. */
+ whenIdle(signal?:AbortSignal){return new Promise<void>(resolve=>{const check=()=>{if(signal?.aborted||!this.hasPendingWork()){clearInterval(timer);resolve()}};const timer=setInterval(check,500);check()})}
  /** Called after a new YouTube sign-in so waiting recordings go up right away. */
  retryNow(){for(const entry of this.queue)entry.nextAtMs=0;this.schedule(1000)}
  async begin(input:{date:string;label?:string;startedAtMs:number}){

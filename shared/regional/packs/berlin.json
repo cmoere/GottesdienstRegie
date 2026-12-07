@@ -2891,7 +2891,8 @@
     "operatorSource_c5552f6a9bebb0a2": "Beedes",
     "operatorSource_c800ec1834ba8f76": "Die Uffnahme bleibt nur uff diesem PC.",
     "operatorSource_9e11109a78f2e9b1": "Die Uffnahme wird nachm Jottesdienst hochjeladen; die Datei uffm PC wird erst nach dem bestätichten Upload jelöscht.",
-    "operatorSource_c9b347afb60860f0": "Die Uffnahme bleibt uff diesem PC und wird nachm Jottesdienst zusätzlich hochjeladen."
+    "operatorSource_c9b347afb60860f0": "Die Uffnahme bleibt uff diesem PC und wird nachm Jottesdienst zusätzlich hochjeladen.",
+    "operatorSource_bd693b6fe3fcdce5": "Videoquelle: Link einfüjen (YouTube, Vimeo oder direkte Video-URL) oder „Datei“ einjeben"
   },
   "native": {
     "updateAvailableTitle": "Neue Version is da",
@@ -3066,6 +3067,9 @@
     "importWarning_4bb1ed82d63c": "Klick-Animationen wurden als einzelne Folienschritte übernommen.",
     "importWarning_07632f486afd": "Bei een paar Folien konnten Layout oder Master nich jelesen werden; die wurden ohne deren Vorjaben übernommen.",
     "importWarning_36bbb18e6668": "Verknüpfte oder nich abspielbare Videos und Audios konnten nich übernommen werden.",
-    "importWarning_21f18ad93ce9": "Een paar einjebettete Schriften sind komprimiert oder dürfen nich weiterjejeben werden; dafür wird 'ne Ersatzschrift anjezeigt."
+    "importWarning_21f18ad93ce9": "Een paar einjebettete Schriften sind komprimiert oder dürfen nich weiterjejeben werden; dafür wird 'ne Ersatzschrift anjezeigt.",
+    "sermonUploadQuitTitle": "Predigtuffnahme wird hochjeladen",
+    "sermonUploadQuitMessage": "GottesdienstRegie macht sich von alleene zu, sobald die Predigtuffnahme jespeichert und hochjeladen is.",
+    "sermonUploadQuitNow": "Trotzdem beenden"
   }
 }

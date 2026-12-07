@@ -7,7 +7,7 @@ import {usePresentation} from './store';
 import {usePreferences} from './preferences';
 const saved=usePresentation.getState(),preferences=usePreferences.getState();
 const start=new Date('2026-10-25T10:30:00').getTime();
-beforeEach(()=>{vi.useFakeTimers();vi.setSystemTime(start-21*60000);community.events=[{eventKey:'linked',titel:'Gottesdienst',start_datum:'2026-10-25',start_uhrzeit:'10:30'}];usePreferences.setState({language:'de',germanRegion:null});usePresentation.setState({onAir:false,eventLink:{eventKey:'linked'}})});
+beforeEach(()=>{localStorage.clear();vi.useFakeTimers();vi.setSystemTime(start-21*60000);community.events=[{eventKey:'linked',titel:'Gottesdienst',start_datum:'2026-10-25',start_uhrzeit:'10:30'}];usePreferences.setState({language:'de',germanRegion:null});usePresentation.setState({onAir:false,eventLink:{eventKey:'linked'}})});
 afterEach(()=>{cleanup();vi.useRealTimers();community.listeners.clear();usePresentation.setState(saved,true);usePreferences.setState(preferences,true)});
 it('shows the reminder at20minutes, not earlier, and does not repeat after acknowledgement',()=>{
  render(<ServiceOnAirReminder/>);
@@ -18,12 +18,10 @@ it('shows the reminder at20minutes, not earlier, and does not repeat after ackno
  act(()=>vi.advanceTimersByTime(120000));
  expect(screen.queryByRole('alertdialog')).toBeNull();
 });
-it('never displays a reminder when already ON AIR and hides an existing reminder immediately',()=>{
+it('never displays a reminder when already ON AIR, also not after leaving ON AIR',()=>{
  vi.setSystemTime(start-19*60000);usePresentation.setState({onAir:true});
  render(<ServiceOnAirReminder/>);
  act(()=>vi.advanceTimersByTime(1000));expect(screen.queryByRole('alertdialog')).toBeNull();
- act(()=>usePresentation.setState({onAir:false}));expect(screen.getByRole('alertdialog')).toBeInTheDocument();
- act(()=>usePresentation.setState({onAir:true}));expect(screen.queryByRole('alertdialog')).toBeNull();
  act(()=>usePresentation.setState({onAir:false}));expect(screen.queryByRole('alertdialog')).toBeNull();
 });
 it('uses effective start from the linked event and ignores cancelled or unresolved events',()=>{
@@ -60,3 +58,8 @@ it('ignores other upcoming events and trashed linked records',()=>{
 it('calls the normal ON-AIR action only after the explicit second confirmation',()=>{vi.setSystemTime(start-19*60000);const go=vi.fn();render(<ServiceOnAirReminder onGoOnAir={go}/>);fireEvent.click(screen.getByRole('button',{name:'Bestätigen und ON AIR gehen'}));expect(go).toHaveBeenCalledOnce();expect(usePresentation.getState().onAir).toBe(false)});
 it('dismisses stale native results after ON AIR becomes active',async()=>{vi.setSystemTime(start-19*60000);let finish!:(v:string)=>void;const go=vi.fn(),close=vi.fn(async()=>true);window.desktop={serviceReminder:{show:vi.fn(()=>new Promise(resolve=>{finish=resolve})),close}} as any;try{render(<ServiceOnAirReminder onGoOnAir={go}/>);expect(screen.queryByRole('alertdialog')).toBeNull();act(()=>usePresentation.setState({onAir:true}));await act(async()=>finish('on-air'));expect(close).toHaveBeenCalled();expect(go).not.toHaveBeenCalled()}finally{delete window.desktop}});
 it('keeps the native reminder available through StrictMode effect replay',async()=>{const {StrictMode}=await import('react');vi.setSystemTime(start-19*60000);const show=vi.fn(()=>new Promise(()=>{})),close=vi.fn(async()=>true);window.desktop={serviceReminder:{show,close}} as any;try{render(<StrictMode><ServiceOnAirReminder/></StrictMode>);expect(show.mock.calls.length-close.mock.calls.length).toBe(1)}finally{cleanup();delete window.desktop}});
+it('does not come back after the event was ON AIR and left ON AIR again, also after a restart',()=>{
+ vi.setSystemTime(start-19*60000);act(()=>usePresentation.setState({onAir:true}));const view=render(<ServiceOnAirReminder/>);
+ act(()=>usePresentation.setState({onAir:false}));act(()=>{vi.advanceTimersByTime(2000)});expect(screen.queryByRole('alertdialog')).toBeNull();
+ view.unmount();render(<ServiceOnAirReminder/>);act(()=>{vi.advanceTimersByTime(2000)});expect(screen.queryByRole('alertdialog')).toBeNull();
+});

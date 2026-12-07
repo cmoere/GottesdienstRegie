@@ -122,5 +122,8 @@ export const nativeBaseTemplates={
   remoteShowOrder:"Ablauf anzeigen",
   remoteLightingNoColor:"Keine farbige Lichtempfehlung",
   remoteClockSuffix:"Uhr",
+  sermonUploadQuitTitle:"Predigtaufnahme wird hochgeladen",
+  sermonUploadQuitMessage:"GottesdienstRegie beendet sich automatisch, sobald die Predigtaufnahme gespeichert und hochgeladen ist.",
+  sermonUploadQuitNow:"Trotzdem beenden",
 } as const;
 export type NativeRegionalTextKey=keyof typeof nativeBaseTemplates;

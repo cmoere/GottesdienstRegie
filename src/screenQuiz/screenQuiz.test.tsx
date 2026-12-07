@@ -42,3 +42,10 @@ describe('native screen quiz',()=>{
   const patch=screenQuizCountdownPatch(item,true);expect(patch.metadata?.screenQuiz).toBe(true);expect(patch.slides?.[0].elements[0].properties).toMatchObject({...timer.properties,screenQuiz:true});expect(timer.properties.screenQuiz).toBeUndefined();
  });
 });
+import {normalizeQuizQuestions,quizLink,quizLinkLabel} from '../../shared/screenQuiz';
+it('shows links from the database also without protocol, under other field names or with http, but never other schemes',()=>{
+ expect(quizLink('www.bibleserver.com/LUT/Joh3,16')).toBe('https://www.bibleserver.com/LUT/Joh3,16');expect(quizLink('http://pg-bielefeld.de/')).toBe('http://pg-bielefeld.de/');
+ expect(quizLink('javascript:alert(1)')).toBe('');expect(quizLink('https://user:pw@example.org')).toBe('');expect(quizLink('kein link')).toBe('');
+ expect(quizLinkLabel('https://www.pg-bielefeld.de/')).toBe('www.pg-bielefeld.de');
+ expect(normalizeQuizQuestions([{frage:'F',antworten:['a','b'],richtig:0,link:'pg-bielefeld.de/quiz'}])[0].url).toBe('https://pg-bielefeld.de/quiz');
+});

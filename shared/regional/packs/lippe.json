@@ -2891,7 +2891,8 @@
     "operatorSource_c5552f6a9bebb0a2": "Beides",
     "operatorSource_c800ec1834ba8f76": "De Opnahme bliww blaos up düssen PC.",
     "operatorSource_9e11109a78f2e9b1": "De Opnahme wäert nao'n Gottesdeenst hochladen; de Datei up'n PC wäert äerst nao'n bestätigten Upload wegmaakt.",
-    "operatorSource_c9b347afb60860f0": "De Opnahme bliww up düssen PC un wäert nao'n Gottesdeenst äok noch hochladen."
+    "operatorSource_c9b347afb60860f0": "De Opnahme bliww up düssen PC un wäert nao'n Gottesdeenst äok noch hochladen.",
+    "operatorSource_bd693b6fe3fcdce5": "Videoquell: Link infüegen (YouTube, Vimeo oder direkte Video-URL) oder „Datei“ ingiewen"
   },
   "native": {
     "updateAvailableTitle": "Nüje Version teo krüigen",
@@ -3066,6 +3067,9 @@
     "importWarning_4bb1ed82d63c": "Klick-Animatschonen sind as einzelne Folienschritte üöwernuommen wuorn.",
     "importWarning_07632f486afd": "Bi ein paar Folien konnen Layout oder Master nich liäsen wäern; de sind sunner äöhre Vüörgaben üöwernuommen wuorn.",
     "importWarning_36bbb18e6668": "Verknüppte oder nich afspielbare Videos un Audios konnen nich üöwernuommen wäern.",
-    "importWarning_21f18ad93ce9": "Ein paar inbettede Schriften sind tesammendrückt oder dröfft nich wiedergiewen wäern; dofür wäert ne Ersatzschrift anzeigt."
+    "importWarning_21f18ad93ce9": "Ein paar inbettede Schriften sind tesammendrückt oder dröfft nich wiedergiewen wäern; dofür wäert ne Ersatzschrift anzeigt.",
+    "sermonUploadQuitTitle": "Priädigtopnahme wäert hochladen",
+    "sermonUploadQuitMessage": "GottesdienstRegie mäk sik van sölwst to, soboll de Priädigtopnahme spiekert un hochladen is.",
+    "sermonUploadQuitNow": "Trotzdem tomaken"
   }
 }

@@ -14091,8 +14091,8 @@
       "reason": "Manually read in full 2026-10-16: output renderer for supplied song and translation content, excluded from regional UI rewriting. Its authored strings are CSS/layout/element identities, not operator labels. Any source change revokes this exact review. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/AnnouncementBannerController.tsx": {
-      "sha256": "4c5b1e6bfa98d11058215bd8861262efb1473a6c64b1be45efcad14130209bcc",
-      "reason": "Manually read in full 2026-10-16: controller transports normalized public announcement content unchanged; sole text candidate is the technical canvas font definition. No operator prose. Any source change revokes this exact review."
+      "sha256": "f0ce3e0798eeecde51fab90e2d5fa17706067e892fdaf8e90e1f14ced892fe8a",
+      "reason": "Manually read in full 2026-10-16: controller transports normalized public announcement content unchanged; sole text candidate is the technical canvas font definition. No operator prose. Any source change revokes this exact review. Reviewed 2026-12-07 diff: banner measuring font raised from 44px to 48px (canvas font and letter-spacing tokens, font load descriptor); no operator-visible text."
     },
     "src/eventPagination.ts": {
       "sha256": "74330f287123cc15d40f80edfaf311018af9305d3ea51a3e417e1e468c84b905",

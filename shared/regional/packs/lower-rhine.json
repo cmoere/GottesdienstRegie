@@ -2891,7 +2891,8 @@
     "operatorSource_c5552f6a9bebb0a2": "Beids",
     "operatorSource_c800ec1834ba8f76": "De Opnahme blieft blos op dä PC.",
     "operatorSource_9e11109a78f2e9b1": "De Opnahme wöd nao de Gottesdienst hochgeladen; de Datei op dä PC wöd ärs nao de bestätigte Upload weggemakt.",
-    "operatorSource_c9b347afb60860f0": "De Opnahme blieft op dä PC en wöd nao de Gottesdienst ok noch hochgeladen."
+    "operatorSource_c9b347afb60860f0": "De Opnahme blieft op dä PC en wöd nao de Gottesdienst ok noch hochgeladen.",
+    "operatorSource_bd693b6fe3fcdce5": "Videoquell: Link enfüge (YouTube, Vimeo oder direkte Video-URL) oder „Datei“ engewe"
   },
   "native": {
     "updateAvailableTitle": "Nieje Version es do",
@@ -3066,6 +3067,9 @@
     "importWarning_4bb1ed82d63c": "Klick-Animatione sind als einzelne Folieschritte övvernomme wode.",
     "importWarning_07632f486afd": "Bej paar Folie konnte Layout oder Master nit gelese wäde; die sind ohne dänne Vorgabe övvernomme wode.",
     "importWarning_36bbb18e6668": "Verknöpfte oder nit afspielbare Videos en Audios konnte nit övvernomme wäde.",
-    "importWarning_21f18ad93ce9": "Paar engebettete Schrifte sind tesamengedröckt oder dörve nit wiedergegeve wäde; doför wöd en Ersatzschrift angezeigt."
+    "importWarning_21f18ad93ce9": "Paar engebettete Schrifte sind tesamengedröckt oder dörve nit wiedergegeve wäde; doför wöd en Ersatzschrift angezeigt.",
+    "sermonUploadQuitTitle": "Preddigopnahme wöd hochgeladen",
+    "sermonUploadQuitMessage": "GottesdienstRegie mäkt sech van selws tu, sobald de Preddigopnahme gespeichert en hochgeladen es.",
+    "sermonUploadQuitNow": "Trotzdem tumake"
   }
 }

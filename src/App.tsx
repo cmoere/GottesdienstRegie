@@ -36,6 +36,8 @@ import {LocalModelSettings} from './localSlides/LocalModelSettings';
 import {upcomingMedia,useMediaWarmup,type WarmupAsset} from './mediaWarmup';
 import {findMissingFonts} from './fonts';
 import {FontAvailabilityWarning} from './FontAvailabilityWarning';
+import {useLinkedChurchEvent} from './useLinkedChurchEvent';
+import {readVideoSource,webVideoEmbed} from './webVideo';
 import {CommunityDataStatus} from './CommunityDataStatus';
 import {startRecoveryCheckpoints} from './recoveryCheckpoints';
 import './version39.css';
@@ -1771,24 +1773,21 @@ export function AddPopover({
       metadata.audio = false;
     }
     if (option.type === "video") {
-      const source = prompt(
-        tx("Videoquelle: Datei, direkte URL, YouTube oder Vimeo"),
-        "Direkte URL",
+      // One question: a link (YouTube, Vimeo or a direct video address) is used right away; "Datei" opens the file picker.
+      const answer = prompt(
+        tx("Videoquelle: Link einfügen (YouTube, Vimeo oder direkte Video-URL) oder „Datei“ eingeben"),
+        "https://",
       );
-      if (!source) return;
-      metadata.sourceType = source.toLowerCase().includes("youtube")
-        ? "youtube"
-        : source.toLowerCase().includes("vimeo")
-          ? "vimeo"
-          : source.toLowerCase().includes("datei")
-            ? "file"
-            : "url";
-      if (metadata.sourceType === "file") {
+      if (!answer) return;
+      const source = readVideoSource(answer);
+      if (source.kind === "file") {
         void addImported(option);
         return;
       }
-      const url = prompt(tx("Video-URL"), "https://");
-      if (!url) return;
+      const url = source.kind === "link" ? source.url : prompt(tx("Video-URL"), "https://");
+      if (!url || url === "https://") return;
+      const embed = webVideoEmbed(url);
+      metadata.sourceType = embed?.provider ?? "url";
       metadata.url = url;
       metadata.autoplay = true;
       metadata.volume = 100;
@@ -1820,33 +1819,24 @@ export function AddPopover({
     }
     if (option.type === "video" && metadata.url) {
       const raw = String(metadata.url),
-        sourceType = String(metadata.sourceType),
-        youtube = raw.match(
-          /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/,
-        )?.[1],
-        vimeo = raw.match(/vimeo\.com\/(?:video\/)?(\d+)/)?.[1],
-        embedded =
-          sourceType === "youtube" && youtube
-            ? `https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1&controls=0`
-            : sourceType === "vimeo" && vimeo
-              ? `https://player.vimeo.com/video/${vimeo}?autoplay=1`
-              : raw,
+        embed = webVideoEmbed(raw),
         current = usePresentation.getState();
-      current.addElement(
-        sourceType === "youtube" || sourceType === "vimeo" ? "web" : "video",
-      );
+      current.addElement(embed ? "web" : "video");
       const latest = usePresentation.getState(),
         element = latest.items
           .flatMap((item) => item.slides)
           .find((slide) => slide.id === latest.selectedSlideId)
           ?.elements.at(-1);
+      // YouTube and Vimeo refuse embedded players without a referrer; sound needs the autoplay permission of the web element.
       if (element)
         latest.updateElement(element.id, {
           x: 0,
           y: 0,
           width: 1920,
           height: 1080,
-          properties: { src: embedded, autoplay: true, volume: 100 },
+          properties: embed
+            ? { src: embed.src, zoom: 100, referrerPolicy: "strict-origin-when-cross-origin", webAudio: true, allowInteraction: false }
+            : { src: raw, autoplay: true, volume: 100 },
         });
     }
     close();
@@ -2013,21 +2003,13 @@ function PresentationEventHeader() {
     [open, setOpen] = useState(false),
     [events, setEvents] = useState<ChurchEvent[]>([]),
     [pickerNow,setPickerNow] = useState(()=>Date.now()),
-    [linked, setLinked] = useState<ChurchEvent | null>(null),
+    [linked, setLinked] = useLinkedChurchEvent(state.eventLink?.eventKey, state.serviceTime),
     [pending, setPending] = useState<ChurchEvent | null>(null),
     [query, setQuery] = useState(""),
     [loading, setLoading] = useState(false),
     [error, setError] = useState("");
   useEffect(() => setDraft(state.title), [state.title]);
-  useEffect(() => {
-    if (!state.eventLink?.eventKey) {
-      setLinked(null);
-      return;
-    }
-    void getChurchEvent(state.eventLink.eventKey)
-      .then(setLinked)
-      .catch(() => setLinked(null));
-  }, [state.eventLink?.eventKey, state.serviceTime]);
+
   const saveTitle = () => {
     const title = draft.trim().slice(0, 500);
     if (title && title !== state.title) state.updatePresentation({ title });

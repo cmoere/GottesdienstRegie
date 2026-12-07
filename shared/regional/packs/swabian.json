@@ -2891,7 +2891,8 @@
     "operatorSource_c5552f6a9bebb0a2": "Beides",
     "operatorSource_c800ec1834ba8f76": "D' Aufnahm bleibt bloß auf dem PC.",
     "operatorSource_9e11109a78f2e9b1": "D' Aufnahm wird nach'm Gottesdienscht hochglada; d' Datei aufm PC wird erscht nach'm bstätigta Upload glöscht.",
-    "operatorSource_c9b347afb60860f0": "D' Aufnahm bleibt aufm PC ond wird nach'm Gottesdienscht zusätzlich hochglada."
+    "operatorSource_c9b347afb60860f0": "D' Aufnahm bleibt aufm PC ond wird nach'm Gottesdienscht zusätzlich hochglada.",
+    "operatorSource_bd693b6fe3fcdce5": "Videoquelle: Link eifüga (YouTube, Vimeo oder direkte Video-URL) oder „Datei“ eigeba"
   },
   "native": {
     "updateAvailableTitle": "Neie Version verfügbar",
@@ -3066,6 +3067,9 @@
     "importWarning_4bb1ed82d63c": "Klick-Animationa send als einzelne Folieschritt übernomma worda.",
     "importWarning_07632f486afd": "Bei a paar Folia hent Layout oder Master net gläsa werda kenna; die send ohne ihre Vorgaba übernomma worda.",
     "importWarning_36bbb18e6668": "Verknüpfte oder net abspielbare Videos ond Audios hent net übernomma werda kenna.",
-    "importWarning_21f18ad93ce9": "A paar eibettete Schrifta send komprimiert oder dürfet net weitergeba werda; dafür wird a Ersatzschrift azeigt."
+    "importWarning_21f18ad93ce9": "A paar eibettete Schrifta send komprimiert oder dürfet net weitergeba werda; dafür wird a Ersatzschrift azeigt.",
+    "sermonUploadQuitTitle": "Predigtaufnahm wird hochglada",
+    "sermonUploadQuitMessage": "GottesdienstRegie hört von selber auf, sobald d' Predigtaufnahm gspeichert ond hochglada isch.",
+    "sermonUploadQuitNow": "Trotzdem beenda"
   }
 }

@@ -2891,7 +2891,8 @@
     "operatorSource_c5552f6a9bebb0a2": "Beides",
     "operatorSource_c800ec1834ba8f76": "Die Aufnahm blievt nur op däm PC.",
     "operatorSource_9e11109a78f2e9b1": "Die Aufnahm wörd nohm Gottesdienst hochjelade; die Datei opm PC wörd ierscht nom bestätichte Upload jelöscht.",
-    "operatorSource_c9b347afb60860f0": "Die Aufnahm blievt opm PC on wörd nohm Gottesdienst zosätzlich hochjelade."
+    "operatorSource_c9b347afb60860f0": "Die Aufnahm blievt opm PC on wörd nohm Gottesdienst zosätzlich hochjelade.",
+    "operatorSource_bd693b6fe3fcdce5": "Videoquell: Link enfüje (YouTube, Vimeo oder direkte Video-URL) oder „Datei“ enjäwwe"
   },
   "native": {
     "updateAvailableTitle": "Neie Version äss do",
@@ -3066,6 +3067,9 @@
     "importWarning_4bb1ed82d63c": "Klick-Animatione sinn als einzelne Folieschrette övvernomme wonn.",
     "importWarning_07632f486afd": "Bej en paar Folie konnte Layout oder Master net jelese wäre; die sinn ohne ehr Vorjabe övvernomme wonn.",
     "importWarning_36bbb18e6668": "Verknöpfte oder net avspillbare Videos on Audios konnte net övvernomme wäre.",
-    "importWarning_21f18ad93ce9": "En paar enjebettete Schrifte sinn komprimiert oder dürfe net wiederjejävve wäre; doför wörd en Ersatzschrift aajezeigt."
+    "importWarning_21f18ad93ce9": "En paar enjebettete Schrifte sinn komprimiert oder dürfe net wiederjejävve wäre; doför wörd en Ersatzschrift aajezeigt.",
+    "sermonUploadQuitTitle": "Predichtaufnahm wörd hochjelade",
+    "sermonUploadQuitMessage": "GottesdienstRegie määt sich vun selvs zo, sobald die Predichtaufnahm jespeichert on hochjelade es.",
+    "sermonUploadQuitNow": "Trotzdem beende"
   }
 }

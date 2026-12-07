@@ -2891,7 +2891,8 @@
     "operatorSource_c5552f6a9bebb0a2": "Beides",
     "operatorSource_c800ec1834ba8f76": "De Aufnahm bleibt nur auf dem PC.",
     "operatorSource_9e11109a78f2e9b1": "De Aufnahm werd nachm Gottesdienst hochglodn; de Datei aufm PC werd erst nach dem bstätigtn Upload glöscht.",
-    "operatorSource_c9b347afb60860f0": "De Aufnahm bleibt aufm PC und werd nachm Gottesdienst zusätzlich hochglodn."
+    "operatorSource_c9b347afb60860f0": "De Aufnahm bleibt aufm PC und werd nachm Gottesdienst zusätzlich hochglodn.",
+    "operatorSource_bd693b6fe3fcdce5": "Videoquelle: Link eifügn (YouTube, Vimeo oder direkte Video-URL) oder „Datei“ eigebn"
   },
   "native": {
     "updateAvailableTitle": "Neie Version verfügbar",
@@ -3066,6 +3067,9 @@
     "importWarning_4bb1ed82d63c": "Klick-Animationen san ois einzelne Folienschritt übernomma wordn.",
     "importWarning_07632f486afd": "Bei a paar Folien hamma Layout oder Master ned lesn kenna; de san ohne eana Vorgabn übernomma wordn.",
     "importWarning_36bbb18e6668": "Verknüpfte oder ned abspuibare Videos und Audios hamma ned übernehma kenna.",
-    "importWarning_21f18ad93ce9": "A paar eibettete Schriftn san komprimiert oder deaf ma ned weitagebn; dafür werd a Ersatzschrift ozeigt."
+    "importWarning_21f18ad93ce9": "A paar eibettete Schriftn san komprimiert oder deaf ma ned weitagebn; dafür werd a Ersatzschrift ozeigt.",
+    "sermonUploadQuitTitle": "Predigtaufnahm werd hochglodn",
+    "sermonUploadQuitMessage": "GottesdienstRegie beendet si vo selm, sobald de Predigtaufnahm gspeichert und hochglodn is.",
+    "sermonUploadQuitNow": "Trotzdem beendn"
   }
 }

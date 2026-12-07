@@ -82,4 +82,12 @@ describe('YouTube upload',()=>{
   await service.begin({date:'2026-12-06',startedAtMs:0});await service.append(new Uint8Array([1]));const file=(await service.finish())!.file;await service.processQueue();
   expect(existsSync(file)).toBe(true);expect(service.status().pending).toBe(1);
  });
+ it('keeps a recording that is still open when the app quits and reports when all uploads are done',async()=>{
+  const dir=await mkdtemp(path.join(tmpdir(),'yt-quit-'));let release!:()=>void;const upload=vi.fn(()=>new Promise<string>(resolve=>{release=()=>resolve('vid')}));
+  const service=new SermonRecordingService({settings:path.join(dir,'s.json'),queue:path.join(dir,'q.json')},{enabled:true,folder:path.join(dir,'A'),destination:'both',target:'youtube',repository:'a/b',audioDeviceId:''},async()=>null,()=>false,fetch,vi.fn(),{status:()=>({client:true,connected:true}),upload});services.push(service);await service.initialize();
+  await service.begin({date:'2026-12-06',startedAtMs:0});await service.append(new Uint8Array([1,2]));expect(service.hasPendingWork()).toBe(true);
+  await service.finalizeActive();expect(service.status()).toMatchObject({recording:false,pending:1});
+  let idle=false;const waiting=service.whenIdle().then(()=>{idle=true});const processing=service.processQueue();await vi.waitFor(()=>expect(upload).toHaveBeenCalled());expect(idle).toBe(false);
+  release();await processing;await waiting;expect(idle).toBe(true);expect(service.hasPendingWork()).toBe(false);
+ });
 });
