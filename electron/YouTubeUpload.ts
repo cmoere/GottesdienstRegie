@@ -96,7 +96,7 @@ export class YouTubeAccount{
    if(probe.status===308)start=nextByte(probe.headers.range);else session=undefined;
   }
   if(!session){
-   const response=await this.request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',{method:'POST',signal:AbortSignal.timeout(30000),headers:{authorization:`Bearer ${token}`,'content-type':'application/json; charset=UTF-8','x-upload-content-length':String(video.size),'x-upload-content-type':'video/webm'},body:JSON.stringify({snippet:{title:youtubeTitle(video.date),description:'Predigtaufnahme aus GottesdienstRegie.',categoryId:'29'},status:{privacyStatus:'private',selfDeclaredMadeForKids:false}})});
+   const response=await this.request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',{method:'POST',signal:AbortSignal.timeout(30000),headers:{authorization:`Bearer ${token}`,'content-type':'application/json; charset=UTF-8','x-upload-content-length':String(video.size),'x-upload-content-type':videoContentType(video.file)},body:JSON.stringify({snippet:{title:youtubeTitle(video.date),description:'Predigtaufnahme aus GottesdienstRegie.',categoryId:'29'},status:{privacyStatus:'private',selfDeclaredMadeForKids:false}})});
    const location=response.headers.get('location');if(!response.ok||!location)throw Error(`YOUTUBE_HTTP_${response.status}`);
    session=location;start=0;await saveSession(session);
   }
@@ -119,13 +119,15 @@ export class YouTubeAccount{
  }
 }
 
+/** MP4 recordings are sent as MP4; older or fallback recordings stay WebM. */
+export const videoContentType=(file:string)=>/\.mp4$/i.test(file)?'video/mp4':'video/webm';
 function base64url(value:Buffer){return value.toString('base64url')}
 function videoId(body:string){try{const id=(JSON.parse(body) as {id?:unknown}).id;if(typeof id==='string')return id}catch{}throw Error('YOUTUBE_NO_VIDEO_ID')}
 function nextByte(range:string|string[]|undefined){const match=/bytes=0-(\d+)/.exec(Array.isArray(range)?range[0]:range??'');return match?Number(match[1])+1:0}
 /** Sends the file from `start` on; with start===size it only asks Google how much already arrived. */
 function putFile({url,token,file,start,size}:{url:string;token:string;file:string;start:number;size:number}){
  return new Promise<PutResult>((resolve,reject)=>{
-  const remaining=size-start,headers:Record<string,string|number>={authorization:`Bearer ${token}`,'content-length':remaining,'content-type':'video/webm'};
+  const remaining=size-start,headers:Record<string,string|number>={authorization:`Bearer ${token}`,'content-length':remaining,'content-type':videoContentType(file)};
   if(remaining<=0)headers['content-range']=`bytes */${size}`;else if(start>0)headers['content-range']=`bytes ${start}-${size-1}/${size}`;
   const request=https.request(url,{method:'PUT',headers,timeout:3600000},response=>{let body='';response.setEncoding('utf8');response.on('data',chunk=>{if(body.length<65536)body+=chunk});response.on('end',()=>resolve({status:response.statusCode??0,headers:response.headers,body}))});
   request.on('error',reject);request.on('timeout',()=>request.destroy(Error('YOUTUBE_UPLOAD_TIMEOUT')));

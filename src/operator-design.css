@@ -450,3 +450,11 @@
 .production-grid[data-show-titles=false] .preview-slide-caption {
   display:none;
 }
+/* Sermon recording cue points: compact dividers instead of regular elements. */
+.production-app .service-sidebar-shell .service-item.sermon-marker,.production-app .service-item.sermon-marker{grid-template-columns:11px minmax(12px,1fr) auto minmax(12px,1fr) !important;min-height:28px;height:28px;background:transparent;border-left-color:transparent}
+.service-item.sermon-marker .sermon-marker-line{height:1px;background:currentColor;opacity:.45}
+.service-item.sermon-marker .sermon-marker-label{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.service-item.sermon-marker-start{color:#e05a5a}.service-item.sermon-marker-start .sermon-marker-label{background:rgba(224,90,90,.14);border:1px solid rgba(224,90,90,.5)}
+.service-item.sermon-marker-end{color:#b6bec3}.service-item.sermon-marker-end .sermon-marker-label{background:rgba(182,190,195,.12);border:1px solid rgba(182,190,195,.45)}
+.service-item.sermon-marker.active .sermon-marker-label{outline:2px solid var(--accent);outline-offset:1px}
+.service-item.sermon-marker svg{width:13px}

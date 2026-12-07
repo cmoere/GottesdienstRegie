@@ -61,6 +61,9 @@ export interface PreferencesState {
   showServiceCountdown:boolean;
   weatherWarningsEnabled:boolean;
   setWeatherWarningsEnabled:(value:boolean)=>void;
+  /** Adds a local English translation below official German warnings. */
+  weatherWarningsEnglish?:boolean;
+  setWeatherWarningsEnglish:(value:boolean)=>void;
   setShowServiceCountdown:(value:boolean)=>void;
   keyboardShortcuts:KeyboardShortcuts;
   defaultFont:string;
@@ -186,6 +189,7 @@ export const usePreferences=create<PreferencesState>()(persist(set=>({
   showServiceCountdown:false,
   weatherWarningsEnabled:true,
   setWeatherWarningsEnabled:weatherWarningsEnabled=>set({weatherWarningsEnabled}),
+  setWeatherWarningsEnglish:weatherWarningsEnglish=>set({weatherWarningsEnglish}),
   setShowServiceCountdown:showServiceCountdown=>set({showServiceCountdown}),
   keyboardShortcuts:defaultKeyboardShortcuts,
   defaultFont:'Cera Pro',

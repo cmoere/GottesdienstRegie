@@ -3,7 +3,13 @@ import type {BannerPosition} from './announcementBannerModel';
 import {bannerCycleDurationMs} from './announcementBannerModel';
 import type {BannerOutputState} from './outputState';
 export const BANNER_SEPARATOR='                ·                ';
-export const bannerTextScale=(items:readonly unknown[])=>items.length>1?.72:1;
+/** Long messages are condensed horizontally (up to 72 %) so more text fits into one pass. */
+export const bannerTextScale=(items:readonly unknown[])=>{
+  if(items.length>1)return .72;
+  const text=items.map(item=>item&&typeof item==='object'&&typeof (item as {text?:unknown}).text==='string'?(item as {text:string}).text.trim():'').join(' ');
+  const length=Array.from(text).length;
+  return length<=80?1:Math.max(.72,Math.round((1-(length-80)/160*.28)*1000)/1000);
+};
 export const bannerPhysicalWidth=(width:number,items:readonly unknown[])=>Math.max(64,Math.round(width*bannerTextScale(items)*1000)/1000);
 export const bannerRibbonText=(items:PublicBannerAnnouncement[])=>items.map(item=>item.text.trim()).filter(Boolean).join(BANNER_SEPARATOR)+(items.length?BANNER_SEPARATOR:'');
 export function bannerTextPages(text:string):string[]{

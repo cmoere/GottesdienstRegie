@@ -58,9 +58,11 @@ export function BackgroundAudioController() {
       >
         <Icon name="skip_next" />
       </button>}
-      <button title={tx("Stoppen")} onClick={() => void backgroundAudioEngine.stop()}>
+      {isRadioTrack(audio.track)?<button title={tx("Sender neu laden")} aria-label={tx("Sender neu laden")} onClick={() => void backgroundAudioEngine.reload()}>
+        <Icon name="refresh" />
+      </button>:<button title={tx("Stoppen")} onClick={() => void backgroundAudioEngine.stop()}>
         <Icon name="stop" />
-      </button>
+      </button>}
       <button
         title={tx("Stumm")}
         onClick={() => backgroundAudioEngine.setMuted(!audio.muted)}

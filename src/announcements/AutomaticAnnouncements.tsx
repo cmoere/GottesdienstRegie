@@ -71,7 +71,7 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
   };
   const indicator=(active:boolean)=>{useSpeechStatus.setState({active});void bridge.setIndicator!(active).catch(()=>{})};
   const run=new AnnouncementRun({
-   translate:translateAnnouncement,
+   translate:translateAnnouncement,extraLanguages:()=>settings.extraLanguages??[],
    synthesize:(text,language)=>bridge.synthesize!(text,language),cancelSynthesis:()=>{void bridge.cancel!().catch(()=>{})},
    duck:percent=>backgroundAudioEngine.setAnnouncementDucking(percent),indicator,
    play:async(kind,data,signal,playing)=>{

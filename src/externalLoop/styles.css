@@ -87,18 +87,8 @@
 @keyframes weather-cloud-drift{0%,100%{transform:translateX(-2px)}50%{transform:translateX(3px)}}
 @keyframes weather-storm-glow{0%,100%{opacity:.7}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.native-weather .weather-icon g{animation:none!important}}
-.native-weather>.weather-effect-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;opacity:.2}
+.native-weather>.weather-effect-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;opacity:.42}
 .native-weather>:not(.weather-effect-layer){position:relative;z-index:1}
-.weather-effect-sun{animation:weather-light 24s ease-in-out infinite}
-.weather-effect-clouds{animation:weather-mist 30s ease-in-out infinite}
-.weather-effect-rain{animation:weather-particles 3s linear infinite}
-.weather-effect-snow{animation:weather-particles 9s ease-in-out infinite}
-.weather-effect-layer g{animation-play-state:paused;animation-delay:calc(0ms - var(--weather-phase,0ms) - var(--particle-offset,0ms))}
-@keyframes weather-light{0%,100%{opacity:.55}50%{opacity:1}}
-@keyframes weather-mist{0%,100%{transform:translateX(-55px)}50%{transform:translateX(55px)}}
-@keyframes weather-particles{0%{opacity:0;transform:translate(-10px,-40px)}25%,70%{opacity:1}100%{opacity:0;transform:translate(12px,140px)}}
-.weather-effect-layer[data-reduced-motion=true] g{animation:none}
-@media(prefers-reduced-motion:reduce){.weather-effect-layer g{animation:none}}
 
 .native-weather {
  --weather-text:#132334;
@@ -136,14 +126,34 @@
  border-top-color:var(--weather-sun);
  background:var(--weather-card);
 }
-/* Soft, separate cloud banks and small droplets replace uniform screen stripes. */
+
+/* Weather ambience v2: layered sun rays, drifting clouds, slanted rain with splashes, swaying snow, lightning. */
 .weather-effect-layer{color:var(--weather-muted,#608f9a)}
-.weather-effect-clouds{animation:none}.weather-effect-cloud-bank{animation:weather-cloud-bank 37s ease-in-out infinite}
-.weather-effect-night{animation:weather-light 29s ease-in-out infinite}
-.weather-effect-rain{animation:weather-rain-fall var(--particle-speed,3s) linear infinite}
-.weather-effect-snow{animation:weather-snow-fall var(--particle-speed,12s) linear infinite}
-@keyframes weather-cloud-bank{0%,100%{transform:translate(-45px,-6px);opacity:.45}50%{transform:translate(75px,12px);opacity:.85}}
-@keyframes weather-rain-fall{0%{transform:translate(22px,-480px);opacity:0}15%,75%{opacity:.8}100%{transform:translate(-30px,650px);opacity:0}}
-@keyframes weather-snow-fall{0%{transform:translate(-28px,-350px);opacity:0}20%,75%{opacity:.85}50%{transform:translate(36px,130px)}100%{transform:translate(-15px,650px);opacity:0}}
-.weather-effect-layer[data-reduced-motion=true] g{animation:none!important}
-@media(prefers-reduced-motion:reduce){.weather-effect-layer g{animation:none!important}}
+.weather-effect-layer :is(g,rect,circle,ellipse,path){animation-play-state:paused;animation-delay:calc(0ms - var(--weather-phase,0ms) - var(--particle-offset,0ms))}
+.weather-effect-rays{animation:wfx-spin 120s linear infinite;transform-box:fill-box;transform-origin:center}
+.weather-effect-sun .weather-effect-halo,.weather-effect-night .weather-effect-halo{animation:wfx-breathe 14s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.weather-effect-star{animation:wfx-twinkle var(--particle-speed,5s) ease-in-out infinite}
+.weather-effect-cloud-bank{animation:wfx-drift var(--particle-speed,70s) linear infinite}
+.weather-effect-fog-band{animation:wfx-fog var(--particle-speed,45s) ease-in-out infinite}
+.weather-effect-gust{animation:wfx-gust var(--particle-speed,4s) linear infinite}
+.weather-effect-rain{animation:wfx-rain var(--particle-speed,1.1s) linear infinite}
+.weather-effect-splash{animation:wfx-splash 1.1s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.weather-effect-snow{animation:wfx-snow var(--particle-speed,12s) linear infinite}
+.weather-effect-hail{animation:wfx-hail var(--particle-speed,.9s) cubic-bezier(.55,0,1,.45) infinite}
+.weather-effect-flash{opacity:0;animation:wfx-flash 9s linear infinite}
+.weather-effect-bolt{opacity:0;animation:wfx-flash 9s linear infinite}
+@keyframes wfx-spin{to{transform:rotate(360deg)}}
+@keyframes wfx-breathe{0%,100%{transform:scale(.94);opacity:.7}50%{transform:scale(1.05);opacity:1}}
+@keyframes wfx-twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes wfx-drift{from{transform:translateX(-700px)}to{transform:translateX(2300px)}}
+@keyframes wfx-fog{0%,100%{transform:translateX(-260px);opacity:.55}50%{transform:translateX(260px);opacity:.95}}
+@keyframes wfx-gust{from{transform:translateX(-1100px);opacity:0}15%,80%{opacity:.8}to{transform:translateX(2100px);opacity:0}}
+@keyframes wfx-rain{from{transform:translate(calc(var(--weather-slant,0px) * .5),-120px);opacity:0}10%,85%{opacity:1}to{transform:translate(calc(var(--weather-slant,0px) * -1),1120px);opacity:0}}
+@keyframes wfx-splash{0%{transform:scale(.2);opacity:0}20%{opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@keyframes wfx-snow{0%{transform:translate(0,-60px);opacity:0}10%{opacity:1}25%{transform:translate(var(--particle-sway,40px),250px)}50%{transform:translate(calc(var(--particle-sway,40px) * -.6 - var(--weather-slant,0px) * .3),540px)}75%{transform:translate(var(--particle-sway,40px),810px)}90%{opacity:1}100%{transform:translate(calc(var(--weather-slant,0px) * -.6),1130px);opacity:0}}
+@keyframes wfx-hail{from{transform:translateY(-60px)}88%{transform:translateY(1040px)}94%{transform:translateY(1000px)}to{transform:translateY(1060px);opacity:0}}
+@keyframes wfx-flash{0%,61%,63.5%,66%,100%{opacity:0}62%,64.5%{opacity:.75}}
+.weather-effect-layer[data-reduced-motion=true] :is(g,rect,circle,ellipse,path){animation:none!important}
+.weather-effect-layer[data-reduced-motion=true] :is(.weather-effect-flash,.weather-effect-bolt){opacity:0}
+@media(prefers-reduced-motion:reduce){.weather-effect-layer :is(g,rect,circle,ellipse,path){animation:none!important}.weather-effect-layer :is(.weather-effect-flash,.weather-effect-bolt){opacity:0}}
+.weather-effect-snow{color:#f2f7fa}.weather-effect-rain,.weather-effect-splash{color:#b9d1dc}

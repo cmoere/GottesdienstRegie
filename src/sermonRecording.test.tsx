@@ -38,3 +38,11 @@ it('spreads a measured sermon length over the sermon slides',()=>{
  const sermon=createServiceItem('content',{title:'Predigt',sectionId:'service'});sermon.slides=[sermon.slides[0],{...sermon.slides[0],id:'second'}];
  expect(estimateServiceSlides([sermon],{history}).map(entry=>[entry.seconds,entry.source])).toEqual([[750,'history'],[750,'history']]);
 });
+it('allows each sermon marker only once and always keeps the start before the end',()=>{
+ const end=add('sermonRecordingEnd','E');add('content','Predigt');const start=add('sermonRecordingStart','S');
+ usePresentation.getState().addItem('sermonRecordingStart',{sectionId:'service',section:'',title:'S2',body:''});
+ const {items,sections}=usePresentation.getState();
+ expect(items.filter(item=>item.type==='sermonRecordingStart')).toHaveLength(1);expect(items.find(item=>item.title==='S2')).toBeUndefined();
+ const order=[...items].filter(item=>item.sectionId==='service').sort((a,b)=>a.order-b.order).map(item=>item.id);
+ expect(order.indexOf(start.id)).toBeLessThan(order.indexOf(end.id));expect(sections.length).toBeGreaterThan(0);
+});

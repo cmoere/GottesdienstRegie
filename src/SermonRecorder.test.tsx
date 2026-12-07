@@ -10,8 +10,8 @@ beforeEach(()=>{FakeRecorder.instances=[];(globalThis as any).MediaRecorder=Fake
 afterEach(()=>{cleanup();act(()=>usePresentation.getState().setOnAir(false));delete window.desktop});
 it('records PC audio and the MAIN picture while the sermon runs and finishes the file at the end',async()=>{
  render(<><SermonRecorder canSync/><SermonRecordingIndicator/></>);await act(async()=>{useSermonSession.getState().start(1000);await new Promise(resolve=>setTimeout(resolve,0))});
- expect(api.begin).toHaveBeenCalledWith({date:'2026-12-06',label:'Predigt',startedAtMs:1000});const recorder=FakeRecorder.instances[0];
- expect(recorder.options.mimeType).toContain('video/webm');expect((recorder.stream as any).tracks.map((t:any)=>t.kind)).toEqual(['video','audio']);
+ expect(api.begin).toHaveBeenCalledWith({date:'2026-12-06',title:usePresentation.getState().title,container:'mp4',startedAtMs:1000});const recorder=FakeRecorder.instances[0];
+ expect(recorder.options.mimeType).toContain('video/mp4');expect((recorder.stream as any).tracks.map((t:any)=>t.kind)).toEqual(['video','audio']);
  const audioCall=(navigator.mediaDevices.getUserMedia as any).mock.calls.find((c:any)=>c[0].audio)[0];expect(audioCall.audio.deviceId).toEqual({exact:'mic-1'});expect(audioCall.audio.echoCancellation).toBe(false);
  expect(screen.getByRole('status').textContent).toContain('Predigtaufnahme läuft');
  await act(async()=>{recorder.ondataavailable!({data:{size:2,arrayBuffer:async()=>new Uint8Array([1,2]).buffer} as unknown as Blob});await new Promise(resolve=>setTimeout(resolve,0))});expect(api.append).toHaveBeenCalledTimes(1);
@@ -24,5 +24,11 @@ it('does not record in test operation or when recording is disabled',async()=>{
 });
 it('records audio only when MAIN is not available',async()=>{
  api.source.mockResolvedValue(null);render(<SermonRecorder canSync/>);await act(async()=>{useSermonSession.getState().start(1000);await new Promise(resolve=>setTimeout(resolve,0))});
- expect(FakeRecorder.instances[0].options.mimeType).toContain('audio/webm');
+ expect(FakeRecorder.instances[0].options.mimeType).toContain('audio/mp4');
+});
+
+it('falls back to WebM with a .webm name where MP4 recording is not supported',async()=>{
+ const original=FakeRecorder.isTypeSupported;FakeRecorder.isTypeSupported=((type:string)=>type.includes('webm')) as any;
+ try{render(<SermonRecorder canSync/>);act(()=>usePresentation.getState().setOnAir(true));await act(async()=>{useSermonSession.getState().start(3000);await new Promise(resolve=>setTimeout(resolve,0))});
+ expect(api.begin).toHaveBeenLastCalledWith(expect.objectContaining({container:'webm'}));expect(FakeRecorder.instances.at(-1)!.options.mimeType).toContain('webm')}finally{FakeRecorder.isTypeSupported=original}
 });

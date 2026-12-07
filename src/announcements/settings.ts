@@ -1,6 +1,7 @@
 import {normalizeReadingSettings,validateReadingSettings,type SpeechReadingSettings} from './readingSettings';
 import {bundledVoices,type BundledVoiceId} from './voices';
 import {validateSpecialAnnouncements,type SpecialAnnouncement} from './specialTexts';
+import {validateExtraLanguages,type AnnouncementLanguage,type ExtraAnnouncementLanguage} from './languages';
 export const announcementGongPath = 'audio/announcement-gong.wav';
 export const specialAnnouncementGongPath = 'audio/special-announcement-gong.wav';
 
@@ -14,6 +15,8 @@ export interface AnnouncementSettings {
   reading?:SpeechReadingSettings;
   specialAnnouncements?:SpecialAnnouncement[];
   delayAnnouncements?:boolean;
+  /** Spoken after German and English, in fixed order. */
+  extraLanguages?:ExtraAnnouncementLanguage[];
 }
 
 export interface AnnouncementSettingsBridge {
@@ -21,14 +24,15 @@ export interface AnnouncementSettingsBridge {
   writeSettings(value: AnnouncementSettings): Promise<AnnouncementSettings>;
   engineStatus?():Promise<{ready:boolean;name:string}>;
   chooseEngine?():Promise<{ready:boolean;name:string}>;
-  synthesize?(text:string,language?:'de'|'en'):Promise<Uint8Array>;
+  synthesize?(text:string,language?:AnnouncementLanguage):Promise<Uint8Array>;
+  prepareLanguage?(language:ExtraAnnouncementLanguage):Promise<{ready:boolean}>;
   cancel?():Promise<void>;
   setIndicator?(active:boolean):Promise<void>;
   getIndicator?():Promise<{revision:number;active:boolean}>;
   onIndicator?(callback:(state:{revision:number;active:boolean})=>void):()=>void;
 }
 
-const fields=new Set(['enabled','intervalMinutes','musicRemainingPercent','voiceId','speakerId','voiceAccepted','reading','specialAnnouncements','delayAnnouncements']);
+const fields=new Set(['enabled','intervalMinutes','musicRemainingPercent','voiceId','speakerId','voiceAccepted','reading','specialAnnouncements','delayAnnouncements','extraLanguages']);
 const modelId='de_DE-mls-medium';
 const validSpeaker=(value:unknown):value is number=>typeof value==='number'&&Number.isInteger(value)&&value>=0&&value<236;
 export const bundledAnnouncementVoice='marytts:dfki-pavoque-neutral';
@@ -49,6 +53,7 @@ export function normalizeAnnouncementSettings(value:unknown):AnnouncementSetting
   return {
     ...(raw.specialAnnouncements!==undefined?{specialAnnouncements}:{}),
     ...(typeof raw.delayAnnouncements==='boolean'?{delayAnnouncements:raw.delayAnnouncements}:{}),
+    ...(raw.extraLanguages!==undefined?{extraLanguages:(()=>{try{return validateExtraLanguages(raw.extraLanguages)}catch{return []}})()}:{}),
     ...(raw.reading!==undefined?{reading:normalizeReadingSettings(raw.reading)}:{}),
     enabled:raw.enabled===true&&voiceAccepted,
     intervalMinutes:inRange(raw.intervalMinutes,1,120)?raw.intervalMinutes:5,
@@ -63,6 +68,7 @@ export function validateAnnouncementSettings(value:unknown):AnnouncementSettings
   const raw=value as Record<string,unknown>;
   if(raw.reading!==undefined)validateReadingSettings(raw.reading);
   if(raw.specialAnnouncements!==undefined)validateSpecialAnnouncements(raw.specialAnnouncements);
+  if(raw.extraLanguages!==undefined)validateExtraLanguages(raw.extraLanguages);
   if(raw.delayAnnouncements!==undefined&&typeof raw.delayAnnouncements!=='boolean')throw Error('Ungültige Einstellung für Verspätungsansagen.');
   if(Object.keys(raw).some(key=>!fields.has(key))
     ||typeof raw.enabled!=='boolean'||typeof raw.voiceAccepted!=='boolean'

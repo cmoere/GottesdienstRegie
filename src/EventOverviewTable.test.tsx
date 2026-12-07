@@ -70,3 +70,13 @@ describe('event overview table',()=>{
   expect(screen.getByText(title).parentElement).toHaveStyle({overflowX:'auto'});
  });
 });
+describe('Saalscreen change markers',()=>{
+ it('strikes the planned time and room, shows the new values in red and marks cancelled events',()=>{
+  const items=[{title:'Royal Rangers',date:'Fr., 11.12.2026',time:'17:00–20:00',location:'Gemeindehaus, UG',status:'',cancelled:false,previousTime:'17:00–19:00',previousLocation:'Außengelände',reason:'Mehr Zeit für das Programm',details:'',coverUrl:''},{title:'Chorprobe',date:'Sa., 12.12.2026',time:'19:00–20:00',location:'Saal',status:'Fällt aus',cancelled:true,previousTime:'',previousLocation:'',reason:'',details:'',coverUrl:''}];
+  render(<EventOverviewTable items={items} plan={prepareEventOverview({loopType:'nextEvents',eventItemsJson:'[]'}).plan} elapsed={0} reduced/>);
+  expect(screen.getByText('17:00–19:00').tagName).toBe('S');expect(screen.getByText('17:00–20:00')).toHaveClass('event-table-changed');
+  expect(screen.getByText('Außengelände').tagName).toBe('S');expect(screen.getByText('Gemeindehaus, UG')).toHaveClass('event-table-changed');
+  expect(screen.getByText('Mehr Zeit für das Programm')).toBeVisible();
+  expect(screen.getByText('Fällt aus')).toHaveClass('event-table-cancelled-badge');expect(screen.getByText('Chorprobe').closest('[data-cancelled=true]')).not.toBeNull();
+ });
+});

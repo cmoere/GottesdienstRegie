@@ -19,7 +19,13 @@ type Uploader=(input:{url:string;token:string;file:string;size:number})=>Promise
 export const MAX_RECORDING_BYTES=1900*1024*1024;
 const REPOSITORY=/^[A-Za-z0-9_.-]{1,100}\/[A-Za-z0-9_.-]{1,100}$/;
 const DATE=/^\d{4}-\d{2}-\d{2}$/;
-const safe=(value:string)=>value.normalize('NFKD').replace(/[^A-Za-z0-9 ._-]+/g,'').replace(/\s+/g,' ').trim().slice(0,80)||'Predigt';
+/** Keeps letters of any language, digits, spaces and , . _ - &; drops characters that are invalid in file names. */
+const fileText=(value:string)=>value.normalize('NFC').replace(/[^\p{L}\p{N} ,._&-]+/gu,' ').replace(/\s+/g,' ').replace(/^[ .]+|[ .]+$/g,'').slice(0,90);
+/** "2026-12-07 Titel - by Nachname, Vorname" */
+export function sermonRecordingBaseName(input:{date:string;title?:string;preacher?:string}){
+ const title=fileText(input.title??'')||'Predigt',preacher=fileText(input.preacher??'');
+ return `${input.date} ${title}${preacher?` - by ${preacher}`:''}`;
+}
 
 export function readSermonRecordingSettings(value:unknown,fallback:SermonRecordingSettings):SermonRecordingSettings{
  const data=value&&typeof value==='object'?value as Record<string,unknown>:{};
@@ -51,12 +57,12 @@ export class SermonRecordingService{
  whenIdle(signal?:AbortSignal){return new Promise<void>(resolve=>{const check=()=>{if(signal?.aborted||!this.hasPendingWork()){clearInterval(timer);resolve()}};const timer=setInterval(check,500);check()})}
  /** Called after a new YouTube sign-in so waiting recordings go up right away. */
  retryNow(){for(const entry of this.queue)entry.nextAtMs=0;this.schedule(1000)}
- async begin(input:{date:string;label?:string;startedAtMs:number}){
+ async begin(input:{date:string;title?:string;preacher?:string;container?:'mp4'|'webm';startedAtMs:number}){
   if(this.current)throw Error('SERMON_RECORDING_BUSY');if(!this.settings.enabled)throw Error('SERMON_RECORDING_DISABLED');if(!DATE.test(input.date))throw Error('SERMON_RECORDING_INVALID');
   await fsp.mkdir(this.settings.folder,{recursive:true});
-  const time=new Date(input.startedAtMs).toLocaleTimeString('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit'}).replace(':','-');
-  let target=path.join(this.settings.folder,`${input.date} ${time} ${safe(input.label??'Predigt')}.webm`),index=2;
-  while(await exists(target)||await exists(target+'.part'))target=path.join(this.settings.folder,`${input.date} ${time} ${safe(input.label??'Predigt')} ${index++}.webm`);
+  const base=sermonRecordingBaseName(input),extension=input.container==='mp4'?'mp4':'webm';
+  let target=path.join(this.settings.folder,`${base}.${extension}`),index=2;
+  while(await exists(target)||await exists(target+'.part'))target=path.join(this.settings.folder,`${base} (${index++}).${extension}`);
   const part=target+'.part';this.current={stream:fs.createWriteStream(part,{flags:'wx'}),part,target,date:input.date,bytes:0};return {file:target};
  }
  async append(chunk:Uint8Array){
@@ -113,7 +119,7 @@ async function writeJson(file:string,value:unknown){const temporary=`${file}.${p
 /** Streams the file to GitHub's upload endpoint without loading it into memory. */
 function uploadAsset({url,token,file,size}:{url:string;token:string;file:string;size:number}){
  return new Promise<void>((resolve,reject)=>{
-  const request=https.request(url,{method:'POST',headers:{authorization:`Bearer ${token}`,'content-type':'video/webm','content-length':size,'user-agent':'GottesdienstRegie-SermonRecording',accept:'application/vnd.github+json'},timeout:3600000},response=>{response.resume();response.on('end',()=>response.statusCode&&response.statusCode<300?resolve():reject(Error(`UPLOAD_HTTP_${response.statusCode}`)))});
+  const request=https.request(url,{method:'POST',headers:{authorization:`Bearer ${token}`,'content-type':/\.mp4$/i.test(file)?'video/mp4':'video/webm','content-length':size,'user-agent':'GottesdienstRegie-SermonRecording',accept:'application/vnd.github+json'},timeout:3600000},response=>{response.resume();response.on('end',()=>response.statusCode&&response.statusCode<300?resolve():reject(Error(`UPLOAD_HTTP_${response.statusCode}`)))});
   request.on('error',reject);request.on('timeout',()=>request.destroy(Error('UPLOAD_TIMEOUT')));
   fs.createReadStream(file).on('error',reject).pipe(request);
  });

@@ -14039,6 +14039,306 @@
       "context": "ReturnStatement",
       "text": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{expression1}\" height=\"{expression2}\" viewBox=\"{expression3} {expression4} {expression5} {expression6}\" preserveAspectRatio=\"none\"><g fill=\"{expression7}\" fill-opacity=\"{expression8}\" stroke=\"{expression9}\" stroke-width=\"{expression10}\">{expression11}</g></svg>",
       "reason": "2026-12-07: SVG/CSS markup template generated for imported lines, freeform shapes or text effects; attribute syntax and numbers only, no operator prose."
+    },
+    "source.696d3ac605b92bde2dea.1": {
+      "source": "src/EventOverviewTable.tsx",
+      "context": "jsx-attribute:aria-label",
+      "text": "Nächste Veranstaltungen",
+      "reason": "2026-12-07: Reviewed Saalscreen event table on visitor output: column headings, the cancelled badge and the info glyph are public slide content like the existing table captions; operator UI language must not rewrite visitor slides."
+    },
+    "source.1d46e2dc5f727d8f9058.1": {
+      "source": "src/EventOverviewTable.tsx",
+      "context": "ArrayLiteralExpression",
+      "text": "Datum",
+      "reason": "2026-12-07: Reviewed Saalscreen event table on visitor output: column headings, the cancelled badge and the info glyph are public slide content like the existing table captions; operator UI language must not rewrite visitor slides."
+    },
+    "source.1fa1efbb1a0317722d95.1": {
+      "source": "src/EventOverviewTable.tsx",
+      "context": "ArrayLiteralExpression",
+      "text": "Uhrzeit",
+      "reason": "2026-12-07: Reviewed Saalscreen event table on visitor output: column headings, the cancelled badge and the info glyph are public slide content like the existing table captions; operator UI language must not rewrite visitor slides."
+    },
+    "source.ee0b9d5506c9c2f0d349.1": {
+      "source": "src/EventOverviewTable.tsx",
+      "context": "ArrayLiteralExpression",
+      "text": "Veranstaltung",
+      "reason": "2026-12-07: Reviewed Saalscreen event table on visitor output: column headings, the cancelled badge and the info glyph are public slide content like the existing table captions; operator UI language must not rewrite visitor slides."
+    },
+    "source.9c0f204ee23ee139843a.1": {
+      "source": "src/EventOverviewTable.tsx",
+      "context": "jsx-text:span",
+      "text": "Fällt aus",
+      "reason": "2026-12-07: Reviewed Saalscreen event table on visitor output: column headings, the cancelled badge and the info glyph are public slide content like the existing table captions; operator UI language must not rewrite visitor slides."
+    },
+    "source.69039072beaf753383cc.1": {
+      "source": "src/EventOverviewTable.tsx",
+      "context": "jsx-text:span",
+      "text": "i",
+      "reason": "2026-12-07: Reviewed Saalscreen event table on visitor output: column headings, the cancelled badge and the info glyph are public slide content like the existing table captions; operator UI language must not rewrite visitor slides."
+    },
+    "source.1d3a19a6bb1d2c9fa010.1": {
+      "source": "src/QuickOverlay.tsx",
+      "context": "jsx-attribute:aria-label",
+      "text": "Amen",
+      "reason": "2026-12-07: Reviewed new Amen quick screen: accessible name of the public visitor word AMEN, output content like the previous AMEN caption."
+    },
+    "source.a54d5d9df5f6a2ff060b.1": {
+      "source": "src/announcements/languages.ts",
+      "context": "property:label",
+      "text": "Niederländisch",
+      "reason": "2026-12-07: Reviewed fixed announcement language catalog: labels are rendered only through tx(label) with registered operator resources; native names are endonyms shown with lang attributes; prefixes are machine translation target tokens; the validation error is internal and never displayed verbatim."
+    },
+    "source.7a1903f2a12a7f07fb53.1": {
+      "source": "src/announcements/languages.ts",
+      "context": "property:native",
+      "text": "Nederlands",
+      "reason": "2026-12-07: Reviewed fixed announcement language catalog: labels are rendered only through tx(label) with registered operator resources; native names are endonyms shown with lang attributes; prefixes are machine translation target tokens; the validation error is internal and never displayed verbatim."
+    },
+    "source.1be3dceab6cb03c15bf6.1": {
+      "source": "src/announcements/languages.ts",
+      "context": "property:label",
+      "text": "Dänisch",
+      "reason": "2026-12-07: Reviewed fixed announcement language catalog: labels are rendered only through tx(label) with registered operator resources; native names are endonyms shown with lang attributes; prefixes are machine translation target tokens; the validation error is internal and never displayed verbatim."
+    },
+    "source.0a1b6863726b2a7ab889.1": {
+      "source": "src/announcements/languages.ts",
+      "context": "property:native",
+      "text": "Dansk",
+      "reason": "2026-12-07: Reviewed fixed announcement language catalog: labels are rendered only through tx(label) with registered operator resources; native names are endonyms shown with lang attributes; prefixes are machine translation target tokens; the validation error is internal and never displayed verbatim."
+    },
+    "source.821f4299fecbbaf0b405.1": {
+      "source": "src/announcements/languages.ts",
+      "context": "property:label",
+      "text": "Spanisch",
+      "reason": "2026-12-07: Reviewed fixed announcement language catalog: labels are rendered only through tx(label) with registered operator resources; native names are endonyms shown with lang attributes; prefixes are machine translation target tokens; the validation error is internal and never displayed verbatim."
+    },
+    "source.6565644b9dfac30418a8.1": {
+      "source": "src/announcements/languages.ts",
+      "context": "property:label",
+      "text": "Russisch",
+      "reason": "2026-12-07: Reviewed fixed announcement language catalog: labels are rendered only through tx(label) with registered operator resources; native names are endonyms shown with lang attributes; prefixes are machine translation target tokens; the validation error is internal and never displayed verbatim."
+    },
+    "source.dd25f89ae294399ad5f4.1": {
+      "source": "src/announcements/languages.ts",
+      "context": "property:label",
+      "text": "Französisch",
+      "reason": "2026-12-07: Reviewed fixed announcement language catalog: labels are rendered only through tx(label) with registered operator resources; native names are endonyms shown with lang attributes; prefixes are machine translation target tokens; the validation error is internal and never displayed verbatim."
+    },
+    "source.eb27a12aa5b95e274b96.1": {
+      "source": "src/announcements/languages.ts",
+      "context": "property:label",
+      "text": "Türkisch",
+      "reason": "2026-12-07: Reviewed fixed announcement language catalog: labels are rendered only through tx(label) with registered operator resources; native names are endonyms shown with lang attributes; prefixes are machine translation target tokens; the validation error is internal and never displayed verbatim."
+    },
+    "source.eacb76a33b8d3419e0be.1": {
+      "source": "src/announcements/languages.ts",
+      "context": "property:native",
+      "text": "Türkçe",
+      "reason": "2026-12-07: Reviewed fixed announcement language catalog: labels are rendered only through tx(label) with registered operator resources; native names are endonyms shown with lang attributes; prefixes are machine translation target tokens; the validation error is internal and never displayed verbatim."
+    },
+    "source.e587848c9b56e2e62a39.1": {
+      "source": "src/announcements/languages.ts",
+      "context": "property:prefix",
+      "text": ">>tur<<",
+      "reason": "2026-12-07: Reviewed fixed announcement language catalog: labels are rendered only through tx(label) with registered operator resources; native names are endonyms shown with lang attributes; prefixes are machine translation target tokens; the validation error is internal and never displayed verbatim."
+    },
+    "source.3abd48c14ae70c021d91.1": {
+      "source": "src/announcements/languages.ts",
+      "context": "property:label",
+      "text": "Arabisch",
+      "reason": "2026-12-07: Reviewed fixed announcement language catalog: labels are rendered only through tx(label) with registered operator resources; native names are endonyms shown with lang attributes; prefixes are machine translation target tokens; the validation error is internal and never displayed verbatim."
+    },
+    "source.53bfd0569bedd96ff570.1": {
+      "source": "src/announcements/languages.ts",
+      "context": "property:prefix",
+      "text": ">>ara<<",
+      "reason": "2026-12-07: Reviewed fixed announcement language catalog: labels are rendered only through tx(label) with registered operator resources; native names are endonyms shown with lang attributes; prefixes are machine translation target tokens; the validation error is internal and never displayed verbatim."
+    },
+    "source.cbebbdc3054389ec7b4e.1": {
+      "source": "src/announcements/languages.ts",
+      "context": "property:label",
+      "text": "Italienisch",
+      "reason": "2026-12-07: Reviewed fixed announcement language catalog: labels are rendered only through tx(label) with registered operator resources; native names are endonyms shown with lang attributes; prefixes are machine translation target tokens; the validation error is internal and never displayed verbatim."
+    },
+    "source.e69705466554b242c7a2.1": {
+      "source": "src/announcements/languages.ts",
+      "context": "property:native",
+      "text": "Italiano",
+      "reason": "2026-12-07: Reviewed fixed announcement language catalog: labels are rendered only through tx(label) with registered operator resources; native names are endonyms shown with lang attributes; prefixes are machine translation target tokens; the validation error is internal and never displayed verbatim."
+    },
+    "source.1ab56e12b8893a4e96ca.1": {
+      "source": "src/announcements/languages.ts",
+      "context": "property:label",
+      "text": "Polnisch",
+      "reason": "2026-12-07: Reviewed fixed announcement language catalog: labels are rendered only through tx(label) with registered operator resources; native names are endonyms shown with lang attributes; prefixes are machine translation target tokens; the validation error is internal and never displayed verbatim."
+    },
+    "source.39befb7ccc1d416d7472.1": {
+      "source": "src/announcements/languages.ts",
+      "context": "property:native",
+      "text": "Polski",
+      "reason": "2026-12-07: Reviewed fixed announcement language catalog: labels are rendered only through tx(label) with registered operator resources; native names are endonyms shown with lang attributes; prefixes are machine translation target tokens; the validation error is internal and never displayed verbatim."
+    },
+    "source.53d797123e8231c2a387.1": {
+      "source": "src/announcements/languages.ts",
+      "context": "property:prefix",
+      "text": ">>pol<<",
+      "reason": "2026-12-07: Reviewed fixed announcement language catalog: labels are rendered only through tx(label) with registered operator resources; native names are endonyms shown with lang attributes; prefixes are machine translation target tokens; the validation error is internal and never displayed verbatim."
+    },
+    "source.fff8ac0f0e5007b71d98.1": {
+      "source": "src/announcements/languages.ts",
+      "context": "property:label",
+      "text": "Ukrainisch",
+      "reason": "2026-12-07: Reviewed fixed announcement language catalog: labels are rendered only through tx(label) with registered operator resources; native names are endonyms shown with lang attributes; prefixes are machine translation target tokens; the validation error is internal and never displayed verbatim."
+    },
+    "source.4348191cd9e468a20f40.1": {
+      "source": "src/announcements/languages.ts",
+      "context": "CallExpression",
+      "text": "Ungültige Ansagesprachen.",
+      "reason": "2026-12-07: Reviewed fixed announcement language catalog: labels are rendered only through tx(label) with registered operator resources; native names are endonyms shown with lang attributes; prefixes are machine translation target tokens; the validation error is internal and never displayed verbatim."
+    },
+    "source.4e3153923411a1354bef.1": {
+      "source": "src/announcements/translation.ts",
+      "context": "ConditionalExpression",
+      "text": "Englischer Ansagetext konnte nicht lokal übersetzt werden.",
+      "reason": "2026-12-07: Internal translation diagnostic, converted to registered operator guidance before display. Extra languages are skipped silently on failure."
+    },
+    "source.c6d1c87b4c1dfe9002e7.1": {
+      "source": "src/announcements/translation.ts",
+      "context": "ConditionalExpression",
+      "text": "Ansagetext konnte nicht lokal übersetzt werden.",
+      "reason": "2026-12-07: Internal translation diagnostic, converted to registered operator guidance before display. Extra languages are skipped silently on failure."
+    },
+    "source.19e7355453b1d4f50b26.1": {
+      "source": "src/announcements/translation.worker.ts",
+      "context": "CallExpression",
+      "text": "Model not allowed",
+      "reason": "2026-12-07: Internal worker allowlist diagnostic; never displayed."
+    },
+    "source.b4621cebab47e6f5a0ff.1": {
+      "source": "src/externalLoop/WeatherEffects.tsx",
+      "context": "JsxExpression",
+      "text": "translate({expression1} {expression2}) scale({expression3})",
+      "reason": "2026-12-07: SVG geometry, transforms and preserveAspectRatio values of the decorative weather ambience; no readable text."
+    },
+    "source.6f0c219bdbf7f130ce9c.1": {
+      "source": "src/externalLoop/WeatherEffects.tsx",
+      "context": "JsxAttribute",
+      "text": "xMidYMid slice",
+      "reason": "2026-12-07: SVG geometry, transforms and preserveAspectRatio values of the decorative weather ambience; no readable text."
+    },
+    "source.4f8c00821d3facf14d0f.1": {
+      "source": "src/externalLoop/WeatherEffects.tsx",
+      "context": "JsxAttribute",
+      "text": "translate(1640 150)",
+      "reason": "2026-12-07: SVG geometry, transforms and preserveAspectRatio values of the decorative weather ambience; no readable text."
+    },
+    "source.5baf03df84e87ad8ffdb.1": {
+      "source": "src/externalLoop/WeatherEffects.tsx",
+      "context": "JsxAttribute",
+      "text": "M0 -14 L760 -60 L760 60 L0 14Z",
+      "reason": "2026-12-07: SVG geometry, transforms and preserveAspectRatio values of the decorative weather ambience; no readable text."
+    },
+    "source.43d49a030bb74c963f28.1": {
+      "source": "src/externalLoop/WeatherEffects.tsx",
+      "context": "JsxAttribute",
+      "text": "M1630 70a95 95 0 1 0 118 130a92 92 0 0 1-118-130",
+      "reason": "2026-12-07: SVG geometry, transforms and preserveAspectRatio values of the decorative weather ambience; no readable text."
+    },
+    "source.7bbe209088d299998c7c.1": {
+      "source": "src/externalLoop/WeatherEffects.tsx",
+      "context": "JsxAttribute",
+      "text": "M1180 40 L1080 380 L1170 380 L1040 760 L1270 300 L1170 300 L1270 40Z",
+      "reason": "2026-12-07: SVG geometry, transforms and preserveAspectRatio values of the decorative weather ambience; no readable text."
+    },
+    "source.8a33ae0f95e4fa988684.1": {
+      "source": "src/externalLoop/WeatherEffects.tsx",
+      "context": "JsxExpression",
+      "text": "M0 {expression1} q240 -60 480 0 t480 0",
+      "reason": "2026-12-07: SVG geometry, transforms and preserveAspectRatio values of the decorative weather ambience; no readable text."
+    },
+    "source.1ffc611d3355127c0231.1": {
+      "source": "src/externalLoop/WeatherEffects.tsx",
+      "context": "JsxExpression",
+      "text": "M{expression1} 0l{expression2} {expression3}",
+      "reason": "2026-12-07: SVG geometry, transforms and preserveAspectRatio values of the decorative weather ambience; no readable text."
+    },
+    "source.130c741f22ad5b4bd1ee.1": {
+      "source": "src/externalLoop/WeatherEffects.tsx",
+      "context": "JsxExpression",
+      "text": "translate({expression1} 0)",
+      "reason": "2026-12-07: SVG geometry, transforms and preserveAspectRatio values of the decorative weather ambience; no readable text."
+    },
+    "source.d0199742a2dcd0a5a8a4.1": {
+      "source": "src/externalLoop/WeatherEffects.tsx",
+      "context": "JsxExpression",
+      "text": "M{expression1} 0H{expression2}",
+      "reason": "2026-12-07: SVG geometry, transforms and preserveAspectRatio values of the decorative weather ambience; no readable text."
+    },
+    "source.4c87a75d84f5a040bff0.1": {
+      "source": "src/weatherWarnings/WeatherWarningBanner.tsx",
+      "context": "jsx-text:span",
+      "text": "· English: machine translation",
+      "reason": "2026-12-07: Reviewed visitor DWD warning overlay: English attribution marking the machine translation shown below the official German text; public output content in English by design."
+    },
+    "source.9b796edd90c42f991a6d.1": {
+      "source": "electron/SermonRecordingService.ts",
+      "context": "CallExpression",
+      "text": "NFC",
+      "reason": "2026-12-07: Unicode normalization form and file name templates for local recording files (date, presentation title, preacher); no UI text."
+    },
+    "source.50b64a8ab1e8f9052846.1": {
+      "source": "electron/SermonRecordingService.ts",
+      "context": "ReturnStatement",
+      "text": "{expression1} {expression2}{expression3}",
+      "reason": "2026-12-07: Unicode normalization form and file name templates for local recording files (date, presentation title, preacher); no UI text."
+    },
+    "source.a99956493cf0d01f2b66.1": {
+      "source": "electron/SermonRecordingService.ts",
+      "context": "CallExpression",
+      "text": "{expression1} ({expression2}).{expression3}",
+      "reason": "2026-12-07: Unicode normalization form and file name templates for local recording files (date, presentation title, preacher); no UI text."
+    },
+    "source.66c7964e11678b5b838b.1": {
+      "source": "electron/announcements/ExtraVoiceStore.ts",
+      "context": "CallExpression",
+      "text": "Sprachspeicher fehlt.",
+      "reason": "2026-12-07: Internal voice download diagnostics. AnnouncementSettings shows its own registered operator text on failure; native errors are not displayed or read aloud."
+    },
+    "source.4c2b4fe4dcd5f7d376ee.1": {
+      "source": "electron/announcements/ExtraVoiceStore.ts",
+      "context": "CallExpression",
+      "text": "Ungültige Ansagesprache.",
+      "reason": "2026-12-07: Internal voice download diagnostics. AnnouncementSettings shows its own registered operator text on failure; native errors are not displayed or read aloud."
+    },
+    "source.df23251c209e05bceb0c.1": {
+      "source": "electron/announcements/ExtraVoiceStore.ts",
+      "context": "CallExpression",
+      "text": "Stimme konnte nicht geladen werden ({expression1}).",
+      "reason": "2026-12-07: Internal voice download diagnostics. AnnouncementSettings shows its own registered operator text on failure; native errors are not displayed or read aloud."
+    },
+    "source.0ad097315e7df2c76203.1": {
+      "source": "electron/announcements/ExtraVoiceStore.ts",
+      "context": "CallExpression",
+      "text": "Stimmendatei hat eine unerwartete Größe.",
+      "reason": "2026-12-07: Internal voice download diagnostics. AnnouncementSettings shows its own registered operator text on failure; native errors are not displayed or read aloud."
+    },
+    "source.4453ad540f569a26d547.1": {
+      "source": "electron/announcements/ExtraVoiceStore.ts",
+      "context": "CallExpression",
+      "text": "Stimmenkonfiguration ist ungültig.",
+      "reason": "2026-12-07: Internal voice download diagnostics. AnnouncementSettings shows its own registered operator text on failure; native errors are not displayed or read aloud."
+    },
+    "source.8c673ca954242791075b.2": {
+      "source": "electron/announcements/NeuralSpeechService.ts",
+      "context": "CallExpression",
+      "text": "Ungültige Ansagensprache.",
+      "reason": "2026-12-07: Reviewed speech worker validation paths for extra languages. Native errors are not displayed verbatim; AutomaticAnnouncements converts failures to authored operator messages."
+    },
+    "source.8eca4a4db65a917940e2.2": {
+      "source": "electron/announcements/NeuralSpeechService.ts",
+      "context": "CallExpression",
+      "text": "Durchsage abgebrochen.",
+      "reason": "2026-12-07: Reviewed speech worker validation paths for extra languages. Native errors are not displayed verbatim; AutomaticAnnouncements converts failures to authored operator messages."
     }
   },
   "reviewedTechnicalFiles": {

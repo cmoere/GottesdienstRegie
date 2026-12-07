@@ -28,3 +28,7 @@ it('selects identically for two renderers and hides unavailable, future and stal
  const one=renderHook(()=>useCurrentWeatherWarning(value)),two=renderHook(()=>useCurrentWeatherWarning(value));expect(one.result.current).toEqual(two.result.current);expect(one.result.current).toMatchObject({item:{id:'valid'},total:1});
  const view=render(<View value={null}/>);expect(screen.queryByRole('complementary')).toBeNull();view.rerender(<View value={{...value,fetchedAt:start-120001}}/>);expect(screen.queryByRole('complementary')).toBeNull();
 });
+it('shows a marked English translation below the authoritative German text',()=>{
+ render(<View value={state([make('a','STURM',{english:{headline:'Official warning',description:'Translated text.'}})])}/>);
+ expect(screen.getByText('Unveränderter Originaltext.')).toBeVisible();expect(screen.getByText('Translated text.').closest('[lang=en]')).not.toBeNull();expect(screen.getByText(/machine translation/)).toBeVisible();
+});

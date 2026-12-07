@@ -113,3 +113,24 @@
 }
 
 .event-loop-surface.event-design-table .event-table-status .event-table-title{font-size:calc(1.145833 * var(--output-layout-unit,1cqw));font-weight:500;line-height:1.35}.event-table-row [data-cancelled=true]>.event-table-title-viewport{text-decoration:line-through}
+
+/* v0.99.37: Saalscreen look in larger type. Changes: planned value struck through, effective value in red. */
+.event-overview-table{font-size:calc(2.25 * var(--output-layout-unit,1cqw))}
+.event-table-heading{font-size:calc(1.75 * var(--output-layout-unit,1cqw))}
+.event-table-heading .event-table-row{height:calc(3.6 * var(--output-layout-unit,1cqw))}
+.event-table-date,.event-table-time{font-size:calc(1.9 * var(--output-layout-unit,1cqw));font-weight:700}
+.event-table-room{font-size:calc(1.95 * var(--output-layout-unit,1cqw));font-weight:700}
+.event-loop-surface.event-design-table .event-table-title{font-size:calc(2.25 * var(--output-layout-unit,1cqw));line-height:1.25}
+.event-loop-surface.event-design-table .event-table-status .event-table-title{font-size:calc(1.45 * var(--output-layout-unit,1cqw));color:#8a8a8a;font-weight:500}
+.event-table-time,.event-table-room{display:flex;flex-direction:column;justify-content:center;line-height:1.2;white-space:nowrap;overflow:hidden}
+.event-table-room{align-items:flex-end}
+.event-table-previous{color:#222;font-weight:600;text-decoration:line-through;text-decoration-thickness:.09em}
+.event-table-changed{color:#d40000;font-weight:700}
+.event-table-title-line{display:flex;align-items:center;gap:.4em;min-width:0}
+.event-table-title-line>.event-table-title-viewport{flex:1}
+.event-table-reason{display:flex;align-items:center;gap:.35em;margin-top:.15em;min-width:0}
+.event-table-reason>.event-table-title-viewport{flex:1}
+.event-table-info{display:inline-grid;place-items:center;flex:none;width:1.05em;height:1.05em;border-radius:50%;background:#8a8a8a;color:#fff;font-size:calc(1 * var(--output-layout-unit,1cqw));font-weight:800;font-style:italic}
+.event-table-row [data-cancelled=true]{color:#d40000}
+.event-table-row [data-cancelled=true] .event-table-title,.event-table-row .event-table-time[data-cancelled=true],.event-table-row .event-table-room[data-cancelled=true]{text-decoration:line-through;text-decoration-color:#d40000;text-decoration-thickness:.09em}
+.event-table-cancelled-badge{flex:none;padding:.1em .45em;border-radius:.3em;background:#d40000;color:#fff;font-size:.62em;font-weight:800;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}

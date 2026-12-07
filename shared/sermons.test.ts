@@ -52,3 +52,9 @@ describe('expected sermon calendar and settings',()=>{
   expect(sermonSettings({sermonLayout:'overview',sermonCount:999})).toEqual({layout:'overview',count:12});
  });
 });
+import {sermonPreacherDisplayName} from './sermons';
+it('names the preacher as "Nachname, Vorname" for recording files',()=>{
+ expect(sermonPreacherDisplayName({a:{type:'predigt',date:'2026-12-07',prediger:{p1:{first:'Anna',last:'Müller'}}}},'2026-12-07')).toBe('Müller, Anna');
+ expect(sermonPreacherDisplayName({a:{type:'predigt',date:'2026-12-07',prediger:'Hans Peter Schmidt'}},'2026-12-07')).toBe('Schmidt, Hans Peter');
+ expect(sermonPreacherDisplayName({a:{type:'predigt',date:'2026-12-08',prediger:'X Y'}},'2026-12-07')).toBeUndefined();
+});

@@ -101,3 +101,4 @@
 .output-composition[data-service-delay=true]>.test-mode-watermark,.output-composition[data-service-delay=true]>.service-countdown-badge{bottom:calc(var(--delay-banner-bottom) + var(--delay-info-bottom) + var(--delay-height) + 2.2%)}
 
 .service-delay-layer>div{flex:1;height:100%;overflow:hidden;display:flex;align-items:center}.service-delay-layer>div[data-overflow=true]{align-items:flex-start}.service-delay-layer .service-delay-message{width:100%;flex:none;will-change:transform}.service-delay-layer .service-delay-reason{white-space:normal}
+.weather-warning-english{margin-top:.6em;padding-top:.5em;border-top:1px solid rgba(255,255,255,.35);opacity:.92}.weather-warning-english strong{display:block}

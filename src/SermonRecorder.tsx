@@ -5,8 +5,9 @@ import {useSermonSession} from './sermonRecording';
 import {useI18n} from './i18n';
 
 export const useSermonRecordingState=create<{recording:boolean;error?:string}>(()=>({recording:false}));
-const MIME_TYPES=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
-const AUDIO_MIME_TYPES=['audio/webm;codecs=opus','audio/webm'];
+/** MP4 first (H.264/AAC, plays everywhere); WebM only where the recorder cannot write MP4. */
+const MIME_TYPES=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1,mp4a','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+const AUDIO_MIME_TYPES=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus','audio/webm'];
 const pick=(types:string[])=>types.find(type=>typeof MediaRecorder!=='undefined'&&MediaRecorder.isTypeSupported?.(type))??types.at(-1)!;
 
 /**
@@ -31,10 +32,10 @@ export function SermonRecorder({canSync}:{canSync:boolean}){
     try{const audio=await navigator.mediaDevices.getUserMedia({audio:status.settings.audioDeviceId?{...raw,deviceId:{exact:status.settings.audioDeviceId}}:raw,video:false});streams.push(audio);tracks.push(...audio.getAudioTracks())}catch{/* A missing microphone still allows a picture-only recording. */}
     if(cancelled){release();return}
     if(!tracks.length){release();throw Error('SERMON_RECORDING_NO_SOURCE')}
-    await api.begin({date:usePresentation.getState().date,label:'Predigt',startedAtMs});begun=true;
+    const video=tracks.some(track=>track.kind==='video'),mimeType=pick(video?MIME_TYPES:AUDIO_MIME_TYPES),presentation=usePresentation.getState();
+    await api.begin({date:presentation.date,title:presentation.title,container:mimeType.includes('mp4')?'mp4':'webm',startedAtMs});begun=true;
     if(cancelled){release();await api.finish();return}
-    const video=tracks.some(track=>track.kind==='video');
-    recorder=new MediaRecorder(new MediaStream(tracks),{mimeType:pick(video?MIME_TYPES:AUDIO_MIME_TYPES),...(video?{videoBitsPerSecond:1_200_000}:{}),audioBitsPerSecond:128_000});
+    recorder=new MediaRecorder(new MediaStream(tracks),{mimeType,...(video?{videoBitsPerSecond:1_200_000}:{}),audioBitsPerSecond:128_000});
     recorder.ondataavailable=event=>{if(!event.data.size)return;chain=chain.then(async()=>{const result=await api.append(new Uint8Array(await event.data.arrayBuffer()));if(result.full&&recorder?.state==='recording')recorder.stop()}).catch(fail)};
     recorder.onstop=()=>{release();chain=chain.then(()=>api.finish()).then(()=>useSermonRecordingState.setState({recording:false})).catch(fail)};
     recorder.start(4000);useSermonRecordingState.setState({recording:true,error:undefined});

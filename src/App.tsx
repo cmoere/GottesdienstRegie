@@ -88,6 +88,7 @@ import {
   formatDuration,
   itemDurationSeconds,
   parseDuration,
+  isSermonRecordingMarker,
   type BackgroundAudioTrack,
   type DisplayRole,
   type ElementType,
@@ -178,6 +179,7 @@ import {SlideTimingRecorder} from './SlideTimingRecorder';
 import {ServiceTimingAdvice} from './ServiceTimingAdvice';
 import {TimingReportDialog} from './TimingReportDialog';
 import {SermonRecorder,SermonRecordingIndicator} from './SermonRecorder';
+import {OfflineNotice} from './OfflineNotice';
 import {SermonRecordingSettings} from './SermonRecordingSettings';
 import {useSlideTiming} from './slideTimingStore';
 import {sermonEndsAtMs} from './serviceTimingContext';
@@ -1246,6 +1248,30 @@ function SortableItem({
       });
     setEditingDuration(false);
   };
+  // Sermon markers are cue points, not slides: compact divider, no thumbnail, audio or duration.
+  if (isSermonRecordingMarker(item)) {
+    const start = item.type === "sermonRecordingStart";
+    return (
+      <div
+        ref={setNodeRef}
+        style={{ transition }}
+        role="button"
+        tabIndex={0}
+        aria-selected={active}
+        className={`service-item sermon-marker ${start ? "sermon-marker-start" : "sermon-marker-end"} ${active ? "active" : ""} ${live ? "live-item" : ""} ${isDragging ? "dragging" : ""}`}
+        onClick={onSelect}
+        onDoubleClick={onTake}
+        onKeyDown={(event) => { if (event.key === "Enter") onSelect(event); }}
+        onContextMenu={onContext}
+      >
+        <span className="drag" {...attributes} {...listeners}><Icon name="drag_indicator" /></span>
+        <span className="sermon-marker-line" aria-hidden="true" />
+        <span className="sermon-marker-label"><Icon name={start ? "record_voice_over" : "stop_circle"} />{start ? tx("Predigt-Aufnahme beginnt") : tx("Predigt-Aufnahme endet")}</span>
+        <span className="sermon-marker-line" aria-hidden="true" />
+        {live && <i className="live-dot" />}
+      </div>
+    );
+  }
   return (
     <div
       ref={setNodeRef}
@@ -1950,6 +1976,8 @@ export function AddPopover({
         {visibleOptions.map((option) => (
           <button
             key={option.type}
+            disabled={(option.type==="sermonRecordingStart"||option.type==="sermonRecordingEnd")&&state.items.some(item=>item.type===option.type)}
+            title={(option.type==="sermonRecordingStart"||option.type==="sermonRecordingEnd")&&state.items.some(item=>item.type===option.type)?tx("Schon im Ablauf – pro Ablauf nur einmal möglich"):undefined}
             onClick={() =>
               option.type==="countdown"?setTimeOpen(true):loopAvailable && isLoopItemType(String(option.type))
                 ? addLoopElement(option as (typeof loopOptions)[number])
@@ -9176,7 +9204,7 @@ function AppShell({
       </button>
       <CloudHealth status={mediaStorage} />
       <div className="toolbar">
-        <div className="operator-toolbar-notice"><OperatorServiceDelayNotice/><ServiceTimingAdvice/><SermonRecordingIndicator/></div>
+        <div className="operator-toolbar-notice"><OfflineNotice/><OperatorServiceDelayNotice/><ServiceTimingAdvice/><SermonRecordingIndicator/></div>
         <EditorModeControl />
         {testStartOpen&&<TestStartDialog onClose={()=>setTestStartOpen(false)} onStart={scenario=>{setTestStartOpen(false);void air(false,undefined,'test',scenario)}}/>}
         <div className="live-session-controls">

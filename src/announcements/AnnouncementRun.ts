@@ -1,12 +1,15 @@
 import type {SpokenAnnouncement} from './types';
 import type {AnnouncementSettings} from './settings';
 import {isBundledAnnouncementVoice} from './settings';
+import {extraLanguage,type AnnouncementLanguage,type ExtraAnnouncementLanguage} from './languages';
 export class EnglishAnnouncementError extends Error{constructor(){super('English announcement preparation failed');this.name='EnglishAnnouncementError'}}
 export const englishAnnouncementPreparationHint='Die englische Fassung konnte nicht vorbereitet werden. Bitte einen englischen Text ergänzen oder die Internetverbindung für den ersten Modelldownload prüfen.';
 export const announcementFailure=(reason:unknown,fallback:string)=>reason instanceof EnglishAnnouncementError?englishAnnouncementPreparationHint:fallback;
 export interface AnnouncementRunIO{
- translate?(text:string,signal:AbortSignal):Promise<string>;
- synthesize(text:string,language?:'de'|'en'):Promise<Uint8Array>;
+ translate?(text:string,signal:AbortSignal,target?:'en'|ExtraAnnouncementLanguage):Promise<string>;
+ synthesize(text:string,language?:AnnouncementLanguage):Promise<Uint8Array>;
+ /** Enabled additional languages, read at start so a saved change applies to the next announcement. */
+ extraLanguages?():readonly ExtraAnnouncementLanguage[];
  cancelSynthesis():void;
  duck(percent:number|null):Promise<void>;
  play(kind:'gong'|'speech',data:Uint8Array,signal:AbortSignal,playing:()=>void):Promise<void>;
@@ -29,6 +32,13 @@ export class AnnouncementRun{
    if(!current())return;
    const englishData=await this.io.synthesize(english,'en');
    if(!current())return;
+   // A missing model or voice for one extra language never silences German and English.
+   const extras:Uint8Array[]=[];
+   for(const code of this.io.extraLanguages?.()??[]){
+    try{const route=extraLanguage(code).translation,text=await this.io.translate?.(route.source==='de'?row.text:english,controller.signal,code);if(!current())return;if(!text?.trim()||[...text].length>10000)continue;extras.push(await this.io.synthesize(text.trim(),code))}
+    catch{if(!current())return}
+   }
+   if(!current())return;
    ducked=true;await this.io.duck(percent);
    if(!current())return;
    const playing=()=>{if(current())this.io.indicator(true);else controller.abort()};
@@ -37,6 +47,7 @@ export class AnnouncementRun{
    await this.io.play('speech',data,controller.signal,playing);
    if(!current())return;
    await this.io.play('speech',englishData,controller.signal,playing);
+   for(const data of extras){if(!current())return;await this.io.play('speech',data,controller.signal,playing)}
   }catch(error){if(!controller.signal.aborted)throw error}
   finally{
    try{if(ducked){this.io.indicator(false);await this.io.duck(null)}}

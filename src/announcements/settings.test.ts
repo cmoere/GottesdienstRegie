@@ -48,3 +48,10 @@ describe('operator-selected announcement voice settings',()=>{
     expect(normalizeAnnouncementSettings({...selection,internalComment:'secret'})).toEqual(selection);
   });
 });
+describe('extra announcement languages',()=>{
+  it('keeps known languages in fixed order and rejects unknown or duplicate ones',()=>{
+    expect(normalizeAnnouncementSettings({extraLanguages:['uk','nl']}).extraLanguages).toEqual(['nl','uk']);
+    expect(normalizeAnnouncementSettings({extraLanguages:['gsw']}).extraLanguages).toEqual([]);
+    expect(()=>validateAnnouncementSettings({extraLanguages:['nl','nl']})).toThrow();
+  });
+});

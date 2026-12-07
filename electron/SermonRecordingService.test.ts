@@ -2,7 +2,7 @@ import {afterEach,describe,expect,it,vi} from 'vitest';
 import {mkdtemp,readFile,readdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
-import {MAX_RECORDING_BYTES,SermonRecordingService,readSermonRecordingSettings} from './SermonRecordingService';
+import {MAX_RECORDING_BYTES,SermonRecordingService,sermonRecordingBaseName,readSermonRecordingSettings} from './SermonRecordingService';
 const services:SermonRecordingService[]=[];afterEach(()=>services.splice(0).forEach(service=>service.dispose()));
 async function setup(options:{onAir?:boolean;private?:boolean;release?:number}={}){
  const dir=await mkdtemp(path.join(tmpdir(),'sermon-rec-')),folder=path.join(dir,'Aufnahmen');
@@ -17,11 +17,11 @@ async function setup(options:{onAir?:boolean;private?:boolean;release?:number}={
  await service.initialize();return {service,folder,calls,upload,setOnAir:(value:boolean)=>{onAir=value}};
 }
 describe('sermon recording files',()=>{
- it('streams chunks into a part file and finishes it with date, time and label in the name',async()=>{
-  const {service,folder}=await setup({onAir:true});await service.begin({date:'2026-12-06',startedAtMs:new Date('2026-12-06T10:35:00+01:00').getTime()});
+ it('streams chunks into a part file and names it "date title - by preacher" as MP4',async()=>{
+  const {service,folder}=await setup({onAir:true});await service.begin({date:'2026-12-06',title:'Advent: Hoffnung?',preacher:'Müller, Anna',container:'mp4',startedAtMs:new Date('2026-12-06T10:35:00+01:00').getTime()});
   await service.append(new Uint8Array([1,2,3]));await service.append(new Uint8Array([4]));expect(service.status().recording).toBe(true);
-  expect((await readdir(folder))[0]).toMatch(/\.webm\.part$/);const done=await service.finish();
-  expect(path.basename(done!.file)).toBe('2026-12-06 10-35 Predigt.webm');expect([...await readFile(done!.file)]).toEqual([1,2,3,4]);expect(service.status()).toMatchObject({recording:false,pending:1});
+  expect((await readdir(folder))[0]).toMatch(/\.mp4\.part$/);const done=await service.finish();
+  expect(path.basename(done!.file)).toBe('2026-12-06 Advent Hoffnung - by Müller, Anna.mp4');expect([...await readFile(done!.file)]).toEqual([1,2,3,4]);expect(service.status()).toMatchObject({recording:false,pending:1});
  });
  it('refuses to start while disabled or busy, stops growing at the size limit and drops empty recordings',async()=>{
   const {service,folder}=await setup({onAir:true});await service.begin({date:'2026-12-06',startedAtMs:0});await expect(service.begin({date:'2026-12-06',startedAtMs:0})).rejects.toThrow('SERMON_RECORDING_BUSY');
@@ -47,4 +47,10 @@ describe('sermon recording upload',()=>{
   const {service,upload}=await setup({private:false});await service.begin({date:'2026-12-06',startedAtMs:0});await service.append(new Uint8Array([9]));await service.finish();
   await service.processQueue();expect(upload).not.toHaveBeenCalled();expect(service.status()).toMatchObject({pending:1,lastError:'REPOSITORY_NOT_PRIVATE'});
  });
+});
+
+it('builds recording names without preacher and with fallback title',()=>{
+ expect(sermonRecordingBaseName({date:'2026-12-07',title:'Presentationstitel',preacher:'Nachname, Vorname'})).toBe('2026-12-07 Presentationstitel - by Nachname, Vorname');
+ expect(sermonRecordingBaseName({date:'2026-12-07',title:'  '})).toBe('2026-12-07 Predigt');
+ expect(sermonRecordingBaseName({date:'2026-12-07',title:'a/b\\c:d'})).toBe('2026-12-07 a b c d');
 });

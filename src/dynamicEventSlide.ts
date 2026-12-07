@@ -65,8 +65,11 @@ function formatted(event: LatestPublicEvent) {
   const location = event.effectiveLocation?.trim() ?? "";
   const planned=new Date(event.plannedStart??''),plannedTime=Number.isFinite(planned.getTime())?timeFormatter.format(planned):'';
   const status=event.cancelled?'Fällt aus':[event.delayed?'Verspätet'+(plannedTime?' · '+plannedTime+' → '+(validStart?timeFormatter.format(start):''):''):'',event.delayed?event.delayReason:'',event.locationChanged?'Raumwechsel'+(event.plannedLocation?' · '+event.plannedLocation+' → '+location:''):''].filter(Boolean).join(' · ');
+  // Saalscreen view: the planned value is struck through and the effective one shown in red.
+  const plannedEnd=new Date(event.plannedEnd??''),plannedRange=plannedTime?`${plannedTime}${Number.isFinite(plannedEnd.getTime())?`–${timeFormatter.format(plannedEnd)}`:''}`:'';
+  const previousTime=event.delayed&&plannedRange&&plannedRange!==time?plannedRange:'',previousLocation=event.locationChanged&&event.plannedLocation?.trim()&&event.plannedLocation.trim()!==location?event.plannedLocation.trim():'';
   return {
-    status,cancelled:event.cancelled===true,
+    status,cancelled:event.cancelled===true,previousTime,previousLocation,reason:event.delayReason?.trim()??'',
     title: event.title.trim(),
     date,
     time,

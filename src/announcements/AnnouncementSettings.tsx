@@ -15,6 +15,7 @@ import {ReadingSettingsControls} from './ReadingSettingsControls';
 import {normalizeReadingSettings} from './readingSettings';
 import {bundledVoices} from './voices';
 import {SpecialAnnouncementsPanel} from './SpecialAnnouncementsPanel';
+import {extraAnnouncementLanguages,type ExtraAnnouncementLanguage} from './languages';
 
 const service = new AnnouncementService();
 
@@ -32,6 +33,7 @@ export function AnnouncementSettings({bridge, rows}: {bridge?: AnnouncementSetti
   const [communityRows, setCommunityRows] = useState<SpokenAnnouncement[]>([]);
   const [loaded, setLoaded] = useState(Boolean(rows));
   const [engine,setEngine]=useState({ready:false,name:''});
+  const [voiceState,setVoiceState]=useState<Partial<Record<ExtraAnnouncementLanguage,'loading'|'ready'|'failed'>>>({});
   const [testId,setTestId]=useState(''),[testError,setTestError]=useState(''),alive=useRef(true);
   const testing=useSpeechStatus(state=>state.testing),speaking=useSpeechStatus(state=>state.active);
   const manual=useSpeechStatus(state=>state.manual);
@@ -106,6 +108,14 @@ export function AnnouncementSettings({bridge, rows}: {bridge?: AnnouncementSetti
     <label>{t('speechSettingsInterval')}<input className="settings-number-input" type="number" min="1" max="120" step="1" disabled={!ready || busy} value={interval} onChange={event => {setIntervalValue(event.target.value);setMessage('');}}/></label>
     <label><input type="checkbox" checked={saved.delayAnnouncements!==false} disabled={!ready||busy} onChange={event=>{setSaved(value=>({...value,delayAnnouncements:event.target.checked}));setMessage('')}}/>{tx('Verspätung der verknüpften Veranstaltung automatisch ansagen')}</label>
     <p>{tx('Bei aktivierten automatischen Ansagen wird eine Verspätung vor Gottesdienstbeginn alle drei Minuten angesagt, auch im Testbetrieb. Eine geänderte Anfangszeit oder ein geänderter Grund löst eine neue Ansage aus. Ohne verknüpfte Veranstaltung und nach Beginn des Gottesdienstes bleibt sie aus.')}</p>
+    <fieldset className="announcement-extra-languages">
+      <legend>{tx('Weitere Ansagesprachen')}</legend>
+      <p>{tx('Nach Deutsch und Englisch wird jede aktivierte Sprache nacheinander angesagt. Übersetzung und Stimme laufen lokal; beim ersten Aktivieren werden Stimme und Übersetzungsmodell einmalig geladen. Maschinelle Übersetzungen bitte mit der Tonprobe prüfen.')}</p>
+      <div className="announcement-language-grid">
+        {extraAnnouncementLanguages.map(language=>{const checked=saved.extraLanguages?.includes(language.code)??false,state=voiceState[language.code];return <label key={language.code}><input type="checkbox" checked={checked} disabled={!ready||busy} onChange={event=>{const on=event.target.checked;setSaved(value=>({...value,extraLanguages:extraAnnouncementLanguages.map(item=>item.code).filter(code=>code===language.code?on:value.extraLanguages?.includes(code))}));setMessage('');if(on&&native?.prepareLanguage){setVoiceState(value=>({...value,[language.code]:'loading'}));void native.prepareLanguage(language.code).then(()=>{if(alive.current)setVoiceState(value=>({...value,[language.code]:'ready'}))}).catch(()=>{if(alive.current)setVoiceState(value=>({...value,[language.code]:'failed'}))})}}}/><span>{tx(language.label)} <span lang={language.code} className="announcement-language-native">{language.native}</span>{state==='loading'?<small> · {tx('Stimme wird geladen …')}</small>:state==='failed'?<small role="alert"> · {tx('Stimme konnte nicht geladen werden. Internetverbindung prüfen.')}</small>:null}</span></label>})}
+        <label className="announcement-language-unavailable"><input type="checkbox" checked={false} disabled/><span>{tx('Schweizerdeutsch')} <small>· {tx('Nicht verfügbar: Es gibt keine freie Offline-Stimme und kein Übersetzungsmodell für Schweizerdeutsch.')}</small></span></label>
+      </div>
+    </fieldset>
     <label>{t('speechSettingsMusicLevel')}<input className="settings-number-input" type="number" min="0" max="100" disabled={!ready || busy} value={percent} onChange={event => {setPercent(event.target.value);setMessage('');}}/></label>
     <p>{t('speechSettingsMusicHelp')}</p>
     <ReadingSettingsControls value={normalizeReadingSettings(saved.reading)} disabled={!ready||busy||testing||speaking||manual} german={german} onChange={reading=>{setSaved(value=>({...value,reading}));setMessage('')}}/>

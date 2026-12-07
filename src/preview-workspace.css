@@ -69,9 +69,22 @@
 
 .file-popup .recent-open-flyout{top:61px}.file-popup .recent-duplicate-flyout{top:123px}.file-popup .import-flyout{top:219px}
 
-.quick-overlay.amen{overflow:hidden;background:radial-gradient(circle at 50% 50%,#2d7381 0,#183e49 34%,#08191f 72%,#020708 100%)}.amen-burst{position:relative;display:grid;place-items:center;width:72%;aspect-ratio:1;color:#fff;filter:drop-shadow(0 14px 26px #0008);animation:amen-show 6s cubic-bezier(.18,.83,.22,1) both}.amen-burst:before,.amen-burst:after,.amen-burst i,.amen-burst em{content:"";position:absolute;inset:8%;border:3px solid #8be7f2;border-radius:50%;opacity:.5}.amen-burst:after{inset:19%;border-color:#fff;border-style:dashed;animation:amen-spin 6s linear}.amen-burst i{inset:0;border:0;border-radius:0;background:repeating-conic-gradient(from 0deg,#9ee9f2 0 1deg,transparent 1deg 12deg);mask:radial-gradient(circle,transparent 0 48%,#000 49% 57%,transparent 58%);opacity:.35;animation:amen-spin 12s linear infinite}.amen-burst em{inset:29%;border-width:1px;box-shadow:0 0 50px #78dce9,0 0 100px #78dce977}.amen-burst>span{position:absolute;top:31%;font-size:clamp(12px,2.2cqw,34px);font-weight:700;letter-spacing:.42em;color:#a8edf4;animation:amen-caption 6s ease both}.amen-burst>strong{position:relative;font-family:"Cera Pro",Aptos,Inter,sans-serif;font-size:clamp(54px,12cqw,210px);font-weight:900;line-height:.8;letter-spacing:-.055em;text-shadow:0 3px 0 #10414b,0 8px 25px #0009;animation:amen-word 6s cubic-bezier(.16,.85,.24,1) both}@keyframes amen-show{0%{opacity:0;transform:scale(.65) rotate(-5deg)}8%{opacity:1;transform:scale(1.06) rotate(1deg)}14%,82%{opacity:1;transform:scale(1) rotate(0)}100%{opacity:0;transform:scale(1.14)}}@keyframes amen-word{0%{opacity:0;transform:translateY(30%) scale(.35)}9%{opacity:1;transform:translateY(0) scale(1.12)}15%,82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-12%) scale(1.06)}}@keyframes amen-caption{0%,5%{opacity:0;transform:translateY(10px)}13%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}@keyframes amen-spin{to{transform:rotate(360deg)}}
 
 @media(max-width:850px){.transition-setting-layout{grid-template-columns:1fr}.font-default-grid{grid-template-columns:1fr}.file-popup .file-flyout{top:33px}}
-@media(prefers-reduced-motion:reduce){.amen-burst,.amen-burst:after,.amen-burst i,.amen-burst>span,.amen-burst>strong,.sync-control.syncing>button .ui-icon{animation:none!important}}
-.quick-overlay.amen{display:grid!important;place-items:center!important}.quick-overlay.amen .amen-burst{height:72%;width:auto;max-width:72%;align-self:center;justify-self:center}
-.quick-overlay.amen{background:radial-gradient(circle at 50% 50%,#2d7381aa 0,#183e4988 34%,#08191f44 72%,transparent 100%)}
+@media(prefers-reduced-motion:reduce){.sync-control.syncing>button .ui-icon{animation:none!important}}
+
+/* Amen v2: one word, letters rise out of the light, a golden line draws underneath, then a calm glow. */
+.quick-overlay.amen{display:grid!important;place-items:center!important;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#2c4a24cc 0,#14261aa0 45%,#060c0860 80%,transparent 100%)}
+.amen-v2{position:relative;display:grid;place-items:center;container-type:inline-size;width:100%;height:100%}
+.amen-v2-glow{position:absolute;width:62cqw;aspect-ratio:2.4;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,190,.38),rgba(105,159,62,.18) 55%,transparent);filter:blur(2cqw);animation:amen-glow 1.6s .2s cubic-bezier(.2,.7,.2,1) both,amen-breathe 5s 1.8s ease-in-out infinite}
+.amen-v2-word{position:relative;display:flex;gap:2.2cqw;font:800 19cqw/1 Inter,"Segoe UI",system-ui,sans-serif;letter-spacing:0;color:#fff;text-shadow:0 .6cqw 2.4cqw rgba(0,0,0,.45)}
+.amen-v2-word{overflow:visible}.amen-v2-word>span{display:inline-block;color:#fff;animation:amen-rise .9s calc(.15s + var(--amen-index) * .14s) cubic-bezier(.16,1,.3,1) both,amen-warm 1.2s calc(1.15s + var(--amen-index) * .1s) ease-in-out both}
+.amen-v2-line{position:absolute;top:calc(50% + 11.5cqw);width:44cqw;height:.45cqw;border-radius:1cqw;background:linear-gradient(90deg,transparent,#e9c46a 20%,#fff2c9 50%,#e9c46a 80%,transparent);transform-origin:center;animation:amen-line 1s .85s cubic-bezier(.65,0,.35,1) both}
+.quick-overlay.amen.leaving .amen-v2{animation:amen-out .5s ease-in both}
+@keyframes amen-rise{from{opacity:0;transform:translateY(5cqw) scale(.92);filter:blur(1.2cqw)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes amen-warm{0%,100%{color:#fff;text-shadow:0 .6cqw 2.4cqw rgba(0,0,0,.45)}45%{color:#fff3d0;text-shadow:0 0 3cqw rgba(255,226,150,.85),0 .6cqw 2.4cqw rgba(0,0,0,.45)}}
+@keyframes amen-line{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes amen-glow{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes amen-breathe{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes amen-out{to{opacity:0;transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.amen-v2 *,.amen-v2{animation:none!important}.amen-v2-word>span{color:#fff}}

@@ -49,3 +49,9 @@ it('renders plain text only and uses static readable pieces for reduced motion',
   expect(view.container.querySelector('img')).toBeNull();expect(view.container.textContent).toContain('<img');
   expect(screen.getByRole('marquee')).toHaveAttribute('data-reduced-motion','true');
 });
+import {bannerTextScale} from './announcementBannerSession';
+it('condenses the letters of long single messages and keeps short ones at full width',()=>{
+ expect(bannerTextScale([{text:'Kurze Meldung'}])).toBe(1);
+ expect(bannerTextScale([{text:'x'.repeat(160)}])).toBeCloseTo(.86,2);
+ expect(bannerTextScale([{text:'x'.repeat(600)}])).toBe(.72);
+});

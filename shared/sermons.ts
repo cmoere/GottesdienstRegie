@@ -114,3 +114,20 @@ export function sermonPreacherIdentity(raw:unknown,date:string):string|undefined
  }
  return best?.identity;
 }
+
+/** "Nachname, Vorname" of the preacher(s) of the sermon planned for a date; only for local file names on the control PC. */
+export function sermonPreacherDisplayName(raw:unknown,date:string):string|undefined{
+ const wanted=dateISO(date);if(!wanted)return undefined;let best:{rank:number;id:string;name:string}|undefined;
+ const person=(first:string,last:string)=>last&&first?`${last}, ${first}`:last||first;
+ for(const [id,value] of entries(raw)){
+  const sermon=record(value),type=(text(sermon.type)||text(sermon.art)).toLowerCase();
+  if(!['predigt','sermon'].includes(type)||sermon.deleted===true||sermon.trash===true||sermon.trashAt||(dateISO(sermon.date)||dateISO(sermon.datum))!==wanted)continue;
+  const speakers=sermon.prediger;let names:string[]=[];
+  if(typeof speakers==='string'){const value=text(speakers);if(value.includes(','))names=[value];else{const parts=value.split(/\s+/).filter(Boolean);names=parts.length>1?[person(parts.slice(0,-1).join(' '),parts.at(-1)!)]:parts}}
+  else names=Object.values(record(speakers)).map(entry=>{const item=record(entry);return person([item.first,item.middle].map(text).filter(Boolean).join(' '),text(item.last))}).filter(Boolean);
+  if(!names.length)continue;
+  const rank=[sermon.updatedAt,sermon.updated,sermon.createdAt,sermon.created].map(instant).find(Number.isFinite)??0;
+  if(!best||rank>best.rank||rank===best.rank&&id>best.id)best={rank,id,name:names.join(' & ')};
+ }
+ return best?.name;
+}

@@ -10,10 +10,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "site"))
-if len(sys.argv) not in (2, 3) or sys.argv[1] not in ("male", "female", "karlsson", "ramona", "eva_k", "english_male", "english_female"):
+BUNDLED = ("male", "female", "karlsson", "ramona", "eva_k", "english_male", "english_female")
+EXTRA = tuple("extra_" + code for code in ("nl", "da", "es", "ru", "fr", "tr", "ar", "it", "pl", "uk"))
+# Optional voices live in the device profile; the folder must be absolute and named exactly like the voice.
+if sys.argv[1:2] and sys.argv[1] in EXTRA:
+    if len(sys.argv) != 4 or not Path(sys.argv[3]).is_absolute() or Path(sys.argv[3]).name != sys.argv[1] or not Path(sys.argv[3]).is_dir():
+        raise ValueError("Invalid voice folder")
+elif len(sys.argv) not in (2, 3) or sys.argv[1] not in BUNDLED:
     raise ValueError("Invalid voice")
 reading = {"speed": 1.0, "sentencePauseMs": 280, "paragraphPauseMs": 600, "loudnessPercent": 150, "emphasis": "calm"}
-if len(sys.argv) == 3:
+if len(sys.argv) >= 3:
     candidate = json.loads(sys.argv[2])
     if not isinstance(candidate, dict) or set(candidate) != set(reading):
         raise ValueError("Invalid reading settings")
@@ -32,7 +38,7 @@ import onnxruntime as ort
 from piper import PiperVoice, SynthesisConfig
 from piper.config import PiperConfig
 
-folder = ROOT / "voices" / sys.argv[1]
+folder = Path(sys.argv[3]) if sys.argv[1] in EXTRA else ROOT / "voices" / sys.argv[1]
 models = list(folder.glob("*.onnx"))
 if len(models) != 1:
     raise ValueError("Voice model missing")

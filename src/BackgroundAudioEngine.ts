@@ -368,6 +368,13 @@ export class BackgroundAudioEngine {
   async next() {
     if (this.config?.tracks.length) await this.advance();
   }
+  /** Reconnects the current stream (radio stations drop or lag behind). Same track, same routing. */
+  async reload() {
+    if (!this.config?.tracks.length) return;
+    const index=Math.max(0,Math.min(this.index,this.config.tracks.length-1));
+    this.audio.removeAttribute('src');this.audio.load();
+    await this.playIndex(index);
+  }
   pause() {
     this.audio.pause();
     this.publish();
