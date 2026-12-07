@@ -14913,8 +14913,8 @@
       "reason": "Reviewed complete WMO-condition mapper on 2026-10-29: code-to-weather-kind/public weather description data for the visitor weather output. These are output-content values, not settings captions. The operator weather controls are separately localized."
     },
     "electron/announcements/prepareGermanSpeech.ts": {
-      "sha256": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c",
-      "reason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose."
+      "sha256": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305",
+      "reason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out."
     },
     "src/bible/catalog.ts": {
       "sha256": "0a32770e35f31a452c2f85133f372adedad16bb790964085a0456d0021453b1b",

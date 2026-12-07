@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "complete": true,
-  "sourceFingerprint": "5f04296e005b8eafbe3507866bd786fa1ba444e30eec075bb24ac3253bf33146",
-  "note": "Release 0.99.38: station-style announcements with approximate delay minutes and smoking, cannabis and alcohol templates; complete 31-region resource audit.",
+  "sourceFingerprint": "4f9b7c3633dfdae373cbc8283ddf6e2126ff805b16948231800932cc2f4f1acb",
+  "note": "Speech-only German pronunciation improvements; complete 31-region resource audit.",
   "preserveLiteral": [
     "TESTBETRIEB",
     "GottesdienstRegie",
@@ -66680,281 +66680,281 @@
       "key": "source.996341d5b76fcc17aff4.1",
       "text": "fünf",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 2,
+      "line": 3,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.74c49f58fea5bf1e3b32.1",
       "text": "zwölf",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 2,
+      "line": 3,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.4fd0c3f0dd21626a1ea6.1",
       "text": "fünfzehn",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 2,
+      "line": 3,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.7c36c6dbd7a757f086b0.1",
       "text": "dreißig",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 3,
+      "line": 4,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.4c2470d7b3e6149b1083.1",
       "text": "fünfzig",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 3,
+      "line": 4,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.194a75e79b34c9e5cf9e.1",
       "text": "Januar",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 4,
+      "line": 5,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.6b76f676e17d2954c43a.1",
       "text": "Februar",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 4,
+      "line": 5,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.b345f2c839c000df52a1.1",
       "text": "März",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 4,
+      "line": 5,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.004bf539237eb463b2c6.1",
       "text": "April",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 4,
+      "line": 5,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.42ad2b7b0578d84d3e16.1",
       "text": "Mai",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 4,
+      "line": 5,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.080ea4cf4d0e05d27c6a.1",
       "text": "Juni",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 4,
+      "line": 5,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.d9a611cbdb90d33e0a24.1",
       "text": "Juli",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 4,
+      "line": 5,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.dcc4a5d085df722893fa.1",
       "text": "August",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 4,
+      "line": 5,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.9d493060d98b964b455e.1",
       "text": "September",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 4,
+      "line": 5,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.24277108eda8aa3a5785.1",
       "text": "Oktober",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 4,
+      "line": 5,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.36c9a6ccc0912b355d0b.1",
       "text": "November",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 4,
+      "line": 5,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.6c29d08e1fb940d71fdb.1",
       "text": "Dezember",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 4,
+      "line": 5,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.1bde54ca22d2079ad9d3.1",
       "text": "zum",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 11,
+      "line": 12,
       "context": "ConditionalExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.84eafe04c39266b8e425.1",
       "text": "der",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 11,
+      "line": 12,
       "context": "ConditionalExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.2020cf1253f4a85c24d7.1",
       "text": "bis",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 16,
+      "line": 17,
       "context": "CallExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.a8e34b9ad80933ab7356.1",
       "text": "Montag",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 20,
+      "line": 21,
       "context": "property:Mo",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.bd6329804857144280d7.1",
       "text": "Dienstag",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 20,
+      "line": 21,
       "context": "property:Di",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.f6473af76b300a1b5a42.1",
       "text": "Mittwoch",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 20,
+      "line": 21,
       "context": "property:Mi",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.86ac2bb69064f97bc89f.1",
       "text": "Donnerstag",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 20,
+      "line": 21,
       "context": "property:Do",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.34fc495480398a93acbc.1",
       "text": "Freitag",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 20,
+      "line": 21,
       "context": "property:Fr",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.e894152a943b53f54ecf.1",
       "text": "Samstag",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 20,
+      "line": 21,
       "context": "property:Sa",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.64b62f32d4e2f7b120c5.1",
       "text": "Sonntag",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 20,
+      "line": 21,
       "context": "property:So",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.35c552c1caa2b9bad87b.1",
       "text": "Uhr",
       "source": "electron/announcements/prepareGermanSpeech.ts",
-      "line": 22,
+      "line": 23,
       "context": "BinaryExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose.",
-      "technicalReviewHash": "167d5f2b59b73f922d6dab879bf5663dee7fc19347607b845a9c46b527ea5f7c"
+      "exclusionReason": "Reviewed complete speech-only date/weekday/number preparation on 2026-10-29. The user explicitly scoped regional variants to the interface and excluded announcement speech. Spoken German morphology/month/weekday/unit strings must not be dialect-rewritten by a regional UI selection; no operator controls or dialog copy are present. Re-reviewed v96 changes on 2026-11-02: added renderer parameters/effect composition or private read-only preview/speech preparation; candidate literals keep the same visitor-content or protocol purpose. 2026-12-07: Now also applies the speech-only German pronunciation layer (zirka, abbreviations, loanwords, acronyms) before numbers and dates are written out.",
+      "technicalReviewHash": "0f075ca3f3ca7e578a78367f59eb581d9feeae261dfaa6b0381b19859d460305"
     },
     {
       "key": "source.f6ec6435ba60b05d74f7.1",
