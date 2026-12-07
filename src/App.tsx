@@ -1256,13 +1256,9 @@ function SortableItem({
       <div
         ref={setNodeRef}
         style={{ transition }}
-        role="button"
-        tabIndex={0}
-        aria-selected={active}
-        className={`service-item sermon-marker ${start ? "sermon-marker-start" : "sermon-marker-end"} ${active ? "active" : ""} ${live ? "live-item" : ""} ${isDragging ? "dragging" : ""}`}
-        onClick={onSelect}
-        onDoubleClick={onTake}
-        onKeyDown={(event) => { if (event.key === "Enter") onSelect(event); }}
+        role="separator"
+        aria-label={start ? tx("Predigt-Aufnahme beginnt") : tx("Predigt-Aufnahme endet")}
+        className={`service-item sermon-marker ${start ? "sermon-marker-start" : "sermon-marker-end"} ${live ? "live-item" : ""} ${isDragging ? "dragging" : ""}`}
         onContextMenu={onContext}
       >
         <span className="drag" {...attributes} {...listeners}><Icon name="drag_indicator" /></span>
@@ -2491,6 +2487,11 @@ export function OrderOfService({
       ].includes(item.type),
       sep = { type: "separator" as const };
     const entries: any[] = [];
+    // Sermon markers are cue points: they can only be removed (moving works by dragging).
+    if (!multiple && isSermonRecordingMarker(item)) {
+      void (window.desktop as any)?.serviceContext?.open({ x: event.clientX, y: event.clientY }, [{ id: "delete", label: tx("Löschen") }], theme);
+      return;
+    }
     if (multiple)
       entries.push(
         { label: tx("{value1} ELEMENTE AUSGEWÄHLT",{value1:String(current.length)}), enabled: false },
