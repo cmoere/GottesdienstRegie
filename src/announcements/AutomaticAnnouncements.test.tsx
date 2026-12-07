@@ -53,7 +53,7 @@ describe('single control shell announcement owner',()=>{
   const synth=vi.fn(async()=>new Uint8Array([1]));window.desktop!.announcements!.synthesize=synth;
   render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});
   expect(synth).not.toHaveBeenCalled();await act(async()=>{await startSpecialAnnouncement({kind:'preset',id:'welcome',language})});
-  expect(synth.mock.calls).toEqual([['Herzlich willkommen in unserer Gemeinde. Bitte nehmen Sie Platz. Unser Gottesdienst beginnt in Kürze.','de'],['Welcome to our church. Please take your seats. Our service will begin shortly.','en']]);
+  expect(synth.mock.calls).toEqual([['Sehr geehrte Gäste, herzlich willkommen in der Philippus Gemeinde. Unser Gottesdienst beginnt in Kürze. Bitte nehmen Sie jetzt Ihre Plätze ein. Wir wünschen Ihnen einen gesegneten Gottesdienst.','de'],['Dear guests, welcome to Philippus Church. Our service will begin shortly. Please take your seats now. We wish you a blessed service.','en']]);
   expect(boundary.events).toEqual(['duck:20','gong','speech','speech','duck:null']);
  });
  it('plays saved special texts during the service without enabling interval announcements and stops safely',async()=>{
@@ -77,7 +77,7 @@ describe('single control shell announcement owner',()=>{
   events([event]);usePresentation.setState({eventLink:{eventKey:'linked'},date:'2026-10-24',serviceTime:'12:00',testPostProgramScenario});
   const spoken:string[]=[];window.desktop!.announcements!.synthesize=async(text,language)=>{if(language!=='en')spoken.push(text);return new Uint8Array([1])};
   render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});
-  await act(async()=>{await vi.advanceTimersByTimeAsync(5000)});expect(spoken).toHaveLength(1);expect(spoken[0]).toContain('etwas später');expect(spoken[0]).not.toMatch(/\d\d:\d\d/);
+  await act(async()=>{await vi.advanceTimersByTimeAsync(5000)});expect(spoken).toHaveLength(1);expect(spoken[0]).toContain('verzögert sich');expect(spoken[0]).not.toMatch(/\d\d:\d\d/);
   await act(async()=>{await vi.advanceTimersByTimeAsync(10_000)});expect(spoken).toHaveLength(1);
   act(()=>events([{...event,delayReasonDe:'Technische Störung'}]));await act(async()=>{await vi.advanceTimersByTimeAsync(3000)});expect(spoken).toHaveLength(2);
   act(()=>usePresentation.setState({serviceSession:{started:true}}));act(()=>events([{...event,Verspaetungsanfangsuhrzeit:'12:30'}]));
@@ -96,7 +96,7 @@ describe('single control shell announcement owner',()=>{
   const spoken:string[]=[];window.desktop!.announcements!.synthesize=async(text,language)=>{if(language!=='en')spoken.push(text);return new Uint8Array([1])};
   render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});
   act(()=>usePresentation.setState({serviceTime:'12:20'}));await act(async()=>{await vi.advanceTimersByTimeAsync(3000)});
-  expect(spoken).toHaveLength(1);expect(spoken[0]).toContain('etwas später');
+  expect(spoken).toHaveLength(1);expect(spoken[0]).toContain('verzögert sich');
   act(()=>events([event]));await act(async()=>{await vi.advanceTimersByTimeAsync(3000)});expect(spoken).toHaveLength(1);
   act(()=>events([{...event,Verspaetungsanfangsuhrzeit:'12:20'}]));await act(async()=>{await vi.advanceTimersByTimeAsync(3000)});expect(spoken).toHaveLength(1);
  });
@@ -114,7 +114,7 @@ describe('single control shell announcement owner',()=>{
   usePresentation.setState({eventLink:{eventKey:'new-event'},date:'2026-10-24',serviceTime:'12:00'});
   const spoken:string[]=[];window.desktop!.announcements!.synthesize=async(text,language)=>{if(language!=='en')spoken.push(text);return new Uint8Array([1])};
   render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{await vi.advanceTimersByTimeAsync(3000)});
-  expect(spoken[0]).toContain('etwas später');expect(spoken[0]).toContain('Aktueller Grund');expect(spoken[0]).not.toContain('Alter Termin');
+  expect(spoken[0]).toContain('verzögert sich');expect(spoken[0]).toContain('Aktueller Grund');expect(spoken[0]).not.toContain('Alter Termin');
  });
  it('does not interrupt a normal live announcement when an unrelated special text is saved',async()=>{
   boundary.hold=true;render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{await vi.advanceTimersByTimeAsync(60_000)});
@@ -221,7 +221,7 @@ describe('single control shell announcement owner',()=>{
 it.each([undefined,'automatic' as const])('repeats bilingual delay speech after three minutes and stops repeats when service starts (%s)',async testPostProgramScenario=>{
  events([{eventKey:'repeat',titel:'Gottesdienst',start_datum:'2026-10-24',start_uhrzeit:'12:00',ende_datum:'2026-10-24',ende_uhrzeit:'13:00',Verspaetungsanfangsuhrzeit:'12:15'}]);
  usePresentation.setState({eventLink:{eventKey:'repeat'},date:'2026-10-24',serviceTime:'12:00',testPostProgramScenario});const speech:{text:string;language:unknown}[]=[];window.desktop!.announcements!.synthesize=async(text,language)=>{speech.push({text,language});return new Uint8Array([1])};
- render(<AutomaticAnnouncements quick={null}/>);await act(async()=>vi.advanceTimersByTimeAsync(3000));const german=()=>speech.filter(row=>row.language==='de'&&row.text.startsWith('Unser Gottesdienst'));expect(german()).toHaveLength(1);
- await act(async()=>vi.advanceTimersByTimeAsync(178000));expect(german()).toHaveLength(1);await act(async()=>vi.advanceTimersByTimeAsync(3000));expect(german()).toHaveLength(2);expect(speech.filter(row=>row.language==='en'&&row.text.startsWith('Our service'))).toHaveLength(2);
+ render(<AutomaticAnnouncements quick={null}/>);await act(async()=>vi.advanceTimersByTimeAsync(3000));const german=()=>speech.filter(row=>row.language==='de'&&row.text.includes('verzögert sich'));expect(german()).toHaveLength(1);
+ await act(async()=>vi.advanceTimersByTimeAsync(178000));expect(german()).toHaveLength(1);await act(async()=>vi.advanceTimersByTimeAsync(3000));expect(german()).toHaveLength(2);expect(speech.filter(row=>row.language==='en'&&row.text.includes('is delayed'))).toHaveLength(2);
  act(()=>usePresentation.setState({serviceSession:{started:true}}));await act(async()=>vi.advanceTimersByTimeAsync(200000));expect(german()).toHaveLength(2);
 });

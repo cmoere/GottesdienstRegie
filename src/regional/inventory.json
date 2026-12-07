@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "complete": true,
-  "sourceFingerprint": "d181260df76ebbf566a0c51c5b56969a28b8c00db2401a8cdd7530124606d2ad",
-  "note": "Release 0.99.37: multilingual announcements, earlier starts, alarm screens, song lyric import, icons and 3D objects, weather and event displays; complete 31-region resource audit.",
+  "sourceFingerprint": "6d47c3a41c60e7c0fe66d6660480a586e93a25572d6e60718ba91604db051b3c",
+  "note": "Spoken announcements in station style; complete 31-region resource audit.",
   "preserveLiteral": [
     "TESTBETRIEB",
     "GottesdienstRegie",
@@ -32668,30 +32668,90 @@
       "technicalReviewHash": "5ab1594359a86ac39b693ccce891b33b196284998bf5b73521196303589116ef"
     },
     {
-      "key": "source.035ad3bfbfbb4ed9584a.1",
-      "text": "Thank you",
+      "key": "source.d58c1effd9e5ff7201a2.1",
+      "text": "Sehr geehrte Gäste, bitte beachten Sie: Unser Gottesdienst beginnt heute einige Minuten früher als geplant.",
       "source": "src/announcements/DelayAnnouncement.ts",
-      "line": 11,
-      "context": "CallExpression",
+      "line": 13,
+      "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Canonical English speech text or duplicate-sentence detection for the bilingual delay notice; spoken English must remain English independently of interface locale.",
-      "technicalReviewHash": "15f118441528d43c5af04637c9d33f31cd070b4a3d3ac4f1ffe78e15feb43e20"
+      "exclusionReason": "2026-12-07: Spoken visitor announcement (German with English version by design), reworded in the style of station announcements; read aloud in the hall, not operator UI.",
+      "technicalReviewHash": "eb07ad970489443a6bc1808d274fc3e6f45dd9ce06c999df179749f3bcf183fa"
     },
     {
-      "key": "source.24d396f9dfb41c307d44.1",
-      "text": "Thank you for your patience.",
+      "key": "source.84ef4fba444d362216c4.1",
+      "text": "Bitte nehmen Sie rechtzeitig Ihre Plätze ein. Vielen Dank.",
       "source": "src/announcements/DelayAnnouncement.ts",
-      "line": 11,
-      "context": "ConditionalExpression",
+      "line": 13,
+      "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Canonical English speech text or duplicate-sentence detection for the bilingual delay notice; spoken English must remain English independently of interface locale.",
-      "technicalReviewHash": "7429a0ccc5b434225227bd9e6345369bb03cadc3a35aa1b76fae1ce207ad03d9"
+      "exclusionReason": "2026-12-07: Spoken visitor announcement (German with English version by design), reworded in the style of station announcements; read aloud in the hall, not operator UI.",
+      "technicalReviewHash": "cc2bbbe6f4e499cc831b45be87f37f0d773b7aed1d6d02c8ee86bff4801c48fa"
+    },
+    {
+      "key": "source.9235c2ba30add112e522.1",
+      "text": "Sehr geehrte Gäste, bitte beachten Sie: Der Beginn unseres Gottesdienstes verzögert sich heute um einige Minuten.",
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "line": 14,
+      "context": "ArrayLiteralExpression",
+      "status": "excluded",
+      "exclusionReason": "2026-12-07: Spoken visitor announcement (German with English version by design), reworded in the style of station announcements; read aloud in the hall, not operator UI.",
+      "technicalReviewHash": "830204b6ead0bf16fb38013a1463074240c9f8a13b8e3adb9626c5c73e861ee4"
+    },
+    {
+      "key": "source.02ebfe64d88e1d0eee48.1",
+      "text": "Wir bitten um Ihr Verständnis.",
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "line": 14,
+      "context": "ArrayLiteralExpression",
+      "status": "excluded",
+      "exclusionReason": "2026-12-07: Spoken visitor announcement (German with English version by design), reworded in the style of station announcements; read aloud in the hall, not operator UI.",
+      "technicalReviewHash": "95e1e27354512ab5363b3f438f955c5e5054fa0af2bb4a2f169a3a44fe3ed3f4"
+    },
+    {
+      "key": "source.d18bca05efaf12b441d6.1",
+      "text": "Dear guests, please note: today’s service will begin a few minutes earlier than planned.",
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "line": 16,
+      "context": "ArrayLiteralExpression",
+      "status": "excluded",
+      "exclusionReason": "2026-12-07: Spoken visitor announcement (German with English version by design), reworded in the style of station announcements; read aloud in the hall, not operator UI.",
+      "technicalReviewHash": "55f2868efb28fc977a25a03db2532d62bbbd2654fed91abc2fad47deb649de34"
+    },
+    {
+      "key": "source.b240a0fe842ef6411625.1",
+      "text": "Please take your seats in good time. Thank you.",
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "line": 16,
+      "context": "ArrayLiteralExpression",
+      "status": "excluded",
+      "exclusionReason": "2026-12-07: Spoken visitor announcement (German with English version by design), reworded in the style of station announcements; read aloud in the hall, not operator UI.",
+      "technicalReviewHash": "c38181b8a4dd85d7579b60d9327f9f5e7fdc233303b5bdbc01edeee06f9e4e3b"
+    },
+    {
+      "key": "source.99eb1eed3e34b971cd99.1",
+      "text": "Dear guests, please note: the start of today’s service is delayed by a few minutes.",
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "line": 17,
+      "context": "ArrayLiteralExpression",
+      "status": "excluded",
+      "exclusionReason": "2026-12-07: Spoken visitor announcement (German with English version by design), reworded in the style of station announcements; read aloud in the hall, not operator UI.",
+      "technicalReviewHash": "dc223c3e001b40d3b14541cb427714e199acb5715149c1ee5b164376685f676d"
+    },
+    {
+      "key": "source.50774132b207a6889333.1",
+      "text": "We apologise for any inconvenience.",
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "line": 17,
+      "context": "ArrayLiteralExpression",
+      "status": "excluded",
+      "exclusionReason": "2026-12-07: Spoken visitor announcement (German with English version by design), reworded in the style of station announcements; read aloud in the hall, not operator UI.",
+      "technicalReviewHash": "ccbdc977a5b4d7a116e105b4f212ce68e2f22f41e35f4114741ba812170a896f"
     },
     {
       "key": "source.c7565d31c91f1aac3f4f.1",
       "text": "Früherer Gottesdienstbeginn",
       "source": "src/announcements/DelayAnnouncement.ts",
-      "line": 13,
+      "line": 20,
       "context": "ConditionalExpression",
       "status": "excluded",
       "exclusionReason": "2026-12-07: Internal titles of spoken announcement rows; never displayed or read aloud.",
@@ -32701,31 +32761,11 @@
       "key": "source.2972ae0ca2eab819fd40.1",
       "text": "Verspätung des Gottesdienstes",
       "source": "src/announcements/DelayAnnouncement.ts",
-      "line": 13,
+      "line": 20,
       "context": "ConditionalExpression",
       "status": "excluded",
       "exclusionReason": "2026-12-07: Internal titles of spoken announcement rows; never displayed or read aloud.",
       "technicalReviewHash": "b520cd577d2fe041069307efebab17cf7e9ff1659f9472822b214c2bb265edfc"
-    },
-    {
-      "key": "source.43b11a93e6f0fc420b60.1",
-      "text": "Bitte haben Sie",
-      "source": "src/announcements/DelayAnnouncement.ts",
-      "line": 13,
-      "context": "CallExpression",
-      "status": "excluded",
-      "exclusionReason": "Canonical German spoken visitor announcement and phrase composition. Automatic speech uses the selected German voice and existing formal Sie delay wording, independent of operator interface dialect.",
-      "technicalReviewHash": "159f8d7cb6a3146efceda0ab66d125a99db96797dfbe18a5d5fba6d00768091d"
-    },
-    {
-      "key": "source.7c06f8e61ab5ad5b2ed5.1",
-      "text": "Bitte haben Sie noch einen Moment Geduld.",
-      "source": "src/announcements/DelayAnnouncement.ts",
-      "line": 13,
-      "context": "ConditionalExpression",
-      "status": "excluded",
-      "exclusionReason": "Canonical German spoken visitor announcement and phrase composition. Automatic speech uses the selected German voice and existing formal Sie delay wording, independent of operator interface dialect.",
-      "technicalReviewHash": "aa3c2cfb646f49221b7e1b01275c20a59596830d43c831b13e471cff0f7da808"
     },
     {
       "key": "source.3e515a4bb700d1b935a0.1",
@@ -33572,14 +33612,14 @@
       "technicalReviewHash": "a6c4591afc57cc2adefc9395dbb5e85f7d35faa0009835afc8907ff265621a3f"
     },
     {
-      "key": "source.d8f7afb13a98389ba496.1",
-      "text": "Herzlich willkommen in unserer Gemeinde. Bitte nehmen Sie Platz. Unser Gottesdienst beginnt in Kürze.",
+      "key": "source.b61ef8d2c155ae6f5829.1",
+      "text": "Sehr geehrte Gäste, herzlich willkommen in der Philippus Gemeinde. Unser Gottesdienst beginnt in Kürze. Bitte nehmen Sie jetzt Ihre Plätze ein. Wir wünschen Ihnen einen gesegneten Gottesdienst.",
       "source": "src/announcements/specialPresets.ts",
       "line": 6,
       "context": "property:text",
       "status": "excluded",
-      "exclusionReason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback.",
-      "technicalReviewHash": "61f7755da5fb6c5c0da8068fec7e55b4812d32ab5c81f192e8f0c4c06e61e141"
+      "exclusionReason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design.",
+      "technicalReviewHash": "4205ad7458edfa441e2beeec400b2e5b8f5b71bbf5f858b24ff25f9e0b24f7fb"
     },
     {
       "key": "source.bde41b33f969430813b2.1",
@@ -33592,14 +33632,14 @@
       "technicalReviewHash": "ac972fb6eea74bdca47a150a30abb1c15da0d88679a8b27a09481dd6bac8871c"
     },
     {
-      "key": "source.0d844803db7c7701483e.1",
-      "text": "Unser Gottesdienst beginnt heute etwas später. Bitte haben Sie noch einen Moment Geduld. Vielen Dank für Ihr Verständnis.",
+      "key": "source.3badc7d4e6509d04c6ed.1",
+      "text": "Sehr geehrte Gäste, bitte beachten Sie: Der Beginn unseres Gottesdienstes verzögert sich heute um einige Minuten. Wir bitten um Ihr Verständnis.",
       "source": "src/announcements/specialPresets.ts",
       "line": 7,
       "context": "property:text",
       "status": "excluded",
-      "exclusionReason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback.",
-      "technicalReviewHash": "bf87888486694ee29a9b62e4b2fca8bfeb2d217e0d281a984efdd01abde69ea8"
+      "exclusionReason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design.",
+      "technicalReviewHash": "ebe75f2c7b5c97cb66cd302cde5682e0928a2042fa26417fab03136d659c9789"
     },
     {
       "key": "source.a89f3df0d4beb7ec1015.1",
@@ -33612,14 +33652,14 @@
       "technicalReviewHash": "7db0e15b66f95cb0df16de65fc831b7c46b8fb1a766706521c0cf2f9753079db"
     },
     {
-      "key": "source.5b7205a7fd8fc81a1b46.1",
-      "text": "Aufgrund einer technischen Störung ist der Ablauf kurz unterbrochen. Wir arbeiten an der Behebung. Bitte haben Sie einen Moment Geduld.",
+      "key": "source.32dfbbdebf6d27e6d162.1",
+      "text": "Sehr geehrte Gäste, bitte beachten Sie: Aufgrund einer technischen Störung verzögert sich der weitere Ablauf um wenige Minuten. Unser Team arbeitet bereits an der Behebung. Wir bitten um Ihr Verständnis.",
       "source": "src/announcements/specialPresets.ts",
       "line": 8,
       "context": "property:text",
       "status": "excluded",
-      "exclusionReason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback.",
-      "technicalReviewHash": "1d642248fad8732f1b35f47178d10358e9611fb600fcaaff6e3eede6693ff7d3"
+      "exclusionReason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design.",
+      "technicalReviewHash": "798abc94dff26bcf5ffa06afd08f1c5e91083e5a6e4c1ce874b8c2f399854a02"
     },
     {
       "key": "source.8b687c947f486b5ae385.1",
@@ -33632,14 +33672,14 @@
       "technicalReviewHash": "f68c3d4484ded4ccb03977f3b1687ed7b60544b87286bca82117dcc5c61df134"
     },
     {
-      "key": "source.0077c51790ff9f5b0f98.1",
-      "text": "Dies ist eine Tonprobe für unsere Lautsprecheranlage. Es handelt sich um einen Test. Vielen Dank für Ihre Geduld.",
+      "key": "source.7b27fe274dbfab7b0ae0.1",
+      "text": "Achtung, dies ist eine Tonprobe unserer Lautsprecheranlage. Es handelt sich nur um einen Test. Vielen Dank.",
       "source": "src/announcements/specialPresets.ts",
       "line": 9,
       "context": "property:text",
       "status": "excluded",
-      "exclusionReason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback.",
-      "technicalReviewHash": "c822cd567fd4021ea6da9f6b12a498e25680e262ddff1a1cf26aee724af620b4"
+      "exclusionReason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design.",
+      "technicalReviewHash": "cd37441103792708a0a4755fdc7b30b6e87fcde286bd1dd543ffe8528c24fcc9"
     },
     {
       "key": "source.4509c2a703594576f159.1",
@@ -33652,14 +33692,14 @@
       "technicalReviewHash": "b432881e476109545664cac5b832ec3007352250552954443bccdd644f018d0c"
     },
     {
-      "key": "source.af7ea445b92bbd6de98f.1",
-      "text": "Bitte stellen Sie Ihre Mobiltelefone während des Gottesdienstes lautlos. Vielen Dank, dass Sie zu einer ruhigen Atmosphäre beitragen.",
+      "key": "source.170643d85fa5e0c7cd16.1",
+      "text": "Sehr geehrte Gäste, bitte stellen Sie Ihre Mobiltelefone während des Gottesdienstes lautlos. Vielen Dank, dass Sie zu einer ruhigen Atmosphäre beitragen.",
       "source": "src/announcements/specialPresets.ts",
       "line": 10,
       "context": "property:text",
       "status": "excluded",
-      "exclusionReason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback.",
-      "technicalReviewHash": "6d9d121a8ec54d7094e80ffe9a7e66d3204f99c36f9e106ad0ab456b4621b5bb"
+      "exclusionReason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design.",
+      "technicalReviewHash": "1229f859477fe95d56f7001bad6eded105d00807804daf718cf85aab0b1e3b23"
     },
     {
       "key": "source.406697c6c309dfe80b8f.1",
@@ -33672,14 +33712,14 @@
       "technicalReviewHash": "17a4d9f81998ec6473427099f2b2e92e0ff9b65e4da746f58259824bf59636fe"
     },
     {
-      "key": "source.a61370224baba9d35d54.1",
-      "text": "Bitte halten Sie die Gänge und Ausgänge sowie alle Flucht- und Rettungswege jederzeit frei. Stellen Sie dort keine Taschen, Kinderwagen oder andere Gegenstände ab, damit im Notfall alle Personen das Gebäude sicher verlassen können und Rettungskräfte ungehinderten Zugang haben. Vielen Dank für Ihre Mithilfe.",
+      "key": "source.d0fd0e7f3de8dbb3c051.1",
+      "text": "Sehr geehrte Gäste, aus Sicherheitsgründen bitten wir Sie, Gänge, Ausgänge sowie alle Flucht- und Rettungswege jederzeit freizuhalten. Bitte stellen Sie dort keine Taschen, Kinderwagen oder andere Gegenstände ab, damit im Notfall alle das Gebäude sicher verlassen können und Rettungskräfte freien Zugang haben. Vielen Dank für Ihre Mithilfe.",
       "source": "src/announcements/specialPresets.ts",
       "line": 11,
       "context": "property:text",
       "status": "excluded",
-      "exclusionReason": "Selected/generated spoken DE/EN content or English speech composition. Not interface copy; retain the exact spoken language.",
-      "technicalReviewHash": "3761d3e9eefbc8334aa67ddc5938cf55250c0a4effdc7a16b6b13c68337e6d68"
+      "exclusionReason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design.",
+      "technicalReviewHash": "99ff2402d80a500549fd958876fe942a86d6ba7567da5e8b9df828afa8717ecb"
     },
     {
       "key": "source.50fb398b4c5b940003e6.1",
@@ -33692,14 +33732,14 @@
       "technicalReviewHash": "881d98b5e801ca06ddb21770476607dfe7004bae6807bce46c5198592bc6eac1"
     },
     {
-      "key": "source.11118d3f171862e49342.1",
-      "text": "Wenn Sie Fragen zu unserem Kinderprogramm haben, wenden Sie sich bitte an unser Gemeindeteam. Wir helfen Ihnen gerne weiter.",
+      "key": "source.8e075d6ce6b6292aa4e3.1",
+      "text": "Information zu unserem Kinderprogramm: Bei Fragen wenden Sie sich bitte an unser Gemeindeteam. Wir helfen Ihnen gerne weiter.",
       "source": "src/announcements/specialPresets.ts",
       "line": 12,
       "context": "property:text",
       "status": "excluded",
-      "exclusionReason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback.",
-      "technicalReviewHash": "1bfe981a0d3b7cff7631f96b0763a16a05d4620f178d50a6062bef97b9af6015"
+      "exclusionReason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design.",
+      "technicalReviewHash": "19363c7546170bbf076ecdbc5156d48de5daaca3d75a74374c543ec5555f22b4"
     },
     {
       "key": "source.1c6000b05cc8c27233a5.1",
@@ -33712,14 +33752,14 @@
       "technicalReviewHash": "ef9dea438a838f6e3e885080a4d9b367b21e7a655eec73b487681dbe974cfaa4"
     },
     {
-      "key": "source.685769452fb77a7bf767.1",
-      "text": "Nach dem Gottesdienst sind Sie herzlich zum Gespräch eingeladen. Wenn Sie Fragen haben oder jemanden ansprechen möchten, wenden Sie sich gerne an unser Gemeindeteam.",
+      "key": "source.bde3d845764b20505813.1",
+      "text": "Sehr geehrte Gäste, im Anschluss an den Gottesdienst sind Sie herzlich zum Gespräch eingeladen. Bei Fragen oder Gesprächswunsch wenden Sie sich bitte an unser Gemeindeteam.",
       "source": "src/announcements/specialPresets.ts",
       "line": 13,
       "context": "property:text",
       "status": "excluded",
-      "exclusionReason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback.",
-      "technicalReviewHash": "c5610d45c74d5ebf3256f13d49c367c5b41ac1d9f75f40ab6b5eb8552e1a94c9"
+      "exclusionReason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design.",
+      "technicalReviewHash": "bf95cb2ce81153899d5caad79225fc3266863a9960cab46d3da28b713b4c9f2e"
     },
     {
       "key": "source.eca9d73fe52fac719fab.1",
@@ -33732,14 +33772,14 @@
       "technicalReviewHash": "488f393ee857caf076899203d4b1ff92a3616b5f693c10bcd389cebc68f7ed9c"
     },
     {
-      "key": "source.c3402288ef0a5d388b1a.1",
-      "text": "Wenn Sie etwas verloren oder gefunden haben, wenden Sie sich bitte an unser Gemeindeteam. Vielen Dank für Ihre Mithilfe.",
+      "key": "source.4f610154d2b6e96c20a7.1",
+      "text": "Information zu Fundsachen: Wenn Sie etwas verloren oder gefunden haben, wenden Sie sich bitte an unser Gemeindeteam. Vielen Dank für Ihre Mithilfe.",
       "source": "src/announcements/specialPresets.ts",
       "line": 14,
       "context": "property:text",
       "status": "excluded",
-      "exclusionReason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback.",
-      "technicalReviewHash": "b60435f5b2f1d9b958fd8ff172d3fabd02c42d20c18630bb42a54a35bb85e157"
+      "exclusionReason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design.",
+      "technicalReviewHash": "726c2390569aaea4dde9fea0a7c63c2ded14581b9ec303f37280428a5e1c9d02"
     },
     {
       "key": "source.6886e861039b24122292.1",
@@ -33752,14 +33792,14 @@
       "technicalReviewHash": "461564fb5c546877570c3d1f22ae0d83bf5af15dd5cc9154dbfaf6e37ac038a5"
     },
     {
-      "key": "source.82a7d9b3694519b44b65.1",
-      "text": "Bitte verlassen Sie nach dem Gottesdienst den Saal, damit wir ihn für die nächste Nutzung vorbereiten können. Vielen Dank für Ihr Verständnis.",
+      "key": "source.5d680380c8e06563dd68.1",
+      "text": "Sehr geehrte Gäste, bitte beachten Sie: Der Saal wird jetzt für die nächste Nutzung vorbereitet. Wir bitten Sie, ihn zügig zu verlassen, und denken Sie bitte an Ihre persönlichen Gegenstände. Vielen Dank für Ihr Verständnis.",
       "source": "src/announcements/specialPresets.ts",
       "line": 15,
       "context": "property:text",
       "status": "excluded",
-      "exclusionReason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback.",
-      "technicalReviewHash": "295517fe4bc87c32c5f89ed5ad042a7dd6127ac558484bb35c637dbd8a87a278"
+      "exclusionReason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design.",
+      "technicalReviewHash": "77a33bbb924ac10eab6ca8af78d49fa5ab8f90052244031196d64751cdb03f4b"
     },
     {
       "key": "source.18c05054550d9ce223ee.1",
@@ -33772,14 +33812,14 @@
       "technicalReviewHash": "aff39a8dbb194ad24d48251d950fe5a736e131a213afdd48e5a64f2087783cc1"
     },
     {
-      "key": "source.f204324ad69ae9b2ef71.1",
-      "text": "Wir machen eine kurze Pause. Bitte achten Sie auf die weiteren Hinweise zum Fortsetzen des Programms. Vielen Dank für Ihre Geduld.",
+      "key": "source.f306aaca2a3a3687cc08.1",
+      "text": "Sehr geehrte Gäste, wir legen eine kurze Pause ein. Bitte achten Sie auf weitere Durchsagen zur Fortsetzung des Programms. Vielen Dank für Ihre Geduld.",
       "source": "src/announcements/specialPresets.ts",
       "line": 16,
       "context": "property:text",
       "status": "excluded",
-      "exclusionReason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback.",
-      "technicalReviewHash": "3fb800630b6dc5b10747f1a827eec47b1fd3baf9f6220ed8fb232db273c42bd2"
+      "exclusionReason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design.",
+      "technicalReviewHash": "05c63ce002c8503e8e593e5564af77eb000063ec01a635a728ef18cd2a393145"
     },
     {
       "key": "source.5a27470c69e639473d5f.1",
@@ -33792,14 +33832,14 @@
       "technicalReviewHash": "dbc59237c6e44d2530176813d4618687f9057d0817e2f4b1f05a7810484ddeac"
     },
     {
-      "key": "source.9f2c357cb40d05b963e1.1",
-      "text": "Wenn Sie Unterstützung benötigen oder Fragen haben, sprechen Sie bitte unser Gemeindeteam an. Wir helfen Ihnen gerne weiter.",
+      "key": "source.2a06197bdaee99f5234e.1",
+      "text": "Sehr geehrte Gäste, wenn Sie Unterstützung benötigen, zum Beispiel mit dem Rollstuhl oder bei der Orientierung, sprechen Sie bitte unser Gemeindeteam an. Wir helfen Ihnen gerne weiter.",
       "source": "src/announcements/specialPresets.ts",
       "line": 17,
       "context": "property:text",
       "status": "excluded",
-      "exclusionReason": "Manually selected bilingual speech content, intentionally excluded from regional interface rewriting. DE and EN versions are explicitly authored; no automatic playback.",
-      "technicalReviewHash": "e13dbda6e5185f14f507682f7a602f455224f5f7c35b69e1066b6d062d6689f0"
+      "exclusionReason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design.",
+      "technicalReviewHash": "e0b7dd9b79d48760a5600a79879c6d99faf56879bea132b03ab465efdbd5ca35"
     },
     {
       "key": "source.28a18561704188e4b181.1",

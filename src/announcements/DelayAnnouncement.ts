@@ -6,11 +6,18 @@ export function buildDelayAnnouncement(times:Times|null,now:number):SpokenAnnoun
  if(!times||![times.plannedAtMs,times.effectiveAtMs,now].every(Number.isFinite))return null;
  const text=serviceDelayText({...times,revision:0},now);
  if(!text)return null;
- const reason=times.reason.trim(),early=serviceStartsEarly(times);
- const englishBase=serviceDelayText({...times,revision:0},now,'en');
- const englishText=!reason||times.reasonEn?.trim()?[englishBase,early||englishBase?.includes('Thank you')?'':'Thank you for your patience.',times.reasonEn?.trim()].filter(Boolean).join(' '):undefined;
+ const sentence=(value?:string)=>{const text=value?.trim()??'';return text&&!/[.!?…]$/.test(text)?text+'.':text};
+ const reason=times.reason.trim(),early=serviceStartsEarly(times),spokenReason=sentence(reason),spokenReasonEn=sentence(times.reasonEn);
+ // Spoken in the style of station announcements; the screen keeps the short notice from serviceDelayText.
+ const german=early
+  ?['Sehr geehrte Gäste, bitte beachten Sie: Unser Gottesdienst beginnt heute einige Minuten früher als geplant.',spokenReason,'Bitte nehmen Sie rechtzeitig Ihre Plätze ein. Vielen Dank.']
+  :['Sehr geehrte Gäste, bitte beachten Sie: Der Beginn unseres Gottesdienstes verzögert sich heute um einige Minuten.',spokenReason,'Wir bitten um Ihr Verständnis.'];
+ const english=early
+  ?['Dear guests, please note: today’s service will begin a few minutes earlier than planned.',spokenReasonEn,'Please take your seats in good time. Thank you.']
+  :['Dear guests, please note: the start of today’s service is delayed by a few minutes.',spokenReasonEn,'We apologise for any inconvenience.'];
+ const englishText=!reason||times.reasonEn?.trim()?english.filter(Boolean).join(' '):undefined;
  const revision=JSON.stringify([times.plannedAtMs,times.effectiveAtMs,reason,times.reasonEn]);
- return{id:'service-delay',title:early?'Früherer Gottesdienstbeginn':'Verspätung des Gottesdienstes',text:[text,early||text.includes('Bitte haben Sie')?'':'Bitte haben Sie noch einen Moment Geduld.',reason].filter(Boolean).join(' '),...(englishText?{englishText}:{}),revision,priority:'normal'};
+ return{id:'service-delay',title:early?'Früherer Gottesdienstbeginn':'Verspätung des Gottesdienstes',text:german.filter(Boolean).join(' '),...(englishText?{englishText}:{}),revision,priority:'normal'};
 }
 /** Separate from interval messages: settle changes and repeat an eligible notice every three minutes. */
 export class DelayAnnouncementGate{

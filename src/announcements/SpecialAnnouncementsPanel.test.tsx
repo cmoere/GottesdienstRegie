@@ -37,9 +37,9 @@ describe('special announcement controls',()=>{
   usePreferences.setState({language:'de',germanRegion:null});const save=vi.fn(async()=>{});
   render(<SpecialAnnouncementsPanel value={[]} rows={[]} onSave={save} disabled={false}/>);
   fireEvent.change(screen.getByLabelText('Gespeicherte Sonderansage oder Meldung'),{target:{value:'preset:welcome'}});
-  expect(screen.getByText(/Herzlich willkommen in unserer Gemeinde/)).toBeInTheDocument();expect(calls.start).not.toHaveBeenCalled();expect(save).not.toHaveBeenCalled();
+  expect(screen.getByText(/herzlich willkommen in der Philippus Gemeinde/)).toBeInTheDocument();expect(calls.start).not.toHaveBeenCalled();expect(save).not.toHaveBeenCalled();
   expect(screen.queryByLabelText('Sprache der Vorlage')).toBeNull();
-  expect(screen.getByText(/Welcome to our church/)).toBeInTheDocument();
+  expect(screen.getByText(/welcome to Philippus Church/)).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button',{name:'Sonderansage abspielen'}));await waitFor(()=>expect(calls.start).toHaveBeenCalledWith({kind:'preset',id:'welcome'}));
-  fireEvent.click(screen.getByRole('button',{name:'Als eigene Sonderansage bearbeiten'}));expect(screen.getByLabelText('Ansagetext')).toHaveValue('Herzlich willkommen in unserer Gemeinde. Bitte nehmen Sie Platz. Unser Gottesdienst beginnt in Kürze.');expect(screen.getByLabelText('Englischer Ansagetext (optional)')).toHaveValue('Welcome to our church. Please take your seats. Our service will begin shortly.');expect(save).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole('button',{name:'Als eigene Sonderansage bearbeiten'}));expect(screen.getByLabelText('Ansagetext')).toHaveValue('Sehr geehrte Gäste, herzlich willkommen in der Philippus Gemeinde. Unser Gottesdienst beginnt in Kürze. Bitte nehmen Sie jetzt Ihre Plätze ein. Wir wünschen Ihnen einen gesegneten Gottesdienst.');expect(screen.getByLabelText('Englischer Ansagetext (optional)')).toHaveValue('Dear guests, welcome to Philippus Church. Our service will begin shortly. Please take your seats now. We wish you a blessed service.');expect(save).not.toHaveBeenCalled();
  });

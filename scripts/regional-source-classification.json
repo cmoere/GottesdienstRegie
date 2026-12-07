@@ -14525,6 +14525,126 @@
       "context": "VariableDeclaration",
       "text": "Strophe {expression1}",
       "reason": "2026-12-07: Default section label written into the song document when pasted text has no headings; persisted presentation content, not UI copy."
+    },
+    "source.d58c1effd9e5ff7201a2.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Sehr geehrte Gäste, bitte beachten Sie: Unser Gottesdienst beginnt heute einige Minuten früher als geplant.",
+      "reason": "2026-12-07: Spoken visitor announcement (German with English version by design), reworded in the style of station announcements; read aloud in the hall, not operator UI."
+    },
+    "source.84ef4fba444d362216c4.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Bitte nehmen Sie rechtzeitig Ihre Plätze ein. Vielen Dank.",
+      "reason": "2026-12-07: Spoken visitor announcement (German with English version by design), reworded in the style of station announcements; read aloud in the hall, not operator UI."
+    },
+    "source.9235c2ba30add112e522.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Sehr geehrte Gäste, bitte beachten Sie: Der Beginn unseres Gottesdienstes verzögert sich heute um einige Minuten.",
+      "reason": "2026-12-07: Spoken visitor announcement (German with English version by design), reworded in the style of station announcements; read aloud in the hall, not operator UI."
+    },
+    "source.02ebfe64d88e1d0eee48.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Wir bitten um Ihr Verständnis.",
+      "reason": "2026-12-07: Spoken visitor announcement (German with English version by design), reworded in the style of station announcements; read aloud in the hall, not operator UI."
+    },
+    "source.d18bca05efaf12b441d6.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Dear guests, please note: today’s service will begin a few minutes earlier than planned.",
+      "reason": "2026-12-07: Spoken visitor announcement (German with English version by design), reworded in the style of station announcements; read aloud in the hall, not operator UI."
+    },
+    "source.b240a0fe842ef6411625.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Please take your seats in good time. Thank you.",
+      "reason": "2026-12-07: Spoken visitor announcement (German with English version by design), reworded in the style of station announcements; read aloud in the hall, not operator UI."
+    },
+    "source.99eb1eed3e34b971cd99.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Dear guests, please note: the start of today’s service is delayed by a few minutes.",
+      "reason": "2026-12-07: Spoken visitor announcement (German with English version by design), reworded in the style of station announcements; read aloud in the hall, not operator UI."
+    },
+    "source.50774132b207a6889333.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "We apologise for any inconvenience.",
+      "reason": "2026-12-07: Spoken visitor announcement (German with English version by design), reworded in the style of station announcements; read aloud in the hall, not operator UI."
+    },
+    "source.b61ef8d2c155ae6f5829.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Sehr geehrte Gäste, herzlich willkommen in der Philippus Gemeinde. Unser Gottesdienst beginnt in Kürze. Bitte nehmen Sie jetzt Ihre Plätze ein. Wir wünschen Ihnen einen gesegneten Gottesdienst.",
+      "reason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design."
+    },
+    "source.3badc7d4e6509d04c6ed.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Sehr geehrte Gäste, bitte beachten Sie: Der Beginn unseres Gottesdienstes verzögert sich heute um einige Minuten. Wir bitten um Ihr Verständnis.",
+      "reason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design."
+    },
+    "source.32dfbbdebf6d27e6d162.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Sehr geehrte Gäste, bitte beachten Sie: Aufgrund einer technischen Störung verzögert sich der weitere Ablauf um wenige Minuten. Unser Team arbeitet bereits an der Behebung. Wir bitten um Ihr Verständnis.",
+      "reason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design."
+    },
+    "source.7b27fe274dbfab7b0ae0.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Achtung, dies ist eine Tonprobe unserer Lautsprecheranlage. Es handelt sich nur um einen Test. Vielen Dank.",
+      "reason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design."
+    },
+    "source.170643d85fa5e0c7cd16.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Sehr geehrte Gäste, bitte stellen Sie Ihre Mobiltelefone während des Gottesdienstes lautlos. Vielen Dank, dass Sie zu einer ruhigen Atmosphäre beitragen.",
+      "reason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design."
+    },
+    "source.d0fd0e7f3de8dbb3c051.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Sehr geehrte Gäste, aus Sicherheitsgründen bitten wir Sie, Gänge, Ausgänge sowie alle Flucht- und Rettungswege jederzeit freizuhalten. Bitte stellen Sie dort keine Taschen, Kinderwagen oder andere Gegenstände ab, damit im Notfall alle das Gebäude sicher verlassen können und Rettungskräfte freien Zugang haben. Vielen Dank für Ihre Mithilfe.",
+      "reason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design."
+    },
+    "source.8e075d6ce6b6292aa4e3.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Information zu unserem Kinderprogramm: Bei Fragen wenden Sie sich bitte an unser Gemeindeteam. Wir helfen Ihnen gerne weiter.",
+      "reason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design."
+    },
+    "source.bde3d845764b20505813.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Sehr geehrte Gäste, im Anschluss an den Gottesdienst sind Sie herzlich zum Gespräch eingeladen. Bei Fragen oder Gesprächswunsch wenden Sie sich bitte an unser Gemeindeteam.",
+      "reason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design."
+    },
+    "source.4f610154d2b6e96c20a7.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Information zu Fundsachen: Wenn Sie etwas verloren oder gefunden haben, wenden Sie sich bitte an unser Gemeindeteam. Vielen Dank für Ihre Mithilfe.",
+      "reason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design."
+    },
+    "source.5d680380c8e06563dd68.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Sehr geehrte Gäste, bitte beachten Sie: Der Saal wird jetzt für die nächste Nutzung vorbereitet. Wir bitten Sie, ihn zügig zu verlassen, und denken Sie bitte an Ihre persönlichen Gegenstände. Vielen Dank für Ihr Verständnis.",
+      "reason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design."
+    },
+    "source.f306aaca2a3a3687cc08.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Sehr geehrte Gäste, wir legen eine kurze Pause ein. Bitte achten Sie auf weitere Durchsagen zur Fortsetzung des Programms. Vielen Dank für Ihre Geduld.",
+      "reason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design."
+    },
+    "source.2a06197bdaee99f5234e.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Sehr geehrte Gäste, wenn Sie Unterstützung benötigen, zum Beispiel mit dem Rollstuhl oder bei der Orientierung, sprechen Sie bitte unser Gemeindeteam an. Wir helfen Ihnen gerne weiter.",
+      "reason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design."
     }
   },
   "reviewedTechnicalFiles": {

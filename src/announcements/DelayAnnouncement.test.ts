@@ -4,12 +4,12 @@ const now=new Date('2026-12-06T09:30:00Z').getTime();
 const times={plannedAtMs:now,effectiveAtMs:now+15*60_000,reason:'Organisatorische Gründe'};
 describe('automatic delay announcement',()=>{
  it('names no clock time and appends the literal reason without a Grund prefix',()=>{
-  expect(buildDelayAnnouncement(times,now)?.text).toBe('Unser Gottesdienst beginnt etwas später. Bitte haben Sie noch einen Moment Geduld. Organisatorische Gründe');
+  expect(buildDelayAnnouncement(times,now)?.text).toBe('Sehr geehrte Gäste, bitte beachten Sie: Der Beginn unseres Gottesdienstes verzögert sich heute um einige Minuten. Organisatorische Gründe. Wir bitten um Ihr Verständnis.');
   expect(buildDelayAnnouncement({...times,reason:''},now)?.text).not.toContain('Grund');
  });
  it('detects an overdue planned start but does not announce an on-time future service',()=>{
   expect(buildDelayAnnouncement({...times,effectiveAtMs:now},now-1)).toBeNull();
-  expect(buildDelayAnnouncement({...times,effectiveAtMs:now},now)?.text).toContain('Bitte haben Sie');
+  expect(buildDelayAnnouncement({...times,effectiveAtMs:now},now)?.text).toContain('Wir bitten um Ihr Verständnis');
  });
  it('settles for two seconds, waits behind another announcement and repeats only after the three-minute interval',()=>{
   const gate=new DelayAnnouncementGate();
