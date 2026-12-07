@@ -14645,6 +14645,78 @@
       "context": "property:text",
       "text": "Sehr geehrte Gäste, wenn Sie Unterstützung benötigen, zum Beispiel mit dem Rollstuhl oder bei der Orientierung, sprechen Sie bitte unser Gemeindeteam an. Wir helfen Ihnen gerne weiter.",
       "reason": "2026-12-07: Bilingual spoken announcement templates for visitors in the hall, reworded in the style of station announcements; German and English are both shown and spoken by design."
+    },
+    "source.93fd8374a64e34e74d4f.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:title",
+      "text": "Rauchen und Cannabis",
+      "reason": "2026-12-07: Bilingual spoken announcement templates for visitors (smoking and cannabis, alcohol), station-announcement style; German and English are both shown and spoken by design."
+    },
+    "source.38d3cea4eb8ab2326a2a.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Sehr geehrte Gäste, wir weisen darauf hin, dass das Rauchen sowie der Konsum von Cannabis im Gebäude und auf dem gesamten Gemeindegelände nicht gestattet sind. Dies gilt auch für E-Zigaretten und Verdampfer. Vielen Dank für Ihr Verständnis.",
+      "reason": "2026-12-07: Bilingual spoken announcement templates for visitors (smoking and cannabis, alcohol), station-announcement style; German and English are both shown and spoken by design."
+    },
+    "source.5b2fe8c8c726cddd6a23.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:title",
+      "text": "Alkohol und alkoholische Getränke",
+      "reason": "2026-12-07: Bilingual spoken announcement templates for visitors (smoking and cannabis, alcohol), station-announcement style; German and English are both shown and spoken by design."
+    },
+    "source.5fdfd6e233a752200109.1": {
+      "source": "src/announcements/specialPresets.ts",
+      "context": "property:text",
+      "text": "Sehr geehrte Gäste, bitte beachten Sie: Der Konsum von Alkohol sowie das Mitführen alkoholischer Getränke sind im Gebäude und auf dem gesamten Gemeindegelände nicht gestattet. Vielen Dank für Ihr Verständnis.",
+      "reason": "2026-12-07: Bilingual spoken announcement templates for visitors (smoking and cannabis, alcohol), station-announcement style; German and English are both shown and spoken by design."
+    },
+    "source.781cc65085162b0eb12f.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "ConditionalExpression",
+      "text": "circa {expression1} Minuten",
+      "reason": "2026-12-07: Spoken visitor delay and early-start announcement with the approximate shift (circa, rounded to five minutes), station-announcement style; German with English version by design."
+    },
+    "source.a68774e8a21f47f0887d.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "ConditionalExpression",
+      "text": "einige Minuten",
+      "reason": "2026-12-07: Spoken visitor delay and early-start announcement with the approximate shift (circa, rounded to five minutes), station-announcement style; German with English version by design."
+    },
+    "source.f5302d89472ea39aca57.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "ConditionalExpression",
+      "text": "about {expression1} minutes",
+      "reason": "2026-12-07: Spoken visitor delay and early-start announcement with the approximate shift (circa, rounded to five minutes), station-announcement style; German with English version by design."
+    },
+    "source.9e57feea2ed8e41ac98d.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "ConditionalExpression",
+      "text": "a few minutes",
+      "reason": "2026-12-07: Spoken visitor delay and early-start announcement with the approximate shift (circa, rounded to five minutes), station-announcement style; German with English version by design."
+    },
+    "source.8e704eeb350f61207aac.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Sehr geehrte Gäste, bitte beachten Sie: Unser Gottesdienst beginnt heute {expression1} früher als geplant.",
+      "reason": "2026-12-07: Spoken visitor delay and early-start announcement with the approximate shift (circa, rounded to five minutes), station-announcement style; German with English version by design."
+    },
+    "source.cc23ffc39bd306b30379.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Sehr geehrte Gäste, bitte beachten Sie: Der Beginn unseres Gottesdienstes verzögert sich heute um {expression1}.",
+      "reason": "2026-12-07: Spoken visitor delay and early-start announcement with the approximate shift (circa, rounded to five minutes), station-announcement style; German with English version by design."
+    },
+    "source.4ebb69e513faec488908.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Dear guests, please note: today’s service will begin {expression1} earlier than planned.",
+      "reason": "2026-12-07: Spoken visitor delay and early-start announcement with the approximate shift (circa, rounded to five minutes), station-announcement style; German with English version by design."
+    },
+    "source.db921b45f1e2be279d2c.1": {
+      "source": "src/announcements/DelayAnnouncement.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "Dear guests, please note: the start of today’s service is delayed by {expression1}.",
+      "reason": "2026-12-07: Spoken visitor delay and early-start announcement with the approximate shift (circa, rounded to five minutes), station-announcement style; German with English version by design."
     }
   },
   "reviewedTechnicalFiles": {
