@@ -2,10 +2,19 @@ export const editorFonts=['Cera Pro','Inter','Aptos','Aptos Display','Agency FB'
 
 export const allEditorFonts=[...editorFonts,'Roboto','Open Sans','Montserrat','Poppins','Lato','Source Sans 3','Source Serif 4','Nunito Sans','Raleway','Oswald','Merriweather','Merriweather Sans','Playfair Display','Noto Sans','Noto Serif','Ubuntu','Fira Sans','Work Sans','DM Sans','Manrope','Rubik','Mulish','Karla','Libre Franklin','Libre Baskerville','Libre Caslon Text','PT Sans','PT Serif','IBM Plex Sans','IBM Plex Serif','IBM Plex Mono','Josefin Sans','Quicksand','Cabin','Bebas Neue','Barlow','Archivo','Arvo','Crimson Text','Cormorant Garamond','Exo 2','Titillium Web','Space Grotesk','Lexend','Atkinson Hyperlegible','League Spartan','Outfit','Sora','Urbanist','Plus Jakarta Sans','Assistant','Hind','Vollkorn','Lora','Cinzel','Anton','Comfortaa','Caveat','Dancing Script','Abril Fatface','Spectral','Zilla Slab','Alegreya','Alegreya Sans','Cardo','Domine','EB Garamond','Figtree','Inconsolata','JetBrains Mono','Afacad','Albert Sans','Alumni Sans','Amatic SC','Bitter','Bodoni Moda','Bricolage Grotesque','Chivo','Commissioner','Didact Gothic','Encode Sans','Epilogue','Fraunces','Geologica','Inter Tight','Jost','Kanit','Literata','Martel','Newsreader','Noto Sans Display','Noto Serif Display','Overpass','Prompt','Public Sans','Red Hat Display','Roboto Condensed','Roboto Slab','Sen','Signika','Source Code Pro','Teko','Unbounded','Varela Round','Yanone Kaffeesatz','Anek Latin','Asap','Asap Condensed','Be Vietnam Pro','BioRhyme','Black Han Sans','Bree Serif','Catamaran','Crete Round','Dosis','Familiar Pro','Fira Sans Condensed','Gelasio','Gloock','Heebo','Instrument Sans','K2D','Lalezar','Libre Bodoni','M PLUS 1p','Maven Pro','Nobile','Pathway Extreme','Questrial','Rokkitt','Schibsted Grotesk','Spline Sans','Syne','Trirong','Viga','Wix Madefor Display','Young Serif'] as const;
 
-export const fontStack=(font:string)=>font==='Cera Pro'?'"Cera Pro", "Aptos", "Inter", "Segoe UI", sans-serif':`"${font.replace(/"/g,'')}"`;
+const SERIF=/(serif|times|georgia|garamond|cambria|baskerville|bodoni|book|palatino|perpetua|centaur|constantia|didot|caslon|merriweather|playfair|lora|crimson|cormorant|spectral|vollkorn|literata|fraunces|cardo|domine|alegreya$|gelasio|rockwell|century(?! gothic)|high tower|goudy|bell mt|calisto|elephant|sylfaen)/i;
+const MONO=/(mono|consolas|courier|code|inconsolata)/i,SCRIPT=/(script|hand|brush|vivaldi|mistral|segoe print|kunstler|caveat|dancing|ink free|gigi|pristina)/i;
+/** The named font first, then a substitute of the same kind, so a missing font still looks close to the original. */
+export const fontStack=(font:string)=>{
+ if(font==='Cera Pro')return'"Cera Pro", "Aptos", "Inter", "Segoe UI", sans-serif';
+ const name=font.replace(/"/g,'');
+ return `"${name}", ${MONO.test(name)?'Consolas, "Courier New", monospace':SCRIPT.test(name)?'"Segoe Script", "Brush Script MT", cursive':SERIF.test(name)?'Georgia, "Times New Roman", serif':'"Segoe UI", Arial, sans-serif'}`;
+};
 
+/** Fonts of single words in imported texts (text runs). */
+function runFonts(value:unknown):string[]{if(typeof value!=='string'||!value.includes('"font"'))return[];try{const runs=JSON.parse(value);return Array.isArray(runs)?runs.map(run=>run?.font).filter((font):font is string=>typeof font==='string'):[]}catch{return[]}}
 export function usedPresentationFonts(items:import('./store').ServiceItem[]):string[]{
- const families=items.filter(item=>item.enabled&&!item.disabled).flatMap(item=>item.slides.filter(slide=>slide.enabled).flatMap(slide=>slide.elements.filter(element=>element.visible&&element.type==='text').map(element=>String(element.properties.fontFamily||'Cera Pro').split(',')[0].trim().replace(/^["']|["']$/g,''))));
+ const families=items.filter(item=>item.enabled&&!item.disabled).flatMap(item=>item.slides.filter(slide=>slide.enabled).flatMap(slide=>slide.elements.filter(element=>element.visible&&element.type==='text').map(element=>[String(element.properties.fontFamily||'Cera Pro'),...runFonts(element.properties.textRuns)].map(value=>value.split(',')[0].trim().replace(/^["']|["']$/g,''))).flat()));
  return [...new Set(families)].filter(name=>name&&!/^(serif|sans-serif|monospace|system-ui|inherit)$/i.test(name)).sort().slice(0,100);
 }
 export async function probeFontFamily(name:string):Promise<boolean|null>{

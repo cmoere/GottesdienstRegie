@@ -13901,6 +13901,144 @@
       "context": "property:title",
       "text": "{expression1} ({expression2}/{expression3})",
       "reason": "2026-12-07: Imported document data: default series name and step titles of the editable copy are persisted presentation content in the document language, like other imported titles; not operator interface text."
+    },
+    "source.b0f804931044e94bf883.1": {
+      "source": "src/vectorImage.ts",
+      "context": "CallExpression",
+      "text": "EMF_INVALID",
+      "reason": "2026-12-07: Internal identifier (error code, tag or media kind) of the import or vector-image path; never shown as operator text on its own."
+    },
+    "source.e5e78c50d9a69922e66b.1": {
+      "source": "electron/MediaRepository.ts",
+      "context": "BinaryExpression",
+      "text": "Medium",
+      "reason": "2026-12-07: Imported document data (media name fallback, effect token or layout value) persisted with the presentation content; not operator interface text."
+    },
+    "source.f97271f13de2e89fe999.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "property:media",
+      "text": "Verknüpfte oder nicht abspielbare Videos und Audios konnten nicht übernommen werden.",
+      "reason": "2026-12-07: Import warning of the PowerPoint editable copy. The persisted import report keeps the German source sentence; the native presentation:import handler shows it through localizeImportWarning(warning,nativeText), backed by an authored importWarningTemplates resource in all 31 packs."
+    },
+    "source.7e4ac82712c0dea3a1bf.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "property:fonts",
+      "text": "Einige eingebettete Schriften sind komprimiert oder dürfen nicht weitergegeben werden; dafür wird eine Ersatzschrift angezeigt.",
+      "reason": "2026-12-07: Import warning of the PowerPoint editable copy. The persisted import report keeps the German source sentence; the native presentation:import handler shows it through localizeImportWarning(warning,nativeText), backed by an authored importWarningTemplates resource in all 31 packs."
+    },
+    "source.7562fb58efacb4478dde.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "CallExpression",
+      "text": "Plain",
+      "reason": "2026-12-07: Imported document data (media name fallback, effect token or layout value) persisted with the presentation content; not operator interface text."
+    },
+    "source.1f589aae72a3a2b6049d.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "ReturnStatement",
+      "text": "{expression1}px {expression2}px {expression3}px rgba({expression4},{expression5},{expression6},{expression7})",
+      "reason": "2026-12-07: SVG/CSS markup template generated for imported lines, freeform shapes or text effects; attribute syntax and numbers only, no operator prose."
+    },
+    "source.32626442a67e6a2b0921.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "ConditionalExpression",
+      "text": "M{expression1},{expression2} H{expression3} V{expression4} H{expression5}",
+      "reason": "2026-12-07: SVG/CSS markup template generated for imported lines, freeform shapes or text effects; attribute syntax and numbers only, no operator prose."
+    },
+    "source.518b620f0583737d4e94.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "ConditionalExpression",
+      "text": "M{expression1},{expression2} C{expression3},{expression4} {expression5},{expression6} {expression7},{expression8}",
+      "reason": "2026-12-07: SVG/CSS markup template generated for imported lines, freeform shapes or text effects; attribute syntax and numbers only, no operator prose."
+    },
+    "source.0daa16668ff0d45b92e0.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "ConditionalExpression",
+      "text": "M{expression1},{expression2} L{expression3},{expression4}",
+      "reason": "2026-12-07: SVG/CSS markup template generated for imported lines, freeform shapes or text effects; attribute syntax and numbers only, no operator prose."
+    },
+    "source.206f44dd663cea5f7ec5.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "ConditionalExpression",
+      "text": "<marker id=\"{expression1}\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"{expression2}\" markerHeight=\"{expression3}\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"{expression4}\"/></marker>",
+      "reason": "2026-12-07: SVG/CSS markup template generated for imported lines, freeform shapes or text effects; attribute syntax and numbers only, no operator prose."
+    },
+    "source.1c6e91495fb0a7be0df7.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "VariableDeclaration",
+      "text": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{expression1}\" height=\"{expression2}\" viewBox=\"0 0 {expression3} {expression4}\"><defs>{expression5}{expression6}</defs><path d=\"{expression7}\" fill=\"none\" stroke=\"{expression8}\" stroke-width=\"{expression9}\"{expression10}{expression11}{expression12}/></svg>",
+      "reason": "2026-12-07: SVG/CSS markup template generated for imported lines, freeform shapes or text effects; attribute syntax and numbers only, no operator prose."
+    },
+    "source.2c9175a073d0ec9c266e.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "ArrowFunction",
+      "text": "calc({expression1} * var(--output-layout-unit, 1cqw))",
+      "reason": "2026-12-07: SVG/CSS markup template generated for imported lines, freeform shapes or text effects; attribute syntax and numbers only, no operator prose."
+    },
+    "source.cc566ccb6e5b27286d99.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "BinaryExpression",
+      "text": "{expression1} {expression2} {expression3} {expression4}",
+      "reason": "2026-12-07: Imported document data (media name fallback, effect token or layout value) persisted with the presentation content; not operator interface text."
+    },
+    "source.8cfe78c60b0082d07db1.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "BinaryExpression",
+      "text": "0 0 {expression1} {expression2}",
+      "reason": "2026-12-07: Imported document data (media name fallback, effect token or layout value) persisted with the presentation content; not operator interface text."
+    },
+    "source.41b161fdd36fb552c9d1.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "BinaryExpression",
+      "text": "{expression1} {expression2}",
+      "reason": "2026-12-07: Imported document data (media name fallback, effect token or layout value) persisted with the presentation content; not operator interface text."
+    },
+    "source.41bcc744e1bf45d386ab.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "BinaryExpression",
+      "text": "M{expression1}",
+      "reason": "2026-12-07: SVG/CSS markup template generated for imported lines, freeform shapes or text effects; attribute syntax and numbers only, no operator prose."
+    },
+    "source.4723e5699e6b9aceded4.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "BinaryExpression",
+      "text": "L{expression1}",
+      "reason": "2026-12-07: Imported document data (media name fallback, effect token or layout value) persisted with the presentation content; not operator interface text."
+    },
+    "source.50740845d7045a61c7ff.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "BinaryExpression",
+      "text": "C{expression1}",
+      "reason": "2026-12-07: Imported document data (media name fallback, effect token or layout value) persisted with the presentation content; not operator interface text."
+    },
+    "source.ccf9d834a7db6ebcd171.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "BinaryExpression",
+      "text": "Q{expression1}",
+      "reason": "2026-12-07: Imported document data (media name fallback, effect token or layout value) persisted with the presentation content; not operator interface text."
+    },
+    "source.7175d368e8f584ce519a.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "BinaryExpression",
+      "text": "A{expression1},{expression2} 0 {expression3} {expression4} {expression5},{expression6}",
+      "reason": "2026-12-07: Imported document data (media name fallback, effect token or layout value) persisted with the presentation content; not operator interface text."
+    },
+    "source.5d416eb68ca2c1bc3a2c.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "BinaryExpression",
+      "text": "Z",
+      "reason": "2026-12-07: Internal identifier (error code, tag or media kind) of the import or vector-image path; never shown as operator text on its own."
+    },
+    "source.1090b712be9c8128475e.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "CallExpression",
+      "text": "<path d=\"{expression1}\"{expression2}/>",
+      "reason": "2026-12-07: SVG/CSS markup template generated for imported lines, freeform shapes or text effects; attribute syntax and numbers only, no operator prose."
+    },
+    "source.cfdcd38c0c618e09c402.1": {
+      "source": "electron/PowerPointLayout.ts",
+      "context": "ReturnStatement",
+      "text": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{expression1}\" height=\"{expression2}\" viewBox=\"{expression3} {expression4} {expression5} {expression6}\" preserveAspectRatio=\"none\"><g fill=\"{expression7}\" fill-opacity=\"{expression8}\" stroke=\"{expression9}\" stroke-width=\"{expression10}\">{expression11}</g></svg>",
+      "reason": "2026-12-07: SVG/CSS markup template generated for imported lines, freeform shapes or text effects; attribute syntax and numbers only, no operator prose."
     }
   },
   "reviewedTechnicalFiles": {
@@ -13929,8 +14067,8 @@
       "reason": "Manually read in full 2026-10-16: stable VIDEO_ASSET_REQUIRED machine error code and technical media properties. Displayed asset titles come from user assets, not app prose. Any source change revokes this review."
     },
     "src/customFonts.ts": {
-      "sha256": "7c4f848658c6681640acbb65489250078a079d58de9f6173177c4cd624cf61a6",
-      "reason": "Manually read in full 2026-10-16: IndexedDB identities and proper font-family name Cera Pro are technical. No app-authored operator prose. Any source change revokes this review."
+      "sha256": "6fb07949142472261b8c3f5780c97ec716d3babdc5074ff57c64fa2b8d213296",
+      "reason": "Manually read in full 2026-10-16: IndexedDB identities and proper font-family name Cera Pro are technical. No app-authored operator prose. Any source change revokes this review. Reviewed 2026-12-07 diff: storage keys, MIME type, broadcast channel name and FontFace descriptors for fonts embedded in imported presentations; no operator-visible text."
     },
     "src/community/EventCommandService.ts": {
       "sha256": "667b3f9108f07950a8b6f17b8893a3e889e9590bdde10bfc809d50037308746b",
@@ -13961,8 +14099,8 @@
       "reason": "Manually read in full 2026-10-16: public event text measurement/pagination utility. Authored candidate is technical canvas font configuration; event titles/details remain supplied content. No operator prose. Any source change revokes this exact review."
     },
     "src/fonts.ts": {
-      "sha256": "4d4087ef6180e3785bd255dbc7c5cd59d1f1dc8c49de0fbd966d245c1c370dc5",
-      "reason": "Manually reviewed 2026-10-16: font-family proper names, CSS stacks and font-probing metadata must retain their technical identities. User-facing missing-font warnings live in separate components and remain in scope. The hash is over LF-normalized source; any content change requires a fresh review."
+      "sha256": "a1b3c02e652c8525905afc5338f36062ddc42932346a6b713d00a95dbeaf2e87",
+      "reason": "Manually reviewed 2026-10-16: font-family proper names, CSS stacks and font-probing metadata must retain their technical identities. User-facing missing-font warnings live in separate components and remain in scope. The hash is over LF-normalized source; any content change requires a fresh review. Reviewed 2026-12-07 diff: substitute font stacks (font-family identifiers and generic families) and reading font names from imported text runs; no operator-visible text."
     },
     "src/EventOverviewTable.tsx": {
       "sha256": "09e4f1084209a5bf752aa4db51de7fde2f0469224ca774864535c8b9f043b7ba",
@@ -14073,8 +14211,8 @@
       "reason": "Reviewed entire module: visitor announcement scroll composition, supplied public content and geometry only. No settings or other operator controls in this module. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/SlideRenderer.tsx": {
-      "sha256": "a584bce00bb4c1ff7716ac75d9baefe6548e41fbe1099b8a12f836f6341dd882",
-      "reason": "Reviewed 0.99.26 additions: typed visitor loop dispatch for sermons and PGB mottos only. Existing visitor content, geometry and media tokens retain their canonical presentation purpose; no operator controls were added here. Reviewed 2026-12-06 diff: only the local SocialNetworksView import and loop dispatch were added; no renderer-owned literal or geometry changed. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. Reviewed 2026-12-07 diff: only the text-runs import, a textDecoration style value and the ImportedTextContent wrapper that renders imported PowerPoint text runs; no operator-visible text was added."
+      "sha256": "42d862406fe222aded3fbe1019479ba12a29497c37e06910a1bc01bc67ea5978",
+      "reason": "Reviewed 0.99.26 additions: typed visitor loop dispatch for sermons and PGB mottos only. Existing visitor content, geometry and media tokens retain their canonical presentation purpose; no operator controls were added here. Reviewed 2026-12-06 diff: only the local SocialNetworksView import and loop dispatch were added; no renderer-owned literal or geometry changed. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. Reviewed 2026-12-07 diff: only the text-runs import, a textDecoration style value and the ImportedTextContent wrapper that renders imported PowerPoint text runs; no operator-visible text was added. Reviewed 2026-12-07 diff: entrance-animation style (withEntrance, keyframe names), cssDropShadow conversion, ImageElement with crop/shape/outline and the vector-image hook; CSS tokens and identifiers only, no operator-visible text."
     },
     "src/languageCatalog.ts": {
       "sha256": "f01c17273e48b2e62eabca71cd1a3f7b5c7d7fe69cc0c8a042f5df36006e7a31",

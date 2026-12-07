@@ -3064,6 +3064,8 @@
     "importWarning_f7d804dcc809": "E paar Bilder sinn in eenem Format, das ni angezeigt wern kann, oder sinn zu groß; die sinn weggelassn wordn.",
     "importWarning_3dd46895e2de": "E paar Diagramme, SmartArt-Grafikn oder eingebettete Objekte kunntn ni nachgebaut wern un fehln in dr bearbeitbarn Kopie.",
     "importWarning_4bb1ed82d63c": "Klick-Animationen sinn als einzelne Folienschritte übernomm wordn.",
-    "importWarning_07632f486afd": "Bei e paar Folien kunntn Layout oder Master ni gelesn wern; die sinn ohne deren Vorgabn übernomm wordn."
+    "importWarning_07632f486afd": "Bei e paar Folien kunntn Layout oder Master ni gelesn wern; die sinn ohne deren Vorgabn übernomm wordn.",
+    "importWarning_36bbb18e6668": "Verknüpfte oder ni abspielbare Videos un Audios kunntn ni übernomm wern.",
+    "importWarning_21f18ad93ce9": "E paar eingebettete Schriftn sinn komprimiert oder dürfn ni weitergebn wern; dafür werd e Ersatzschrift angezeigt."
   }
 }

@@ -3064,6 +3064,8 @@
     "importWarning_f7d804dcc809": "A paar Buidl san in am Format, des ma ned ozeign ko, oder san z'groß; de san weggelassn wordn.",
     "importWarning_3dd46895e2de": "A paar Diagramme, SmartArt-Grafikn oder eibettete Objekte hamma ned nachbaun kenna; de fehln in da bearbeitbarn Kopie.",
     "importWarning_4bb1ed82d63c": "Klick-Animationen san ois einzelne Folienschritt übernomma wordn.",
-    "importWarning_07632f486afd": "Bei a paar Folien hamma Layout oder Master ned lesn kenna; de san ohne eana Vorgabn übernomma wordn."
+    "importWarning_07632f486afd": "Bei a paar Folien hamma Layout oder Master ned lesn kenna; de san ohne eana Vorgabn übernomma wordn.",
+    "importWarning_36bbb18e6668": "Verknüpfte oder ned abspuibare Videos und Audios hamma ned übernehma kenna.",
+    "importWarning_21f18ad93ce9": "A paar eibettete Schriftn san komprimiert oder deaf ma ned weitagebn; dafür werd a Ersatzschrift ozeigt."
   }
 }

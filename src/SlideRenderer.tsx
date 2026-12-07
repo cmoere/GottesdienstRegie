@@ -27,6 +27,7 @@ import {AppClock} from './community/AppClock';
 import type { Slide, SlideElement } from "./store";
 import { fontStack } from "./fonts";
 import {readTextRuns,TextRunsContent} from './textRuns';
+import {useVectorImage} from './vectorImage';
 import {
   applyAudioRoute,
   defaultAudioRouting,
@@ -78,6 +79,7 @@ export function elementStyle(element: SlideElement): CSSProperties {
     textAlign: (value.align ?? "center") as CSSProperties["textAlign"],
     textShadow: shadows,
     textDecoration: value.textDecoration==="underline"?"underline":undefined,
+    ...(typeof value.shadow==="string"&&value.shadow?{filter:cssDropShadow(value.shadow)}:{}),
     WebkitTextStroke: String(value.textOutline ?? "") || undefined,
     padding: outputLength(Number(value.padding ?? 0) / 19.2),
     alignItems:
@@ -327,7 +329,7 @@ function RenderElement({
   startedAtMs:number;
 }) {
   if (!element.visible) return null;
-  const style = elementStyle(element),
+  const style = withEntrance(elementStyle(element),element,mode),
     properties = element.properties,
     src = String(properties.src ?? properties.url ?? "");
   if (element.type === "loop") {
@@ -361,15 +363,7 @@ function RenderElement({
     );
   }
   if (element.type === "image" && src)
-    return (
-      <img
-        className="slide-renderer-element media"
-        style={{...style,objectFit:properties.fit==='contain'?'contain':'cover'}}
-        src={src}
-        alt=""
-        loading={mode === "thumbnail" ? "lazy" : "eager"}
-      />
-    );
+    return <ImageElement style={style} properties={properties} src={src} mode={mode}/>;
   if (element.type === "video" && src)
     return (
       <RoutedMedia
@@ -766,4 +760,29 @@ export const SlideRenderer=memo(function SlideRenderer({
 function ImportedTextContent({properties}:{properties:SlideElement["properties"]}){
   const text=String(properties.text ?? ""),runs=useMemo(()=>readTextRuns(properties.textRuns,text),[properties.textRuns,text]);
   return runs?<TextRunsContent runs={runs}/>:<>{text}</>;
+}
+
+const ENTRANCE_EFFECTS=new Set(['fade','fly-left','fly-right','fly-top','fly-bottom','float-up','zoom','wipe-left','wipe-right','wipe-top','wipe-bottom','split']);
+/** Entrance animation of imported PowerPoint elements, played only on the live outputs when the element appears. */
+export function withEntrance(style:CSSProperties,element:SlideElement,mode:SlideRendererMode):CSSProperties{
+  const effect=String(element.properties.entranceEffect??'');
+  if((mode!=='live'&&mode!=='mirror')||!ENTRANCE_EFFECTS.has(effect))return style;
+  const duration=Math.max(0,Math.min(10000,Number(element.properties.entranceDurationMs)||500)),delay=Math.max(0,Math.min(60000,Number(element.properties.entranceDelayMs)||0));
+  return{...style,animation:`gdr-entrance-${effect} ${duration}ms cubic-bezier(.2,.7,.2,1) ${delay}ms backwards`};
+}
+
+/** Imported shadows are stored in slide units ("x y blur colour"); they scale with the output like everything else. */
+export function cssDropShadow(value:string){
+  const match=/^(-?[\d.]+)px (-?[\d.]+)px ([\d.]+)px (rgba\(\d{1,3},\d{1,3},\d{1,3},[\d.]+\))$/.exec(value);
+  return match?`drop-shadow(${outputLength(Number(match[1])/19.2)} ${outputLength(Number(match[2])/19.2)} ${outputLength(Number(match[3])/19.2)} ${match[4]})`:undefined;
+}
+/** Picture with optional crop (percent of the source per side), ellipse or rounded corners and an outline. */
+function ImageElement({style,properties,src,mode}:{style:CSSProperties;properties:SlideElement["properties"];src:string;mode:SlideRendererMode}){
+  const crop={left:Number(properties.cropLeft)||0,top:Number(properties.cropTop)||0,right:Number(properties.cropRight)||0,bottom:Number(properties.cropBottom)||0};
+  const cropped=crop.left+crop.right>0||crop.top+crop.bottom>0;
+  const frame:CSSProperties={...style,...(properties.imageShape==='ellipse'?{borderRadius:'50%'}:Number(properties.radius)>0?{borderRadius:outputLength(Number(properties.radius)/19.2)}:{}),...(Number(properties.strokeWidth)>0&&typeof properties.stroke==='string'?{border:`${outputLength(Number(properties.strokeWidth)/19.2)} solid ${properties.stroke}`,boxSizing:'border-box'}:{})};
+  const resolved=useVectorImage(src);
+  if(!cropped)return <img className="slide-renderer-element media" style={{...frame,objectFit:properties.fit==='contain'?'contain':properties.fit==='fill'?'fill':'cover'}} src={resolved} alt="" loading={mode === "thumbnail" ? "lazy" : "eager"}/>;
+  const visibleW=Math.max(1,100-crop.left-crop.right),visibleH=Math.max(1,100-crop.top-crop.bottom);
+  return <div className="slide-renderer-element media" style={{...frame,overflow:'hidden'}}><img style={{position:'absolute',width:`${10000/visibleW}%`,height:`${10000/visibleH}%`,left:`${-crop.left*100/visibleW}%`,top:`${-crop.top*100/visibleH}%`,objectFit:'fill',maxWidth:'none'}} src={resolved} alt="" loading={mode === "thumbnail" ? "lazy" : "eager"}/></div>;
 }

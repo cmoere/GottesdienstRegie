@@ -249,7 +249,7 @@ import {
 import { AudioEqualizerSettings } from "./AudioEqualizerSettings";
 import {shouldSyncBackgroundAudio} from './audioPreviewPolicy';
 import { playRoutedTone, routeAvailable } from "./audioRouting";
-import { installCeraPro, removeCeraPro, saveCeraPro } from "./customFonts";
+import { installCeraPro, removeCeraPro, saveCeraPro, installEmbeddedFonts, listenForEmbeddedFonts } from "./customFonts";
 import { serviceItemCommands, slideSvgDataUrl } from "./serviceItemCommands";
 import { ChangeHistoryWindow } from "./ChangeHistoryWindow";
 import {
@@ -9502,7 +9502,9 @@ export function App() {
   useEffect(()=>{if(output)return;void (window.desktop as any)?.platform?.appearance?.().then((value:{liquidGlass?:boolean})=>{document.documentElement.dataset.liquidGlass=String(Boolean(value?.liquidGlass))})},[output]);
   useEffect(() => {
     void installCeraPro().catch(() => false);
+    void installEmbeddedFonts().catch(() => 0);
     if (!output) prepareStandardTranslationPacks();
+    return listenForEmbeddedFonts();
   }, []);
   useEffect(() => {
     const syncPreferences = (event: StorageEvent) => {

@@ -16,6 +16,13 @@ export function children(node:Xml):Xml[]{
  const choice=node.children.find(n=>n.uri===MC&&n.name==='Choice'&&n.attrs.Requires?.trim().split(/\s+/).every(prefix=>supportedNamespaces.has(n.namespaces[prefix])));
  return (choice??node.children.find(n=>n.uri===MC&&n.name==='Fallback'))?.children??[];
 }
+/** PowerPoint transition (including PowerPoint 2010 effects) → closest transition of the editable copy. */
+export const POWERPOINT_TRANSITIONS:Record<string,'cut'|'fade'|'dissolve'|'slide'|'push'|'wipe'|'zoom'|'circle'|'iris'|'curtain'|'cube'|'flip'|'swing'|'flash'>={
+ cut:'cut',fade:'fade',dissolve:'dissolve',random:'fade',reveal:'fade',push:'push',pull:'slide',cover:'slide',gallery:'slide',conveyor:'slide',pan:'slide',
+ wipe:'wipe',blinds:'wipe',checker:'dissolve',comb:'wipe',strips:'wipe',randomBar:'dissolve',newsflash:'zoom',zoom:'zoom',vortex:'zoom',warp:'zoom',flythrough:'zoom',
+ circle:'circle',wheel:'circle',wheelReverse:'circle',ripple:'circle',diamond:'iris',plus:'iris',split:'curtain',doors:'curtain',window:'curtain',
+ prism:'cube',switch:'flip',flip:'flip',ferris:'swing',flash:'flash',glitter:'dissolve',honeycomb:'dissolve',shred:'dissolve',
+};
 export interface PowerPointSlide {
  sourceId:string;part:string;title:string;body:string;notes:string;hidden:boolean;
  advanceOnClick:boolean;advanceAfterSeconds?:number;
@@ -98,9 +105,9 @@ export async function inspectPowerPoint(bytes:Buffer):Promise<PowerPointInspecti
   const slide:PowerPointSlide={sourceId,part,title:title||`Folie ${slides.length+1}`,body:lines.join('\n'),notes,hidden:['0','false'].includes(tree.attrs.show),advanceOnClick:!transition||!['0','false'].includes(transition.attrs.advClick)};
   if(transition){
    if(transition.attrs.advTm!==undefined){const milliseconds=Number(transition.attrs.advTm);if(!Number.isSafeInteger(milliseconds)||milliseconds<0||milliseconds>86400000)throw Error('Ungültige PowerPoint-Folienzeit.');slide.advanceAfterSeconds=milliseconds/1000}
-   const effect=transition.children.find(n=>n.uri===P);let durationMs=transition.attrs.spd==='slow'?1000:transition.attrs.spd==='fast'?300:500;
+   const effect=children(transition).find(n=>n.uri===P||n.uri==='http://schemas.microsoft.com/office/powerpoint/2010/main');let durationMs=transition.attrs.spd==='slow'?1000:transition.attrs.spd==='fast'?300:500;
    const precise=transition.attrs['{http://schemas.microsoft.com/office/powerpoint/2010/main}dur'];if(precise!==undefined){durationMs=Number(precise);if(!Number.isSafeInteger(durationMs)||durationMs<0||durationMs>60000)throw Error('Ungültige PowerPoint-Übergangszeit.')}
-   if(effect){const direction=({l:'left',r:'right',u:'up',d:'down'} as const)[effect.attrs.dir as 'l'|'r'|'u'|'d'];slide.transition={kind:effect.name,durationMs,...(direction?{direction}:{})};if(!['fade','cut','push','pull','wipe','dissolve'].includes(effect.name))warnings.add('Ein Originalübergang kann in der bearbeitbaren Kopie abweichen.')}
+   if(effect){const direction=({l:'left',r:'right',u:'up',d:'down'} as const)[effect.attrs.dir as 'l'|'r'|'u'|'d'];slide.transition={kind:effect.name,durationMs,...(direction?{direction}:{})};if(!Object.hasOwn(POWERPOINT_TRANSITIONS,effect.name))warnings.add('Ein Originalübergang kann in der bearbeitbaren Kopie abweichen.')}
   }
   if(descendants(tree,'timing',P).length)warnings.add('Originalanimationen bleiben PowerPoint vorbehalten und werden in der bearbeitbaren Kopie nicht nachgebildet.');slides.push(slide);
  }

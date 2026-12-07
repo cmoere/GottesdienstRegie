@@ -3064,6 +3064,8 @@
     "importWarning_f7d804dcc809": "Ein paar Biller sind in en Format, dat nich anzeigt weern kann, oder sind to graut; de sind utlaoten wuorn.",
     "importWarning_3dd46895e2de": "Ein paar Diagramme, SmartArt-Grafiken oder inbettede Objekte konnen nich naobaut wäern un fehlt in de bearbeitbare Kopie.",
     "importWarning_4bb1ed82d63c": "Klick-Animatschonen sind as einzelne Folienschritte üöwernuommen wuorn.",
-    "importWarning_07632f486afd": "Bi ein paar Folien konnen Layout oder Master nich liäsen wäern; de sind sunner äöhre Vüörgaben üöwernuommen wuorn."
+    "importWarning_07632f486afd": "Bi ein paar Folien konnen Layout oder Master nich liäsen wäern; de sind sunner äöhre Vüörgaben üöwernuommen wuorn.",
+    "importWarning_36bbb18e6668": "Verknüppte oder nich afspielbare Videos un Audios konnen nich üöwernuommen wäern.",
+    "importWarning_21f18ad93ce9": "Ein paar inbettede Schriften sind tesammendrückt oder dröfft nich wiedergiewen wäern; dofür wäert ne Ersatzschrift anzeigt."
   }
 }

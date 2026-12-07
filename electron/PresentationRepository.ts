@@ -3,7 +3,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import JSZip from 'jszip';
-import {LAYOUT_WARNINGS,readPowerPointLayouts,type ImageTranscoder} from './PowerPointLayout';
+import {POWERPOINT_TRANSITIONS} from './PowerPointImport';
+import {LAYOUT_WARNINGS,readPowerPointLayouts,type EmbeddedMedia,type ImageTranscoder,type PowerPointLayouts} from './PowerPointLayout';
 import {expandBuilds} from './powerPointSteps';
 import {sanitizeRecoveryDocument} from '../src/presentationRecovery';
 import {atomicRename} from './atomicRename';
@@ -32,7 +33,7 @@ const plainXml=(value:string)=>decodeXml(value.replace(/<[^>]+>/g,' ').replace(/
 function powerPointSourceIds(doc:any):string[]{
  const ids:string[]=[];for(const item of Array.isArray(doc?.items)?doc.items:[]){const id=item?.metadata?.powerPointSourceHash;if(id!==undefined){if(typeof id!=='string'||!/^[a-f0-9]{64}$/.test(id))throw Error('POWERPOINT_SOURCE_ID_INVALID');ids.push(id)}}return[...new Set(ids)];
 }
-type ImportedTransition={type:'cut'|'fade'|'crossfade'|'dissolve'|'slide'|'wipe';durationMs:number;direction:'left'|'right'|'up'|'down';easing:'standard';reverseOnPrevious:boolean};
+type ImportedTransition={type:'cut'|'fade'|'crossfade'|'dissolve'|'slide'|'wipe'|'push'|'zoom'|'circle'|'iris'|'curtain'|'cube'|'flip'|'swing'|'flash';durationMs:number;direction:'left'|'right'|'up'|'down';easing:'standard';reverseOnPrevious:boolean};
 function importedPresentation(title:string,pages:Array<ImportedPage&{transition?:ImportedTransition}>,sourceFormat:string){
   const stamp=now(),itemId=randomUUID(),textElement=(text:string)=>({id:randomUUID(),type:'text',name:'Text',x:180,y:220,width:1560,height:640,rotation:0,opacity:1,locked:false,visible:true,zIndex:1,properties:{text,fontFamily:'Cera Pro',fontSize:58,fontWeight:600,color:'#ffffff',align:'center',verticalAlign:'center',lineHeight:1.18,padding:24}}),imageElement=(src:string)=>({id:randomUUID(),type:'image',name:'Importierte Vorschau',x:0,y:0,width:1920,height:1080,rotation:0,opacity:1,locked:false,visible:true,zIndex:1,properties:{src,fit:'contain'}});
   const slides=(pages.length?pages:[{title:'Importierte Präsentation',body:'Keine lesbaren Folieninhalte gefunden.'}]).map((page,index)=>{const id=randomUUID(),body=page.body?.trim()||page.title?.trim()||`Folie ${index+1}`;return{id,itemId,order:index,enabled:page.hidden!==true,title:page.title?.trim()||`Folie ${index+1}`,body,background:'#263640',elements:page.image?[imageElement(page.image)]:[textElement(body)],transition:'fade',transitionDuration:350,transitionOverride:page.transition??null,notes:'',timing:{}}});
@@ -57,7 +58,7 @@ export class PresentationRepository {
   private recoveryWrites:Promise<unknown>=Promise.resolve();
   private stateWrites:Promise<unknown>=Promise.resolve();
   private sessionStart?:Promise<{summary:PresentationSummary;document:Record<string,any>}|null>;
-  constructor(private readonly root:string,private readonly documentImporter?:DocumentImportService,private readonly imageTranscoder?:ImageTranscoder){
+  constructor(private readonly root:string,private readonly documentImporter?:DocumentImportService,private readonly imageTranscoder?:ImageTranscoder,private readonly mediaImporter?:(media:EmbeddedMedia)=>Promise<string>){
       this.powerPointSources=new PowerPointSourceStore(root);
     this.presentations=path.join(root,'presentations');
     this.backups=path.join(root,'backups');
@@ -116,19 +117,27 @@ export class PresentationRepository {
   async setFlag(id:string,flag:'archived'|'trashed',value:boolean){const doc=await this.read(id);if(!doc)throw new Error('PRESENTATION_NOT_FOUND');doc[flag]=value;await this.save(doc);return this.summary(doc)}
   async importDocument(sourcePath:string){const extension=path.extname(sourcePath).toLowerCase(),title=path.basename(sourcePath,extension);if(extension==='.pptx'){
  const stat=await fs.stat(sourcePath);if(!stat.isFile()||stat.size>128*1024*1024)throw Error('Die PowerPoint-Datei ist zu groß oder ungültig.');
- const source=await this.powerPointSources.putFile(sourcePath),result=source.inspection,layouts=await readPowerPointLayouts(await fs.readFile(sourcePath),result.slides.map(slide=>slide.part),this.imageTranscoder).catch(()=>({slides:[],warnings:['Eine Folie konnte nicht vollständig gelesen werden.']})),template=importedPresentation(title,result.slides.map(({title,body,hidden})=>({title,body,hidden})),'pptx'),item=template.items[0];
+ const source=await this.powerPointSources.putFile(sourcePath),result=source.inspection,layouts=await readPowerPointLayouts(await fs.readFile(sourcePath),result.slides.map(slide=>slide.part),this.imageTranscoder).catch(():PowerPointLayouts=>({slides:[],warnings:['Eine Folie konnte nicht vollständig gelesen werden.']})),template=importedPresentation(title,result.slides.map(({title,body,hidden})=>({title,body,hidden})),'pptx'),item=template.items[0];
  item.timing.slideDurationSeconds=0;
+ // Embedded videos and audios go to the media library; without it (or if storing fails) their elements are left out.
+ const mediaUrls=new Map<string,string>();
+ for(const media of layouts.media??[]){try{if(this.mediaImporter)mediaUrls.set(media.key,await this.mediaImporter(media))}catch{}}
+ if((layouts.media??[]).some(media=>!mediaUrls.has(media.key))&&!layouts.warnings.includes(LAYOUT_WARNINGS.media))layouts.warnings.push(LAYOUT_WARNINGS.media);
+ for(const slide of layouts.slides)slide.elements=slide.elements.flatMap(element=>{const src=String(element.properties.src??'');if(!src.startsWith('pptx-media:'))return[element];const url=mediaUrls.get(src.slice(11));return url?[{...element,properties:{...element.properties,src:url}}]:[]});
  item.slides=result.slides.flatMap((source,index):any=>{
-  const supported=source.transition&&['fade','cut','dissolve','push','pull','wipe'].includes(source.transition.kind),kind=source.transition?.kind;
-  const transition:ImportedTransition|undefined=supported?{type:kind==='push'||kind==='pull'?'slide':kind as ImportedTransition['type'],durationMs:source.transition!.durationMs,direction:source.transition?.direction??'left',easing:'standard',reverseOnPrevious:true}:undefined;
+  const mapped=source.transition?POWERPOINT_TRANSITIONS[source.transition.kind]:undefined;
+  const transition:ImportedTransition|undefined=mapped?{type:mapped,durationMs:source.transition!.durationMs,direction:source.transition?.direction??'left',easing:'standard',reverseOnPrevious:true}:undefined;
   const visual=layouts.slides[index],elements=visual?.elements.length?visual.elements.map(element=>({...element,id:randomUUID()})):undefined;
   const imported={...item.slides[index],...(visual?{background:visual.background,...(visual.backgroundImage?{backgroundImage:visual.backgroundImage,backgroundFit:'cover' as const}:{})}:{}),...(elements?{elements}:{}),sourceSlideId:source.sourceId,notes:source.notes,timing:source.advanceAfterSeconds===undefined?{}:{durationSeconds:source.advanceAfterSeconds},transitionOverride:transition??null};
   return expandBuilds(imported as any,visual?.builds);
  }).map((slide:any,order:number)=>({...slide,order}));
  Object.assign(item.metadata,{importMode:'editable-copy',powerPointSourceHash:source.id,powerPointSourceTiming:JSON.stringify(result.slides.map(s=>({sourceId:s.sourceId,advanceOnClick:s.advanceOnClick,advanceAfterSeconds:s.advanceAfterSeconds}))) });
  const warnings=[layouts.slides.some(slide=>slide.elements.length)?'Bearbeitbare Kopie mit Layout, Bildern, Formen und Formatierung. Effekte, Bewegungspfade und nicht installierte Schriften können vom Original abweichen. Für die originalgetreue Wiedergabe im PowerPoint-Element „Original wiedergeben“ wählen; installiertes PowerPoint unter Windows ist erforderlich.':'Bearbeitbare Textkopie: Layout, Bilder und Originalanimationen werden nicht originalgetreu wiedergegeben. Für Originalwiedergabe im PowerPoint-Element „Original wiedergeben“ wählen; installiertes PowerPoint unter Windows ist erforderlich.','Originalzeiten sind hinterlegt; die Kopie startet zur sicheren Prüfung mit manueller Navigation.',...result.warnings.filter(warning=>!(warning.startsWith('Originalanimationen')&&item.slides.length>result.slides.length)),...layouts.warnings.filter(warning=>!result.warnings.includes(warning)),...(item.slides.length>result.slides.length?[LAYOUT_WARNINGS.builds]:[])];
- if(result.originalBlockers.length)warnings.push('Die Quelle enthält Medien, aktive Inhalte oder externe Verknüpfungen. Diese werden beim Textimport nicht ausgeführt.');
- return this.create({title,template:{...template,importReport:{sourceFormat:'pptx',sourcePages:result.slides.length,generatedSlides:item.slides.length,sourceSize:result.size,originalBlockers:result.originalBlockers,warnings}}});
+ const mediaImported=mediaUrls.size>0,blockers=result.originalBlockers.filter(blocker=>!(mediaImported&&(blocker==='embedded-video'||blocker==='embedded-audio')));
+ if(blockers.length)warnings.push('Die Quelle enthält Medien, aktive Inhalte oder externe Verknüpfungen. Diese werden beim Textimport nicht ausgeführt.');
+ // Embedded fonts go to the renderer once (it keeps them on this PC); they are not stored in the presentation file.
+ const document=await this.create({title,template:{...template,importReport:{sourceFormat:'pptx',sourcePages:result.slides.length,generatedSlides:item.slides.length,sourceSize:result.size,originalBlockers:result.originalBlockers,warnings}}});
+ return layouts.fonts?.length?{...document,embeddedFonts:layouts.fonts}:document;
  }if(extension==='.key'){
  const result=await importKeynotePath(sourcePath),pages:ImportedPage[]=[];
  for(const page of result.pages){if(page.image){pages.push(page);continue}pages.push({title:page.title,body:page.body,hidden:page.hidden});for(const image of page.images??[])pages.push({title:page.title,body:image.alt??'',image:image.src,hidden:page.hidden})}

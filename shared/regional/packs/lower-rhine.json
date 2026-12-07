@@ -3064,6 +3064,8 @@
     "importWarning_f7d804dcc809": "Paar Belder sind en enem Format, dat nit angezeigt wäde kann, oder sind te groot; die sind utgelaote wode.",
     "importWarning_3dd46895e2de": "Paar Diagramme, SmartArt-Grafike oder engebettete Objekte konnte nit nogebaut wäde en fehle en de bearbeitbare Kopie.",
     "importWarning_4bb1ed82d63c": "Klick-Animatione sind als einzelne Folieschritte övvernomme wode.",
-    "importWarning_07632f486afd": "Bej paar Folie konnte Layout oder Master nit gelese wäde; die sind ohne dänne Vorgabe övvernomme wode."
+    "importWarning_07632f486afd": "Bej paar Folie konnte Layout oder Master nit gelese wäde; die sind ohne dänne Vorgabe övvernomme wode.",
+    "importWarning_36bbb18e6668": "Verknöpfte oder nit afspielbare Videos en Audios konnte nit övvernomme wäde.",
+    "importWarning_21f18ad93ce9": "Paar engebettete Schrifte sind tesamengedröckt oder dörve nit wiedergegeve wäde; doför wöd en Ersatzschrift angezeigt."
   }
 }

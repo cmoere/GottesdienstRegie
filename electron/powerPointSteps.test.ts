@@ -8,7 +8,7 @@ describe('PowerPoint click builds as slide steps',()=>{
   expect(steps.map(s=>s.title)).toEqual(['Ablauf (1/3)','Ablauf (2/3)','Ablauf (3/3)']);
   expect(steps.map(s=>s.elements.map(e=>e.name))).toEqual([['title','logo'],['title','first','logo'],['first','second','logo']]);
   expect(steps[0]).toMatchObject({id:'s',sourceSlideId:'256',timing:{durationSeconds:5}});expect(steps[1].sourceSlideId).toBeUndefined();expect(steps[1].transitionOverride).toMatchObject({type:'cut'});
-  expect(steps[1].elements.find(e=>e.name==='first')!.properties.animation).toBe('fade-in');expect(steps[2].elements.find(e=>e.name==='first')!.properties.animation).toBeUndefined();
+  expect(steps[1].elements.find(e=>e.name==='first')!.properties).toMatchObject({entranceEffect:'fade',entranceDurationMs:500,entranceDelayMs:0});expect(steps[2].elements.find(e=>e.name==='first')!.properties.entranceEffect).toBeUndefined();
   expect(steps.flatMap(s=>s.elements).every(e=>!('shapeIds' in e))).toBe(true);expect(new Set(steps.flatMap(s=>s.elements.map(e=>e.id))).size).toBe(8);
  });
  it('applies a build on a group to all its elements and treats builds at slide start as visible',()=>{
@@ -18,5 +18,11 @@ describe('PowerPoint click builds as slide steps',()=>{
  it('keeps very long sequences as one slide with everything visible',()=>{
   const builds=Array.from({length:MAX_BUILD_STEPS},(_,i)=>({shapeId:'3',click:i+1,kind:'in' as const}));
   const steps=expandBuilds(slide(),builds);expect(steps).toHaveLength(1);expect(steps[0].elements).toHaveLength(4);
+ });
+ it('plays effects that start with the slide and keeps effect, duration and delay of click builds',()=>{
+  const single=expandBuilds(slide(),[{shapeId:'2',click:0,kind:'in',effect:'fly-left',durationMs:750,delayMs:250},{shapeId:'9',click:0,kind:'in',effect:'appear'}]);
+  expect(single).toHaveLength(1);expect(single[0].elements.find(e=>e.name==='title')!.properties).toMatchObject({entranceEffect:'fly-left',entranceDurationMs:750,entranceDelayMs:250});expect(single[0].elements.find(e=>e.name==='logo')!.properties.entranceEffect).toBeUndefined();
+  const steps=expandBuilds(slide(),[{shapeId:'2',click:0,kind:'in',effect:'zoom',durationMs:500,delayMs:0},{shapeId:'3',click:1,kind:'in',effect:'wipe-top',durationMs:1000,delayMs:0}]);
+  expect(steps[0].elements.find(e=>e.name==='title')!.properties.entranceEffect).toBe('zoom');expect(steps[1].elements.find(e=>e.name==='title')!.properties.entranceEffect).toBeUndefined();expect(steps[1].elements.find(e=>e.name==='first')!.properties).toMatchObject({entranceEffect:'wipe-top',entranceDurationMs:1000});
  });
 });

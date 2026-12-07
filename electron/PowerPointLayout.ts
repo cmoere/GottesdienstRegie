@@ -3,26 +3,38 @@ import JSZip from 'jszip';
 import {A,P,R,children,descendants,relations,resolvePart,xmlTree,type Relation,type Xml} from './PowerPointImport';
 
 /** Element of the editable copy on the 1920×1080 canvas, without id (the repository assigns ids). */
-export type LayoutElement={type:'text'|'image'|'shape';name:string;x:number;y:number;width:number;height:number;rotation:number;opacity:number;locked:false;visible:true;zIndex:number;properties:Record<string,string|number|boolean>;
+export type LayoutElement={type:'text'|'image'|'shape'|'video'|'audio';name:string;x:number;y:number;width:number;height:number;rotation:number;opacity:number;locked:false;visible:true;zIndex:number;properties:Record<string,string|number|boolean>;
  /** PowerPoint shape ids of the element and its groups, only used to resolve click builds; removed before saving. */
  shapeIds?:string[]};
 /** A click build of the original: the shape appears ('in') or disappears ('out') at the given click (0 = when the slide starts). */
-export type SlideBuild={shapeId:string;click:number;kind:'in'|'out'};
+export type SlideBuild={shapeId:string;click:number;kind:'in'|'out';effect?:EntranceEffect;durationMs?:number;delayMs?:number};
+export type EntranceEffect='appear'|'fade'|'fly-left'|'fly-right'|'fly-top'|'fly-bottom'|'float-up'|'zoom'|'wipe-left'|'wipe-right'|'wipe-top'|'wipe-bottom'|'split';
+/** PowerPoint entrance preset → effect of the editable copy. Unknown presets fade in. */
+export function entranceEffect(presetId:string|undefined,subtype:string|undefined):EntranceEffect{
+ const dir=Number(subtype);const side=(prefix:'fly'|'wipe'):EntranceEffect=>(dir&8?`${prefix}-left`:dir&2?`${prefix}-right`:dir&1?`${prefix}-top`:`${prefix}-bottom`) as EntranceEffect;
+ switch(presetId){case '1':return 'appear';case '2':case '3':case '26':case '52':return side('fly');case '22':return side('wipe');case '16':return 'split';case '42':case '47':return 'float-up';case '23':case '31':case '53':case '55':return 'zoom';default:return 'fade'}
+}
 export type SlideLayout={background:string;backgroundImage?:string;elements:LayoutElement[];builds?:SlideBuild[]};
 export type ImageTranscoder=(bytes:Buffer,mime:string)=>Promise<{bytes:Buffer;mime:string}|null>;
-export type PowerPointLayouts={slides:SlideLayout[];warnings:string[]};
+/** Font embedded in the presentation, usable for display (installable, editable or preview & print licence). */
+export type EmbeddedFont={family:string;bold:boolean;italic:boolean;data:string};
+/** Video or audio embedded in the presentation; elements refer to it with src `pptx-media:<key>` until the app stores it. */
+export type EmbeddedMedia={key:string;name:string;extension:string;kind:'video'|'audio';data:Buffer};
+export type PowerPointLayouts={slides:SlideLayout[];warnings:string[];fonts?:EmbeddedFont[];media?:EmbeddedMedia[]};
 
 export const LAYOUT_WARNINGS={
  images:'Einige Bilder liegen in einem Format vor, das nicht angezeigt werden kann, oder sind zu groß; sie wurden ausgelassen.',
  frames:'Einige Diagramme, SmartArt-Grafiken oder eingebettete Objekte konnten nicht nachgebaut werden und fehlen in der bearbeitbaren Kopie.',
  builds:'Klick-Animationen wurden als einzelne Folienschritte übernommen.',
  standalone:'Bei einigen Folien konnten Layout oder Master nicht gelesen werden; sie wurden ohne deren Vorgaben übernommen.',
+ media:'Verknüpfte oder nicht abspielbare Videos und Audios konnten nicht übernommen werden.',
+ fonts:'Einige eingebettete Schriften sind komprimiert oder dürfen nicht weitergegeben werden; dafür wird eine Ersatzschrift angezeigt.',
 } as const;
 
 const W=1920,H=1080,IMAGE_LIMIT=16*1024*1024,IMAGE_SOURCE_LIMIT=64*1024*1024,IMAGE_TOTAL=128*1024*1024,XML_LIMIT=32*1024*1024,TRANSCODE_FROM=4*1024*1024;
 const IMAGE_TYPES:Record<string,string>={'.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.bmp':'image/bmp','.webp':'image/webp','.svg':'image/svg+xml','.emf':'image/emf','.wmf':'image/wmf','.tif':'image/tiff','.tiff':'image/tiff'};
-/** Shown directly by the renderer; other formats (EMF/WMF, TIFF) need the transcoder of the app. */
-const DIRECT=new Set(['image/png','image/jpeg','image/gif','image/bmp','image/webp','image/svg+xml']);
+/** Shown by the renderer (EMF/WMF are drawn there as SVG); other formats such as TIFF need the transcoder of the app. */
+const DIRECT=new Set(['image/png','image/jpeg','image/gif','image/bmp','image/webp','image/svg+xml','image/emf','image/wmf']);
 const SHAPES:Record<string,string>={rect:'rectangle',roundRect:'rounded',ellipse:'ellipse',triangle:'triangle',diamond:'diamond',pentagon:'pentagon',hexagon:'hexagon',octagon:'octagon',star5:'star',rightArrow:'arrow',chevron:'chevron',parallelogram:'parallelogram',trapezoid:'trapezoid',heart:'heart',cloud:'cloud',wedgeRectCallout:'speech',plus:'cross',lightningBolt:'lightning'};
 const TEXT_STYLE:Record<string,string>={title:'titleStyle',ctrTitle:'titleStyle',body:'bodyStyle',subTitle:'bodyStyle',obj:'bodyStyle'};
 
@@ -33,6 +45,17 @@ const child=(node:Xml|undefined,name:string,uri=A)=>node?children(node).find(n=>
 const kids=(node:Xml|undefined,name:string,uri=A)=>node?children(node).filter(n=>n.name===name&&same(n.uri,uri)):[];
 const num=(value:string|undefined)=>{const n=Number(value);return value!==undefined&&Number.isFinite(n)?n:undefined};
 const round=(n:number)=>Math.round(n*10)/10;
+const parts0=(paragraphs:Xml[])=>paragraphs.flatMap(p=>children(p).filter(n=>n.name==='r'||n.name==='fld')).find(r=>descendants(r,'t',A).some(t=>t.text.trim()));
+const roman=(n:number)=>[[1000,'m'],[900,'cm'],[500,'d'],[400,'cd'],[100,'c'],[90,'xc'],[50,'l'],[40,'xl'],[10,'x'],[9,'ix'],[5,'v'],[4,'iv'],[1,'i']].reduce((out,[v,s])=>{while(n>=(v as number)){out+=s;n-=v as number}return out},'');
+const alpha=(n:number)=>{let out='';while(n>0){n--;out=String.fromCharCode(97+n%26)+out;n=Math.floor(n/26)}return out};
+/** Number of an automatically numbered paragraph in the PowerPoint style (1. / a) / IV. …). */
+export function autoNumber(type:string,n:number){
+ const value=type.startsWith('roman')?roman(n):type.startsWith('alpha')?alpha(n):String(n),cased=/Uc/.test(type)?value.toUpperCase():value;
+ return type.endsWith('ParenBoth')?`(${cased})`:type.endsWith('ParenR')?`${cased})`:type.endsWith('Plain')?cased:`${cased}.`;
+}
+const SVG_BLIP='http://schemas.microsoft.com/office/drawing/2016/SVG/main';
+/** Office icons store an SVG next to their PNG fallback; the SVG stays sharp and keeps its colours at any size. */
+const blipId=(blip:Xml|undefined)=>blip?(descendants(blip,'svgBlip',SVG_BLIP)[0]?.attrs[`{${R}}embed`]??blip.attrs[`{${R}}embed`]):undefined;
 
 type Part={part:string;tree:Xml;rels:Relation[]};
 type Theme={colors:Record<string,string>;major:string;minor:string;fills:Xml[];backgrounds:Xml[]};
@@ -46,7 +69,7 @@ function rgbToHsl([r,g,b]:number[]){r/=255;g/=255;b/=255;const max=Math.max(r,g,
 function hslToRgb([h,s,l]:number[]){if(!s)return[l*255,l*255,l*255];const q=l<0.5?l*(1+s):l+s-l*s,p=2*l-q,f=(t:number)=>{t=(t+1)%1;return t<1/6?p+(q-p)*6*t:t<1/2?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return[f(h+1/3)*255,f(h)*255,f(h-1/3)*255]}
 
 class Converter{
- private images=new Map<string,string|null>();private imageTotal=0;readonly warnings=new Set<string>();
+ private images=new Map<string,string|null>();slideNumber=0;readonly media=new Map<string,EmbeddedMedia>();private autoplay=new Set<string>();private mediaTotal=0;private imageTotal=0;readonly warnings=new Set<string>();
  constructor(private zip:JSZip,private trees:Map<string,Xml>,private size:{cx:number;cy:number},private defaultText:Xml|undefined,private transcode?:ImageTranscoder){}
  get scale(){return Math.min(W/this.size.cx,H/this.size.cy)}
  get offset(){return{x:(W-this.size.cx*this.scale)/2,y:(H-this.size.cy*this.scale)/2}}
@@ -115,13 +138,13 @@ class Converter{
   return undefined;
  }
  async slide(slidePart:string,standalone=false):Promise<SlideLayout>{
-  const slide=await this.load(slidePart),layout=standalone?undefined:await this.related(slide,'slideLayout'),master=layout?await this.related(layout,'slideMaster'):undefined,themePart=master?await this.related(master,'theme'):undefined;
+  const slide=await this.load(slidePart);this.autoplay=this.mediaAutoplay(slide.tree);const layout=standalone?undefined:await this.related(slide,'slideLayout'),master=layout?await this.related(layout,'slideMaster'):undefined,themePart=master?await this.related(master,'theme'):undefined;
   const theme=this.theme(themePart?.tree),chain=[slide,layout,master].filter(Boolean) as Part[];
   const map:Record<string,string>={bg1:'lt1',tx1:'dk1',bg2:'lt2',tx2:'dk2',...Object.fromEntries(Object.entries(master?descendants(master.tree,'clrMap',P)[0]?.attrs??{}:{}))};
   const override=descendants(slide.tree,'overrideClrMapping',A)[0];if(override)Object.assign(map,override.attrs);
   const bg=this.background(chain,theme,map);
   let backgroundImage:string|undefined;
-  if(bg.image){const owner=chain.find(p=>descendants(p.tree,'bg',P)[0]&&descendants(descendants(p.tree,'bg',P)[0],'blipFill',A).length)??slide;backgroundImage=await this.image(owner,descendants(bg.image,'blip',A)[0]?.attrs[`{${R}}embed`])}
+  if(bg.image){const owner=chain.find(p=>descendants(p.tree,'bg',P)[0]&&descendants(descendants(p.tree,'bg',P)[0],'blipFill',A).length)??slide;backgroundImage=await this.image(owner,blipId(descendants(bg.image,'blip',A)[0]))}
   const placeholders=(part:Part|undefined)=>part?descendants(part.tree,'sp',P).filter(sp=>descendants(sp,'ph',P).length):[];
   const layoutPh=placeholders(layout),masterPh=placeholders(master);
   const match=(list:Xml[],ph:Xml|undefined,master=false)=>{if(!ph)return undefined;const idx=ph.attrs.idx,raw=ph.attrs.type??'body',type=master?({ctrTitle:'title',subTitle:'body',obj:'body'} as Record<string,string>)[raw]??raw:raw;const phOf=(sp:Xml)=>descendants(sp,'ph',P)[0];return(idx!==undefined&&!master?list.find(sp=>phOf(sp).attrs.idx===idx):undefined)??list.find(sp=>(phOf(sp).attrs.type??'body')===type)??(['body','obj'].includes(type)?list.find(sp=>(phOf(sp).attrs.type??'body')==='body'):undefined)};
@@ -134,6 +157,14 @@ class Converter{
   const builds=this.builds(slide.tree);
   return{background:bg.color==='transparent'?'#000000':bg.color,...(backgroundImage?{backgroundImage}:{}),elements,...(builds.length?{builds}:{})};
  }
+ /** Shapes whose media start by themselves (play command at slide start, or "play automatically"). */
+ private mediaAutoplay(tree:Xml){
+  const result=new Set<string>(),main=descendants(tree,'cTn',P).find(n=>n.attrs.nodeType==='mainSeq');
+  const groups=main?children(child(main,'childTnLst',P)??main).filter(n=>n.name==='par'&&n.uri===P):[];let click=0;
+  for(const group of groups){const trigger=descendants(group,'cTn',P).find(n=>n.attrs.nodeType)?.attrs.nodeType;if(trigger==='clickEffect')click++;if(click>0)break;
+   for(const effect of descendants(group,'cTn',P).filter(n=>n.attrs.presetClass==='mediacall')){const id=descendants(effect,'spTgt',P)[0]?.attrs.spid;if(id)result.add(id)}}
+  return result;
+ }
  /** Entrance and exit effects of the main sequence, by click. Emphasis and motion effects are not rebuilt. */
  private builds(tree:Xml):SlideBuild[]{
   const main=descendants(tree,'cTn',P).find(n=>n.attrs.nodeType==='mainSeq');if(!main)return[];
@@ -141,9 +172,60 @@ class Converter{
   for(const group of groups){
    const effects=descendants(group,'cTn',P).filter(n=>n.attrs.presetClass==='entr'||n.attrs.presetClass==='exit');if(!effects.length)continue;
    const trigger=descendants(group,'cTn',P).find(n=>n.attrs.nodeType)?.attrs.nodeType;if(trigger==='clickEffect')click++;
-   for(const effect of effects){const id=descendants(effect,'spTgt',P)[0]?.attrs.spid;if(id&&/^\d+$/.test(id))result.push({shapeId:id,click,kind:effect.attrs.presetClass==='entr'?'in':'out'})}
+   for(const effect of effects){
+    const id=descendants(effect,'spTgt',P)[0]?.attrs.spid;if(!id||!/^\d+$/.test(id))continue;
+    // Start time inside the click = sum of the delays from the click group down to the effect ("after previous" is stored as delay).
+    let delay=0;const path=(node:Xml):boolean=>{if(node===effect)return true;for(const c of children(node))if(path(c)){const d=Number(node.attrs.delay);if(node.name==='cTn'&&Number.isFinite(d))delay+=d;return true}return false};path(group);delay+=Number(effect.attrs.delay)||0;
+    const durations=descendants(effect,'cTn',P).map(n=>Number(n.attrs.dur)).filter(n=>Number.isFinite(n)&&n>0);
+    const build:SlideBuild={shapeId:id,click,kind:effect.attrs.presetClass==='entr'?'in':'out'};
+    if(build.kind==='in'){build.effect=entranceEffect(effect.attrs.presetID,effect.attrs.presetSubtype);build.durationMs=Math.min(10000,durations.length?Math.max(...durations):500);build.delayMs=Math.min(60000,Math.max(0,delay))}
+    result.push(build);
+   }
   }
   return result;
+ }
+ /** Outer shadow of a shape or picture as CSS drop-shadow arguments (canvas px). */
+ private shadow(spPr:Xml|undefined,ctx:any):string|undefined{
+  const shadow=descendants(child(spPr,'effectLst')??{children:[]} as unknown as Xml,'outerShdw',A)[0];if(!shadow)return undefined;
+  const dist=(num(shadow.attrs.dist)??38100)*this.scale,dir=((num(shadow.attrs.dir)??2700000)/60000)*Math.PI/180,blur=(num(shadow.attrs.blurRad)??38100)*this.scale,c=this.color(shadow,ctx.theme,ctx.map);
+  if(!c)return undefined;const [r,g,b]=hexToRgb(c.hex.slice(1));
+  return `${round(Math.cos(dir)*dist)}px ${round(Math.sin(dir)*dist)}px ${round(blur)}px rgba(${r},${g},${b},${round(c.alpha*100)/100})`;
+ }
+ /** Lines and connectors with arrow heads as SVG; the box gets a little room so thin and horizontal lines stay visible. */
+ private lineSvg(spPr:Xml|undefined,style:Xml|undefined,box:Box,ctx:any){
+  const ln=child(spPr,'ln'),fill=ln?this.fill(ln,ctx.theme,ctx.map):undefined,ref=child(style,'lnRef');
+  const color=fill&&fill.color!=='transparent'?fill.color:(fill?.color==='transparent'?undefined:this.color(ref,ctx.theme,ctx.map)?.hex);if(!color)return undefined;
+  const width=Math.max(1,(num(ln?.attrs.w)??12700)*this.scale),pad=width*3+4,w=Math.max(1,box.cx*this.scale),h=Math.max(1,box.cy*this.scale);
+  let [x1,y1,x2,y2]=[0,0,w,h];if(box.flipH)[x1,x2]=[x2,x1];if(box.flipV)[y1,y2]=[y2,y1];
+  const geometry=child(spPr,'prstGeom')?.attrs.prst??'line',dash=child(ln,'prstDash')?.attrs.val;
+  const d=/^bentConnector/.test(geometry)?`M${x1+pad},${y1+pad} H${(x1+x2)/2+pad} V${y2+pad} H${x2+pad}`:/^curvedConnector/.test(geometry)?`M${x1+pad},${y1+pad} C${(x1+x2)/2+pad},${y1+pad} ${(x1+x2)/2+pad},${y2+pad} ${x2+pad},${y2+pad}`:`M${x1+pad},${y1+pad} L${x2+pad},${y2+pad}`;
+  const head=(end:Xml|undefined,id:string)=>end&&end.attrs.type&&end.attrs.type!=='none'?`<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="${end.attrs.w==='lg'?5:end.attrs.w==='sm'?2.5:3.5}" markerHeight="${end.attrs.len==='lg'?5:end.attrs.len==='sm'?2.5:3.5}" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${color}"/></marker>`:'';
+  const start=head(child(ln,'headEnd'),'s'),end=head(child(ln,'tailEnd'),'e');
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${round(w+pad*2)}" height="${round(h+pad*2)}" viewBox="0 0 ${round(w+pad*2)} ${round(h+pad*2)}"><defs>${start}${end}</defs><path d="${d}" fill="none" stroke="${color}" stroke-width="${round(width)}"${dash&&dash!=='solid'?` stroke-dasharray="${round(width*3)},${round(width*2)}"`:''}${start?' marker-start="url(#s)"':''}${end?' marker-end="url(#e)"':''}/></svg>`;
+  return{src:'data:image/svg+xml;base64,'+Buffer.from(svg).toString('base64'),placed:(p:{x:number;y:number;width:number;height:number;rotation:number})=>({...p,x:round(p.x-pad),y:round(p.y-pad),width:round(p.width+pad*2),height:round(p.height+pad*2)})};
+ }
+ /** Text shadow, glow and outline as CSS values in output units, so they scale with the screen. */
+ private textEffects(effects:Xml|undefined,outline:Xml|undefined,ctx:any){
+  const unit=(px:number)=>`calc(${round(px/19.2*1000)/1000} * var(--output-layout-unit, 1cqw))`,rgba=(c:{hex:string;alpha:number})=>{const [r,g,b]=hexToRgb(c.hex.slice(1));return `rgba(${r},${g},${b},${round(c.alpha*100)/100})`};
+  const result:Record<string,string>={};const shadow=effects?child(effects,'outerShdw'):undefined,glow=effects?child(effects,'glow'):undefined;
+  if(shadow){const c=this.color(shadow,ctx.theme,ctx.map);if(c){const dist=(num(shadow.attrs.dist)??38100)*this.scale,dir=((num(shadow.attrs.dir)??2700000)/60000)*Math.PI/180,blur=(num(shadow.attrs.blurRad)??38100)*this.scale;result.textShadow=`${unit(Math.cos(dir)*dist)} ${unit(Math.sin(dir)*dist)} ${unit(blur)} ${rgba(c)}`}}
+  if(glow){const c=this.color(glow,ctx.theme,ctx.map);if(c)result.textGlow=`0 0 ${unit((num(glow.attrs.rad)??63500)*this.scale)} ${rgba(c)}`}
+  const outlineFill=outline?this.fill(outline,ctx.theme,ctx.map):undefined;if(outlineFill&&outlineFill.color!=='transparent')result.textOutline=`${unit(Math.max(0.5,(num(outline!.attrs.w)??9525)*this.scale))} ${outlineFill.color}`;
+  return result;
+ }
+ /** Embedded video/audio of a picture frame (p14:media or a:videoFile/a:audioFile). Linked files are not followed. */
+ private async embeddedMedia(node:Xml,part:Part):Promise<EmbeddedMedia|undefined>{
+  const nvPr=descendants(node,'nvPr',P)[0];if(!nvPr)return undefined;
+  const reference=descendants(nvPr,'media','http://schemas.microsoft.com/office/powerpoint/2010/main')[0]?.attrs[`{${R}}embed`]??[...descendants(nvPr,'videoFile',A),...descendants(nvPr,'audioFile',A)][0]?.attrs[`{${R}}link`];
+  const kind:EmbeddedMedia['kind']|undefined=descendants(nvPr,'audioFile',A).length?'audio':descendants(nvPr,'videoFile',A).length?'video':undefined;
+  if(!reference||!kind)return undefined;
+  const rel=part.rels.find(r=>r.id===reference);if(!rel||rel.external){this.warnings.add(LAYOUT_WARNINGS.media);return undefined}
+  const target=resolvePart(part.part,rel.target),extension=path.posix.extname(target).slice(1).toLowerCase(),playable=kind==='video'?['mp4','m4v','mov','webm']:['mp3','m4a','aac','wav','ogg','flac'];
+  if(!playable.includes(extension)){this.warnings.add(LAYOUT_WARNINGS.media);return undefined}
+  const known=this.media.get(target);if(known)return known;
+  const entry=this.zip.file(target);if(!entry){this.warnings.add(LAYOUT_WARNINGS.media);return undefined}
+  const data=await entry.async('nodebuffer');if(this.mediaTotal+data.length>512*1024*1024){this.warnings.add(LAYOUT_WARNINGS.media);return undefined}this.mediaTotal+=data.length;
+  const media:EmbeddedMedia={key:target,name:(child(descendants(node,'nvPicPr',P)[0],'cNvPr',P)?.attrs.name||path.posix.basename(target)).slice(0,200),extension,kind,data};this.media.set(target,media);return media;
  }
  /** Usual PowerPoint placeholder areas, for slides whose layout cannot be read. */
  private defaultBox(type:string):Box|undefined{
@@ -170,9 +252,24 @@ class Converter{
    for(const c of children(node))z=await this.shape(c,part,ctx,out,z,inner,inherited);return z;
   }
   if(node.name==='pic'){
-   const box=this.box(child(child(node,'spPr',P),'xfrm'));const blip=descendants(node,'blip',A)[0];if(!box||!blip)return z;
-   const src=await this.image(part,blip.attrs[`{${R}}embed`]);if(!src)return z;
-   out.push({type:'image',name,...this.place(box,group),opacity:1,locked:false,visible:true,zIndex:z,properties:{src,fit:'cover',...(box.flipH?{flipX:true}:{}),...(box.flipV?{flipY:true}:{})}});return z+1;
+   const media=await this.embeddedMedia(node,part);
+   if(media){const spPr=child(node,'spPr',P),box=this.box(child(spPr,'xfrm'));if(!box)return z;const id=child(nv??node,'cNvPr',P)?.attrs.id;
+    out.push({type:media.kind,name,...this.place(box,group),opacity:1,locked:false,visible:true,zIndex:z,properties:{src:`pptx-media:${media.key}`,autoplay:Boolean(id&&this.autoplay.has(id)),loop:false,fit:'contain'}});return z+1}
+   const spPr=child(node,'spPr',P),box=this.box(child(spPr,'xfrm'));const blip=descendants(node,'blip',A)[0];if(!box||!blip)return z;
+   const src=await this.image(part,blipId(blip));if(!src)return z;
+   const placed=this.place(box,group),crop=child(child(node,'blipFill',P),'srcRect'),pct=(key:string)=>Math.max(0,Math.min(95,(num(crop?.attrs[key])??0)/1000));
+   const geometry=child(spPr,'prstGeom')?.attrs.prst,ln=child(spPr,'ln'),lnFill=ln?this.fill(ln,ctx.theme,ctx.map):undefined,alpha=num(child(blip,'alphaModFix')?.attrs.amt);
+   const properties:Record<string,string|number|boolean>={src,fit:'cover',...(box.flipH?{flipX:true}:{}),...(box.flipV?{flipY:true}:{})};
+   for(const [key,attr] of [['cropLeft','l'],['cropTop','t'],['cropRight','r'],['cropBottom','b']] as const)if(pct(attr)>0)properties[key]=round(pct(attr));
+   if(geometry==='ellipse')properties.imageShape='ellipse';else if(geometry==='roundRect')properties.radius=round(Math.min(placed.width,placed.height)*0.16667);
+   if(lnFill&&lnFill.color!=='transparent'){properties.stroke=lnFill.color;properties.strokeWidth=round(Math.max(1,(num(ln?.attrs.w)??12700)*this.scale))}
+   const shadow=this.shadow(spPr,ctx);if(shadow)properties.shadow=shadow;
+   out.push({type:'image',name,...placed,opacity:alpha!==undefined?round(Math.max(0,Math.min(1,alpha/100000))*100)/100:1,locked:false,visible:true,zIndex:z,properties});return z+1;
+  }
+  if(node.name==='cxnSp'){
+   const spPr=child(node,'spPr',P),box=this.box(child(spPr,'xfrm'));if(!box)return z;
+   const svg=this.lineSvg(spPr,child(node,'style',P),box,ctx);if(!svg)return z;
+   out.push({type:'image',name,...svg.placed(this.place(box,group)),opacity:1,locked:false,visible:true,zIndex:z,properties:{src:svg.src,fit:'contain'}});return z+1;
   }
   if(node.name==='graphicFrame'){
    const box=this.box(child(node,'xfrm',P)),data=descendants(node,'graphicData',A)[0];if(!box||!data)return z;
@@ -197,7 +294,7 @@ class Converter{
    }
    // Embedded objects (OLE) carry a preview picture.
    const blip=descendants(data,'blip',A)[0];
-   if(blip){const src=await this.image(part,blip.attrs[`{${R}}embed`]);if(src){out.push({type:'image',...base,properties:{src,fit:'contain'}});return z+1}}
+   if(blip){const src=await this.image(part,blipId(blip));if(src){out.push({type:'image',...base,properties:{src,fit:'contain'}});return z+1}}
    this.warnings.add(LAYOUT_WARNINGS.frames);return z;
   }
   if(node.name!=='sp')return z;
@@ -212,13 +309,24 @@ class Converter{
   const strokeColor=lnFill&&lnFill.color!=='transparent'?lnFill.color:lnRefColor?.hex,strokeWidth=strokeColor?round(Math.max(1,(num(ln?.attrs.w)??12700)*this.scale)):0;
   const geometry=child(spPr,'prstGeom')?.attrs.prst??'rect',shapeKind=SHAPES[geometry]??'rectangle';
   const visibleFill=fill&&fill.color!=='transparent';
-  if(visibleFill||strokeColor){
-   const properties:Record<string,string|number|boolean>={shapeKind,fill:visibleFill?fill!.color:'#ffffff',fillEnabled:Boolean(visibleFill),...(visibleFill&&fill!.alpha!==undefined&&fill!.alpha<1?{fillOpacity:round(fill!.alpha*100)}:{}),...(fill?.gradient?{fillMode:'linear',fillGradientEnd:fill.gradient.end,fillGradientAngle:fill.gradient.angle}:{}),strokeWidth,...(strokeColor?{stroke:strokeColor}:{}),...(shapeKind==='rounded'?{radius:round(Math.min(placed.width,placed.height)*0.16667)}:{})};
-   if(fill?.image){const src=await this.image(part,descendants(fill.image,'blip',A)[0]?.attrs[`{${R}}embed`]);if(src){out.push({type:'image',name,...placed,opacity:1,locked:false,visible:true,zIndex:z,properties:{src,fit:'cover'}});z++}}
+  if(/^(line|straightConnector1|bentConnector\d|curvedConnector\d)$/.test(geometry)){
+   const svg=this.lineSvg(spPr,style,box,ctx);if(svg){out.push({type:'image',name,...svg.placed(placed),opacity:1,locked:false,visible:true,zIndex:z,properties:{src:svg.src,fit:'contain'}});z++}
+  }else if(child(spPr,'custGeom')&&(visibleFill||strokeColor)){
+   // Freeform shapes: drawn from their path as SVG in the shape's own size.
+   const svg=customGeometrySvg(child(spPr,'custGeom')!,placed.width,placed.height,visibleFill?fill!.color:'none',visibleFill?fill!.alpha??1:1,strokeColor,strokeWidth);
+   if(svg){out.push({type:'image',name,...placed,opacity:1,locked:false,visible:true,zIndex:z,properties:{src:'data:image/svg+xml;base64,'+Buffer.from(svg).toString('base64'),fit:'fill',...(this.shadow(spPr,ctx)?{shadow:this.shadow(spPr,ctx)!}:{})}});z++}
+  }else if(visibleFill||strokeColor){
+   const properties:Record<string,string|number|boolean>={shapeKind,fill:visibleFill?fill!.color:'#ffffff',fillEnabled:Boolean(visibleFill),...(visibleFill&&fill!.alpha!==undefined&&fill!.alpha<1?{fillOpacity:round(fill!.alpha*100)}:{}),...(fill?.gradient?{fillMode:'linear',fillGradientEnd:fill.gradient.end,fillGradientAngle:fill.gradient.angle}:{}),strokeWidth,...(strokeColor?{stroke:strokeColor}:{}),...(shapeKind==='rounded'?{radius:round(Math.min(placed.width,placed.height)*0.16667)}:{}),...(this.shadow(spPr,ctx)?{shadow:this.shadow(spPr,ctx)!}:{})};
+   if(fill?.image){const src=await this.image(part,blipId(descendants(fill.image,'blip',A)[0]));if(src){out.push({type:'image',name,...placed,opacity:1,locked:false,visible:true,zIndex:z,properties:{src,fit:'cover'}});z++}}
    else{out.push({type:'shape',name,...placed,opacity:1,locked:false,visible:true,zIndex:z,properties});z++}
   }
   const textBox=this.box(child(node,'txXfrm',P)),textPlaced=textBox?this.place(textBox,group):placed,text=this.text(node,sources,ph,ctx,textPlaced);
-  if(text){out.push({type:'text',name,...textPlaced,opacity:1,locked:false,visible:true,zIndex:z,properties:{...text,...(box.flipH?{flipX:true}:{})}});z++}
+  if(text){
+   // Vertical text: PowerPoint rotates the text inside the box; the element turns instead and keeps its centre.
+   const vert=sources.map(src=>child(child(src,'txBody',P),'bodyPr')?.attrs.vert).find(Boolean),turn=vert==='vert'||vert==='eaVert'?90:vert==='vert270'?270:0;
+   const area=turn?{...textPlaced,x:round(textPlaced.x+(textPlaced.width-textPlaced.height)/2),y:round(textPlaced.y+(textPlaced.height-textPlaced.width)/2),width:textPlaced.height,height:textPlaced.width,rotation:round((textPlaced.rotation+turn)%360)}:textPlaced;
+   out.push({type:'text',name,...area,opacity:1,locked:false,visible:true,zIndex:z,properties:{...text,...(box.flipH?{flipX:true}:{})}});z++;
+  }
   return z;
  }
  /** One text element per shape. The first run sets the element's style; runs that differ (bold word, colour, size, font) are kept as text runs. */
@@ -239,27 +347,48 @@ class Converter{
    const colorNode=all.find(n=>child(n,'solidFill')),latin=all.map(n=>child(n,'latin')?.attrs.typeface).find(Boolean);
    return{size:round(Math.max(6,(num(attr('sz'))??1800)/100*12700*this.scale*fontScale)),bold:['1','true'].includes(attr('b')??''),italic:['1','true'].includes(attr('i')??''),underline:!!attr('u')&&attr('u')!=='none',color:(colorNode?this.color(child(colorNode,'solidFill'),ctx.theme,ctx.map):undefined)?.hex??fallbackColor?.hex??'#000000',font:(latin==='+mj-lt'?ctx.theme.major:latin==='+mn-lt'?ctx.theme.minor:latin)||defaultFont};
   };
-  const runs:Array<{text:string;style:Style}>=[];let first:Style|undefined,align:string|undefined,lineHeight:number|undefined;
+  type Paragraph={before?:number;after?:number;indent?:number;firstLine?:number;align?:string};
+  const runs:Array<{text:string;style:Style;paragraph?:Paragraph}>=[];let first:Style|undefined,align:string|undefined,lineHeight:number|undefined,firstChain:Xml[]=[];
+  const counters:number[]=[];
+  const spacing=(chain:Xml[],tag:string,size:number)=>{const node=chain.map(n=>child(n,tag)).find(Boolean);const pts=num(child(node,'spcPts')?.attrs.val),pct=num(child(node,'spcPct')?.attrs.val);return pts!==undefined?round(pts/100*12700*this.scale):pct!==undefined?round(pct/100000*size*1.2):undefined};
+  const slideNumber=this.slideNumber;
   paragraphs.forEach((p,index)=>{
    const pPr=child(p,'pPr'),level=Math.min(8,num(pPr?.attrs.lvl)??0),chain=[pPr,...levelChain(level)].filter(Boolean) as Xml[];
    const parts=children(p).filter(n=>n.name==='r'||n.name==='br'||n.name==='fld');
    const paragraphStyle=styleOf(parts.map(r=>child(r,'rPr')).find(Boolean),chain);
-   if(index>0)runs.push({text:'\n',style:runs.at(-1)?.style??paragraphStyle});
-   const plain=parts.map(r=>r.name==='br'?'\n':descendants(r,'t',A).map(t=>t.text).join('')).join('');if(!plain.trim())return;
-   if(!first){first=paragraphStyle;align=chain.map(n=>n.attrs.algn).find(Boolean);const spacing=chain.map(n=>child(child(n,'lnSpc'),'spcPct')?.attrs.val).find(Boolean);lineHeight=spacing?Number(spacing)/100000:undefined}
-   const bullet=chain.find(n=>child(n,'buNone')||child(n,'buChar')||child(n,'buAutoNum'));const char=bullet&&!child(bullet,'buNone')?(child(bullet,'buChar')?.attrs.char??'•'):'';
+   const before=spacing(chain,'spcBef',paragraphStyle.size),after=spacing(chain,'spcAft',paragraphStyle.size),marL=num(chain.map(n=>n.attrs.marL).find(v=>v!==undefined)),firstLine=num(chain.map(n=>n.attrs.indent).find(v=>v!==undefined)),pAlign=chain.map(n=>n.attrs.algn).find(Boolean);
+   const paragraph:Paragraph={...(before?{before}:{}),...(after?{after}:{}),...(marL?{indent:round(marL*this.scale)}:{}),...(firstLine?{firstLine:round(firstLine*this.scale)}:{}),...(pAlign?{align:({ctr:'center',r:'right',just:'justify',dist:'justify',l:'left'} as Record<string,string>)[pAlign]??'left'}:{})};
+   runs.push({text:index>0?'\n':'',style:runs.at(-1)?.style??paragraphStyle,paragraph});
+   const plain=parts.map(r=>r.name==='br'?'\n':descendants(r,'t',A).map(t=>t.text).join('')).join('');if(!plain.trim()){counters.length=level;return}
+   if(!first){first=paragraphStyle;firstChain=chain;align=pAlign;const pct=chain.map(n=>child(child(n,'lnSpc'),'spcPct')?.attrs.val).find(Boolean),pts=chain.map(n=>child(child(n,'lnSpc'),'spcPts')?.attrs.val).find(Boolean);lineHeight=pct?Number(pct)/100000:pts?(Number(pts)/100*12700*this.scale)/(paragraphStyle.size*1.2):undefined}
+   const bullet=chain.find(n=>child(n,'buNone')||child(n,'buChar')||child(n,'buAutoNum'));
+   let char='';
+   if(bullet&&child(bullet,'buAutoNum')){const auto=child(bullet,'buAutoNum')!;counters.length=level+1;counters[level]=(counters[level]??((num(auto.attrs.startAt)??1)-1))+1;char=autoNumber(auto.attrs.type??'arabicPeriod',counters[level])}
+   else{counters.length=level;if(bullet&&child(bullet,'buChar'))char=child(bullet,'buChar')!.attrs.char??'•'}
    if(char)runs.push({text:`${char} `,style:paragraphStyle});
-   for(const r of parts)runs.push({text:r.name==='br'?'\n':descendants(r,'t',A).map(t=>t.text).join(''),style:r.name==='br'?paragraphStyle:styleOf(child(r,'rPr'),chain)});
+   for(const r of parts){
+    const field=r.name==='fld'?r.attrs.type:undefined,value=field==='slidenum'&&slideNumber?String(slideNumber):r.name==='br'?'\n':descendants(r,'t',A).map(t=>t.text).join('');
+    runs.push({text:value,style:r.name==='br'?paragraphStyle:styleOf(child(r,'rPr'),chain)});
+   }
   });
   if(!first)return undefined;
   // Trim empty paragraphs at both ends, like the plain text.
-  while(runs.length&&!runs[0].text.trim())runs.shift();while(runs.length&&!runs.at(-1)!.text.trim())runs.pop();
+  const firstText=runs.findIndex(r=>r.text.trim());if(firstText<0)return undefined;
+  const startParagraph=runs.slice(0,firstText+1).reverse().find(r=>r.paragraph)?.paragraph;runs.splice(0,firstText);if(startParagraph)runs[0]={...runs[0],paragraph:startParagraph};
+  while(runs.length&&!runs.at(-1)!.text.trim())runs.pop();
   const text=runs.map(r=>r.text).join('');if(!text)return undefined;
   const base=first,keys:Array<keyof Style>=['size','bold','italic','underline','color','font'];
-  const rich=runs.some(r=>r.text.trim()&&keys.some(k=>r.style[k]!==base[k]));
-  const textRuns=rich?JSON.stringify(runs.filter(r=>r.text).map(r=>({text:r.text,...Object.fromEntries(keys.filter(k=>r.style[k]!==base[k]).map(k=>[k,r.style[k]]))}))):undefined;
-  const anchor=pick('anchor'),inset=(num(pick('lIns'))??91440)*this.scale;
-  return{text,fontFamily:base.font,fontSize:base.size,fontWeight:base.bold?700:400,...(base.italic?{fontStyle:'italic'}:{}),...(base.underline?{textDecoration:'underline'}:{}),color:base.color,align:({ctr:'center',r:'right',just:'justify',dist:'justify'} as Record<string,string>)[align??'']??'left',verticalAlign:anchor==='ctr'?'center':anchor==='b'?'bottom':'top',lineHeight:round((lineHeight??1)*1.2*100)/100,padding:round(Math.min(inset,placed.width/4)),...(textRuns?{textRuns}:{})};
+
+  const elementAlign=({ctr:'center',r:'right',just:'justify',dist:'justify'} as Record<string,string>)[align??'']??'left';
+  // Paragraph details only where they differ from the element; a paragraph break always keeps its marker.
+  const paragraphOf=(r:{text:string;paragraph?:Paragraph})=>{if(!r.paragraph)return{};const {align:own,...rest}=r.paragraph,value={...rest,...(own&&own!==elementAlign?{align:own}:{})};return Object.keys(value).length||r.text==='\n'?{paragraph:value}:{}};
+  // PowerPoint ignores the space before the first and after the last paragraph.
+  if(runs[0].paragraph){const {before:_b,...rest}=runs[0].paragraph;runs[0]={...runs[0],paragraph:rest}}
+  const lastMark=runs.map(r=>Boolean(r.paragraph)).lastIndexOf(true);if(lastMark>=0){const {after:_a,...rest}=runs[lastMark].paragraph!;runs[lastMark]={...runs[lastMark],paragraph:rest}}
+  const rich=runs.some(r=>Object.keys(paragraphOf({text:'',paragraph:r.paragraph}).paragraph??{}).length>0)||runs.some(r=>r.text.trim()&&keys.some(k=>r.style[k]!==base[k]));
+  const textRuns=rich?JSON.stringify(runs.filter(r=>r.text||r.paragraph).map(r=>({text:r.text,...Object.fromEntries(keys.filter(k=>r.style[k]!==base[k]).map(k=>[k,r.style[k]])),...paragraphOf(r)}))):undefined;
+  const anchor=pick('anchor'),inset=(num(pick('lIns'))??91440)*this.scale,effects=this.textEffects([child(child(parts0(paragraphs),'rPr')??{children:[]} as unknown as Xml,'effectLst'),...firstChain.map(n=>child(child(n,'defRPr'),'effectLst'))].find(Boolean),[child(parts0(paragraphs),'rPr'),...firstChain.map(n=>child(n,'defRPr'))].map(n=>child(n,'ln')).find(Boolean),ctx);
+  return{text,...effects,fontFamily:base.font,fontSize:base.size,fontWeight:base.bold?700:400,...(base.italic?{fontStyle:'italic'}:{}),...(base.underline?{textDecoration:'underline'}:{}),color:base.color,align:({ctr:'center',r:'right',just:'justify',dist:'justify'} as Record<string,string>)[align??'']??'left',verticalAlign:anchor==='ctr'?'center':anchor==='b'?'bottom':'top',lineHeight:round((lineHeight??1)*1.2*100)/100,padding:round(Math.min(inset,placed.width/4)),...(textRuns?{textRuns}:{})};
  }
 }
 
@@ -270,13 +399,15 @@ export async function readPowerPointLayouts(bytes:Buffer,slideParts:string[],tra
  const presentation=xmlTree(presentationText),size=descendants(presentation,'sldSz',P)[0];
  const converter=new Converter(zip,trees,{cx:Number(size?.attrs.cx)||12192000,cy:Number(size?.attrs.cy)||6858000},descendants(presentation,'defaultTextStyle',P)[0],transcode);
  const slides:SlideLayout[]=[],warnings=new Set<string>();
- for(const part of slideParts){
+ for(const [index,part] of slideParts.entries()){
+  converter.slideNumber=index+1;
   try{slides.push(await converter.slide(part));continue}catch{}
   // Second try without layout and master (a broken layout must not cost the whole slide), then the plain text copy.
   try{slides.push(await converter.slide(part,true));warnings.add(LAYOUT_WARNINGS.standalone)}catch{slides.push({background:'#263640',elements:[]});warnings.add('Eine Folie konnte nicht vollständig gelesen werden.')}
  }
  for(const warning of converter.warnings)warnings.add(warning);
- return{slides,warnings:[...warnings]};
+ const fonts=await readEmbeddedFonts(zip,presentation).catch(()=>({fonts:[],skipped:true}));if(fonts.skipped)warnings.add(LAYOUT_WARNINGS.fonts);
+ return{slides,warnings:[...warnings],...(fonts.fonts.length?{fonts:fonts.fonts}:{}),...(converter.media.size?{media:[...converter.media.values()]}:{})};
 }
 
 const esc=(value:string)=>value.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'} as Record<string,string>)[ch]);
@@ -328,4 +459,56 @@ export function chartSvg(tree:Xml|undefined,width:number,height:number,theme:{co
   parts.push(`<line x1="${left}" y1="${plotBottom}" x2="${right}" y2="${plotBottom}" stroke="${textColor}" stroke-opacity="0.5"/>`);
  }
  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="Segoe UI, Arial, sans-serif" fill="${textColor}">${parts.join('')}</svg>`;
+}
+
+/** Freeform path (a:custGeom) as SVG; path coordinates are scaled from their own extent to the shape size. */
+export function customGeometrySvg(geometry:Xml,width:number,height:number,fill:string,fillOpacity:number,stroke:string|undefined,strokeWidth:number):string|undefined{
+ const paths=descendants(geometry,'path',A).slice(0,64);if(!paths.length)return undefined;const parts:string[]=[];
+ for(const p of paths){
+  const pw=Number(p.attrs.w)||width,ph=Number(p.attrs.h)||height,sx=width/pw,sy=height/ph,pt=(n:Xml)=>`${round((Number(n.attrs.x)||0)*sx)},${round((Number(n.attrs.y)||0)*sy)}`;let d='',cx=0,cy=0;
+  for(const cmd of children(p).slice(0,5000)){
+   const pts=kids(cmd,'pt');
+   if(cmd.name==='moveTo'&&pts[0]){d+=`M${pt(pts[0])} `;cx=(Number(pts[0].attrs.x)||0)*sx;cy=(Number(pts[0].attrs.y)||0)*sy}
+   else if(cmd.name==='lnTo'&&pts[0]){d+=`L${pt(pts[0])} `;cx=(Number(pts[0].attrs.x)||0)*sx;cy=(Number(pts[0].attrs.y)||0)*sy}
+   else if(cmd.name==='cubicBezTo'&&pts.length===3){d+=`C${pts.map(pt).join(' ')} `;cx=(Number(pts[2].attrs.x)||0)*sx;cy=(Number(pts[2].attrs.y)||0)*sy}
+   else if(cmd.name==='quadBezTo'&&pts.length===2){d+=`Q${pts.map(pt).join(' ')} `;cx=(Number(pts[1].attrs.x)||0)*sx;cy=(Number(pts[1].attrs.y)||0)*sy}
+   else if(cmd.name==='arcTo'){
+    const wr=(Number(cmd.attrs.wR)||0)*sx,hr=(Number(cmd.attrs.hR)||0)*sy,st=(Number(cmd.attrs.stAng)||0)/60000*Math.PI/180,sw=(Number(cmd.attrs.swAng)||0)/60000*Math.PI/180;
+    const ox=cx-wr*Math.cos(st),oy=cy-hr*Math.sin(st),ex=ox+wr*Math.cos(st+sw),ey=oy+hr*Math.sin(st+sw);d+=`A${round(wr)},${round(hr)} 0 ${Math.abs(sw)>Math.PI?1:0} ${sw>0?1:0} ${round(ex)},${round(ey)} `;cx=ex;cy=ey;
+   }else if(cmd.name==='close')d+='Z ';
+  }
+  if(d)parts.push(`<path d="${d.trim()}"${p.attrs.fill==='none'?' fill="none"':''}/>`);
+ }
+ if(!parts.length)return undefined;const pad=stroke?strokeWidth/2:0;
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="${round(width)}" height="${round(height)}" viewBox="${-pad} ${-pad} ${round(width+pad*2)} ${round(height+pad*2)}" preserveAspectRatio="none"><g fill="${fill}" fill-opacity="${fillOpacity}" stroke="${stroke??'none'}" stroke-width="${strokeWidth}">${parts.join('')}</g></svg>`;
+}
+
+const FONT_LIMIT=10*1024*1024,FONT_TOTAL=30*1024*1024;
+const isFont=(bytes:Buffer)=>bytes.length>12&&['00010000','4f54544f','74727565','74746366'].includes(bytes.subarray(0,4).toString('hex'));
+/**
+ * Embedded fonts (p:embeddedFontLst). Plain TrueType/OpenType data is used as is; Embedded OpenType is unpacked unless it is MTX-compressed.
+ * The licence bits of the font decide: restricted fonts are never passed on.
+ */
+export function unpackEmbeddedFont(bytes:Buffer):Buffer|undefined{
+ const allowed=(font:Buffer)=>{const tables=font.readUInt16BE(4);for(let i=0;i<Math.min(tables,64);i++){const at=12+i*16;if(at+16>font.length)break;if(font.toString('latin1',at,at+4)==='OS/2'){const offset=font.readUInt32BE(at+8);return offset+10>font.length||(font.readUInt16BE(offset+8)&0x000f)!==0x0002}}return true};
+ if(isFont(bytes))return allowed(bytes)?bytes:undefined;
+ if(bytes.length<82||bytes.readUInt16LE(34)!==0x504c)return undefined;
+ const total=bytes.readUInt32LE(0),size=bytes.readUInt32LE(4),flags=bytes.readUInt32LE(12),fsType=bytes.readUInt16LE(32);
+ if((fsType&0x000f)===0x0002||flags&0x4||total>bytes.length||size>total)return undefined;
+ let font=Buffer.from(bytes.subarray(total-size,total));if(flags&0x10000000)font=Buffer.from(font.map(byte=>byte^0x50));
+ return isFont(font)&&allowed(font)?font:undefined;
+}
+async function readEmbeddedFonts(zip:JSZip,presentation:Xml){
+ const list=descendants(presentation,'embeddedFont',P);if(!list.length)return{fonts:[] as EmbeddedFont[],skipped:false};
+ const relsText=await zip.file('ppt/_rels/presentation.xml.rels')?.async('string'),rels=relsText?relations(xmlTree(relsText)):[];
+ const fonts:EmbeddedFont[]=[];let skipped=false,total=0;
+ for(const item of list.slice(0,40)){
+  const family=child(item,'font',P)?.attrs.typeface?.slice(0,120);if(!family)continue;
+  for(const [tag,bold,italic] of [['regular',false,false],['bold',true,false],['italic',false,true],['boldItalic',true,true]] as const){
+   const id=child(item,tag,P)?.attrs[`{${R}}id`];if(!id)continue;const rel=rels.find(r=>r.id===id&&!r.external);const entry=rel?zip.file(resolvePart('ppt/presentation.xml',rel.target)):null;if(!entry){skipped=true;continue}
+   const bytes=await entry.async('nodebuffer');const font=bytes.length<=FONT_LIMIT?unpackEmbeddedFont(bytes):undefined;
+   if(!font||total+font.length>FONT_TOTAL){skipped=true;continue}total+=font.length;fonts.push({family,bold,italic,data:font.toString('base64')});
+  }
+ }
+ return{fonts,skipped};
 }

@@ -414,7 +414,7 @@ app.whenReady().then(async() => {
   const legacyPresentationFile=path.join(app.getPath('userData'),'presentations','default-presentation.json');
   // Imported PowerPoint pictures: large photos are scaled to at most 3840×2160 and other formats converted where the OS can decode them.
   const transcodeImportedImage=async(bytes:Buffer,mime:string)=>{const image=nativeImage.createFromBuffer(bytes);if(image.isEmpty())return null;const size=image.getSize(),scale=Math.min(1,3840/Math.max(1,size.width),2160/Math.max(1,size.height));const resized=scale<1?image.resize({width:Math.round(size.width*scale),height:Math.round(size.height*scale),quality:'best'}):image;if(mime==='image/png'){const png=resized.toPNG();if(png.length<=8*1024*1024)return{bytes:png,mime:'image/png'}}return{bytes:resized.toJPEG(88),mime:'image/jpeg'}};
-  const presentationRepository=new PresentationRepository(path.join(app.getPath('userData'),'library'),new DocumentImportService(app.isPackaged?path.join(process.resourcesPath,'document-import'):path.join(app.getAppPath(),'work/document-import',process.platform+'-'+process.arch)),transcodeImportedImage);
+  const presentationRepository=new PresentationRepository(path.join(app.getPath('userData'),'library'),new DocumentImportService(app.isPackaged?path.join(process.resourcesPath,'document-import'):path.join(app.getAppPath(),'work/document-import',process.platform+'-'+process.arch)),transcodeImportedImage,async media=>(await mediaRepository.importEmbedded({name:media.name,extension:media.extension,data:media.data,tags:['PowerPoint']})).url);
   const originalRuntime=installPowerPointOutputRuntime({
     ipc:ipcMain,
     libraryRoot:path.join(app.getPath('userData'),'library'),

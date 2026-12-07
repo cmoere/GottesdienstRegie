@@ -16,5 +16,7 @@
   "importWarning_f7d804dcc809": "Einige Bilder liegen in einem Format vor, das nicht angezeigt werden kann, oder sind zu groß; sie wurden ausgelassen.",
   "importWarning_3dd46895e2de": "Einige Diagramme, SmartArt-Grafiken oder eingebettete Objekte konnten nicht nachgebaut werden und fehlen in der bearbeitbaren Kopie.",
   "importWarning_4bb1ed82d63c": "Klick-Animationen wurden als einzelne Folienschritte übernommen.",
-  "importWarning_07632f486afd": "Bei einigen Folien konnten Layout oder Master nicht gelesen werden; sie wurden ohne deren Vorgaben übernommen."
+  "importWarning_07632f486afd": "Bei einigen Folien konnten Layout oder Master nicht gelesen werden; sie wurden ohne deren Vorgaben übernommen.",
+  "importWarning_36bbb18e6668": "Verknüpfte oder nicht abspielbare Videos und Audios konnten nicht übernommen werden.",
+  "importWarning_21f18ad93ce9": "Einige eingebettete Schriften sind komprimiert oder dürfen nicht weitergegeben werden; dafür wird eine Ersatzschrift angezeigt."
 }

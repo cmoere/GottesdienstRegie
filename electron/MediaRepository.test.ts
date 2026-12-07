@@ -34,3 +34,14 @@ describe('MediaRepository generated media',()=>{
     expect(await fs.readFile(path.join(repository.directory,saved.fileName),'utf8')).toBe('<svg/>');
   });
 });
+describe('embedded presentation media',()=>{
+  it('stores a PowerPoint video once, as video, tagged and not marked as AI-generated',async()=>{
+    const root=await fs.mkdtemp(path.join(os.tmpdir(),'regie-media-embedded-'));
+    try{
+      const repository=new MediaRepository(root),data=Buffer.from('film');
+      const first=await repository.importEmbedded({name:'Film',extension:'MP4',data,tags:['PowerPoint']}),second=await repository.importEmbedded({name:'Anders',extension:'mp4',data});
+      expect(first).toMatchObject({name:'Film',kind:'video',extension:'MP4',tags:['PowerPoint'],syncState:'local-only'});expect(first.aiGenerated).toBeUndefined();expect(second.id).toBe(first.id);
+      expect(first.url).toMatch(/^gottesdienst-media:\/\/media\/[a-f0-9]{64}\.mp4$/);expect(await fs.readFile(path.join(repository.directory,first.fileName),'utf8')).toBe('film');
+    }finally{await fs.rm(root,{recursive:true,force:true})}
+  });
+});

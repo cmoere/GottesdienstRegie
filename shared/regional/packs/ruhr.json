@@ -3064,6 +3064,8 @@
     "importWarning_f7d804dcc809": "Paar Bilder sind in so'n Format, dat nich angezeigt werden kann, oder sind zu groß; die wurden weggelassen.",
     "importWarning_3dd46895e2de": "Paar Diagramme, SmartArt-Grafiken oder eingebettete Objekte konnten nich nachgebaut werden und fehlen inne bearbeitbare Kopie.",
     "importWarning_4bb1ed82d63c": "Klick-Animationen wurden als einzelne Folienschritte übernommen.",
-    "importWarning_07632f486afd": "Bei paar Folien konnten Layout oder Master nich gelesen werden; die wurden ohne deren Vorgaben übernommen."
+    "importWarning_07632f486afd": "Bei paar Folien konnten Layout oder Master nich gelesen werden; die wurden ohne deren Vorgaben übernommen.",
+    "importWarning_36bbb18e6668": "Verknüpfte oder nich abspielbare Videos und Audios konnten nich übernommen werden.",
+    "importWarning_21f18ad93ce9": "Paar eingebettete Schriften sind komprimiert oder dürfen nich weitergegeben werden; dafür wird 'ne Ersatzschrift angezeigt."
   }
 }
