@@ -1,10 +1,19 @@
+import type {CSSProperties} from 'react';
 import {UiIcon} from '../icons/UiIcon';
 import {brandIcons} from './brandIcons';
 import type {SocialPlatform} from './model';
-/** Light brand colours need a dark glyph on their tile to stay readable. */
-const light=(hex:string)=>{const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000>170};
+/** How each network shows its own logo: most logos are the mark in the brand colour; a few are app tiles. */
+const tiles:Partial<Record<SocialPlatform,{background:string;color:string}>>={
+ instagram:{background:'radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)',color:'#fff'},
+ snapchat:{background:'#FFFC00',color:'#000'},
+ messenger:{background:'linear-gradient(45deg,#0099FF,#A033FF 60%,#FF5280 90%)',color:'#fff'},
+ applepodcasts:{background:'linear-gradient(180deg,#F452FF,#832BC1)',color:'#fff'},
+ applemusic:{background:'linear-gradient(180deg,#FF5E7E,#FA233B)',color:'#fff'},
+ twitch:{background:'#9146FF',color:'#fff'},
+};
 export function SocialPlatformIcon({platform,className=''}:{platform:SocialPlatform;className?:string}){
  if(platform==='website')return <span data-social-icon="website" className={`social-platform-icon ${className}`} style={{background:'#608f9a',color:'#fff'}}><UiIcon name="language"/></span>;
- const icon=brandIcons[platform];
- return <span data-social-icon={platform} className={`social-platform-icon ${className}`} style={{background:icon.hex,color:light(icon.hex)?'#000':'#fff'}}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d={icon.path}/></svg></span>;
+ const icon=brandIcons[platform],tile=tiles[platform];
+ const style:CSSProperties=tile?{background:tile.background,color:tile.color}:{color:icon.hex};
+ return <span data-social-icon={platform} data-social-style={tile?'tile':'mark'} className={`social-platform-icon ${className}`} style={style}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" style={platform==='tiktok'?{filter:'drop-shadow(-1.2px -1.2px 0 #25F4EE) drop-shadow(1.2px 1.2px 0 #FE2C55)'}:undefined}><path d={icon.path}/></svg></span>;
 }

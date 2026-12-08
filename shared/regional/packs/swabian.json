@@ -3144,7 +3144,16 @@
     "operatorSource_c375e6117f59678f": "Nicht belegt",
     "operatorSource_5c08800473124e75": "Taschde am MIDI-Gerät drugga …",
     "operatorSource_008d43e5db48ddcf": "Lerna",
-    "operatorSource_fab64b6777848430": "Wia viel Minuten soll der Countdown laufa?"
+    "operatorSource_fab64b6777848430": "Wia viel Minuten soll der Countdown laufa?",
+    "operatorSource_8fe2091e98ac54bd": "Wird nur in jeder {value1}. Runde azeigt",
+    "operatorSource_d71ba273d069d4de": "Älle {value1} Runden",
+    "operatorSource_ff83bf274dd5531b": "Testton abgespielt. Bitte im Saal hören, ob er aus dem richtigen Lautsprecher kam.",
+    "operatorSource_e4d0467c04a9ebfc": "Testton konnte ned abgespielt werdet. Audioausgang und Lautstärke prüfen.",
+    "operatorSource_23a9dad438c6ed14": "Beide Seiten",
+    "operatorSource_99ccb97354244bd7": "Frequenzdurchlauf",
+    "operatorSource_119dcfc512db75bc": "Audiotest",
+    "operatorSource_0239953c51c69090": "Spielt en Testton über den Background-Audio-Ausgang. Der Ton erklingt im Saal nur, wenn du eine Taschde drückst.",
+    "operatorSource_268829685bf7f35f": "Stopp"
   },
   "native": {
     "updateAvailableTitle": "Neie Version verfügbar",

@@ -10,3 +10,6 @@
 .social-networks-view .social-platform-icon{width:1.5em;height:1.5em;vertical-align:-.35em;border-radius:.34em}
 .social-platform-icon>svg{width:62%!important;height:62%!important;font-size:inherit}
 .social-platform-icon>.ui-icon{width:62%;height:62%;font-size:inherit}.social-platform-icon>.ui-icon>svg{width:100%;height:100%}
+/* Real logos: marks are drawn full size in their brand colour; only app-tile logos keep a tile. */
+.social-platform-icon[data-social-style=mark]>svg{width:100%!important;height:100%!important}
+.social-platform-icon[data-social-style=mark]{border-radius:0}

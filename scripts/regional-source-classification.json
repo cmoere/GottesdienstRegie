@@ -15065,6 +15065,84 @@
       "context": "VariableDeclaration",
       "text": "recording:\"{expression1}\" AND artist:\"{expression2}\"",
       "reason": "2026-12-08: MusicBrainz search query syntax with song and artist; technical, never displayed."
+    },
+    "source.ba6ea4771d0b93992fe3.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Wird nur in jeder {value1}. Runde angezeigt",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.76e3cca0577fc0a7d065.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Alle {value1} Runden",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.14e64e49f0cf7298607a.1": {
+      "source": "src/AudioTestPanel.tsx",
+      "context": "CallExpression",
+      "text": "RIFF",
+      "reason": "2026-12-08: WAV file header tokens of the generated audio test tone; binary format syntax, never displayed."
+    },
+    "source.df85c440df983f4be2df.1": {
+      "source": "src/AudioTestPanel.tsx",
+      "context": "CallExpression",
+      "text": "WAVE",
+      "reason": "2026-12-08: WAV file header tokens of the generated audio test tone; binary format syntax, never displayed."
+    },
+    "source.625d1bfe0a32a40f143e.1": {
+      "source": "src/AudioTestPanel.tsx",
+      "context": "CallExpression",
+      "text": "fmt",
+      "reason": "2026-12-08: WAV file header tokens of the generated audio test tone; binary format syntax, never displayed."
+    },
+    "source.37c5cbd2d3cf9f57f26b.1": {
+      "source": "src/AudioTestPanel.tsx",
+      "context": "CallExpression",
+      "text": "Testton abgespielt. Bitte im Saal hören, ob er aus dem richtigen Lautsprecher kam.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.7550d93380407e770f41.1": {
+      "source": "src/AudioTestPanel.tsx",
+      "context": "CallExpression",
+      "text": "Testton konnte nicht abgespielt werden. Audioausgang und Lautstärke prüfen.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.83645b3e9dd3875a5105.1": {
+      "source": "src/AudioTestPanel.tsx",
+      "context": "CallExpression",
+      "text": "Beide Seiten",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.15b8840163e43436906e.1": {
+      "source": "src/AudioTestPanel.tsx",
+      "context": "CallExpression",
+      "text": "Frequenzdurchlauf",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.38e3b40bef08911b484f.1": {
+      "source": "src/AudioTestPanel.tsx",
+      "context": "CallExpression",
+      "text": "Audiotest",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.38e3b40bef08911b484f.2": {
+      "source": "src/AudioTestPanel.tsx",
+      "context": "CallExpression",
+      "text": "Audiotest",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.86c166a6e3c5c85e0732.1": {
+      "source": "src/AudioTestPanel.tsx",
+      "context": "CallExpression",
+      "text": "Spielt einen Testton über den Background-Audio-Ausgang. Der Ton erklingt im Saal nur, wenn du eine Taste drückst.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.bf2042b9cbb2d5e0ed3f.1": {
+      "source": "src/QuickOverlay.tsx",
+      "context": "jsx-attribute:alt",
+      "text": "Philippus Gemeinde – Ev. Freikirche",
+      "reason": "2026-12-08: Accessible name of the church logo image on the congregation screen; proper name of the church, identical in every region."
     }
   },
   "reviewedTechnicalFiles": {
@@ -15371,6 +15449,10 @@
     "electron/YouTubeUpload.ts": {
       "sha256": "feeacd298cc495654db366e04e5f1a31fcad12374994790e1f1e4d0f40a73c36",
       "reason": "2026-12-08: YouTube API wiring plus the public German video description of the congregation (title, about, recording note, hashtags). Public congregation content for YouTube viewers, not operator UI; UTC is a time zone identifier."
+    },
+    "src/socialNetworks/SocialPlatformIcon.tsx": {
+      "sha256": "20f45bd84561fed81163954dc98011add151b62884e5eb37acb4a8dcea89fe21",
+      "reason": "2026-12-08: Brand logo rendering: CSS gradients and colours of app-tile logos; technical styling, no text."
     }
   }
 }

@@ -79,6 +79,7 @@ import {
   usePresentation,
   finishLiveCountdown,finishLiveTimedSlide,runCurrentLiveTake,isServiceStartPostponed,
   extendPostProgramProtection,
+  loopRoundInterval,
   liveProtectionRemainingMs,
   firstServiceContentTarget,
   nextLiveTarget, scheduledServiceTarget, loopEntryItems, type LiveTarget,
@@ -1303,6 +1304,7 @@ function SortableItem({
           {item.linkedContentId && <Icon name="link" />}
         </b>
         {item.timing?.repeat&&<small><Icon name="repeat"/> {tx("Wiederholung")}</small>}
+        {loopRoundInterval(item)>1&&<small className="loop-round-badge" title={tx("Wird nur in jeder {value1}. Runde angezeigt",{value1:String(loopRoundInterval(item))})}><Icon name="autorenew"/> {tx("Alle {value1} Runden",{value1:String(loopRoundInterval(item))})}</small>}
       </span>
       <button
         className={`item-audio-button ${item.backgroundAudio?.tracks.length ? "configured" : ""} ${item.audioStopCue ? "audio-stop-cue" : ""} ${audioIconStateClass(audioTimeline)}`}

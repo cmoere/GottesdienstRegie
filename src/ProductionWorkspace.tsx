@@ -1,6 +1,7 @@
 import {SocialNetworksDesigner} from './socialNetworks/SocialNetworksDesigner';
 import {DonationDesigner} from './donation/DonationDesigner';
 import {MidiCueEditor} from './midi/MidiCueEditor';
+import {useLiveSlideProgress} from './LiveSlideProgress';
 import './midi/midi.css';
 import {SpecialAnnouncementsAction} from './announcements/SpecialAnnouncementsDialog';
 import {useServiceDelay} from './ServiceDelayController';
@@ -3638,6 +3639,7 @@ function PreviewCenter({
       )
       ?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }, [state.previewSlideId]);
+  const liveProgress = useLiveSlideProgress();
   const move = (delta: number) => {
     if (state.onAir && state.previewLayout === "single") {
       if (delta > 0) state.nextLive();
@@ -3757,7 +3759,7 @@ function PreviewCenter({
         </div>
         </div>
         <div className="preview-navigation-rail">
-          {timedSeconds > 0 && (
+          {(liveProgress || (!state.onAir && timedSeconds > 0)) && (
             <button
               className={`preview-timer-ring ${pausedSlideId === slide.id || livePaused ? "held" : ""}`}
               aria-pressed={pausedSlideId === slide.id || livePaused}
@@ -3773,7 +3775,7 @@ function PreviewCenter({
                   deadline.current = Date.now() + timedSeconds * 1000;
                 }
                 if (state.onAir)
-                  state.setLiveTimerPaused(livePaused ? undefined : slide.id);
+                  state.setLiveTimerPaused(livePaused ? undefined : state.liveSlideId);
                 else
                   setPausedSlideId((value) => nextTimerHold(value, slide.id));
               }}
@@ -3787,8 +3789,9 @@ function PreviewCenter({
                   r="16"
                   pathLength="1"
                   style={{
+                    // ON AIR the ring follows the real auto-advance schedule, so it always matches the slide duration.
                     strokeDashoffset:
-                      1 - timerProgress(remaining, timedSeconds),
+                      1 - (liveProgress ? liveProgress.fraction : timerProgress(remaining, timedSeconds)),
                   }}
                 />
               </svg>
@@ -4113,7 +4116,11 @@ export function ProductionWorkspace({
   return (
     <section className="production-workspace">
       <div className="context-editor">
-        {item.itemCategory==="loop"&&(item.sectionId==="pre"||item.sectionId==="post")&&<label className="loop-round-setting">{t("loopRoundInterval")}<input type="number" min={1} max={999} step={1} disabled={!canEdit} defaultValue={loopRoundInterval(item)} key={item.id+":"+loopRoundInterval(item)} onBlur={event=>{
+        {item.itemCategory==="loop"&&(item.sectionId==="pre"||item.sectionId==="post")&&<label className="loop-round-setting">{t("loopRoundInterval")}<input type="number" min={1} max={999} step={1} disabled={!canEdit} defaultValue={loopRoundInterval(item)} key={item.id+":"+loopRoundInterval(item)} onChange={event=>{
+          // Saved at once (also with the stepper arrows), not only when the field loses focus.
+          const interval=Number(event.target.value);
+          if(Number.isInteger(interval)&&interval>=1&&interval<=999&&interval!==loopRoundInterval(item))state.updateItem(item.id,{metadata:{...item.metadata,loopRoundInterval:interval}});
+        }} onBlur={event=>{
           const interval=Number(event.target.value);
           if(!Number.isInteger(interval)||interval<1||interval>999){event.target.value=String(loopRoundInterval(item));return}
           if(interval!==loopRoundInterval(item))state.updateItem(item.id,{metadata:{...item.metadata,loopRoundInterval:interval}});

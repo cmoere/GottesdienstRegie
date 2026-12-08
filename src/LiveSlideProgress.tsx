@@ -9,6 +9,15 @@ const useLiveSchedule=create<{schedule:Schedule|null}>(()=>({schedule:null}));
 export function publishLiveSlideSchedule(schedule:Schedule){useLiveSchedule.setState({schedule})}
 export function clearLiveSlideSchedule(){useLiveSchedule.setState({schedule:null})}
 export function pauseLiveSlideSchedule(){const schedule=useLiveSchedule.getState().schedule;if(schedule&&schedule.pausedRemainingMs===undefined)useLiveSchedule.setState({schedule:{...schedule,pausedRemainingMs:Math.max(0,schedule.dueAtMs-AppClock.now().getTime())}})}
+/** Exact progress of the live auto-advance timer (the same schedule App uses to switch slides). */
+export function useLiveSlideProgress(){
+ const schedule=useLiveSchedule(state=>state.schedule),onAir=usePresentation(state=>state.onAir),slideId=usePresentation(state=>state.liveSlideId),revision=usePresentation(state=>state.liveTransitionRevision),[now,setNow]=useState(()=>AppClock.now().getTime());
+ const active=onAir&&schedule?.slideId===slideId&&schedule?.revision===revision&&(schedule?.totalMs??0)>0;
+ useEffect(()=>{if(!active||schedule?.pausedRemainingMs!==undefined)return;setNow(AppClock.now().getTime());const timer=setInterval(()=>setNow(AppClock.now().getTime()),200);return()=>clearInterval(timer)},[active,schedule]);
+ if(!active||!schedule)return null;
+ const remainingMs=schedule.pausedRemainingMs??Math.max(0,schedule.dueAtMs-now);
+ return {remainingMs,totalMs:schedule.totalMs,fraction:Math.max(0,Math.min(1,remainingMs/schedule.totalMs)),paused:schedule.pausedRemainingMs!==undefined};
+}
 export function LiveSlideProgress({hidden=false}:{hidden?:boolean}){
  const schedule=useLiveSchedule(state=>state.schedule),onAir=usePresentation(state=>state.onAir),slideId=usePresentation(state=>state.liveSlideId),revision=usePresentation(state=>state.liveTransitionRevision),{tx}=useI18n(),[now,setNow]=useState(()=>AppClock.now().getTime());
  const active=!hidden&&onAir&&schedule?.slideId===slideId&&schedule?.revision===revision&&schedule.totalMs>0;
