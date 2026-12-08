@@ -33,7 +33,7 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
   let disposed=false,settings=normalizeAnnouncementSettings(null),activeKey='',activeRevision='',activeId='';
   let probe:{row:SpokenAnnouncement;key:string}|null=null,quietUntil=0;
   let special:{row:SpokenAnnouncement;key:string;selection:SpecialAnnouncementSelection}|null=null;
-  let delay:{row:SpokenAnnouncement;key:string;session:string}|null=null;
+  let delay:{row:SpokenAnnouncement;key:string;session:string}|null=null,lastKind:'delay'|'message'|null=null,delaySpoken=false,lastDelaySession='';
   let communityEvents=getCommunityRuntimeSnapshot().events;
   let delaySourceKey='',lastServiceTime='',localEffective:number|undefined,localEventTime:number|undefined;
   const delayGate=new DelayAnnouncementGate();
@@ -92,18 +92,22 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
   });
   const tick=()=>{
    if(disposed)return;
-   const now=AppClock.now().getTime(),delayRow=delayGate.next(delaySession(),delayTimes(),now,run.busy);
+   const now=AppClock.now().getTime(),quiet=run.busy||now<quietUntil;
+   // Delay notices and messages from the admin take turns, and the pause counts from the end of the last announcement.
+   // After a delay notice a waiting message goes first; the first notice of a new delay is spoken right away.
+   let row=lastKind==='delay'?scheduler.next({now,context:context(),settings,rows:rows(),busy:quiet}):null;
+   const delayRow=row?null:delayGate.next(delaySession(),delayTimes(),now,run.busy||(quiet&&delaySpoken));
    // Both schedulers must see OFF AIR even while a cancelled player is cleaning up.
-   const row=scheduler.next({now,context:context(),settings,rows:rows(),busy:run.busy||now<quietUntil||Boolean(delayRow)});
+   if(!row)row=scheduler.next({now,context:context(),settings,rows:rows(),busy:quiet||Boolean(delayRow)});
    if(run.busy&&!valid()){run.cancel();return}
    if(useSpeechStatus.getState().active)void bridge.setIndicator!(true).catch(()=>{});
    if(delayRow){
-    delay={row:delayRow,key:manualKey(),session:delaySession()!};useSpeechStatus.setState({message:''});
+    delay={row:delayRow,key:manualKey(),session:delaySession()!};lastKind='delay';if(lastDelaySession!==delay.session){lastDelaySession=delay.session;delaySpoken=false}delaySpoken=true;useSpeechStatus.setState({message:''});
     void run.start(delayRow,settings.musicRemainingPercent,valid).catch(reason=>{if(!disposed)useSpeechStatus.setState({message:announcementFailure(reason,'Verspätungsansage fehlgeschlagen. Stimme und Audioausgang prüfen.')})}).finally(()=>{delay=null});return;
    }
    if(!row)return;
-   activeKey=key();activeId=row.id;activeRevision=row.revision;useSpeechStatus.setState({message:''});
-   void run.start(row,settings.musicRemainingPercent,valid).catch(reason=>{if(!disposed)useSpeechStatus.setState({message:announcementFailure(reason,'Durchsage nicht verfügbar. Mitgelieferte Stimme und Background-Audio-Ausgang prüfen.')})}).finally(()=>scheduler.finished(AppClock.now().getTime(),settings));
+   activeKey=key();activeId=row.id;activeRevision=row.revision;lastKind='message';useSpeechStatus.setState({message:''});
+   void run.start(row,settings.musicRemainingPercent,valid).catch(reason=>{if(!disposed)useSpeechStatus.setState({message:announcementFailure(reason,'Durchsage nicht verfügbar. Mitgelieferte Stimme und Background-Audio-Ausgang prüfen.')})}).finally(()=>{quietUntil=AppClock.now().getTime()+settings.intervalMinutes*60_000;scheduler.finished(AppClock.now().getTime(),settings)});
   };
   const offTest=registerAnnouncementTestController({
    async start(selection,musicPercent){

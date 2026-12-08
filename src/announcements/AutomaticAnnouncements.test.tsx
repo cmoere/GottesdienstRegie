@@ -228,6 +228,16 @@ it.each([undefined,'automatic' as const])('repeats bilingual delay speech after 
  events([{eventKey:'repeat',titel:'Gottesdienst',start_datum:'2026-10-24',start_uhrzeit:'12:00',ende_datum:'2026-10-24',ende_uhrzeit:'13:00',Verspaetungsanfangsuhrzeit:'12:15'}]);
  usePresentation.setState({eventLink:{eventKey:'repeat'},date:'2026-10-24',serviceTime:'12:00',testPostProgramScenario});const speech:{text:string;language:unknown}[]=[];window.desktop!.announcements!.synthesize=async(text,language)=>{speech.push({text,language});return new Uint8Array([1])};
  render(<AutomaticAnnouncements quick={null}/>);await act(async()=>vi.advanceTimersByTimeAsync(3000));const german=()=>speech.filter(row=>row.language==='de'&&row.text.includes('verzögert sich'));expect(german()).toHaveLength(1);
- await act(async()=>vi.advanceTimersByTimeAsync(178000));expect(german()).toHaveLength(1);await act(async()=>vi.advanceTimersByTimeAsync(3000));expect(german()).toHaveLength(2);expect(speech.filter(row=>row.language==='en'&&row.text.includes('is delayed'))).toHaveLength(2);
+ await act(async()=>vi.advanceTimersByTimeAsync(178000));expect(german()).toHaveLength(1);// The repeat waits until the pause after the admin message that ran in between has passed.
+ await act(async()=>vi.advanceTimersByTimeAsync(70000));expect(german()).toHaveLength(2);expect(speech.filter(row=>row.language==='en'&&row.text.includes('is delayed'))).toHaveLength(2);
  act(()=>usePresentation.setState({serviceSession:{started:true}}));await act(async()=>vi.advanceTimersByTimeAsync(200000));expect(german()).toHaveLength(2);
+});
+
+it('alternates repeated delay notices with admin messages instead of only repeating the delay',async()=>{
+ events([{eventKey:'alt',titel:'Gottesdienst',start_datum:'2026-10-24',start_uhrzeit:'12:00',ende_datum:'2026-10-24',ende_uhrzeit:'13:00',Verspaetungsanfangsuhrzeit:'12:30'}]);
+ const four={...settings,intervalMinutes:4,delayAnnouncements:true};(window.desktop as any).announcements.readSettings=async()=>four;
+ usePresentation.setState({eventLink:{eventKey:'alt'},date:'2026-10-24',serviceTime:'12:00'});const speech:{text:string;language:unknown}[]=[];window.desktop!.announcements!.synthesize=async(text,language)=>{speech.push({text,language});return new Uint8Array([1])};
+ render(<AutomaticAnnouncements quick={null}/>);await act(async()=>vi.advanceTimersByTimeAsync(20*60_000));
+ const order=speech.filter(row=>row.language==='de').map(row=>row.text.includes('verzögert sich')?'D':row.text==='Bitte kommen.'?'M':'?');
+ const first=order.indexOf('M');expect(first).toBeGreaterThan(0);expect(order.slice(first-1,first+5)).toEqual(['D','M','D','M','D','M']);
 });
