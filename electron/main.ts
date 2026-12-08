@@ -87,7 +87,8 @@ import {createGitHubCredentialReader} from './storage/gitCredential';
 import {sermonPreacherDisplayName,sermonPreacherIdentity} from '../shared/sermons';
 import {sendToLiveWindow} from './windowSafety';
 import {localTestEvents} from '../shared/localTestEvents';
-import {SharedAnnouncementSync} from './SharedAnnouncementSync';
+import {SharedSettingsSync} from './SharedSettingsSync';
+import {isSealedSecret,openSecret,sealSecret} from './secretShare';
 import {SystemVolumeMonitor,type SystemVolumeState} from './systemAudio/SystemVolumeMonitor';
 import {updatePromptAction} from './updatePromptModel';
 import {loginItemSettings,resolveLoginStartup,runBackgroundUpdateCheck,validateLoginPreferences,shouldCheckAfterWorkspace} from './loginStartup';
@@ -359,13 +360,25 @@ app.whenReady().then(async() => {
   systemVolumeMonitor.start();app.on('will-quit',()=>systemVolumeMonitor.stop());
   ipcMain.handle('system-audio:state',()=>systemVolume);
   ipcMain.handle('announcements:settings-read',event=>announcementSettings.read(event));
-  // Music level and further announcement languages are shared by all control PCs through GitHub.
-  const sharedAnnouncements=new SharedAnnouncementSync({token:createGitHubCredentialReader(),cacheFile:path.join(app.getPath('userData'),'shared-announcement-settings.json'),deviceName:os.hostname(),
-   apply:async shared=>{const current=await deviceSettings.readAnnouncements();if(current.musicRemainingPercent===shared.musicRemainingPercent&&JSON.stringify(current.extraLanguages??[])===JSON.stringify(shared.extraLanguages))return;await deviceSettings.writeAnnouncements({...current,musicRemainingPercent:shared.musicRemainingPercent,extraLanguages:shared.extraLanguages});sendToLiveWindow(controlWindow,'announcements:settings-changed',null)},
-   onState:state=>sendToLiveWindow(controlWindow,'announcements:shared-state',state)});
-  void sharedAnnouncements.start();app.on('will-quit',()=>sharedAnnouncements.stop());
-  ipcMain.handle('announcements:shared-state',()=>sharedAnnouncements.current());
-  ipcMain.handle('announcements:settings-write',async(event,value:unknown)=>{const before=await deviceSettings.readAnnouncements(),saved=await announcementSettings.write(event,value),after=await deviceSettings.readAnnouncements();if(before.musicRemainingPercent!==after.musicRemainingPercent||JSON.stringify(before.extraLanguages??[])!==JSON.stringify(after.extraLanguages??[]))sharedAnnouncements.publish({musicRemainingPercent:after.musicRemainingPercent,extraLanguages:after.extraLanguages??[]});return saved});
+  // Shared settings: areas that must be identical on all control PCs (see SharedSettingsSync).
+  const sharedAnnouncementKeys=['musicRemainingPercent','extraLanguages','intervalMinutes','delayAnnouncements','specialAnnouncements','reading','voiceId','speakerId'] as const;
+  const pickShared=(value:Record<string,unknown>,keys:readonly string[])=>Object.fromEntries(keys.filter(key=>value[key]!==undefined).map(key=>[key,value[key]]));
+  const sharedRendererSections=new Set(['quickScreens','slideDefaults','midiMappings']);
+  let applySharedSermon:(value:Record<string,unknown>)=>Promise<void>=async()=>{};
+  const sharedSettings=new SharedSettingsSync({token:createGitHubCredentialReader(),cacheFile:path.join(app.getPath('userData'),'shared-settings.json'),deviceName:os.hostname(),
+   apply:async(section,value)=>{
+    if(section==='announcements'&&value&&typeof value==='object'){const current=await deviceSettings.readAnnouncements(),next={...current,...pickShared(value as Record<string,unknown>,sharedAnnouncementKeys)};if(JSON.stringify(next)!==JSON.stringify(current)){await deviceSettings.writeAnnouncements(next);sendToLiveWindow(controlWindow,'announcements:settings-changed',null)}}
+    else if(section==='sermonRecording'&&value&&typeof value==='object')await applySharedSermon(value as Record<string,unknown>);
+    else if(sharedRendererSections.has(section))sendToLiveWindow(controlWindow,'shared-settings:apply',{section,value});
+    else if(section==='youtubeAccount')sendToLiveWindow(controlWindow,'shared-settings:state',sharedSettings.current());
+   },
+   onState:state=>sendToLiveWindow(controlWindow,'shared-settings:state',state)});
+  void sharedSettings.start();app.on('will-quit',()=>sharedSettings.stop());
+  ipcMain.handle('shared-settings:state',()=>({...sharedSettings.current(),youtubeShared:isSealedSecret(sharedSettings.section('youtubeAccount')?.value)}));
+  ipcMain.handle('shared-settings:get',event=>{requireLocalControl(event);return Object.fromEntries([...sharedRendererSections].map(name=>[name,sharedSettings.section(name as 'quickScreens')?.value]))});
+  ipcMain.handle('shared-settings:publish-all',async event=>{requireLocalControl(event);sharedSettings.publish('announcements',pickShared(await deviceSettings.readAnnouncements() as unknown as Record<string,unknown>,sharedAnnouncementKeys));sharedSettings.publish('sermonRecording',pickShared(sermonRecording.status().settings as unknown as Record<string,unknown>,['quality','destination','target','repository']));return true});
+  ipcMain.handle('shared-settings:publish',(event,section:unknown,value:unknown)=>{requireLocalControl(event);if(typeof section==='string'&&sharedRendererSections.has(section))sharedSettings.publish(section as 'quickScreens',value);return true});
+  ipcMain.handle('announcements:settings-write',async(event,value:unknown)=>{const before=await deviceSettings.readAnnouncements(),saved=await announcementSettings.write(event,value),after=await deviceSettings.readAnnouncements(),shared=pickShared(after as unknown as Record<string,unknown>,sharedAnnouncementKeys);if(JSON.stringify(pickShared(before as unknown as Record<string,unknown>,sharedAnnouncementKeys))!==JSON.stringify(shared))sharedSettings.publish('announcements',shared);return saved});
   ipcMain.handle('announcements:engine-status',event=>{watchSpeechOwner(event);return speechAccess.status(event)});
   ipcMain.handle('announcements:engine-choose',async event=>{
     // Compatibility endpoint: older controls can query readiness, never open an executable picker.
@@ -402,7 +415,10 @@ app.whenReady().then(async() => {
   // Sermon recordings: local file first, upload to a private GitHub repository only outside ON AIR.
   const youtubeAccount=new YouTubeAccount(path.join(app.getPath('userData'),'youtube-account.bin'),{available:()=>safeStorage.isEncryptionAvailable(),encrypt:value=>safeStorage.encryptString(value),decrypt:value=>safeStorage.decryptString(value)},url=>shell.openExternal(url));
   const sermonRecording=new SermonRecordingService({settings:path.join(app.getPath('userData'),'sermon-recording.json'),queue:path.join(app.getPath('userData'),'sermon-recording-uploads.json')},{enabled:false,folder:path.join(app.getPath('videos'),'GottesdienstRegie Predigten'),destination:'both',target:'youtube',repository:'cmoere/GottesdienstRegie-Predigten',audioDeviceId:''},createGitHubCredentialReader(),draftingBlocked,undefined,undefined,youtubeAccount);
-  void youtubeAccount.initialize([app.getPath('downloads')]).finally(()=>void sermonRecording.initialize());app.once('will-quit',()=>sermonRecording.dispose());
+  void youtubeAccount.initialize([app.getPath('downloads')]).finally(()=>void sermonRecording.initialize());
+  const sharedSermonKeys=['quality','destination','target','repository'] as const;
+  applySharedSermon=async value=>{const current=sermonRecording.status().settings as unknown as Record<string,unknown>,next={...current,...pickShared(value,sharedSermonKeys)};if(JSON.stringify(next)!==JSON.stringify(current))await sermonRecording.configure(next)};
+  { const shared=sharedSettings.section('sermonRecording')?.value;if(shared&&typeof shared==='object')void applySharedSermon(shared as Record<string,unknown>) }app.once('will-quit',()=>sermonRecording.dispose());
   const imageModelPack=new SlideModelPack(path.join(app.getPath('userData'),'local-image-models'),localImageModel);
   const liveImageModelPack=new SlideModelPack(path.join(app.getPath('userData'),'local-image-models'),liveImageModel);
   const imagePackForMode=()=>draftingBlocked()?liveImageModelPack:imageModelPack;
@@ -800,7 +816,11 @@ app.whenReady().then(async() => {
     finally{event.sender.removeListener('destroyed',cancel);localModels.resume()}
   });
   ipcMain.handle('sermon-recording:status',event=>{requireLocalControl(event);return sermonRecording.status()});
-  ipcMain.handle('sermon-recording:configure',(event,value:unknown)=>{requireLocalControl(event);return sermonRecording.configure(value)});
+  ipcMain.handle('sermon-recording:configure',async(event,value:unknown)=>{requireLocalControl(event);const before=JSON.stringify(pickShared(sermonRecording.status().settings as unknown as Record<string,unknown>,sharedSermonKeys)),result=await sermonRecording.configure(value),after=pickShared(result.settings as unknown as Record<string,unknown>,sharedSermonKeys);if(JSON.stringify(after)!==before)sharedSettings.publish('sermonRecording',after);return result});
+  // YouTube sign-in for all control PCs: sealed with a passphrase that is never stored or uploaded.
+  ipcMain.handle('sermon-recording:youtube-share',async(event,passphrase:unknown)=>{requireLocalControl(event);const exported=youtubeAccount.exportShared();if(!exported)throw Error('YOUTUBE_LOGIN_REQUIRED');if(typeof passphrase!=='string'||passphrase.length<8||passphrase.length>200)throw Error('SHARE_PASSPHRASE_TOO_SHORT');sharedSettings.publish('youtubeAccount',sealSecret(exported,passphrase));return sermonRecording.status()});
+  ipcMain.handle('sermon-recording:youtube-import-shared',async(event,passphrase:unknown)=>{requireLocalControl(event);const sealed=sharedSettings.section('youtubeAccount')?.value;if(!isSealedSecret(sealed))throw Error('YOUTUBE_SHARED_MISSING');if(typeof passphrase!=='string'||passphrase.length>200)throw Error('SHARE_PASSPHRASE_WRONG');await youtubeAccount.importShared(openSecret(sealed,passphrase));sermonRecording.retryNow();return sermonRecording.status()});
+  ipcMain.handle('sermon-recording:youtube-unshare',event=>{requireLocalControl(event);sharedSettings.publish('youtubeAccount',null);return sermonRecording.status()});
   ipcMain.handle('sermon-recording:choose-folder',async event=>{requireLocalControl(event);const picked=await dialog.showOpenDialog(controlWindow!,{properties:['openDirectory','createDirectory']});return picked.canceled||!picked.filePaths[0]?sermonRecording.status():sermonRecording.configure({...sermonRecording.status().settings,folder:picked.filePaths[0]})});
   // Sermon recording: the next screen-capture request of the control window gets the MAIN window as picture and
   // the computer's whole playback (videos, radio, music, announcements) as loopback sound. Armed for 10 s only.

@@ -97,3 +97,10 @@ it('writes a long German description with the service date',()=>{
  const text=youtubeDescription('2026-12-13');
  expect(text).toContain('Sonntag, 13. Dezember 2026');expect(text.length).toBeGreaterThan(900);expect(text.length).toBeLessThan(5000);
 });
+it('takes over a sign-in shared by another control PC after checking it',async()=>{
+ const source=await account();await source.account.importClient(clientJson);(source.account as any).refreshToken='refresh-1';
+ const exported=source.account.exportShared()!;expect(JSON.parse(exported).refreshToken).toBe('refresh-1');
+ const target=await account();await target.account.importShared(exported);expect(target.account.status().connected).toBe(true);
+ const broken=await account({request:vi.fn(async()=>new Response(JSON.stringify({error:'invalid_grant'}),{status:400}))});
+ await expect(broken.account.importShared(exported)).rejects.toThrow();expect(broken.account.status().connected).toBe(false);
+});

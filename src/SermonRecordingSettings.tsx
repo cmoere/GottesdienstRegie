@@ -9,7 +9,7 @@ export function SermonRecordingSettings(){
  useEffect(()=>{void navigator.mediaDevices?.enumerateDevices?.().then(list=>setDevices(list.filter(device=>device.kind==='audioinput'&&device.deviceId!=='default'))).catch(()=>{})},[]);
  if(!api||!status)return null;
  const save=(patch:Partial<Settings>)=>void api.configure({...status.settings,...patch}).then(setStatus).catch(()=>{});
- const run=(action:()=>Promise<SermonRecordingStatus>)=>{setBusy(true);setActionError(undefined);void action().then(setStatus).catch(error=>setActionError(error instanceof Error?error.message.replace(/^Error invoking remote method '[^']+': (Error: )?/,''):String(error))).finally(()=>setBusy(false))};
+ const run=(action:()=>Promise<SermonRecordingStatus>)=>{setBusy(true);setActionError(undefined);void action().then(setStatus).catch(error=>{const raw=error instanceof Error?error.message.replace(/^Error invoking remote method '[^']+': (Error: )?/,''):String(error);const known:Record<string,string>={SHARE_PASSPHRASE_WRONG:tx('Das Freigabe-Passwort ist falsch.'),SHARE_PASSPHRASE_TOO_SHORT:tx('Mindestens 8 Zeichen.'),YOUTUBE_SHARED_MISSING:tx('Es ist keine YouTube-Anmeldung freigegeben.'),YOUTUBE_LOGIN_REQUIRED:tx('YouTube ist noch nicht verbunden.'),YOUTUBE_SHARED_INVALID:tx('Die freigegebene YouTube-Anmeldung ist ungültig. Bitte auf dem freigebenden PC neu freigeben.')};setActionError(known[raw]??raw)}).finally(()=>setBusy(false))};
  const youtube=status.youtube;
  return <section className="settings-group sermon-recording-settings"><h3>{tx('Predigtaufnahme')}</h3>
   <label className="toggle-row"><input type="checkbox" checked={status.settings.enabled} onChange={event=>save({enabled:event.currentTarget.checked})}/> {tx('Ton und Beamerbild der Predigt aufnehmen')}</label>
@@ -32,9 +32,34 @@ export function SermonRecordingSettings(){
     {!youtube?.client&&<button type="button" disabled={busy} onClick={()=>run(api.youtubeImport)}>{tx('Google-Zugangsdatei laden')}</button>}
     {youtube?.client&&<button type="button" disabled={busy} onClick={()=>run(api.youtubeConnect)}>{youtube.connected?tx('Erneut verbinden'):tx('Mit YouTube verbinden')}</button>}
    </div>
+   <YouTubeSharing connected={Boolean(youtube?.connected)} busy={busy} run={run}/>
   </div>}
   {status.settings.destination!=='local'&&status.settings.target==='github'&&<label>{tx('Privates GitHub-Repository für die Cloud')}<input value={repository} spellCheck={false} placeholder="owner/repository" onChange={event=>setRepository(event.currentTarget.value)} onBlur={()=>{if(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository.trim()))save({repository:repository.trim()});else setRepository(status.settings.repository)}}/></label>}
   {status.pending>0&&<p role="status">{tx('Ausstehende Uploads: {value1}',{value1:String(status.pending)})}</p>}
-  {(actionError||status.lastError)&&<p role="alert">{tx('Hochladen fehlgeschlagen: {value1}',{value1:actionError??status.lastError??''})}</p>}
+  {actionError&&<p role="alert">{actionError}</p>}
+  {!actionError&&status.lastError&&<p role="alert">{tx('Hochladen fehlgeschlagen: {value1}',{value1:status.lastError})}</p>}
  </section>;
+}
+
+/** YouTube sign-in for all control PCs, sealed with a sharing password that is never stored. */
+function YouTubeSharing({connected,busy,run}:{connected:boolean;busy:boolean;run:(action:()=>Promise<SermonRecordingStatus>)=>void}){
+ const {tx}=useI18n(),api=window.desktop?.sermonRecording as unknown as {youtubeShare?:(p:string)=>Promise<SermonRecordingStatus>;youtubeImportShared?:(p:string)=>Promise<SermonRecordingStatus>;youtubeUnshare?:()=>Promise<SermonRecordingStatus>}|undefined;
+ const [shared,setShared]=useState(false),[mode,setMode]=useState<'share'|'import'|null>(null),[password,setPassword]=useState(''),[repeat,setRepeat]=useState('');
+ useEffect(()=>{const bridge=(window.desktop as unknown as {sharedSettings?:{state():Promise<{youtubeShared?:boolean}>}}|undefined)?.sharedSettings;let alive=true;const refresh=()=>void bridge?.state().then(value=>{if(alive)setShared(Boolean(value?.youtubeShared))}).catch(()=>{});refresh();const timer=setInterval(refresh,5000);return()=>{alive=false;clearInterval(timer)}},[]);
+ if(!api?.youtubeShare)return null;
+ const submit=()=>{const value=password;setPassword('');setRepeat('');setMode(null);run(()=>mode==='share'?api.youtubeShare!(value):api.youtubeImportShared!(value))};
+ return <div className="youtube-sharing">
+  {connected&&!shared&&mode!=='share'&&<button type="button" disabled={busy} onClick={()=>setMode('share')}>{tx('Für alle Regie-PCs freigeben')}</button>}
+  {connected&&shared&&<p role="status">{tx('Die YouTube-Anmeldung ist für alle Regie-PCs freigegeben.')} <button type="button" disabled={busy} onClick={()=>run(api.youtubeUnshare!)}>{tx('Freigabe entfernen')}</button></p>}
+  {!connected&&shared&&mode!=='import'&&<button type="button" disabled={busy} onClick={()=>setMode('import')}>{tx('Freigegebene YouTube-Anmeldung übernehmen')}</button>}
+  {mode&&<form onSubmit={event=>{event.preventDefault();if(mode==='share'&&(password.length<8||password!==repeat))return;submit()}}>
+   <p>{mode==='share'?tx('Lege ein Freigabe-Passwort fest (mindestens 8 Zeichen). Es wird nirgends gespeichert und wird auf den anderen PCs einmal eingegeben.'):tx('Freigabe-Passwort eingeben, das beim Freigeben festgelegt wurde.')}</p>
+   <input type="password" autoComplete="new-password" aria-label={tx('Freigabe-Passwort')} value={password} onChange={event=>setPassword(event.target.value)}/>
+   {mode==='share'&&<input type="password" autoComplete="new-password" aria-label={tx('Freigabe-Passwort wiederholen')} placeholder={tx('Wiederholen')} value={repeat} onChange={event=>setRepeat(event.target.value)}/>}
+   {mode==='share'&&password.length>0&&password.length<8&&<small role="alert">{tx('Mindestens 8 Zeichen.')}</small>}
+   {mode==='share'&&repeat.length>0&&password!==repeat&&<small role="alert">{tx('Die Passwörter stimmen nicht überein.')}</small>}
+   <button type="submit" disabled={busy||!password||(mode==='share'&&(password.length<8||password!==repeat))}>{mode==='share'?tx('Freigeben'):tx('Übernehmen')}</button>
+   <button type="button" onClick={()=>{setMode(null);setPassword('');setRepeat('')}}>{tx('Abbrechen')}</button>
+  </form>}
+ </div>;
 }

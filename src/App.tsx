@@ -188,6 +188,7 @@ import {SermonRecordingSettings} from './SermonRecordingSettings';
 import {MidiSettings} from './midi/MidiSettings';
 import {openTestPresentation} from './testPresentation';
 import {MidiController} from './midi/MidiController';
+import {SharedSettingsBridge,SharedSettingsPanel} from './SharedSettingsBridge';
 import {useSlideTiming} from './slideTimingStore';
 import {sermonEndsAtMs} from './serviceTimingContext';
 import {sermonPreacherFor} from './sermonPreacher';
@@ -5750,6 +5751,7 @@ export function SettingsModal({
                   <LocalModelSettings />
                   <SermonRecordingSettings />
                   <MidiSettings />
+                  <SharedSettingsPanel />
                   <PresentationTransitionSettings />
                   <TimelineSettings />
                   <AnnouncementBannerSettings />
@@ -9062,6 +9064,7 @@ function AppShell({
       <ServiceDelayController showOperatorNotice={false} quick={previewQuick} canSync={can('presentationLive')&&!session.localEmergency&&appMode.mode==='normal'}/>
       <TimingReportDialog/>
       <MidiController/>
+      <SharedSettingsBridge/>
       <SermonRecorder canSync={can('presentationLive')&&!session.localEmergency&&appMode.mode==='normal'}/>
       <SlideTimingRecorder quick={previewQuick} canSync={can('presentationLive')&&!session.localEmergency&&appMode.mode==='normal'}/>
       <ScreenSharingController/><LiveAnnotationsController quickActive={Boolean(previewQuick)}/><AdvertisingController/>

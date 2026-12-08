@@ -62,6 +62,15 @@ export class YouTubeAccount{
   try{const stored=JSON.parse(this.box.decrypt(await fsp.readFile(this.file))) as {client?:unknown;refreshToken?:unknown};this.client=readGoogleClient(stored.client)??undefined;this.refreshToken=typeof stored.refreshToken==='string'?stored.refreshToken:undefined}catch{}
   if(!this.client)for(const folder of importFolders){if(await this.importFromFolder(folder))break}
  }
+ /** Client and sign-in for sharing with the other control PCs (sealed with a passphrase before it leaves this PC). */
+ exportShared(){return this.client&&this.refreshToken?JSON.stringify({client:{client_id:this.client.clientId,client_secret:this.client.clientSecret},refreshToken:this.refreshToken}):null}
+ async importShared(value:string){
+  const parsed=JSON.parse(value) as {client?:unknown;refreshToken?:unknown},client=readGoogleClient(parsed.client);
+  if(!client||typeof parsed.refreshToken!=='string'||!parsed.refreshToken)throw Error('YOUTUBE_SHARED_INVALID');
+  const previous={client:this.client,refreshToken:this.refreshToken};this.client=client;this.refreshToken=parsed.refreshToken;this.access=undefined;
+  try{await this.accessToken()}catch(error){this.client=previous.client;this.refreshToken=previous.refreshToken;throw error}
+  this.lastError=undefined;await this.save();
+ }
  status():YouTubeStatus{return {client:Boolean(this.client),connected:Boolean(this.client&&this.refreshToken),...(this.lastError?{lastError:this.lastError}:{})}}
  /** Picks up the client JSON Google offers for download, so nobody has to copy keys by hand. */
  async importFromFolder(folder:string){
