@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "complete": true,
+  "complete": false,
   "sourceFingerprint": "1ae966de47150030047c91e35d6f119dda242f3bf7c35b45f4f5bcf734a909a2",
-  "note": "Post 0.99.43: continuous announcement ticker, forecast service end with early event extension, control-desk messages, slide grid and reading mode, reworked media and audio browser, calmer operator shell; complete 31-region resource audit.",
+  "note": "Candidate inventory: review-required entries and assembled help/native surfaces must be classified before release. No automatic text replacement.",
   "preserveLiteral": [
     "TESTBETRIEB",
     "GottesdienstRegie",

@@ -99,11 +99,11 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
    if(useSpeechStatus.getState().active)void bridge.setIndicator!(true).catch(()=>{});
    if(delayRow){
     delay={row:delayRow,key:manualKey(),session:delaySession()!};useSpeechStatus.setState({message:''});
-    void run.start(delayRow,settings.musicRemainingPercent,valid).catch(reason=>{if(!disposed)useSpeechStatus.setState({message:announcementFailure(reason,'Verspätungsansage fehlgeschlagen. Stimme und Audioausgang prüfen.')})}).finally(()=>{delay=null});return;
+    void run.start(delayRow,settings.musicRemainingPercent,valid).catch(reason=>{if(!disposed)useSpeechStatus.setState({message:announcementFailure(reason,'Verspätungsansage fehlgeschlagen. Stimme und Audioausgang prüfen.')})}).finally(()=>{delay=null;scheduler.finished(AppClock.now().getTime(),settings)});return;
    }
    if(!row)return;
    activeKey=key();activeId=row.id;activeRevision=row.revision;useSpeechStatus.setState({message:''});
-   void run.start(row,settings.musicRemainingPercent,valid).catch(reason=>{if(!disposed)useSpeechStatus.setState({message:announcementFailure(reason,'Durchsage nicht verfügbar. Mitgelieferte Stimme und Background-Audio-Ausgang prüfen.')})});
+   void run.start(row,settings.musicRemainingPercent,valid).catch(reason=>{if(!disposed)useSpeechStatus.setState({message:announcementFailure(reason,'Durchsage nicht verfügbar. Mitgelieferte Stimme und Background-Audio-Ausgang prüfen.')})}).finally(()=>scheduler.finished(AppClock.now().getTime(),settings));
   };
   const offTest=registerAnnouncementTestController({
    async start(selection,musicPercent){
@@ -131,7 +131,7 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
     special={row,key:manualKey(),selection};useSpeechStatus.setState({manual:true,message:''});
     try{await run.start(row,settings.musicRemainingPercent,valid)}
     catch(reason){throw Error(announcementFailure(reason,'Sonderansage fehlgeschlagen. Stimme und Audioausgang prüfen.'))}
-    finally{special=null;quietUntil=AppClock.now().getTime()+settings.intervalMinutes*60_000;if(!disposed)useSpeechStatus.setState({manual:false})}
+    finally{special=null;quietUntil=AppClock.now().getTime()+settings.intervalMinutes*60_000;scheduler.finished(AppClock.now().getTime(),settings);if(!disposed)useSpeechStatus.setState({manual:false})}
    },
    stop(){if(special)run.cancel()},
   });

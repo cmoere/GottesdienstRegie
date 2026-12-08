@@ -88,4 +88,6 @@ export class AnnouncementScheduler{
   if(!rows.length)return null;
   const previous=rows.findIndex(row=>row.id===this.lastId),row=rows[(previous+1)%rows.length];this.lastId=row.id;return row;
  }
+ /** The pause between two announcements counts from the end of the last one, however long it was. */
+ finished(now:number,settings:Pick<AnnouncementSettings,'intervalMinutes'>){this.due=Math.max(this.due,now+settings.intervalMinutes*60_000)}
 }
