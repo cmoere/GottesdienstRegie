@@ -70,7 +70,7 @@ app.whenReady().then(async()=>{try{
  await js("[...document.querySelectorAll('.settings-nav-group-toggle')].find(b=>b.textContent.includes('AUDIO')).click()");
  await until(operator,"[...document.querySelectorAll('.settings-modal nav button')].some(b=>b.textContent.trim()==='Audioausgänge')");
  await js("[...document.querySelectorAll('.settings-modal nav button')].find(b=>b.textContent.trim()==='Audioausgänge').click()");await capture('audio-settings');
- await js("[...document.querySelectorAll('.settings-modal nav button')].find(b=>b.textContent.trim()==='Präsentation').click()");
+ await js("[...document.querySelectorAll('.settings-modal nav button')].find(b=>b.textContent.trim()==='Meldungen & Warnungen').click()");
  await until(operator,"[...document.querySelectorAll('.settings-group h3')].some(h=>h.textContent==='MELDUNGSSCREEN-BANNER')");
  await js("[...document.querySelectorAll('.settings-group')].find(s=>s.querySelector('h3')?.textContent==='MELDUNGSSCREEN-BANNER').scrollIntoView({block:'start'})");await capture('banner-settings');
  await js("[...document.querySelectorAll('.settings-modal nav button')].find(b=>b.textContent.trim()==='Schnellanzeigen').click()");

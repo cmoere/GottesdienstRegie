@@ -4257,6 +4257,7 @@ type SettingsTab =
   | "shortcuts"
   | "updates"
   | "rewards"
+  | "sharedSettings"
   | "display"
   | "audio"
   | "audioRouting"
@@ -4264,15 +4265,22 @@ type SettingsTab =
   | "videoInput"
   | "songTranslations"
   | "presentation"
+  | "slides"
   | "quickScreens"
   | "fonts"
-  | "defaultMedia"
-  | "defaultStage"
   | "remote"
-  | "lightingMidi"
-  | "midiInput";
+  | "announcements"
+  | "notices"
+  | "sermonRecording"
+  | "localAi"
+  | "lightingMidi";
 
 
+
+/** Compares settings headings independent of case, spacing and punctuation. */
+export function settingsHeadingKey(value: string) {
+  return value.toLocaleLowerCase("de").replace(/[^\p{L}\p{N}]+/gu, "");
+}
 
 function KeyboardShortcutSettings() {
   const {tx}=useI18n();
@@ -5071,6 +5079,28 @@ export function SettingsModal({
     );
     if (saved) setOperatorPrefs(saved);
   };
+  const pageBodyRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const body = pageBodyRef.current;
+    if (!body) return;
+    const title = settingsHeadingKey(tabName(tab));
+    let frame = 0;
+    const mark = () => {
+      frame = 0;
+      const sections = Array.from(body.children).filter((child) => !child.classList.contains("notice"));
+      for (const section of sections) {
+        const heading = section.querySelector(":scope > h3, :scope > header > h3");
+        const redundant = Boolean(heading) && (settingsHeadingKey(heading!.textContent ?? "") === title || sections.length === 1);
+        heading?.classList.toggle("settings-redundant-title", redundant);
+        const parts = Array.from(section.children).filter((child) => child !== heading && child.tagName !== "P");
+        section.classList.toggle("settings-container", redundant && parts.length > 0 && parts.every((child) => child.matches(".settings-group, section, fieldset, .settings-card")));
+      }
+    };
+    mark();
+    const observer = new MutationObserver(() => { if (!frame) frame = requestAnimationFrame(mark); });
+    observer.observe(body, { childList: true, subtree: true });
+    return () => { observer.disconnect(); if (frame) cancelAnimationFrame(frame); };
+  }, [tab]);
   const switchTab = (next: SettingsTab) => {
     setTab(next);
     const group = settingGroups.find((entry) => entry.tabs.includes(next));
@@ -5112,48 +5142,40 @@ export function SettingsModal({
     }finally{checkingUpdates.current=false}
   };
   const settingGroups: { title: string; tabs: SettingsTab[] }[] = [
-    {
-      title: tx("ALLGEMEIN"),
-      tabs: [
-        "general",
-        "security",
-        "accessibility",
-        "shortcuts",
-        "rewards",
-        "updates",
-      ],
-    },
+    { title: tx("ALLGEMEIN"), tabs: ["general", "security", "accessibility", "shortcuts", "updates", "rewards", "sharedSettings"] },
     { title: tx("AUSGABE"), tabs: ["display", "remote", "videoInput"] },
-    { title: tx("AUDIO"), tabs: ["audio", "audioEqualizer", "audioRouting"] },
-    {
-      title: tx("PRÄSENTATION"),
-      tabs: [
-        "presentation",
-        "songTranslations",
-        "quickScreens",
-        "fonts",
-        "defaultMedia",
-        "defaultStage",
-      ],
-    },
-    { title: tx("VERBINDUNGEN & STEUERUNG"), tabs: ["lightingMidi", "midiInput"] },
+    { title: tx("AUDIO"), tabs: ["audio", "audioRouting", "audioEqualizer"] },
+    { title: tx("PRÄSENTATION"), tabs: ["presentation", "slides", "songTranslations", "quickScreens", "fonts"] },
+    { title: tx("ANSAGEN & HINWEISE"), tabs: ["announcements", "notices"] },
+    { title: tx("AUFNAHME & KI"), tabs: ["sermonRecording", "localAi"] },
+    { title: tx("STEUERUNG"), tabs: ["lightingMidi"] },
   ];
-  const tabName = (key: SettingsTab) =>
-    key === "songTranslations" ? tx("Song") : key === "midiInput"
-      ? "MIDI Input"
-      : key === "shortcuts"
-        ? tx("Tastenkürzel")
-          : key === "audioRouting"
-            ? tx("Audioausgänge")
-            : key === "audioEqualizer"
-              ? "Equalizer"
-          : key === "rewards"
-            ? tx("Belohnungen")
-            : key === "security"
-              ? tx("Sicherheit")
-              : key === "remote"
-                  ? tx("Personal Monitore & Web-Steuerung")
-                  : t(key as TranslationKey);
+  const settingsTabInfo: Record<SettingsTab, { icon: string; name: string; description: string }> = {
+    general: { icon: "settings", name: t("general"), description: tx("Sprache, Darstellung, Start und Speicher dieses PCs.") },
+    security: { icon: "lock", name: tx("Sicherheit"), description: tx("Anmeldung, automatisches Abmelden und gemeinsam genutzte Geräte.") },
+    accessibility: { icon: "visibility", name: t("accessibility"), description: tx("Bedienhilfen für diesen PC.") },
+    shortcuts: { icon: "keyboard", name: tx("Tastenkürzel"), description: tx("Tastenkombinationen für häufige Aktionen.") },
+    updates: { icon: "cloud_download", name: t("updates"), description: tx("Installierte Version, Update-Kanal und Installation.") },
+    rewards: { icon: "emoji_events", name: tx("Belohnungen"), description: tx("Fortschritt und Auszeichnungen.") },
+    sharedSettings: { icon: "sync", name: tx("Alle Regie-PCs"), description: tx("Einstellungen, die auf allen Regie-PCs gleich sind und über GitHub abgeglichen werden.") },
+    display: { icon: "monitor", name: tx("Bildschirme"), description: tx("Angeschlossene Bildschirme den Ausgängen zuweisen.") },
+    remote: { icon: "phone_iphone", name: tx("Monitore & Web-Steuerung"), description: tx("Personal Monitore, Web-Steuerung und Bildschirmfreigabe.") },
+    videoInput: { icon: "videocam", name: t("videoInput"), description: tx("Kameras und andere Videoquellen dieses PCs.") },
+    audio: { icon: "volume_up", name: t("audio"), description: tx("Audiogeräte und Mikrofon dieses PCs.") },
+    audioRouting: { icon: "cast", name: tx("Audioausgänge"), description: tx("Wohin Musik, Videos und Ansagen ausgegeben werden.") },
+    audioEqualizer: { icon: "graphic_eq", name: "Equalizer", description: tx("Klang der Ausgänge anpassen.") },
+    presentation: { icon: "preview", name: tx("Ansicht"), description: tx("Vorschau, Liveansicht, MAIN-Infoleiste und Timeline.") },
+    slides: { icon: "animation", name: tx("Folien & Übergänge"), description: tx("Standardübergang und Song-Scrolling für neue Folien.") },
+    songTranslations: { icon: "music_note", name: tx("Song-Übersetzungen"), description: tx("Darstellung von Übersetzungen und lokale Sprachpakete.") },
+    quickScreens: { icon: "bolt", name: t("quickScreens"), description: tx("Anzeigen, die du jederzeit schnell auf MAIN legen kannst.") },
+    fonts: { icon: "text_fields", name: t("fonts"), description: tx("Schriften für Folien und Vorgaben für neue Texte.") },
+    announcements: { icon: "record_voice_over", name: tx("Ansagen"), description: tx("Automatische Ansagen, Sprachen, Vorlesen und Sonderansagen.") },
+    notices: { icon: "warning", name: tx("Meldungen & Warnungen"), description: tx("Meldungsbanner, Wetterwarnungen und Hinweise offizieller Stellen.") },
+    sermonRecording: { icon: "podcasts", name: tx("Predigtaufnahme"), description: tx("Aufnahme, Qualität, Ablage und YouTube-Upload der Predigt.") },
+    localAi: { icon: "smart_toy", name: tx("Lokale KI"), description: tx("Lokale Modelle, die ohne Internet auf diesem PC laufen.") },
+    lightingMidi: { icon: "lightbulb", name: tx("Licht & MIDI"), description: tx("MIDI-Geräte, Tastenbelegung und Lichtsteuerung.") },
+  };
+  const tabName = (key: SettingsTab) => settingsTabInfo[key].name;
   return (
     <>
       <div className="modal-backdrop">
@@ -5177,14 +5199,19 @@ export function SettingsModal({
                     <Icon name={openSettingGroups[group.title] === false ? "expand_more" : "expand_less"} />
                   </button>
                   {openSettingGroups[group.title] !== false && group.tabs.map((key) => (
-                    <button className={tab === key ? "active" : ""} key={key} onClick={() => switchTab(key)}>
-                      {tabName(key)}
+                    <button className={tab === key ? "active" : ""} key={key} aria-current={tab === key ? "page" : undefined} onClick={() => switchTab(key)}>
+                      <Icon name={settingsTabInfo[key].icon} /><span>{tabName(key)}</span>
                     </button>
                   ))}
                 </div>
               ))}
             </nav>
             <main ref={contentRef} className="settings-content">
+              <header className="settings-page-header">
+                <span className="settings-page-icon"><Icon name={settingsTabInfo[tab].icon} /></span>
+                <div><h2>{tabName(tab)}</h2><p>{settingsTabInfo[tab].description}</p></div>
+              </header>
+              <div className="settings-page-body" ref={pageBodyRef} key={tab}>
               {tab === "general" ? (
                 <section>
                   <h3>{t("general")}</h3>
@@ -5748,17 +5775,26 @@ export function SettingsModal({
                   <PreviewViewSettings />
                   <LiveViewResetSettings />
                   <SectionInfoSettings canEdit={canEditPresentation}/>
-                  <LocalModelSettings />
-                  <SermonRecordingSettings />
-                  <MidiSettings />
-                  <SharedSettingsPanel />
-                  <PresentationTransitionSettings />
                   <TimelineSettings />
+                </>
+              ) : tab === "slides" ? (
+                <PresentationTransitionSettings />
+              ) : tab === "announcements" ? (
+                <AnnouncementSettings />
+              ) : tab === "notices" ? (
+                <>
                   <AnnouncementBannerSettings />
                   <WeatherWarningSettings />
-                  <AnnouncementSettings />
-                  <section className="settings-group"><h3>{tx("SONSTIGES · EXTERN · GEMEINWOHL-HINWEISE")}</h3><p>{tx("Optionale, trackingfreie Hinweise offizieller Stellen für Vor- und Nachprogramm. Inhalte können nicht redaktionell verändert werden und sind standardmäßig deaktiviert.")}</p><label><input type="checkbox" checked={prefs.publicInterest.enabled} onChange={event=>prefs.setPublicInterest({enabled:event.target.checked})}/> {tx("Gemeinwohl-Hinweise aktivieren")}</label><label><input type="checkbox" checked={prefs.publicInterest.preLoop} onChange={event=>prefs.setPublicInterest({preLoop:event.target.checked})}/> {tx("Im Vorprogramm")}</label><label><input type="checkbox" checked={prefs.publicInterest.postLoop} onChange={event=>prefs.setPublicInterest({postLoop:event.target.checked})}/> {tx("Im Nachprogramm")}</label><label>{tx("Einblenddauer")} <input className="settings-number-input" type="number" min="8" max="30" value={prefs.publicInterest.durationSeconds} onChange={event=>prefs.setPublicInterest({durationSeconds:Number(event.target.value)})}/> {tx("Sekunden")}</label><label>{tx("Häufigkeit")}<select value={prefs.publicInterest.interval} onChange={event=>prefs.setPublicInterest({interval:Number(event.target.value) as 3|5|10})}><option value="3">{tx("Nach 3 Loop-Elementen")}</option><option value="5">{tx("Nach 5 Loop-Elementen")}</option><option value="10">{tx("Nach 10 Loop-Elementen")}</option></select></label><label><input type="checkbox" checked={prefs.publicInterest.showQr} onChange={event=>prefs.setPublicInterest({showQr:event.target.checked})}/> {tx("QR-Code zur offiziellen Quelle anzeigen")}</label></section>
+                  <section className="settings-group"><h3>{tx("Hinweise offizieller Stellen")}</h3><p>{tx("Optionale, trackingfreie Hinweise offizieller Stellen für Vor- und Nachprogramm. Inhalte können nicht redaktionell verändert werden und sind standardmäßig deaktiviert.")}</p><label><input type="checkbox" checked={prefs.publicInterest.enabled} onChange={event=>prefs.setPublicInterest({enabled:event.target.checked})}/> {tx("Gemeinwohl-Hinweise aktivieren")}</label><label><input type="checkbox" checked={prefs.publicInterest.preLoop} onChange={event=>prefs.setPublicInterest({preLoop:event.target.checked})}/> {tx("Im Vorprogramm")}</label><label><input type="checkbox" checked={prefs.publicInterest.postLoop} onChange={event=>prefs.setPublicInterest({postLoop:event.target.checked})}/> {tx("Im Nachprogramm")}</label><label>{tx("Einblenddauer")} <input className="settings-number-input" type="number" min="8" max="30" value={prefs.publicInterest.durationSeconds} onChange={event=>prefs.setPublicInterest({durationSeconds:Number(event.target.value)})}/> {tx("Sekunden")}</label><label>{tx("Häufigkeit")}<select value={prefs.publicInterest.interval} onChange={event=>prefs.setPublicInterest({interval:Number(event.target.value) as 3|5|10})}><option value="3">{tx("Nach 3 Loop-Elementen")}</option><option value="5">{tx("Nach 5 Loop-Elementen")}</option><option value="10">{tx("Nach 10 Loop-Elementen")}</option></select></label><label><input type="checkbox" checked={prefs.publicInterest.showQr} onChange={event=>prefs.setPublicInterest({showQr:event.target.checked})}/> {tx("QR-Code zur offiziellen Quelle anzeigen")}</label></section>
                 </>
+              ) : tab === "sermonRecording" ? (
+                <SermonRecordingSettings />
+              ) : tab === "localAi" ? (
+                <LocalModelSettings />
+              ) : tab === "lightingMidi" ? (
+                <MidiSettings />
+              ) : tab === "sharedSettings" ? (
+                <SharedSettingsPanel />
               ) : tab === "remote" ? (
                 <RemoteCenter />
               ) : tab === "videoInput" ? (
@@ -5968,6 +6004,7 @@ export function SettingsModal({
                   )}
                 </section>
               )}
+              </div>
             </main>
           </div>
         </div>

@@ -1,0 +1,78 @@
+/* Settings: one calm layout for every page (sidebar with icons, page header, grouped cards). */
+.settings-modal{width:min(1180px,calc(100vw - 48px))!important;height:min(860px,calc(100vh - 48px))!important}
+.settings-modal>.modal-body{grid-template-columns:236px minmax(0,1fr)!important}
+
+/* Sidebar */
+.settings-modal>.modal-body>nav{padding:14px 10px 24px!important;border-right:1px solid var(--operator-divider);overflow-y:auto;scrollbar-width:thin}
+.settings-modal .settings-nav-group{margin:0 0 10px}
+.settings-modal .settings-nav-group-toggle{display:flex!important;align-items:center;justify-content:space-between;width:100%;min-height:26px!important;padding:4px 10px!important;margin:0!important;background:none!important;border:0!important;color:var(--operator-secondary)!important;font-size:11px!important;font-weight:600;text-transform:uppercase;letter-spacing:.06em!important}
+.settings-modal .settings-nav-group-toggle b{font-weight:600}
+.settings-modal .settings-nav-group-toggle .ui-icon{font-size:13px;opacity:.7}
+.settings-modal .settings-nav-group>button:not(.settings-nav-group-toggle){display:flex;align-items:center;gap:10px;width:100%;min-height:32px;margin:1px 0;padding:6px 10px;border:0;border-radius:8px;background:none;color:var(--operator-text);font-size:13px;font-weight:400;line-height:1.25;text-align:start}
+.settings-modal .settings-nav-group>button:not(.settings-nav-group-toggle) .ui-icon{flex:none;font-size:16px;color:var(--operator-secondary)}
+.settings-modal .settings-nav-group>button:not(.settings-nav-group-toggle):hover{background:color-mix(in srgb,var(--operator-text) 7%,transparent)}
+.settings-modal .settings-nav-group>button.active{background:var(--operator-selection)!important;font-weight:600}
+.settings-modal .settings-nav-group>button.active .ui-icon{color:var(--operator-text)}
+
+/* Page */
+.settings-modal .settings-content{padding:28px 36px 56px!important}
+.settings-page-header{display:flex;align-items:center;gap:14px;max-width:820px;margin:0 0 22px}
+.settings-page-icon{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:10px;background:var(--operator-accent);color:#fff;font-size:21px}
+.settings-page-header h2{margin:0;font-size:22px;font-weight:600;line-height:1.2;color:var(--operator-text)}
+.settings-modal .settings-content .settings-page-header p{margin:3px 0 0;font-size:13px;line-height:1.45;color:var(--operator-secondary)}
+.settings-page-body{display:flex;flex-direction:column;gap:16px;max-width:820px}
+
+/* Cards: every top-level block is one card; nested groups are divided by hairlines. */
+.settings-page-body>:is(section,div,form):not(.notice),
+.settings-page-body>.settings-container>:is(.settings-group,section,fieldset,.settings-card){
+  box-sizing:border-box;width:auto;max-width:none!important;margin:0!important;padding:18px 20px!important;
+  border:1px solid var(--operator-divider)!important;border-radius:12px!important;background:var(--operator-field)!important;box-shadow:none;overflow:visible;
+}
+.settings-page-body>.settings-container:is(section,div,form){display:flex;flex-direction:column;gap:16px;padding:0!important;border:0!important;background:none!important}
+.settings-page-body>.settings-container>p{margin:0!important;padding:0 4px}
+.settings-page-body .settings-redundant-title{display:none!important}
+
+.settings-page-body :is(section,div,form,fieldset) :is(.settings-group,section,fieldset,.settings-card){
+  max-width:none!important;margin:16px 0 0!important;padding:16px 0 0!important;
+  border:0!important;border-top:1px solid var(--operator-divider)!important;border-radius:0!important;background:none!important;box-shadow:none
+}
+.settings-page-body>:not(.settings-container)>.settings-redundant-title+:is(.settings-group,section,fieldset),
+.settings-page-body>:not(.settings-container)>:is(.settings-group,section,fieldset):first-child{margin-top:0!important;padding-top:0!important;border-top:0!important}
+.settings-page-body :is(h3,p)+:is(.settings-group,section,fieldset,.settings-card){margin-top:8px!important;padding-top:0!important;border-top:0!important}
+.settings-page-body fieldset{min-inline-size:0}
+.settings-page-body fieldset>legend{float:left;width:100%;padding:0!important}
+.settings-page-body fieldset>legend+*{clear:both}
+
+/* Typography */
+.settings-modal .settings-page-body h3{margin:0 0 10px!important;font-size:15px!important;font-weight:600!important;line-height:1.3;letter-spacing:normal!important;text-transform:none;color:var(--operator-text)}
+.settings-modal .settings-page-body :is(h4,legend){margin:0 0 10px!important;font-size:11px!important;font-weight:600!important;line-height:1.3;letter-spacing:.06em!important;text-transform:uppercase;color:var(--operator-secondary)!important}
+.settings-modal .settings-page-body p{margin:4px 0 10px;font-size:12.5px;line-height:1.5;color:var(--operator-secondary)}
+.settings-modal .settings-page-body :is(label,dd,dt,li){font-size:13px;line-height:1.45}
+.settings-modal .settings-page-body small{font-size:12px;color:var(--operator-secondary)}
+
+/* Controls */
+.settings-page-body label:has(>select),.settings-page-body label:has(>input:is([type=text],[type=number],[type=password],[type=url],[type=email],[type=search],[type=time])),.settings-page-body label:has(>textarea){display:grid;gap:5px;margin:0 0 12px;color:var(--operator-secondary);font-size:12px!important}
+.settings-page-body label:has(>input:is([type=checkbox],[type=radio])){display:flex;align-items:flex-start;justify-content:flex-start;text-align:start;gap:9px;margin:0 0 10px;color:var(--operator-text)}
+.settings-page-body :is(input:is([type=text],[type=number],[type=password],[type=url],[type=email],[type=search],[type=time],[type=date]),select,textarea){
+  box-sizing:border-box;max-width:100%;min-height:32px;padding:6px 10px!important;border:1px solid var(--operator-field-border,#9aa5ad)!important;border-radius:8px!important;
+  background:var(--operator-surface)!important;color:var(--operator-text)!important;font:inherit;font-size:13px!important
+}
+.settings-page-body label>:is(select,input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea){width:min(100%,420px)}
+.settings-page-body textarea{width:100%;min-height:72px;resize:vertical}
+.settings-page-body input:is([type=checkbox],[type=radio]){flex:none;width:16px!important;height:16px!important;margin:1px 0 0!important;accent-color:var(--operator-accent)}
+.settings-page-body input[type=range]{accent-color:var(--operator-accent)}
+.settings-page-body :is(input,select,textarea,button):focus-visible{outline:3px solid var(--operator-focus);outline-offset:1px}
+.settings-page-body :where(button:not(.primary):not(.danger):not([role=switch])){min-height:30px;padding:6px 12px;border:1px solid var(--operator-field-border,#9aa5ad);border-radius:8px;background:var(--operator-surface);color:var(--operator-text);font-size:13px;font-weight:500}
+.settings-page-body :where(button:not(:disabled)):hover{filter:brightness(1.12)}
+.settings-page-body button.primary{min-height:30px;padding:6px 14px;border-radius:8px}
+.settings-page-body button:disabled{opacity:.5}
+.settings-page-body .midi-settings>button{justify-self:start}
+.settings-page-body .notice{padding:10px 12px;border-radius:10px;font-size:12.5px}
+
+:root[data-theme=light] .settings-modal .settings-content{background:#f2f4f6!important}
+:root[data-theme=light] .settings-page-body :is(input:is([type=text],[type=number],[type=password],[type=url],[type=email],[type=search],[type=time],[type=date]),select,textarea){background:#fff!important}
+
+@media(max-width:1100px){
+  .settings-modal>.modal-body{grid-template-columns:200px minmax(0,1fr)!important}
+  .settings-modal .settings-content{padding:20px!important}
+}

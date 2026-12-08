@@ -15437,6 +15437,228 @@
       "context": "CallExpression",
       "text": "SHARE_PASSPHRASE_WRONG",
       "reason": "2026-12-08: Internal error code thrown in the main process; the renderer maps it to registered German text."
+    },
+    "source.e656f3e8e20d3d52ab07.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": ":scope > h3, :scope > header > h3",
+      "reason": "2026-12-08: CSS selector used to detect card structure in the settings page; never shown."
+    },
+    "source.54c261a2c88023bdeda2.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": ".settings-group, section, fieldset, .settings-card",
+      "reason": "2026-12-08: CSS selector used to detect card structure in the settings page; never shown."
+    },
+    "source.fec6c1d80df08984c95f.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "ANSAGEN & HINWEISE",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.5b6822b6c9bfc51f4841.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "AUFNAHME & KI",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.af92718ae544bdacb9f4.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "STEUERUNG",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.1ec18b7c9c3adcf0ee1f.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Sprache, Darstellung, Start und Speicher dieses PCs.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.392558ef7fbcc9a263ba.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Anmeldung, automatisches Abmelden und gemeinsam genutzte Geräte.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.04a9229a0260400d38ab.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Bedienhilfen für diesen PC.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.e64b1eb4c1e44102cff1.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Tastenkombinationen für häufige Aktionen.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.795ecc3d4bb2530dc79a.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Installierte Version, Update-Kanal und Installation.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.afa743979457169ceec2.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Fortschritt und Auszeichnungen.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.43f8e83018bbaf12bab6.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Alle Regie-PCs",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.c85b11ee3ca3b493d8e9.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Einstellungen, die auf allen Regie-PCs gleich sind und über GitHub abgeglichen werden.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.5d09e6e2c77c8a3fae80.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Angeschlossene Bildschirme den Ausgängen zuweisen.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.8ed92bd7cdefead7ea6c.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Monitore & Web-Steuerung",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.db9c51ce28b021d8cc3a.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Personal Monitore, Web-Steuerung und Bildschirmfreigabe.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.b70017629e7703cf0c52.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Kameras und andere Videoquellen dieses PCs.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.8d952de4c7fb2919dfa0.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Audiogeräte und Mikrofon dieses PCs.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.e123aacb19275620df3c.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Wohin Musik, Videos und Ansagen ausgegeben werden.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.3a5cd2a021416d6b65c7.1": {
+      "source": "src/App.tsx",
+      "context": "property:name",
+      "text": "Equalizer",
+      "reason": "2026-12-08: Technical audio term kept identical in every variant, as in the existing navigation label."
+    },
+    "source.ef2b2fa2b319e40c3319.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Klang der Ausgänge anpassen.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.48fdbf626180224750d2.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Vorschau, Liveansicht, MAIN-Infoleiste und Timeline.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.cd0c8e94371375da7fe9.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Folien & Übergänge",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.4386fe1f073cbcab46fd.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Standardübergang und Song-Scrolling für neue Folien.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.798d8244cecfc2839c80.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Song-Übersetzungen",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.f68ee1fb9a9967be1be6.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Darstellung von Übersetzungen und lokale Sprachpakete.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.816aafeccff49623b933.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Anzeigen, die du jederzeit schnell auf MAIN legen kannst.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.8077e15aa6f6560aea4e.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Schriften für Folien und Vorgaben für neue Texte.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.b42eaa79b00faeec0d2d.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Ansagen",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.f65e450bb938636251d3.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Automatische Ansagen, Sprachen, Vorlesen und Sonderansagen.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.db8f51664ab765934d26.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Meldungen & Warnungen",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.de5705ee342687d27a16.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Meldungsbanner, Wetterwarnungen und Hinweise offizieller Stellen.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.29c3f3b892a72e71aae8.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Aufnahme, Qualität, Ablage und YouTube-Upload der Predigt.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.44b2453084c3a079f627.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Lokale KI",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.c14f3fcc239cfdae1167.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Lokale Modelle, die ohne Internet auf diesem PC laufen.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.9468db36882b7f6078c3.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "MIDI-Geräte, Tastenbelegung und Lichtsteuerung.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.430aa4c1cdb55f0040db.1": {
+      "source": "src/App.tsx",
+      "context": "CallExpression",
+      "text": "Hinweise offizieller Stellen",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
     }
   },
   "reviewedTechnicalFiles": {
