@@ -25,6 +25,30 @@ export function readGoogleClient(value:unknown):GoogleClient|null{
 }
 
 /** German date in the title; the title never contains the sermon topic or preacher. */
+/** Long German description of the private sermon video. It names the church and the service date and explains
+ * how the recording came about; it contains no internal planning details. */
+export function youtubeDescription(date:string){
+ const [year,month,day]=date.split('-').map(Number),when=new Date(Date.UTC(year,month-1,day,12));
+ const label=Number.isFinite(when.getTime())?new Intl.DateTimeFormat('de-DE',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(when):date;
+ return [
+  `Predigt aus dem Gottesdienst der Philippus Gemeinde Bielefeld (Ev. Freikirche) vom ${label}.`,
+  '',
+  'Herzlich willkommen! In diesem Video hörst du die Predigt aus unserem Gottesdienst. Wir laden dich ein, die Gedanken in Ruhe nachzuhören, über den Bibeltext nachzudenken und das Gehörte mit in deine Woche zu nehmen. Vielleicht warst du selbst vor Ort und möchtest einzelne Gedanken noch einmal hören – oder du konntest diesmal nicht dabei sein und holst die Predigt jetzt nach.',
+  '',
+  'Über uns',
+  'Die Philippus Gemeinde ist eine evangelische Freikirche in Bielefeld. Wir feiern gemeinsam Gottesdienst, hören auf Gottes Wort, beten, singen und teilen das Leben miteinander. Jeder ist herzlich eingeladen – ganz gleich, ob du schon lange mit dem Glauben unterwegs bist oder einfach neugierig bist.',
+  '',
+  'Zur Aufnahme',
+  'Die Aufnahme beginnt mit der Predigt und endet mit ihrem Schluss. Lieder, Ankündigungen und andere Teile des Gottesdienstes sind nicht enthalten. Das Video wurde automatisch aus der Regie unseres Gottesdienstes aufgezeichnet; kleine Unterschiede in Bild und Ton gegenüber dem Erleben im Saal sind daher möglich.',
+  '',
+  'Bitte beachte',
+  'Dieses Video ist zunächst privat und wird vor einer Veröffentlichung von uns geprüft. Bitte teile den Link nur, wenn er dir von der Gemeinde weitergegeben wurde.',
+  '',
+  'Wir freuen uns, wenn du beim nächsten Gottesdienst vorbeikommst. Gott segne dich!',
+  '',
+  '#Predigt #Gottesdienst #PhilippusGemeinde #Bielefeld #Freikirche',
+ ].join('\n');
+}
 export function youtubeTitle(date:string){const [year,month,day]=date.split('-');return `Predigt ${day}.${month}.${year}`}
 
 /**
@@ -96,7 +120,7 @@ export class YouTubeAccount{
    if(probe.status===308)start=nextByte(probe.headers.range);else session=undefined;
   }
   if(!session){
-   const response=await this.request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',{method:'POST',signal:AbortSignal.timeout(30000),headers:{authorization:`Bearer ${token}`,'content-type':'application/json; charset=UTF-8','x-upload-content-length':String(video.size),'x-upload-content-type':videoContentType(video.file)},body:JSON.stringify({snippet:{title:youtubeTitle(video.date),description:'Predigtaufnahme aus GottesdienstRegie.',categoryId:'29'},status:{privacyStatus:'private',selfDeclaredMadeForKids:false}})});
+   const response=await this.request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',{method:'POST',signal:AbortSignal.timeout(30000),headers:{authorization:`Bearer ${token}`,'content-type':'application/json; charset=UTF-8','x-upload-content-length':String(video.size),'x-upload-content-type':videoContentType(video.file)},body:JSON.stringify({snippet:{title:youtubeTitle(video.date),description:youtubeDescription(video.date),categoryId:'29'},status:{privacyStatus:'private',selfDeclaredMadeForKids:false}})});
    const location=response.headers.get('location');if(!response.ok||!location)throw Error(`YOUTUBE_HTTP_${response.status}`);
    session=location;start=0;await saveSession(session);
   }

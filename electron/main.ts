@@ -86,6 +86,7 @@ import {withEmbedReferrer} from './embedReferrer';
 import {createGitHubCredentialReader} from './storage/gitCredential';
 import {sermonPreacherDisplayName,sermonPreacherIdentity} from '../shared/sermons';
 import {sendToLiveWindow} from './windowSafety';
+import {SystemVolumeMonitor,type SystemVolumeState} from './systemAudio/SystemVolumeMonitor';
 import {updatePromptAction} from './updatePromptModel';
 import {loginItemSettings,resolveLoginStartup,runBackgroundUpdateCheck,validateLoginPreferences,shouldCheckAfterWorkspace} from './loginStartup';
 
@@ -349,6 +350,11 @@ app.whenReady().then(async() => {
   const watchSpeechOwner=(event:import('electron').IpcMainInvokeEvent)=>{speechAccess.authorize(event);if(speechOwners.has(event.sender.id))return;speechOwners.add(event.sender.id);const clear=()=>{espeak.cancel();speechIndicator.set(false)};event.sender.on('render-process-gone',clear);event.sender.once('destroyed',()=>{clear();speechOwners.delete(event.sender.id)})};
   app.once('will-quit',()=>{espeak.cancel();speechIndicator.dispose()});
   const announcementSettings=createAnnouncementSettingsAccess<import('electron').IpcMainInvokeEvent>(deviceSettings,isSpeechControl,async()=>(await espeak.status()).ready);
+  // Mute / zero volume of the PC is shown in the control window like a missing internet connection.
+  let systemVolume:SystemVolumeState={muted:false,volume:null,supported:false};
+  const systemVolumeMonitor=new SystemVolumeMonitor(state=>{systemVolume=state;sendToLiveWindow(controlWindow,'system-audio:state',state)});
+  systemVolumeMonitor.start();app.on('will-quit',()=>systemVolumeMonitor.stop());
+  ipcMain.handle('system-audio:state',()=>systemVolume);
   ipcMain.handle('announcements:settings-read',event=>announcementSettings.read(event));
   ipcMain.handle('announcements:settings-write',(event,value:unknown)=>announcementSettings.write(event,value));
   ipcMain.handle('announcements:engine-status',event=>{watchSpeechOwner(event);return speechAccess.status(event)});

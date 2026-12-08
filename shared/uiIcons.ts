@@ -177,11 +177,13 @@ import {
   Zap,
   ZoomIn,
   ZoomOut,
+  HandHeart,
   type IconNode,
 } from 'lucide';
 
 // Semantic names support existing controls and saved presentation types.
 export const uiIcons: Record<string, IconNode> = {
+  volunteer_activism: HandHeart,
   account_circle: CircleUserRound,
   add: Plus,
   add_to_photos: CopyPlus,

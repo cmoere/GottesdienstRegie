@@ -28,7 +28,7 @@ export function ServiceDelayController({quick=null,canSync=false,showOperatorNot
     const nextKey=JSON.stringify([state.presentationId,state.eventLink?.eventKey,state.date,state.liveSessionStartedAtMs,state.serviceSession?.delayEpoch]);
     if(nextKey!==key){key=nextKey;localPlan=localServiceTime(state.date,state.serviceTime);lastLocal=state.serviceTime;override=undefined;overrideEventTime=undefined;cycleStartedAtMs=undefined;lastWritten='';retryAt=0;syncError='';committedAtMs=undefined;lastEndWritten='';endRetryAt=0;useServiceDelay.setState({endSyncError:''})}
     if(localPlan===undefined)localPlan=localServiceTime(state.date,state.serviceTime);
-    const inputKey=JSON.stringify([key,state.serviceTime]);if(inputKey!==rawKey||events!==rawEvents){rawKey=inputKey;rawEvents=events;rawCache=serviceDelayTimes({date:state.date,serviceTime:state.serviceTime,eventKey:state.eventLink?.eventKey},events,localPlan)}
+    const inputKey=JSON.stringify([key,state.serviceTime]);if(inputKey!==rawKey||events!==rawEvents){rawKey=inputKey;rawEvents=events;rawCache=serviceDelayTimes({date:state.date,serviceTime:state.serviceTime,eventKey:state.eventLink?.eventKey,linkedTime:state.eventLink?.timeSnapshot},events,localPlan)}
     // Community events can be briefly unavailable (reconnect, refresh). Forgetting the later start would let the schedule fall back to the
     // planned time and jump into the service; keep the last known times of the same linked event instead.
     if(rawCache&&state.eventLink?.eventKey)held={key:inputKey,times:rawCache};const linkedKey=state.eventLink?.eventKey,missing=Boolean(linkedKey)&&!events.some(event=>(event as {eventKey?:string})?.eventKey===linkedKey);const raw=rawCache??(held?.key===inputKey&&missing?held.times:null);

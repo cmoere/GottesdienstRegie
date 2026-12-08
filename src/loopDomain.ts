@@ -1,10 +1,11 @@
+import {donationDefaults} from './donation/model';
 import {SCREEN_QUIZ_ROUND_SECONDS} from './screenQuiz/model';
 export const WEATHER_SCREEN_URL = 'https://weather.crbnm06.workers.dev';
 export const WEATHER_SCREEN_DURATION_MS = 20_000;
 export const LOOP_DURATION_PRESETS_MS = [5_000, 10_000, 15_000, 20_000, 30_000, 45_000, 60_000] as const;
 
 export type LoopSectionType = 'preLoop' | 'postLoop' | 'preProgram' | 'warmup' | 'service' | 'custom';
-export type LoopItemType = 'announcement' | 'birthday' | 'event' | 'weather' | 'loopQuiz' | 'loopCountdown' | 'clock' | 'bibleVerse' | 'loopQr' | 'siteMap' | 'infoCard' | 'today' | 'nextEvents' | 'nowPlaying' | 'news' | 'football' | 'transit' | 'screenQuiz' | 'sermons' | 'losung' | 'socialNetworks';
+export type LoopItemType = 'announcement' | 'birthday' | 'event' | 'weather' | 'loopQuiz' | 'loopCountdown' | 'clock' | 'bibleVerse' | 'loopQr' | 'siteMap' | 'infoCard' | 'today' | 'nextEvents' | 'nowPlaying' | 'news' | 'football' | 'transit' | 'screenQuiz' | 'sermons' | 'losung' | 'socialNetworks' | 'donation';
 export type LoopItemCategory = 'loop' | 'standard';
 export type PlacementPolicy = 'loopOnly' | 'any';
 
@@ -49,7 +50,7 @@ export interface LoopControllerSnapshot {
 const loopSectionIds = new Set(['pre', 'post', 'preLoop', 'postLoop']);
 const loopOnlyTypes = new Set<string>([
   'announcement', 'birthday', 'event', 'weather', 'loopQuiz', 'loopCountdown',
-  'clock', 'bibleVerse', 'loopQr', 'siteMap', 'infoCard', 'today', 'nextEvents', 'nowPlaying', 'news', 'football', 'transit', 'screenQuiz', 'sermons', 'losung', 'socialNetworks',
+  'clock', 'bibleVerse', 'loopQr', 'siteMap', 'infoCard', 'today', 'nextEvents', 'nowPlaying', 'news', 'football', 'transit', 'screenQuiz', 'sermons', 'losung', 'socialNetworks', 'donation',
 ]);
 
 export function isLoopSection(section: LoopSectionLike | null | undefined): boolean {
@@ -76,7 +77,7 @@ export function isLoopOnlyItem(item: LoopItemLike | null | undefined): boolean {
 
 export function canPlaceItem(item: LoopItemLike | null | undefined, targetSection: LoopSectionLike | null | undefined): boolean {
   if (!item || !targetSection) return false;
-  if(item.type==='socialNetworks'||item.type==='screenQuiz'||item.type==='sermons'||item.type==='losung')return loopSectionIds.has(targetSection.id)||targetSection.type==='preLoop'||targetSection.type==='postLoop';
+  if(item.type==='socialNetworks'||item.type==='donation'||item.type==='screenQuiz'||item.type==='sermons'||item.type==='losung')return loopSectionIds.has(targetSection.id)||targetSection.type==='preLoop'||targetSection.type==='postLoop';
   if(item.type==="siteMap")return loopSectionIds.has(targetSection.id);
   if (!isLoopOnlyItem(item)) return true;
   return sectionSupportsLoopItems(targetSection);
@@ -96,6 +97,7 @@ export function isLoopItemType(type: string): type is LoopItemType {
 export function createLoopItemDefaults(type: LoopItemType): Record<string, string | number | boolean> {
   const base = { itemCategory: 'loop' as const, placementPolicy: 'loopOnly' as const, autoAdvance: true };
   if (type === 'socialNetworks') return { ...base, socialHeading:'Folge uns',socialLinks:'[]',durationMs:20000 };
+  if (type === 'donation') return { ...base, ...donationDefaults, durationMs:20000 };
   if (type === 'losung') return { ...base, source:'external', externalKind:'losung', losungMode:'random', losungYear:0, losungExcludeTag:false, durationSeconds:30, durationMs:30000 };
   if (type === 'sermons') return { ...base, source:'firebase', sermonLayout:'single', sermonCount:4, durationMs:60000 };
   if (type === 'screenQuiz') return { ...base, source: 'original-web', durationMs: SCREEN_QUIZ_ROUND_SECONDS*1000 };

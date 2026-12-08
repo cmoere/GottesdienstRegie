@@ -1,0 +1,14 @@
+.donation-view{position:absolute;inset:0;box-sizing:border-box;display:flex;align-items:center;gap:5cqw;padding:5cqw 6cqw;background:linear-gradient(135deg,#13333d 0%,#1d4a52 55%,#2c5f3c 100%);color:#fff;container-type:size;font-family:'Cera Pro',Inter,system-ui,sans-serif}
+.donation-copy{flex:1;min-width:0;display:grid;gap:1.6cqw;align-content:center}
+.donation-kicker{font-size:1.6cqw;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a9d18e}
+.donation-view h2{margin:0;font-size:5cqw;line-height:1.08;font-weight:750;overflow-wrap:anywhere}
+.donation-copy>p{margin:0;font-size:2.1cqw;line-height:1.4;color:#e1eaec;max-width:60cqw}
+.donation-bank{margin:1cqw 0 0;display:grid;gap:.9cqw;padding:2cqw 2.4cqw;border-radius:1.4cqw;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.donation-bank>div{display:grid;grid-template-columns:18cqw 1fr;gap:1.6cqw;align-items:baseline}
+.donation-bank dt{font-size:1.5cqw;color:#b6bec3;font-weight:600}
+.donation-bank dd{margin:0;font-size:2.2cqw;font-weight:650;overflow-wrap:anywhere}
+.donation-bank dd[data-iban=true]{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.donation-qr{flex:none;margin:0;display:grid;gap:1.2cqw;justify-items:center;padding:1.8cqw;border-radius:1.6cqw;background:#fff;color:#13333d}
+.donation-qr img{width:24cqw;height:24cqw;object-fit:contain}
+.donation-qr figcaption{font-size:1.8cqw;font-weight:700}
+.donation-designer{display:grid;gap:10px}.donation-designer label{display:grid;gap:4px}.donation-designer input,.donation-designer textarea{width:100%;box-sizing:border-box}

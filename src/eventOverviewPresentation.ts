@@ -2,7 +2,7 @@ import {eventSlideItems,normalizeEventSlideSettings} from './dynamicEventSlide';
 import {eventTextWidth,paginateReducedMotionEvents} from './eventPagination';
 import {prepareEventScrollPlan} from './eventScroll';
 import {EVENT_TABLE_TITLE_WIDTH,eventOverviewTitleWidth} from './autoSlideLayout';
-export const EVENT_TABLE_ROWS_PER_PAGE=6,EVENT_TABLE_PAGE_MS=10000;
+export const EVENT_TABLE_ROWS_PER_PAGE=6,EVENT_TABLE_PAGE_MS=30000;
 export function prepareEventOverview(properties:Record<string,unknown>){
  const items=eventSlideItems(properties),{design}=normalizeEventSlideSettings(properties);
  if(design==='table'){
@@ -27,5 +27,5 @@ export function prepareEventOverview(properties:Record<string,unknown>){
   plan.minDurationMs=plan.startPauseMs+plan.travelMs+plan.endPauseMs;
  }
  const titleStartsAfterMs=items.map((_,index)=>{const row=Math.floor(index/columns),enterDistance=Math.max(0,(row+1)*rowHeight+row*gap-760);return enterDistance>0&&plan.distance>0?plan.startPauseMs+enterDistance/plan.distance*plan.travelMs:0});
- return {items,plan,titleWidth,titleStartsAfterMs,minDurationMs:Math.max(plan.minDurationMs,paginateReducedMotionEvents(items,titleWidth).length*8000)};
+ return {items,plan,titleWidth,titleStartsAfterMs,minDurationMs:Math.max(plan.minDurationMs,paginateReducedMotionEvents(items,titleWidth).length*EVENT_TABLE_PAGE_MS)};
 }

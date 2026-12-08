@@ -32,3 +32,9 @@ it('falls back to WebM with a .webm name where MP4 recording is not supported',a
  try{render(<SermonRecorder canSync/>);act(()=>usePresentation.getState().setOnAir(true));await act(async()=>{useSermonSession.getState().start(3000);await new Promise(resolve=>setTimeout(resolve,0))});
  expect(api.begin).toHaveBeenLastCalledWith(expect.objectContaining({container:'webm'}));expect(FakeRecorder.instances.at(-1)!.options.mimeType).toContain('webm')}finally{FakeRecorder.isTypeSupported=original}
 });
+import {sermonVideoBitrate} from './SermonRecorder';
+it('records in 4K by default, Full HD on request and stays below the GitHub limit',()=>{
+ expect(sermonVideoBitrate({destination:'both',target:'youtube'})).toBe(12_000_000);
+ expect(sermonVideoBitrate({quality:'fullhd',destination:'local',target:'github'})).toBe(6_000_000);
+ expect(sermonVideoBitrate({destination:'cloud',target:'github'})).toBe(3_300_000);
+});

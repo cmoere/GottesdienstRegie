@@ -6,16 +6,46 @@ export interface PublicEvent{id:string;title:string;plannedStart:string;plannedE
 
 const text=(value:unknown)=>typeof value==='string'?value.trim():'';
 const bool=(value:unknown)=>value===true||value===1||value==='true';
+/** Accepts ISO (2026-12-08) and German (08.12.2026) dates and times like 9:30, 09:30:00, 09.30 or "09:30 Uhr". */
+function normalizeDay(value:string){const german=/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(value);return german?`${german[3]}-${german[2].padStart(2,'0')}-${german[1].padStart(2,'0')}`:value.slice(0,10)}
+function normalizeClock(value:string){const match=/^(\d{1,2})[:.](\d{2})(?::\d{2})?(?:\s*Uhr)?$/i.exec(value.trim());return match?`${match[1]}:${match[2]}`:value}
 function dateTime(date:unknown,time:unknown):Date|null{
-  const day=text(date),clock=text(time)||'00:00';
+  const day=normalizeDay(text(date)),clock=normalizeClock(text(time)||'00:00');
   if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!/^([01]?\d|2[0-3]):[0-5]\d$/.test(clock))return null;
   const [year,month,dateOfMonth]=day.split('-').map(Number),[hour,minute]=clock.split(':').map(Number),result=new Date(year,month-1,dateOfMonth,hour,minute,0,0);
   return result.getFullYear()===year&&result.getMonth()===month-1&&result.getDate()===dateOfMonth&&result.getHours()===hour&&result.getMinutes()===minute?result:null;
 }
 function delayedDate(value:unknown,baseDate?:unknown,baseTime?:unknown):Date|null{
-  if(typeof value==='string'){const result=new Date(value);return Number.isNaN(result.valueOf())?null:result}
-  if(value&&typeof value==='object'){const entry=value as Record<string,unknown>;return dateTime(text(entry.date)||baseDate,text(entry.time)||baseTime)}
+  if(typeof value==='string'){
+    // A bare time ("10:45") written by the community admin belongs to the planned day.
+    if(/^\d{1,2}[:.]\d{2}(?::\d{2})?(?:\s*Uhr)?$/i.test(value.trim()))return dateTime(baseDate,value);
+    const result=new Date(value);return Number.isNaN(result.valueOf())?null:result}
+  if(typeof value==='number'&&Number.isFinite(value)&&value>1e11)return new Date(value);
+  if(value&&typeof value==='object'){const entry=value as Record<string,unknown>;return dateTime(text(entry.date)||text(entry.datum)||baseDate,text(entry.time)||text(entry.uhrzeit)||baseTime)}
   return null;
+}
+/** Field lookup tolerant of upper/lower case and of "Verspätung" written with an umlaut. */
+function field(event:Record<string,unknown>,...names:string[]):unknown{
+  for(const name of names){if(event[name]!==undefined&&event[name]!==null&&event[name]!=='')return event[name]}
+  const wanted=new Set(names.map(name=>name.toLowerCase().replace(/ä/g,'ae')));
+  for(const [key,value] of Object.entries(event))if(wanted.has(key.toLowerCase().replace(/ä/g,'ae'))&&value!==undefined&&value!==null&&value!=='')return value;
+  return undefined;
+}
+/** Delay entry of the admin form, stored as `delay` or `verspaetung`/`Verspätung` object. */
+function delayObject(event:Record<string,unknown>):Record<string,unknown>|undefined{
+  const value=event.delay??field(event,'verspaetung','Verspaetung');
+  return value&&typeof value==='object'&&!Array.isArray(value)?value as Record<string,unknown>:undefined;
+}
+/** Delay in whole minutes from minute fields (admin form) or undefined. */
+function delayMinutes(event:Record<string,unknown>):number|undefined{
+  const delay=delayObject(event)??{};
+  if(delay.enabled===false||delay.aktiv===false||bool(event.delayDisabled))return undefined;
+  const flat=field(event,'Verspaetungsminuten','Verspaetung_minuten','verspaetungMinuten','delayMinutes','verspaetung');
+  const raw=(flat&&typeof flat==='object'?undefined:flat)??delay.minutes??delay.minuten;
+  // Admin forms may store "15", "+15", "15 Min." or "15 Minuten".
+  const match=typeof raw==='string'?/^\s*([+-]?\d{1,3})\s*(?:min(?:\.|uten?)?)?\s*$/i.exec(raw):null;
+  const value=typeof raw==='number'?raw:match?Number(match[1]):NaN;
+  return Number.isFinite(value)&&value!==0&&Math.abs(value)<=720?value:undefined;
 }
 const iso=(value:Date|null)=>value?.toISOString()??'';
 const effectiveDate=(date:unknown,time:unknown,baseDate:unknown,baseTime:unknown)=>text(date)||text(time)?dateTime(text(date)||baseDate,text(time)||baseTime):null;
@@ -34,9 +64,13 @@ export class EventService{
   getPlannedStart(event:ChurchEvent){return dateTime(event.start_datum,event.start_uhrzeit)}
   getPlannedEnd(event:ChurchEvent){return text(event.ende_uhrzeit)?dateTime(event.ende_datum||event.start_datum,event.ende_uhrzeit):null}
   getDelayReason(event:ChurchEvent){return readDelayReason(event)}
-  getEffectiveStart(event:ChurchEvent){return effectiveDate(event.Verspaetungsanfangsdatum,event.Verspaetungsanfangsuhrzeit,event.start_datum,event.start_uhrzeit)??delayedDate(event.delay?.start,event.start_datum,event.start_uhrzeit)??this.getPlannedStart(event)}
-  getEffectiveEnd(event:ChurchEvent){return effectiveDate(event.Verspaetungsenddatum,event.Verspaetungsenduhrzeit,event.ende_datum||event.start_datum,event.ende_uhrzeit)??delayedDate(event.delay?.end,event.ende_datum||event.start_datum,event.ende_uhrzeit)??this.getPlannedEnd(event)}
-  isCancelled(event:ChurchEvent){return bool(event.cancelled)||bool(event.cancel?.enabled)}
+  getEffectiveStart(event:ChurchEvent){
+    const entry=delayObject(event),delay=entry&&entry.enabled!==false&&entry.aktiv!==false?{...entry,start:entry.start??entry.anfang??entry.beginn,end:entry.end??entry.ende}:undefined,minutes=delayMinutes(event),planned=this.getPlannedStart(event);
+    return effectiveDate(field(event,'Verspaetungsanfangsdatum'),field(event,'Verspaetungsanfangsuhrzeit'),event.start_datum,event.start_uhrzeit)??delayedDate(delay?.start,event.start_datum,event.start_uhrzeit)??(minutes!==undefined&&planned?new Date(planned.getTime()+minutes*60000):null)??planned}
+  getEffectiveEnd(event:ChurchEvent){
+    const entry=delayObject(event),delay=entry&&entry.enabled!==false&&entry.aktiv!==false?{...entry,start:entry.start??entry.anfang??entry.beginn,end:entry.end??entry.ende}:undefined,minutes=delayMinutes(event),planned=this.getPlannedEnd(event);
+    return effectiveDate(field(event,'Verspaetungsenddatum'),field(event,'Verspaetungsenduhrzeit'),event.ende_datum||event.start_datum,event.ende_uhrzeit)??delayedDate(delay?.end,event.ende_datum||event.start_datum,event.ende_uhrzeit)??(minutes!==undefined&&planned?new Date(planned.getTime()+minutes*60000):null)??planned}
+  isCancelled(event:ChurchEvent){return bool(event.cancelled)||bool(event.cancel?.enabled)||bool(field(event,'abgesagt','entfaellt','faelltAus'))}
   isTrashed(event:ChurchEvent){return bool(event.trash)||Boolean(event.trashAt)||bool(event.deleted)}
   private resolveLocation(typeValue:unknown,roomReference:unknown,externalReference:unknown):EventLocation{
     const type=text(typeValue);

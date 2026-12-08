@@ -13,7 +13,7 @@ export function EventOverviewHeader(){
   const timer=setInterval(()=>setNow(AppClock.now()),1000);
   return()=>clearInterval(timer);
  },[]);
- const date=formatEventDate(now).replace(',', '');
+ const date=formatEventDate(now);
  const [hours,minutes]=timeFormat.format(now).split(':');
  return <header className="event-screen-header">
   <img src={communityLogo} alt="Philippus Gemeinde"/>

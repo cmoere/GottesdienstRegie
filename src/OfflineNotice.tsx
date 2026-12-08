@@ -15,3 +15,17 @@ export function OfflineNotice(){
   <button type="button" aria-label={tx('Hinweis schließen')} title={tx('Hinweis schließen')} onClick={()=>setDismissed(true)}><UiIcon name="close" aria-hidden="true"/></button>
  </span>;
 }
+
+/** Toolbar notice while the PC output is muted or at zero volume; no sound would reach the hall. */
+export function SystemMuteNotice(){
+ const {tx}=useI18n(),[state,setState]=useState<{muted:boolean;volume:number|null;supported:boolean}|null>(null),[dismissed,setDismissed]=useState('');
+ useEffect(()=>{const bridge=window.desktop?.systemAudio;if(!bridge)return;let alive=true;void bridge.state().then(value=>{if(alive)setState(value)}).catch(()=>{});const off=bridge.onState(value=>setState(value));return()=>{alive=false;off()}},[]);
+ const silent=Boolean(state?.supported&&(state.muted||state.volume===0)),key=state?.muted?'muted':'zero';
+ useEffect(()=>{if(!silent)setDismissed('')},[silent]);
+ if(!silent||dismissed===key)return null;
+ return <span className="offline-notice" role="status">
+  <UiIcon name="volume_off" aria-hidden="true"/>
+  <span>{state?.muted?tx('PC ist stummgeschaltet'):tx('PC-Lautstärke ist auf 0')}</span>
+  <button type="button" aria-label={tx('Hinweis schließen')} title={tx('Hinweis schließen')} onClick={()=>setDismissed(key)}><UiIcon name="close" aria-hidden="true"/></button>
+ </span>;
+}

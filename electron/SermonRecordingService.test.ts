@@ -32,7 +32,7 @@ describe('sermon recording files',()=>{
  });
  it('validates settings',()=>{
   const fallback={enabled:false,folder:'/x',destination:'both' as const,target:'youtube' as const,repository:'a/b',audioDeviceId:''};
-  expect(readSermonRecordingSettings({enabled:true,folder:'relativ',repository:'bad repo',audioDeviceId:'mic'},fallback)).toEqual({enabled:true,folder:'/x',destination:'both',target:'youtube',repository:'a/b',audioDeviceId:'mic'});
+  expect(readSermonRecordingSettings({enabled:true,folder:'relativ',repository:'bad repo',audioDeviceId:'mic'},fallback)).toEqual({enabled:true,folder:'/x',destination:'both',target:'youtube',repository:'a/b',audioDeviceId:'mic',quality:'4k'});
  });
 });
 describe('sermon recording upload',()=>{
@@ -53,4 +53,9 @@ it('builds recording names without preacher and with fallback title',()=>{
  expect(sermonRecordingBaseName({date:'2026-12-07',title:'Presentationstitel',preacher:'Nachname, Vorname'})).toBe('2026-12-07 Presentationstitel - by Nachname, Vorname');
  expect(sermonRecordingBaseName({date:'2026-12-07',title:'  '})).toBe('2026-12-07 Predigt');
  expect(sermonRecordingBaseName({date:'2026-12-07',title:'a/b\\c:d'})).toBe('2026-12-07 a b c d');
+});
+import {readSermonRecordingSettings as readQuality} from './SermonRecordingService';
+it('defaults the recording quality to 4K and keeps Full HD when chosen',()=>{
+ const fallback={enabled:false,folder:'/x',destination:'both' as const,target:'youtube' as const,repository:'a/b',audioDeviceId:''};
+ expect(readQuality({},fallback).quality).toBe('4k');expect(readQuality({quality:'fullhd'},fallback).quality).toBe('fullhd');
 });

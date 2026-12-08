@@ -24,9 +24,315 @@
       "line": "0.99",
       "builds": [
         {
+          "version": "0.99.41",
+          "releaseDate": "2026-12-08",
+          "current": true,
+          "overview": {
+            "label": {
+              "de": "Licht & MIDI, Spendenfolie und blätternde Veranstaltungen",
+              "en": "Light & MIDI, donation slide and paged events"
+            },
+            "text": {
+              "de": "Licht-Cues und Steuerung über MIDI, eine Spendenfolie, Hinweis-Objekte und Emojis, 4K-Predigtaufnahme sowie Veranstaltungsanzeigen, die blättern statt zu scrollen.",
+              "en": "Light cues and control over MIDI, a donation slide, notice objects and emojis, 4K sermon recording, and event displays that turn pages instead of scrolling."
+            }
+          },
+          "sections": {
+            "new": [
+              {
+                "label": {
+                  "de": "Licht & MIDI",
+                  "en": "Light & MIDI"
+                },
+                "text": {
+                  "de": "Pro Element im Ablauf lässt sich ein Licht-Cue (MIDI Note, Control Change oder Program Change) festlegen, der beim Live-Schalten z. B. an Lightkey gesendet wird. Über den MIDI-Eingang steuern Tasten oder Pads den Ablauf (nächste/vorherige Folie) mit Lernfunktion.",
+                  "en": "Each running-order element can carry a light cue (MIDI note, control change or program change) that is sent, e.g. to Lightkey, when it goes live. MIDI input lets keys or pads control the running order (next/previous slide) with a learn function."
+                }
+              },
+              {
+                "label": {
+                  "de": "Spendenfolie",
+                  "en": "Donation slide"
+                },
+                "text": {
+                  "de": "Neue Folie für Vor- und Nachprogramm mit Dankestext, Bankverbindung (IBAN in Vierergruppen) und optionalem QR-Code zum Online-Spenden.",
+                  "en": "New slide for the pre- and post-programme loop with a thank-you text, bank details (IBAN in groups of four) and an optional QR code for online giving."
+                }
+              },
+              {
+                "label": {
+                  "de": "Hinweis-Objekte und Emojis",
+                  "en": "Notice objects and emojis"
+                },
+                "text": {
+                  "de": "In der Objektbibliothek gibt es „NEU!“, „Jetzt anmelden“, „Ausgebucht“, „Save the Date“ und weitere Hinweis-Objekte sowie über 100 Emojis – alle als bearbeitbarer Text.",
+                  "en": "The object library now offers “NEU!”, “Jetzt anmelden”, “Ausgebucht”, “Save the Date” and more notice objects plus over 100 emojis, all as editable text."
+                }
+              },
+              {
+                "label": {
+                  "de": "Countdown-Schnellanzeige",
+                  "en": "Countdown quick screen"
+                },
+                "text": {
+                  "de": "Die Countdown-Schnellanzeige fragt vorher die Dauer ab (1 bis 120 Minuten) und zeigt nur noch den großen Countdown.",
+                  "en": "The countdown quick screen first asks for the duration (1 to 120 minutes) and shows only the large countdown."
+                }
+              },
+              {
+                "label": {
+                  "de": "Hinweis bei stummgeschaltetem PC",
+                  "en": "Warning when the PC is muted"
+                },
+                "text": {
+                  "de": "Wie bei fehlender Internetverbindung erscheint oben ein Hinweis, wenn der PC stummgeschaltet oder die Lautstärke auf 0 ist.",
+                  "en": "Like a missing internet connection, a notice appears at the top when the PC is muted or its volume is at 0."
+                }
+              },
+              {
+                "label": {
+                  "de": "Soziale Netzwerke mit echten Logos",
+                  "en": "Social networks with real logos"
+                },
+                "text": {
+                  "de": "28 Netzwerke mit ihren echten Symbolen (u. a. Instagram, X, Threads, Bluesky, Mastodon, Spotify); das Netzwerk wird beim Einfügen des Links erkannt.",
+                  "en": "28 networks with their real symbols (including Instagram, X, Threads, Bluesky, Mastodon, Spotify); the network is detected from the pasted link."
+                }
+              }
+            ],
+            "improved": [
+              {
+                "label": {
+                  "de": "Veranstaltungen blättern statt scrollen",
+                  "en": "Events turn pages instead of scrolling"
+                },
+                "text": {
+                  "de": "Die Veranstaltungstabelle und der automatische Raumhinweis nutzen die ganze Fläche, zeigen sechs Termine pro Seite und bleiben mindestens 30 Sekunden pro Seite stehen. Angezeigt wird nur der Raumname, bald beginnende Termine erscheinen als „in XX Min.“, ausfallende wechseln alle 0,9 Sekunden zwischen Titel und „Fällt aus“.",
+                  "en": "The event table and the automatic room notice use the full area, show six events per page and keep each page for at least 30 seconds. Only the room name is shown, events starting soon appear as “in XX Min.”, cancelled ones alternate every 0.9 seconds between title and “Fällt aus”."
+                }
+              },
+              {
+                "label": {
+                  "de": "Verspätungen aus der Gemeindedatenbank",
+                  "en": "Delays from the community database"
+                },
+                "text": {
+                  "de": "Verspätungen, die in den Admin-Veranstaltungen für die verknüpfte Veranstaltung eingetragen werden, werden erkannt. Räume übernehmen alle Felder aus /rooms (u. a. Kurzname, Nummer, englischer Name) und aktualisieren sich automatisch.",
+                  "en": "Delays entered in the admin events for the linked event are detected. Rooms take all fields from /rooms (short name, number, English name and more) and update automatically."
+                }
+              },
+              {
+                "label": {
+                  "de": "Predigtaufnahme in 4K",
+                  "en": "Sermon recording in 4K"
+                },
+                "text": {
+                  "de": "Die Predigtaufnahme nimmt standardmäßig in 4K auf; Full HD ist wählbar. Die YouTube-Beschreibung ist deutlich ausführlicher.",
+                  "en": "The sermon recording uses 4K by default; Full HD can be chosen. The YouTube description is much more detailed."
+                }
+              },
+              {
+                "label": {
+                  "de": "Websteuerung",
+                  "en": "Web control"
+                },
+                "text": {
+                  "de": "Prediger blättern mit den Pfeiltasten oder den Pfeilen auf der Seite. Licht- und Personal-Monitor zeigen bei Video, Audio und Durchsagen die Dauer.",
+                  "en": "Preachers move with the arrow keys or the on-page arrows. Light and personal monitors show the duration of video, audio and announcements."
+                }
+              },
+              {
+                "label": {
+                  "de": "Bedienung",
+                  "en": "Operation"
+                },
+                "text": {
+                  "de": "Ein Klick auf den Restzeit-Kreis bricht den automatischen Folienwechsel ab (erneuter Klick setzt fort). Oben rechts erscheint das Profilbild. Das Gemeindelogo ist aktualisiert; die Oberfläche verhält sich mehr wie eine Desktop-Anwendung.",
+                  "en": "A click on the remaining-time ring stops the automatic slide advance (another click resumes). The profile picture appears at the top right. The church logo is updated and the interface behaves more like a desktop application."
+                }
+              },
+              {
+                "label": {
+                  "de": "Wetter und Ansagen",
+                  "en": "Weather and announcements"
+                },
+                "text": {
+                  "de": "Wetteranimationen bewegen sich wieder. Weitere Ansagesprachen werden beim Anhaken sofort gespeichert und vorbereitet; Probleme werden angezeigt.",
+                  "en": "Weather animations move again. Extra announcement languages are saved and prepared as soon as they are ticked; problems are shown."
+                }
+              },
+              {
+                "label": {
+                  "de": "Schnellere Veröffentlichung",
+                  "en": "Faster publishing"
+                },
+                "text": {
+                  "de": "Große Downloads und das Bildwerkzeug werden beim Build zwischengespeichert.",
+                  "en": "Large downloads and the image tool are cached during the build."
+                }
+              }
+            ],
+            "fixed": [
+              {
+                "label": {
+                  "de": "Feuer- und Amokalarm ohne Bewegung",
+                  "en": "Fire and lockdown alarm without motion"
+                },
+                "text": {
+                  "de": "Die Alarmfolien stehen jetzt völlig still.",
+                  "en": "The alarm slides are now completely still."
+                }
+              },
+              {
+                "label": {
+                  "de": "Bildschirmteilung überdeckt alles",
+                  "en": "Screen sharing covers everything"
+                },
+                "text": {
+                  "de": "Teilt der Prediger seinen Bildschirm, liegen keine Texte oder Objekte der Folie mehr darüber.",
+                  "en": "When the preacher shares a screen, no slide text or objects appear on top of it."
+                }
+              },
+              {
+                "label": {
+                  "de": "„Raum verlassen“ wieder in der Leiste",
+                  "en": "“Leave the room” back in the bar"
+                },
+                "text": {
+                  "de": "Der Hinweis zum Verlassen des Raums steht wieder wie früher oben in der farbigen Leiste.",
+                  "en": "The notice to leave the room is shown in the coloured top bar again, as before."
+                }
+              }
+            ],
+            "known": [
+              {
+                "label": {
+                  "de": "Hinweise zum Live-Betrieb",
+                  "en": "Live operation notes"
+                },
+                "text": {
+                  "de": "Der Monitorwechsel ist bei PowerPoint-Originalwiedergabe und aktiver Bildschirmfreigabe gesperrt. KI-Modelle werden bei OFF AIR vorbereitet. Bei knappem Arbeitsspeicher bleibt der Textentwurf verfügbar.",
+                  "en": "Monitor switching is disabled during original PowerPoint playback and active screen sharing. AI models are prepared OFF AIR. If memory runs low, the text draft remains available."
+                }
+              },
+              {
+                "label": {
+                  "de": "Originalgetreue PowerPoint-Wiedergabe",
+                  "en": "Original PowerPoint playback"
+                },
+                "text": {
+                  "de": "Die originalgetreue Wiedergabe benötigt weiterhin Windows und installiertes Microsoft PowerPoint. Die neuen Vorbereitungs- und Diagnosefunktionen ersetzen diesen Wiedergabeweg nicht.",
+                  "en": "Original playback still requires Windows and installed Microsoft PowerPoint. The new preparation and diagnostics features do not replace this playback path."
+                }
+              },
+              {
+                "label": {
+                  "de": "Bildrate im lokalen Netzwerk",
+                  "en": "Frame rate on the local network"
+                },
+                "text": {
+                  "de": "Die tatsächliche Bildrate hängt von Ausgabeleistung, Browser und Netzwerk ab. Die Prüfungen umfassen einen lokalen Browser-Bildstrom und die native Bildaufnahme; sie ersetzen keine Prüfung im jeweiligen Saalnetz.",
+                  "en": "Actual frame rate depends on output performance, browser and network. Checks cover a local browser image stream and native capture; they do not replace testing on the venue’s own network."
+                }
+              },
+              {
+                "label": {
+                  "de": "Erreichbarkeit der Lichtoperator-Ansicht",
+                  "en": "Lighting Operator view access"
+                },
+                "text": {
+                  "de": "Solange der Lichtoperator aktiviert ist, kann jedes Gerät mit Zugriff auf den lokalen Regieserver seine ON-AIR-Inhalte über die feste Adresse sehen. Die Ansicht erlaubt keine Steuerbefehle. Lichtempfehlungen sind Vorschläge und ersetzen keine Prüfung am eingesetzten Scheinwerfer.",
+                  "en": "While the Lighting Operator is enabled, any device with access to the local control server can view its ON-AIR content at the fixed address. The view does not allow control commands. Lighting recommendations are suggestions and do not replace checking the actual fixture."
+                }
+              },
+              {
+                "label": {
+                  "de": "Lokales Netzwerk und Vertrauen des Zertifikats",
+                  "en": "Local network and certificate trust"
+                },
+                "text": {
+                  "de": "regie.local benötigt ein gemeinsames lokales Netzwerk, das mDNS zulässt. Die erfolgreiche Anmeldung ist keine Prüfung aller verbundenen Geräte. Beim ersten Öffnen kann es nötig sein, das erneuerte lokale Zertifikat anhand des angezeigten Fingerabdrucks zu bestätigen. Die Anwendung installiert kein Vertrauen automatisch. Ein zweites Gerät im tatsächlichen Saalnetz wurde hier nicht geprüft.",
+                  "en": "regie.local requires a shared local network that permits mDNS. Successful registration does not verify every connected device. When first opening the page, the renewed local certificate may need to be confirmed against the displayed fingerprint. The application does not install certificate trust automatically. A second device on the actual venue network was not tested here."
+                }
+              },
+              {
+                "label": {
+                  "de": "Räumliche Darstellung und lokale Farbpaletten",
+                  "en": "Spatial rendering and local palettes"
+                },
+                "text": {
+                  "de": "Die räumlichen Objekte verwenden projizierte SVG-Geometrie mit Schattierung. Eigene Farben, Favoriten und zuletzt verwendete Einträge werden lokal am jeweiligen Regie-PC beziehungsweise Browser gespeichert. Die Verfügbarkeit der Pipette hängt vom Browser und Betriebssystem ab.",
+                  "en": "Spatial objects use projected SVG geometry with shading. Custom colors, favorites and recently used entries are stored locally on each control PC or browser. Eyedropper availability depends on the browser and operating system."
+                }
+              },
+              {
+                "label": {
+                  "de": "Feste Haltestelle und regionale Fachbegriffe",
+                  "en": "Fixed stop and regional terminology"
+                },
+                "text": {
+                  "de": "Die ÖPNV-Anbindung ist auf Bielefeld, Beckhausstraße und die dort unterstützten Linien begrenzt. Eine freie Haltestellensuche ist nicht enthalten. Neue ÖPNV-Bedientexte verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Der vorhandene Worker und seine Verwaltungsoberfläche werden durch dieses Update nicht verändert.",
+                  "en": "The public transport integration is limited to Bielefeld, Beckhausstraße and its supported routes. Arbitrary stop search is not included. New public transport controls initially use standard German terminology in German regional variants. This update does not change the existing worker or its administration interface."
+                }
+              },
+              {
+                "label": {
+                  "de": "Originalquiz und fachliche Schreibweisen",
+                  "en": "Original quiz and technical wording"
+                },
+                "text": {
+                  "de": "Die unveränderte Quiz-Webseite benötigt eine Internetverbindung und wählt ihre Fragen je geöffnetem Fenster selbst zufällig. Getrennte Ausgaben können deshalb unterschiedliche Fragen zeigen. Neue Bedienbegriffe und Versionshinweise verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Radiotitel können nur angezeigt werden, wenn der Sender passende Metadaten bereitstellt.",
+                  "en": "The unchanged original quiz website requires internet and selects questions randomly in each open window, so separate outputs can show different questions. New controls and release additions initially use standard German terminology in German regional variants. Radio titles can only be displayed when the station supplies suitable metadata."
+                }
+              },
+              {
+                "label": {
+                  "de": "Verfügbarkeit und Textqualität der Losungs-API",
+                  "en": "Motto API availability and text quality"
+                },
+                "text": {
+                  "de": "Die Losungsfolie benötigt eine erreichbare PGB Losungs-API und gültige aktuelle Daten. Nicht verfügbare Endpunkte und veraltete Tageslosungen werden übersprungen. Einzelne Monatssprüche können bereits in der API einen Satzteil in der Bibelstellenzeile enthalten. Die Software übernimmt diese Quelldaten, ohne den Worker oder den Bibeltext stillschweigend zu verändern.",
+                  "en": "The motto slide requires a reachable PGB API and valid current data. Unavailable endpoints and outdated daily mottos are skipped. Some monthly verses may already contain part of the verse in the API reference field. The application preserves these source data without silently editing the Worker or Bible text."
+                }
+              },
+              {
+                "label": {
+                  "de": "Lokale Freischaltung nach dem Update einrichten",
+                  "en": "Set up local authorization after updating"
+                },
+                "text": {
+                  "de": "Auf diesem PC muss nach dem Update zunächst einmal eine vollständige Anmeldung mit erfolgreicher 2FA erfolgen. Alte gespeicherte Anmeldungen enthalten keinen ausreichenden Nachweis und werden nicht automatisch freigeschaltet. Die Freigabe benötigt einen geschützten Betriebssystemspeicher und gilt für das jeweilige OS-Benutzerprofil. Nicht lokal gespeicherte Cloud-Medien und Funktionen mit Cloudänderungen stehen im Notbetrieb nicht zur Verfügung.",
+                  "en": "This computer needs one successful full two-factor sign-in after updating. Older saved sessions contain insufficient proof and are not automatically authorized. Authorization requires protected operating-system storage and applies to the relevant OS user profile. Media not stored locally and functions that change cloud data are unavailable in local emergency mode."
+                }
+              },
+              {
+                "label": {
+                  "de": "Voraussetzungen für die Live-Speicherung",
+                  "en": "Requirements for live event updates"
+                },
+                "text": {
+                  "de": "Die automatische Speicherung benötigt eine verknüpfte, verfügbare Veranstaltung mit gültigen Zeiten, eine Berechtigung für ON AIR, eine Online-Verbindung und Schreibzugriff auf die vorhandenen Veranstaltungsfelder. Testbetrieb, lokaler Notbetrieb und OFF AIR schreiben keine automatischen Verspätungen in die Gemeindedaten. Die Firebase-Struktur und ihre Zugriffsregeln werden durch dieses Update nicht umgestellt.",
+                  "en": "Automatic saving requires an available linked event with valid times, editing permission, an online connection and write access to the existing event fields. Test operation, local emergency mode and OFF AIR do not automatically write delay updates to community data. This update does not replace the Firebase structure or access rules."
+                }
+              },
+              {
+                "label": {
+                  "de": "Erster Download und Prüfung englischer Texte",
+                  "en": "Initial download and review of English text"
+                },
+                "text": {
+                  "de": "Für die erste automatische Übersetzung eines fehlenden englischen Texts wird das lokale Übersetzungsmodell einmalig aus dem Internet geladen. Vorlagen und bereits gespeicherte englische Texte benötigen dieses Modell nicht. Automatische Übersetzungen können redaktionelle Nacharbeit benötigen; eine eigene englische Fassung bleibt vorrangig. Die mitgelieferten Ansagenstimmen benötigen keine separate Installation.",
+                  "en": "The first automatic translation of missing English text downloads the local translation model once. Templates and already saved English texts do not require that model. Automatic translations may need editorial review; authored English text takes precedence. The included announcement voices need no separate installation."
+                }
+              }
+            ],
+            "notes": []
+          }
+        },
+        {
           "version": "0.99.40",
           "releaseDate": "2026-12-07",
-          "current": true,
+          "current": false,
           "overview": {
             "label": {
               "de": "Predigt-Aufnahme als Markierung",

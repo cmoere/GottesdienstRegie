@@ -71,3 +71,23 @@ describe('EventService',()=>{
     expect(roomService.getEffectiveLocation({...base,veranstaltungsort:'ort',ort:'Außengelände'} as any)).toMatchObject({type:'external',name:'Außengelände'});
   });
 });
+
+describe('delays entered in the community admin',()=>{
+ const base={eventKey:'e1',titel:'Gottesdienst',start_datum:'2026-12-13',start_uhrzeit:'10:30',ende_datum:'2026-12-13',ende_uhrzeit:'12:00'};
+ const service=new EventService();
+ it('accepts German dates, seconds and "Uhr" in the delay fields',()=>{
+  const event={...base,Verspaetungsanfangsdatum:'13.12.2026',Verspaetungsanfangsuhrzeit:'10:45:00'};
+  expect(service.getEffectiveStart(event)?.getHours()).toBe(10);expect(service.getEffectiveStart(event)?.getMinutes()).toBe(45);
+  expect(service.toPublicEvent(event).delayed).toBe(true);
+  expect(service.getEffectiveStart({...base,Verspaetungsanfangsuhrzeit:'10.50 Uhr'})?.getMinutes()).toBe(50);
+ });
+ it('reads a bare delay time and delay minutes',()=>{
+  expect(service.getEffectiveStart({...base,delay:{start:'10:40'}})?.getMinutes()).toBe(40);
+  const minutes={...base,delay:{minutes:15}};
+  expect(service.getEffectiveStart(minutes)?.getMinutes()).toBe(45);expect(service.getEffectiveEnd(minutes)?.getMinutes()).toBe(15);
+  expect(service.getEffectiveStart({...base,Verspaetungsminuten:'20'})?.getMinutes()).toBe(50);
+ });
+ it('ignores a switched-off admin delay',()=>{
+  expect(service.getEffectiveStart({...base,delay:{enabled:false,start:'10:40',minutes:10}})?.getMinutes()).toBe(30);
+ });
+});

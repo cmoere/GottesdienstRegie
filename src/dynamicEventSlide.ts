@@ -50,6 +50,11 @@ export function normalizeEventSlideSettings(
   };
 }
 
+/** "in 12 Min." for events starting within 30 minutes; not for delayed or cancelled events. */
+export function soonLabel(item:{startMs?:number;cancelled?:boolean;changed?:boolean},nowMs:number){
+ const start=item.startMs??NaN;if(item.cancelled||item.changed||!Number.isFinite(start))return '';
+ const minutes=Math.ceil((start-nowMs)/60000);return start>nowMs&&minutes<=30?`in ${minutes} Min.`:'';
+}
 export function formatEventDate(value:string|number|Date){
  const date=value instanceof Date?value:new Date(value);
  if(Number.isNaN(date.getTime()))return '';
@@ -75,6 +80,7 @@ function formatted(event: LatestPublicEvent) {
   const previousTime=event.delayed&&plannedRange&&plannedRange!==time?plannedRange:'',plannedRoom=roomOnly(event.plannedLocationDetails?.name,event.plannedLocation),previousLocation=event.locationChanged&&plannedRoom&&plannedRoom!==location?plannedRoom:'';
   return {
     status,cancelled:event.cancelled===true,previousTime,previousLocation,reason:event.delayReason?.trim()??'',
+    startMs:validStart?start.getTime():NaN,changed:event.delayed===true,
     title: event.title.trim(),
     date,
     time,

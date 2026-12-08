@@ -91,3 +91,9 @@ describe('YouTube upload',()=>{
   release();await processing;await waiting;expect(idle).toBe(true);expect(service.hasPendingWork()).toBe(false);
  });
 });
+
+import {youtubeDescription} from './YouTubeUpload';
+it('writes a long German description with the service date',()=>{
+ const text=youtubeDescription('2026-12-13');
+ expect(text).toContain('Sonntag, 13. Dezember 2026');expect(text.length).toBeGreaterThan(900);expect(text.length).toBeLessThan(5000);
+});

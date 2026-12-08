@@ -7,7 +7,8 @@ import type {YouTubeStatus,YouTubeVideo} from './YouTubeUpload';
 export type SermonCloudTarget='youtube'|'github';
 /** Where a finished recording goes: only the folder on the PC, only the cloud (local file removed after the upload is confirmed) or both. */
 export type SermonDestination='local'|'cloud'|'both';
-export type SermonRecordingSettings={enabled:boolean;folder:string;destination:SermonDestination;target:SermonCloudTarget;repository:string;audioDeviceId:string};
+export type SermonRecordingSettings={enabled:boolean;folder:string;destination:SermonDestination;target:SermonCloudTarget;repository:string;audioDeviceId:string;/** Picture quality of the recording; 4K unless Full HD was chosen. */quality?:SermonRecordingQuality};
+export type SermonRecordingQuality='4k'|'fullhd';
 export type SermonUpload={file:string;date:string;attempts:number;nextAtMs:number;lastError?:string;session?:string;keepLocal?:boolean};
 export type SermonRecordingStatus={settings:SermonRecordingSettings;recording:boolean;pending:number;lastError?:string;lastFile?:string;youtube?:YouTubeStatus};
 /** YouTube side of the upload; see YouTubeAccount. */
@@ -16,7 +17,9 @@ type Fetch=typeof fetch;
 type Uploader=(input:{url:string;token:string;file:string;size:number})=>Promise<void>;
 
 /** GitHub release assets must stay below 2 GiB; recordings stop growing well before that. */
-export const MAX_RECORDING_BYTES=1900*1024*1024;
+/** GitHub release assets are limited to 2 GB; local files and YouTube uploads may be larger (4K). */
+export const MAX_RECORDING_BYTES=1900*1024*1024,MAX_LARGE_RECORDING_BYTES=24*1024*1024*1024;
+export const recordingLimit=(settings:Pick<SermonRecordingSettings,'destination'|'target'>)=>settings.destination!=='local'&&settings.target==='github'?MAX_RECORDING_BYTES:MAX_LARGE_RECORDING_BYTES;
 const REPOSITORY=/^[A-Za-z0-9_.-]{1,100}\/[A-Za-z0-9_.-]{1,100}$/;
 const DATE=/^\d{4}-\d{2}-\d{2}$/;
 /** Keeps letters of any language, digits, spaces and , . _ - &; drops characters that are invalid in file names. */
@@ -34,7 +37,8 @@ export function readSermonRecordingSettings(value:unknown,fallback:SermonRecordi
   destination:data.destination==='local'||data.destination==='cloud'||data.destination==='both'?data.destination:fallback.destination,
   target:data.target==='youtube'||data.target==='github'?data.target:fallback.target,
   repository:typeof data.repository==='string'&&REPOSITORY.test(data.repository)?data.repository:fallback.repository,
-  audioDeviceId:typeof data.audioDeviceId==='string'&&data.audioDeviceId.length<300?data.audioDeviceId:fallback.audioDeviceId};
+  audioDeviceId:typeof data.audioDeviceId==='string'&&data.audioDeviceId.length<300?data.audioDeviceId:fallback.audioDeviceId,
+  quality:data.quality==='fullhd'||data.quality==='4k'?data.quality:fallback.quality??'4k'};
 }
 
 /** Streams the sermon recording to disk and uploads finished files privately to YouTube or as release assets of a private GitHub repository. */
@@ -67,7 +71,7 @@ export class SermonRecordingService{
  }
  async append(chunk:Uint8Array){
   const current=this.current;if(!current)throw Error('SERMON_RECORDING_NOT_STARTED');
-  if(current.bytes+chunk.byteLength>MAX_RECORDING_BYTES)return {full:true};
+  if(current.bytes+chunk.byteLength>recordingLimit(this.settings))return {full:true};
   current.bytes+=chunk.byteLength;await new Promise<void>((resolve,reject)=>current.stream.write(Buffer.from(chunk),error=>error?reject(error):resolve()));return {full:false};
  }
  async finish(){

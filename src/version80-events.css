@@ -144,3 +144,13 @@
 .event-loop-surface[data-reduced-motion=true] .event-table-page{animation:none}
 .event-loop-surface.event-design-table .event-table-row{grid-template-columns:16% 13% 53% 18%}
 .event-loop-surface.event-design-table .event-table-date,.event-loop-surface.event-design-table .event-table-time{white-space:nowrap}
+/* Cancelled events alternate between their title and "Fällt aus" every 0.9 seconds; nothing else changes. */
+.event-cancel-swap{display:inline-grid;min-width:0;max-width:100%;vertical-align:middle}
+.event-cancel-swap>*{grid-area:1/1;min-width:0}
+.event-cancel-swap>.event-cancel-swap-title{animation:event-cancel-title 1.8s steps(1,end) infinite}
+.event-cancel-swap>.event-cancel-swap-note{animation:event-cancel-note 1.8s steps(1,end) infinite;color:#d40000;font-weight:700;white-space:nowrap}
+@keyframes event-cancel-title{0%{visibility:visible}50%{visibility:hidden}}
+@keyframes event-cancel-note{0%{visibility:hidden}50%{visibility:visible}}
+.event-table-title-line>.event-cancel-swap{flex:1}
+/* The table uses the full slide width as well (no side safety margin). */
+.slide-renderer-element.event-loop-surface.event-design-table{padding-left:0!important;padding-right:0!important;background:#fff!important}

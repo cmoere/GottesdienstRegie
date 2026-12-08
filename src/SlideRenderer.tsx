@@ -1,4 +1,5 @@
 import {SocialNetworksView} from './socialNetworks/SocialNetworksView';
+import {DonationView} from './donation/DonationView';
 import {slideOutputLayout,outputLength} from './slideOutputLayout';
 import {shapeByKind,shapeGeometry} from './shapeCatalog';
 import {ShapeVector} from './ShapeVector';
@@ -11,7 +12,7 @@ import {ActiveClockLoopView} from './clockLoop/ClockLoopView';
 import {normalizeClockSettings} from './clockLoop/model';
 import {paginateReducedMotionEvents} from './eventPagination';
 import {EventScrollViewport,useEventPresentationClock} from './EventScrollViewport';
-import {prepareEventOverview,EVENT_TABLE_ROWS_PER_PAGE} from './eventOverviewPresentation';
+import {prepareEventOverview,EVENT_TABLE_ROWS_PER_PAGE,EVENT_TABLE_PAGE_MS} from './eventOverviewPresentation';
 import {EventOverviewTable} from './EventOverviewTable';
 import {prepareAnnouncementPages} from './announcementDesign';
 import {buildAnnouncementSlide} from './announcementLive';
@@ -82,6 +83,8 @@ export function elementStyle(element: SlideElement): CSSProperties {
     ...(typeof value.shadow==="string"&&value.shadow?{filter:cssDropShadow(value.shadow)}:{}),
     WebkitTextStroke: String(value.textOutline ?? "") || undefined,
     padding: outputLength(Number(value.padding ?? 0) / 19.2),
+    // Notice objects ("NEU!", "Jetzt anmelden" …): coloured, rounded text background. Absent on all other text.
+    ...(typeof value.textBackground==="string"&&value.textBackground?{background:value.textBackground,borderRadius:outputLength(Number(value.cornerRadius??0)/19.2),justifyContent:"center"}:{}),
     alignItems:
       value.verticalAlign === "top"
         ? "flex-start"
@@ -336,6 +339,7 @@ function RenderElement({
     const loopType = String(properties.loopType ?? "announcement");
     if(loopType==='losung'||loopType==='news'||loopType==='football'||loopType==='weather'||loopType==='transit')return <ExternalLoopElement properties={properties} style={style} mode={mode}/>;
     if(loopType==='socialNetworks')return <div className="slide-renderer-element" style={style}><SocialNetworksView properties={properties}/></div>;
+    if(loopType==='donation')return <div className="slide-renderer-element" style={style}><DonationView properties={properties}/></div>;
     if(loopType==='sermons')return <div className="slide-renderer-element" style={style}><SermonElement properties={properties} startedAtMs={startedAtMs} staticPreview={mode==='thumbnail'||mode==='editor'}/></div>;
     if(loopType==='screenQuiz')return <div className="slide-renderer-element" style={style}><ScreenQuizFrame properties={properties} startedAtMs={startedAtMs} staticPreview={mode!=='live'&&mode!=='mirror'}/></div>;
     if (loopType === "clock") return <div className="slide-renderer-element" style={style}><ActiveClockLoopView settings={normalizeClockSettings(properties)} staticPreview={mode==='thumbnail'||mode==='editor'}/></div>;
@@ -570,7 +574,7 @@ function EventLoopElement({
       : properties,
     allItems = eventSlideItems(source),
     prepared=prepareEventOverview(source),
-    pageDurationMs=prepared.pageDurationMs??8000,
+    pageDurationMs=prepared.pageDurationMs??EVENT_TABLE_PAGE_MS,
     eventPage=Math.floor(elapsed/pageDurationMs),
     pages=settings.design==='table'?Array.from({length:Math.max(1,Math.ceil(allItems.length/EVENT_TABLE_ROWS_PER_PAGE))},(_,index)=>allItems.slice(index*EVENT_TABLE_ROWS_PER_PAGE,(index+1)*EVENT_TABLE_ROWS_PER_PAGE)):reducedMotion?paginateReducedMotionEvents(allItems,prepared.titleWidth):[],
     items=settings.design==='table'||reducedMotion?(pages[eventPage%pages.length]??[]):allItems;

@@ -55,7 +55,7 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
    if(session!==delaySourceKey){delaySourceKey=session??'';lastServiceTime=state.serviceTime;localEffective=undefined;localEventTime=undefined}
    if(!session||!settings.enabled||!isBundledAnnouncementVoice(settings.voiceId)||settings.delayAnnouncements===false||state.serviceSession?.started||!manualAllowed())return null;
    if(item?.sectionId==='post'||!(item?.sectionId==='pre'||item?.sectionId==='warmup'||item?.type==='countdown'||item?.type==='loopCountdown'||quickRef.current?.type==='countdown'))return null;
-   const raw=serviceDelayTimes({date:state.date,serviceTime:state.serviceTime,eventKey:state.eventLink?.eventKey},communityEvents);
+   const raw=serviceDelayTimes({date:state.date,serviceTime:state.serviceTime,eventKey:state.eventLink?.eventKey,linkedTime:state.eventLink?.timeSnapshot},communityEvents);
    if(!raw)return null;
    if(state.serviceTime!==lastServiceTime){lastServiceTime=state.serviceTime;localEffective=localServiceTime(state.date,state.serviceTime);localEventTime=raw.effectiveAtMs}
    if(localEffective!==undefined&&(raw.effectiveAtMs===localEffective||raw.effectiveAtMs!==localEventTime))localEffective=undefined;

@@ -110,6 +110,7 @@ import { EventLinkStatus } from "./EventLinkStatus";
 import { StorageSettings } from "./StorageSettings";
 import { canInsertItem, resolveInsertionSectionId } from "./itemPlacementPolicy";
 import {TimeElementDialog} from './TimeElementDialog';
+import {QuickCountdownDialog} from './QuickCountdownDialog';
 import { getAddElementGroups,addElementAliases } from './addElementCatalog';
 import {AssignedAudioPopover} from './AssignedAudioPopover';
 import {DEFAULT_OSB_SETTINGS,normalizeOsbSettings} from './osb/settingsModel';
@@ -179,9 +180,12 @@ import {SlideTimingRecorder} from './SlideTimingRecorder';
 import {ServiceTimingAdvice} from './ServiceTimingAdvice';
 import {TimingReportDialog} from './TimingReportDialog';
 import {SermonRecorder,SermonRecordingIndicator} from './SermonRecorder';
-import {OfflineNotice} from './OfflineNotice';
+import {OfflineNotice,SystemMuteNotice} from './OfflineNotice';
+import {useSpeechStatus} from './announcements/AnnouncementIndicator';
 import {isAlarmQuickScreen} from './quickScreenUi';
 import {SermonRecordingSettings} from './SermonRecordingSettings';
+import {MidiSettings} from './midi/MidiSettings';
+import {MidiController} from './midi/MidiController';
 import {useSlideTiming} from './slideTimingStore';
 import {sermonEndsAtMs} from './serviceTimingContext';
 import {sermonPreacherFor} from './sermonPreacher';
@@ -1223,6 +1227,7 @@ function SortableItem({
     sermons: "menu_book",
     losung: "menu_book",
     socialNetworks: "share",
+    donation: "volunteer_activism",
   };
   const commit = () => {
     const seconds = parseDuration(durationValue);
@@ -1657,6 +1662,7 @@ export function AddPopover({
     { type: "sermons", label: tx("Predigten"), title: "Predigten", icon: "menu_book" },
     { type: "losung", label: tx("Losung"), title: "Losung", icon: "menu_book" },
     { type: "socialNetworks", label: tx("Soziale Netzwerke"), title: "Soziale Netzwerke", icon: "share" },
+    { type: "donation", label: tx("Spenden"), title: "Spenden", icon: "volunteer_activism" },
   ];
   async function addImported(option: (typeof options)[number]) {
     void option;
@@ -1756,7 +1762,7 @@ export function AddPopover({
   function addLoopElement(option: (typeof loopOptions)[number]) {
     if (!isLoopItemType(String(option.type))) return;
     const type = option.type as LoopItemType;
-    const loopSectionId=loopAvailable&&(!['siteMap','screenQuiz','sermons','losung','socialNetworks'].includes(type)||canPlaceItem({id:'',type,itemCategory:'loop'},state.sections.find(section=>section.id===sectionId)))?sectionId:(state.sections.find(section=>section.id==='pre')?.id??state.sections.find(section=>section.id==='post')?.id);
+    const loopSectionId=loopAvailable&&(!['siteMap','screenQuiz','sermons','losung','socialNetworks','donation'].includes(type)||canPlaceItem({id:'',type,itemCategory:'loop'},state.sections.find(section=>section.id===sectionId)))?sectionId:(state.sections.find(section=>section.id==='pre')?.id??state.sections.find(section=>section.id==='post')?.id);
     if(!loopSectionId)return;
     let body = "";
     let url = "";
@@ -1778,7 +1784,7 @@ export function AddPopover({
     }
     const draft = createLoopItem(type, loopSectionId, Date.now(), { body, url });
     state.addItem(type, { title: type==="siteMap"?option.title:draft.title, section: "", sectionId:loopSectionId, body: draft.body, metadata: draft.metadata });
-    if(type==="siteMap"||type==="socialNetworks"){close();return}
+    if(type==="siteMap"||type==="socialNetworks"||type==="donation"){close();return}
     const current = usePresentation.getState();
     current.addElement("loop");
     const latest = usePresentation.getState();
@@ -5740,6 +5746,7 @@ export function SettingsModal({
                   <SectionInfoSettings canEdit={canEditPresentation}/>
                   <LocalModelSettings />
                   <SermonRecordingSettings />
+                  <MidiSettings />
                   <PresentationTransitionSettings />
                   <TimelineSettings />
                   <AnnouncementBannerSettings />
@@ -7123,6 +7130,7 @@ function AppShell({
       [storedShortcuts],
     ),
     [previewQuick, setPreviewQuick] = useState<QuickScreenConfig | null>(null),
+    [countdownPick, setCountdownPick] = useState<QuickScreenConfig | null>(null),
     [settingsOpen, setSettingsOpen] = useState(false),
     [settingsUpdatesRequest,setSettingsUpdatesRequest] = useState(0),
     [bibleTextOpen,setBibleTextOpen]=useState(false),
@@ -7917,7 +7925,7 @@ function AppShell({
       const quickType=quickScreenTypeForEvent(event,shortcuts);
       if(quickType){
         const quick=quickScreens.find(entry=>entry.enabled&&entry.type===quickType);
-        if(quick){event.preventDefault();screenTest.interrupt(quick.type==='bible');if(quick.type==='bible')setBibleTextOpen(true);else{const next=previewQuick?.id===quick.id?null:quick.type==='countdown'?{...quick,startedAtMs:Date.now()}:quick;setPreviewQuick(next);if(usePresentation.getState().onAir)void(window.desktop as any)?.sendQuick(quick.targets,next)}}
+        if(quick){event.preventDefault();screenTest.interrupt(quick.type==='bible');if(quick.type==='bible')setBibleTextOpen(true);else if(quick.type==='countdown'&&previewQuick?.id!==quick.id)setCountdownPick(quick);else{const next=previewQuick?.id===quick.id?null:quick;setPreviewQuick(next);if(usePresentation.getState().onAir)void(window.desktop as any)?.sendQuick(quick.targets,next)}}
         return;
       }
       if (matchesShortcut(event, shortcuts.openHelp)) {
@@ -8006,6 +8014,7 @@ function AppShell({
     });
     return dispose;
   }, []);
+  const speechStartedAt=useRef<number|undefined>(undefined),speechActive=useSpeechStatus(s=>s.active);
   const timingHistory=useSlideTiming(s=>s.history),timingAi=useSlideTiming(s=>s.ai),sermonSessionState=useSermonSession(s=>s.session);
   useEffect(() => {
     const update=()=>{
@@ -8021,7 +8030,11 @@ function AppShell({
         return prepared;
       }});
       const timing=useSlideTiming.getState(),sermonSession=useSermonSession.getState().session,sermonEndsAt=sermonEndsAtMs(state,getCommunityRuntimeSnapshot().events,{history:timing.history,ai:timing.ai,sermonPreacher:sermonPreacherFor(state.date),sermonStartedAtMs:sermonSession.endedAtMs===undefined?sermonSession.startedAtMs:undefined},now);
-      void(window.desktop as any)?.remote?.updateLive({...metadata,quickActive:Boolean(previewQuick),sermonEndsAtMs:sermonEndsAt??null});
+      // Video, audio and running announcements are shown with their duration in the web control.
+      const liveItem=state.items.find(entry=>entry.id===state.liveItemId),speech=useSpeechStatus.getState();
+      const media=speech.active?{kind:'announcement',durationSeconds:null,startedAtMs:speechStartedAt.current??=now}:liveItem&&(liveItem.type==='video'||liveItem.type==='audio')?{kind:liveItem.type,durationSeconds:Number(liveItem.timing?.mediaDurationSeconds)||null,startedAtMs:state.liveTakenAtMs??now}:undefined;
+      if(!speech.active)speechStartedAt.current=undefined;
+      void(window.desktop as any)?.remote?.updateLive({...metadata,quickActive:Boolean(previewQuick),sermonEndsAtMs:sermonEndsAt??null,media});
     };
     update();const offCommunity=subscribeCommunityRuntime(update),offExternal=externalController.current.subscribe(update);return()=>{offCommunity();offExternal()};
   }, [
@@ -8035,7 +8048,7 @@ function AppShell({
     previewQuick,
     loopForecast,
     state.date,state.liveLoopRound,state.liveTransitionRevision,state.eventLink,state.testPostProgramScenario,
-    state.serviceSession?.plannedAtMs,state.serviceSession?.startedAtMs,state.serviceSession?.announcedAtMs,timingHistory,timingAi,sermonSessionState,
+    state.serviceSession?.plannedAtMs,state.serviceSession?.startedAtMs,state.serviceSession?.announcedAtMs,timingHistory,timingAi,sermonSessionState,speechActive,
   ]);
   useEffect(() => {
     if (
@@ -8100,8 +8113,10 @@ function AppShell({
     if (role) await (window.desktop as any)?.sendOutputRole(role, slide);
     else await liveEngine.show(slide);
   };
-  const applyQuick = async (quick: QuickScreenConfig | null) => {
+  const applyQuick = async (quick: QuickScreenConfig | null,chosen=false) => {
     if(quick?.type==='screenTest'){screenTest.request();return}
+    // The MAIN countdown asks for its length (1–120 minutes) before it starts.
+    if(quick?.type==='countdown'&&!chosen&&previewQuick?.id!==quick.id){setCountdownPick(quick);return}
     // Emergency screens need a deliberate second confirmation so a slip of the mouse never shows an alarm.
     if(isAlarmQuickScreen(quick)&&!window.confirm(quick!.type==='fireAlarm'?tx('Feueralarm jetzt auf MAIN anzeigen?'):tx('Amokalarm jetzt auf MAIN anzeigen?')))return;
     screenTest.interrupt(quick?.type==='bible'&&!quick.pages?.length&&!quick.text?.trim());
@@ -9038,6 +9053,7 @@ function AppShell({
       <WeatherWarningsController quick={previewQuick}/>
       <ServiceDelayController showOperatorNotice={false} quick={previewQuick} canSync={can('presentationLive')&&!session.localEmergency&&appMode.mode==='normal'}/>
       <TimingReportDialog/>
+      <MidiController/>
       <SermonRecorder canSync={can('presentationLive')&&!session.localEmergency&&appMode.mode==='normal'}/>
       <SlideTimingRecorder quick={previewQuick} canSync={can('presentationLive')&&!session.localEmergency&&appMode.mode==='normal'}/>
       <ScreenSharingController/><LiveAnnotationsController quickActive={Boolean(previewQuick)}/><AdvertisingController/>
@@ -9179,7 +9195,8 @@ function AppShell({
             setMenuOpen((value) => (value === "profile" ? null : "profile"));
           }}
         >
-          <Icon name="account_circle" />
+          {/* Small profile picture next to the name; initials while no picture is stored. */}
+          {String(user.profile?.photoUrl??'')?<img className="top-profile-avatar" src={String(user.profile?.photoUrl)} alt="" aria-hidden="true" referrerPolicy="no-referrer"/>:<span className="top-profile-avatar top-profile-initial" aria-hidden="true">{String(user.firstname??user.email).slice(0,1).toUpperCase()}</span>}
           <span>{user.firstname ?? user.email}</span>
           <Icon name="arrow_drop_down" />
         </button>
@@ -9208,7 +9225,7 @@ function AppShell({
       </button>
       <CloudHealth status={mediaStorage} />
       <div className="toolbar">
-        <div className="operator-toolbar-notice"><OfflineNotice/><OperatorServiceDelayNotice/><ServiceTimingAdvice/><SermonRecordingIndicator/></div>
+        <div className="operator-toolbar-notice"><OfflineNotice/><SystemMuteNotice/><OperatorServiceDelayNotice/><ServiceTimingAdvice/><SermonRecordingIndicator/></div>
         <EditorModeControl />
         {testStartOpen&&<TestStartDialog onClose={()=>setTestStartOpen(false)} onStart={scenario=>{setTestStartOpen(false);void air(false,undefined,'test',scenario)}}/>}
         <div className="live-session-controls">
@@ -9360,6 +9377,7 @@ function AppShell({
           confirm={() => void leave()}
         />
       )}
+      {countdownPick&&<QuickCountdownDialog quick={countdownPick} onCancel={()=>setCountdownPick(null)} onStart={value=>{setCountdownPick(null);void applyQuick(value,true)}}/>}
       {bibleTextOpen&&<BibleTextDialog initialTranslation={osbSettings.defaultBibleTranslationId} allowTranslationChange={osbSettings.allowTranslationChangeInQuickScreen} close={()=>setBibleTextOpen(false)} onShow={value=>{const quick:QuickScreenConfig={id:`bible-${Date.now()}`,type:'bible',name:value.reference,enabled:true,targets:['main'],text:value.text,pages:paginateBibleVerses(value.text.split('\n').filter(Boolean)),pageIndex:0,reference:value.reference,translation:value.translation,background:'#2d241b',order:0,osb:osbSettings};void(async()=>{if(!usePresentation.getState().onAir)return;setPreviewQuick(quick);await(window.desktop as any)?.sendQuick(['main'],quick);setBibleTextOpen(false)})()}}/>}
       <MobileWorkspaceNav mode={state.mode}
         onModeChange={target==='web' ? state.setMode : undefined}

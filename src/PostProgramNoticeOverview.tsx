@@ -12,7 +12,7 @@ export function PostProgramNoticeOverview(){
  const facts:[string,string][]=[
   ['schedule',tx('Diese Folie steht immer am Anfang des Nachprogramms. Sie kann nicht bearbeitet, entfernt oder dupliziert werden.')],
   ['timer',tx('Mindestens 60 Sekunden sichtbar.')],
-  ['description',tx('Sechs Veranstaltungen pro Seite, neue Seite alle zehn Sekunden.')],
+  ['description',tx('Sechs Veranstaltungen pro Seite, jede Seite mindestens 30 Sekunden.')],
   ['experiment',tx('Zum Prüfen: Testbetrieb starten → Raum verlassen oder Testveranstaltung.')],
  ];
  return <section className="production-workspace production-empty post-notice-overview">

@@ -13,6 +13,7 @@ export function SermonRecordingSettings(){
  const youtube=status.youtube;
  return <section className="settings-group sermon-recording-settings"><h3>{tx('Predigtaufnahme')}</h3>
   <label className="toggle-row"><input type="checkbox" checked={status.settings.enabled} onChange={event=>save({enabled:event.currentTarget.checked})}/> {tx('Ton und Beamerbild der Predigt aufnehmen')}</label>
+  <label>{tx('Bildqualität')}<select value={status.settings.quality??'4k'} onChange={event=>save({quality:event.currentTarget.value==='fullhd'?'fullhd':'4k'})}><option value="4k">4K (3840 × 2160)</option><option value="fullhd">Full HD (1920 × 1080)</option></select></label>
   <label>{tx('Audioeingang')}<select value={status.settings.audioDeviceId} onChange={event=>save({audioDeviceId:event.currentTarget.value})}><option value="">{tx('Systemstandard')}</option>{devices.map(device=><option key={device.deviceId} value={device.deviceId}>{device.label||device.deviceId.slice(0,12)}</option>)}</select></label>
   <div className="sermon-recording-folder"><span>{tx('Speicherordner')}</span><code title={status.settings.folder}>{status.settings.folder}</code><button type="button" onClick={()=>void api.chooseFolder().then(setStatus).catch(()=>{})}>{tx('Ordner wählen')}</button></div>
   <div className="sermon-recording-destination"><span id="sermon-destination-label">{tx('Ziel der Aufnahme')}</span>

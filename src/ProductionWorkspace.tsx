@@ -1,4 +1,7 @@
 import {SocialNetworksDesigner} from './socialNetworks/SocialNetworksDesigner';
+import {DonationDesigner} from './donation/DonationDesigner';
+import {MidiCueEditor} from './midi/MidiCueEditor';
+import './midi/midi.css';
 import {SpecialAnnouncementsAction} from './announcements/SpecialAnnouncementsDialog';
 import {useServiceDelay} from './ServiceDelayController';
 import {operatorSectionTitle} from '../shared/operatorTypography';
@@ -1554,7 +1557,7 @@ function ContentEditor({
               <small>{tx("Der Inhalt wird zur Laufzeit automatisch aktualisiert.")}</small>
             </div>
           </div>
-          {item.type==='socialNetworks'?<><SocialNetworksDesigner item={item} canEdit={canEdit}/><label>{tx('Anzeigedauer (Sekunden)')}<input type="number" min="1" step="1" disabled={!canEdit} value={durationSeconds} onChange={e=>changeDuration(Math.max(1,Number(e.target.value)||1))}/></label></>:item.type==='losung'?<LosungDesigner item={item} canEdit={canEdit}/>:item.type==='sermons'?<SermonDesigner item={item} canEdit={canEdit}/>:item.type==='screenQuiz'?<ScreenQuizDesigner item={item} canEdit={canEdit}/>:item.type==="siteMap" ? (
+          {item.type==='donation'?<><DonationDesigner item={item} canEdit={canEdit}/><label>{tx('Anzeigedauer (Sekunden)')}<input type="number" min="1" step="1" disabled={!canEdit} value={durationSeconds} onChange={e=>changeDuration(Math.max(1,Number(e.target.value)||1))}/></label></>:item.type==='socialNetworks'?<><SocialNetworksDesigner item={item} canEdit={canEdit}/><label>{tx('Anzeigedauer (Sekunden)')}<input type="number" min="1" step="1" disabled={!canEdit} value={durationSeconds} onChange={e=>changeDuration(Math.max(1,Number(e.target.value)||1))}/></label></>:item.type==='losung'?<LosungDesigner item={item} canEdit={canEdit}/>:item.type==='sermons'?<SermonDesigner item={item} canEdit={canEdit}/>:item.type==='screenQuiz'?<ScreenQuizDesigner item={item} canEdit={canEdit}/>:item.type==="siteMap" ? (
             <><SiteMapDesigner key={item.id} item={item} canEdit={canEdit}/><label>{tx("Anzeigedauer (Sekunden)")}<input type="number" min="1" step="1" disabled={!canEdit} value={durationSeconds} onChange={event=>changeDuration(Math.max(1,Number(event.target.value)||1))}/></label></>
           ) : item.type === "nowPlaying" ? (
             <NowPlayingDesigner item={item} canEdit={canEdit} />
@@ -1775,6 +1778,7 @@ function ContentEditor({
           <ShapeGallery
             disabled={!canEdit}
             onSelect={(kind, name) => state.addShape(kind, name)}
+            onInsertText={object=>state.addTextObject(object)}
           />
           <button
             className={fadeActive ? "active" : ""}
@@ -4132,6 +4136,7 @@ export function ProductionWorkspace({
           canEdit={canEdit}
           onPreview={() => setTransitionPreview((value) => value + 1)}
         />
+        <MidiCueEditor item={item} canEdit={canEdit}/>
         </>}
       </div>
       <div className="large-output-preview">

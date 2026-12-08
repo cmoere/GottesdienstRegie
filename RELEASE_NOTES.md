@@ -1,3 +1,129 @@
+# GottesdienstRegie 0.99.41
+
+Licht-Cues und Steuerung über MIDI, eine Spendenfolie, Hinweis-Objekte und Emojis, 4K-Predigtaufnahme sowie Veranstaltungsanzeigen, die blättern statt zu scrollen.
+
+## Neu
+
+### Licht & MIDI
+
+Pro Element im Ablauf lässt sich ein Licht-Cue (MIDI Note, Control Change oder Program Change) festlegen, der beim Live-Schalten z. B. an Lightkey gesendet wird. Über den MIDI-Eingang steuern Tasten oder Pads den Ablauf (nächste/vorherige Folie) mit Lernfunktion.
+
+### Spendenfolie
+
+Neue Folie für Vor- und Nachprogramm mit Dankestext, Bankverbindung (IBAN in Vierergruppen) und optionalem QR-Code zum Online-Spenden.
+
+### Hinweis-Objekte und Emojis
+
+In der Objektbibliothek gibt es „NEU!“, „Jetzt anmelden“, „Ausgebucht“, „Save the Date“ und weitere Hinweis-Objekte sowie über 100 Emojis – alle als bearbeitbarer Text.
+
+### Countdown-Schnellanzeige
+
+Die Countdown-Schnellanzeige fragt vorher die Dauer ab (1 bis 120 Minuten) und zeigt nur noch den großen Countdown.
+
+### Hinweis bei stummgeschaltetem PC
+
+Wie bei fehlender Internetverbindung erscheint oben ein Hinweis, wenn der PC stummgeschaltet oder die Lautstärke auf 0 ist.
+
+### Soziale Netzwerke mit echten Logos
+
+28 Netzwerke mit ihren echten Symbolen (u. a. Instagram, X, Threads, Bluesky, Mastodon, Spotify); das Netzwerk wird beim Einfügen des Links erkannt.
+
+## Verbessert
+
+### Veranstaltungen blättern statt scrollen
+
+Die Veranstaltungstabelle und der automatische Raumhinweis nutzen die ganze Fläche, zeigen sechs Termine pro Seite und bleiben mindestens 30 Sekunden pro Seite stehen. Angezeigt wird nur der Raumname, bald beginnende Termine erscheinen als „in XX Min.“, ausfallende wechseln alle 0,9 Sekunden zwischen Titel und „Fällt aus“.
+
+### Verspätungen aus der Gemeindedatenbank
+
+Verspätungen, die in den Admin-Veranstaltungen für die verknüpfte Veranstaltung eingetragen werden, werden erkannt. Räume übernehmen alle Felder aus /rooms (u. a. Kurzname, Nummer, englischer Name) und aktualisieren sich automatisch.
+
+### Predigtaufnahme in 4K
+
+Die Predigtaufnahme nimmt standardmäßig in 4K auf; Full HD ist wählbar. Die YouTube-Beschreibung ist deutlich ausführlicher.
+
+### Websteuerung
+
+Prediger blättern mit den Pfeiltasten oder den Pfeilen auf der Seite. Licht- und Personal-Monitor zeigen bei Video, Audio und Durchsagen die Dauer.
+
+### Bedienung
+
+Ein Klick auf den Restzeit-Kreis bricht den automatischen Folienwechsel ab (erneuter Klick setzt fort). Oben rechts erscheint das Profilbild. Das Gemeindelogo ist aktualisiert; die Oberfläche verhält sich mehr wie eine Desktop-Anwendung.
+
+### Wetter und Ansagen
+
+Wetteranimationen bewegen sich wieder. Weitere Ansagesprachen werden beim Anhaken sofort gespeichert und vorbereitet; Probleme werden angezeigt.
+
+### Schnellere Veröffentlichung
+
+Große Downloads und das Bildwerkzeug werden beim Build zwischengespeichert.
+
+## Behoben
+
+### Feuer- und Amokalarm ohne Bewegung
+
+Die Alarmfolien stehen jetzt völlig still.
+
+### Bildschirmteilung überdeckt alles
+
+Teilt der Prediger seinen Bildschirm, liegen keine Texte oder Objekte der Folie mehr darüber.
+
+### „Raum verlassen“ wieder in der Leiste
+
+Der Hinweis zum Verlassen des Raums steht wieder wie früher oben in der farbigen Leiste.
+
+## Bekannte Einschränkungen
+
+### Hinweise zum Live-Betrieb
+
+Der Monitorwechsel ist bei PowerPoint-Originalwiedergabe und aktiver Bildschirmfreigabe gesperrt. KI-Modelle werden bei OFF AIR vorbereitet. Bei knappem Arbeitsspeicher bleibt der Textentwurf verfügbar.
+
+### Originalgetreue PowerPoint-Wiedergabe
+
+Die originalgetreue Wiedergabe benötigt weiterhin Windows und installiertes Microsoft PowerPoint. Die neuen Vorbereitungs- und Diagnosefunktionen ersetzen diesen Wiedergabeweg nicht.
+
+### Bildrate im lokalen Netzwerk
+
+Die tatsächliche Bildrate hängt von Ausgabeleistung, Browser und Netzwerk ab. Die Prüfungen umfassen einen lokalen Browser-Bildstrom und die native Bildaufnahme; sie ersetzen keine Prüfung im jeweiligen Saalnetz.
+
+### Erreichbarkeit der Lichtoperator-Ansicht
+
+Solange der Lichtoperator aktiviert ist, kann jedes Gerät mit Zugriff auf den lokalen Regieserver seine ON-AIR-Inhalte über die feste Adresse sehen. Die Ansicht erlaubt keine Steuerbefehle. Lichtempfehlungen sind Vorschläge und ersetzen keine Prüfung am eingesetzten Scheinwerfer.
+
+### Lokales Netzwerk und Vertrauen des Zertifikats
+
+regie.local benötigt ein gemeinsames lokales Netzwerk, das mDNS zulässt. Die erfolgreiche Anmeldung ist keine Prüfung aller verbundenen Geräte. Beim ersten Öffnen kann es nötig sein, das erneuerte lokale Zertifikat anhand des angezeigten Fingerabdrucks zu bestätigen. Die Anwendung installiert kein Vertrauen automatisch. Ein zweites Gerät im tatsächlichen Saalnetz wurde hier nicht geprüft.
+
+### Räumliche Darstellung und lokale Farbpaletten
+
+Die räumlichen Objekte verwenden projizierte SVG-Geometrie mit Schattierung. Eigene Farben, Favoriten und zuletzt verwendete Einträge werden lokal am jeweiligen Regie-PC beziehungsweise Browser gespeichert. Die Verfügbarkeit der Pipette hängt vom Browser und Betriebssystem ab.
+
+### Feste Haltestelle und regionale Fachbegriffe
+
+Die ÖPNV-Anbindung ist auf Bielefeld, Beckhausstraße und die dort unterstützten Linien begrenzt. Eine freie Haltestellensuche ist nicht enthalten. Neue ÖPNV-Bedientexte verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Der vorhandene Worker und seine Verwaltungsoberfläche werden durch dieses Update nicht verändert.
+
+### Originalquiz und fachliche Schreibweisen
+
+Die unveränderte Quiz-Webseite benötigt eine Internetverbindung und wählt ihre Fragen je geöffnetem Fenster selbst zufällig. Getrennte Ausgaben können deshalb unterschiedliche Fragen zeigen. Neue Bedienbegriffe und Versionshinweise verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Radiotitel können nur angezeigt werden, wenn der Sender passende Metadaten bereitstellt.
+
+### Verfügbarkeit und Textqualität der Losungs-API
+
+Die Losungsfolie benötigt eine erreichbare PGB Losungs-API und gültige aktuelle Daten. Nicht verfügbare Endpunkte und veraltete Tageslosungen werden übersprungen. Einzelne Monatssprüche können bereits in der API einen Satzteil in der Bibelstellenzeile enthalten. Die Software übernimmt diese Quelldaten, ohne den Worker oder den Bibeltext stillschweigend zu verändern.
+
+### Lokale Freischaltung nach dem Update einrichten
+
+Auf diesem PC muss nach dem Update zunächst einmal eine vollständige Anmeldung mit erfolgreicher 2FA erfolgen. Alte gespeicherte Anmeldungen enthalten keinen ausreichenden Nachweis und werden nicht automatisch freigeschaltet. Die Freigabe benötigt einen geschützten Betriebssystemspeicher und gilt für das jeweilige OS-Benutzerprofil. Nicht lokal gespeicherte Cloud-Medien und Funktionen mit Cloudänderungen stehen im Notbetrieb nicht zur Verfügung.
+
+### Voraussetzungen für die Live-Speicherung
+
+Die automatische Speicherung benötigt eine verknüpfte, verfügbare Veranstaltung mit gültigen Zeiten, eine Berechtigung für ON AIR, eine Online-Verbindung und Schreibzugriff auf die vorhandenen Veranstaltungsfelder. Testbetrieb, lokaler Notbetrieb und OFF AIR schreiben keine automatischen Verspätungen in die Gemeindedaten. Die Firebase-Struktur und ihre Zugriffsregeln werden durch dieses Update nicht umgestellt.
+
+### Erster Download und Prüfung englischer Texte
+
+Für die erste automatische Übersetzung eines fehlenden englischen Texts wird das lokale Übersetzungsmodell einmalig aus dem Internet geladen. Vorlagen und bereits gespeicherte englische Texte benötigen dieses Modell nicht. Automatische Übersetzungen können redaktionelle Nacharbeit benötigen; eine eigene englische Fassung bleibt vorrangig. Die mitgelieferten Ansagenstimmen benötigen keine separate Installation.
+
+---
+
 # GottesdienstRegie 0.99.40
 
 Beginn und Ende der Predigt-Aufnahme sind reine Markierungen im Ablauf.

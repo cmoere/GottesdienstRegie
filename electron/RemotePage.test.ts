@@ -34,3 +34,12 @@ it('embeds the service timing badge with colored backgrounds and a server clock 
  expect(html).toContain('<div id="sermon-timer" role="timer" hidden><svg');expect(html).toContain('#sermon-timer[data-overrun=true]{background:#d70015}');expect(script).toContain('function showSermonTimer()');
  expect(()=>new Function(script)).not.toThrow();
 });
+it('lets the preacher advance with the arrow keys as well as the on-page arrow buttons',()=>{
+ const html=remotePage('remote','Prediger','de','t');
+ expect(html).toContain("event.key==='ArrowRight'");expect(html).toContain("event.key==='ArrowLeft'");
+ expect(html).toContain('data-action="next"');expect(html).toContain('data-action="previous"');
+});
+it('shows the duration of live video, audio and announcements',()=>{
+ const html=remotePage('monitor','Licht','de','t');
+ expect(html).toContain('id="media-info"');expect(html).toContain('"announcement":"Durchsage"');
+});

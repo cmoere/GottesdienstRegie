@@ -94,10 +94,15 @@
 .alarm-quick-icon svg{width:11cqw;height:11cqw}
 .alarm-quick-screen h1{margin:0;font-size:9cqw;line-height:1;font-weight:900;letter-spacing:.03em}
 .alarm-quick-screen p{margin:0;max-width:78cqw;font-size:3.3cqw;line-height:1.3;font-weight:650;white-space:pre-line}
-.alarm-fire{color:#fff;background:#c8102e;animation:alarm-fire-pulse 1.2s ease-in-out infinite}
+.alarm-fire{color:#fff;background:#c8102e}
 .alarm-amok{color:#ffd400;background:#0b1f4d;border-color:#ffd400}.alarm-amok p{color:#fff}
-.alarm-amok .alarm-quick-icon{animation:alarm-amok-blink 1.6s steps(2,end) infinite}
-@keyframes alarm-fire-pulse{0%,100%{background:#c8102e;border-color:#ff6b6b}50%{background:#8f0016;border-color:#fff}}
-@keyframes alarm-amok-blink{50%{opacity:.35}}
-.alarm-quick-screen[data-reduced-motion=true],.alarm-quick-screen[data-reduced-motion=true] .alarm-quick-icon{animation:none}
-@media(prefers-reduced-motion:reduce){.alarm-quick-screen,.alarm-quick-screen .alarm-quick-icon{animation:none}}
+/* Emergency screens stay completely still: no pulsing, blinking or entrance motion. */
+.alarm-quick-screen,.alarm-quick-screen *{animation:none!important;transition:none!important}
+.quick-overlay.alarm,.quick-overlay.alarm *{animation:none!important;transition:none!important}
+.quick-countdown-dialog{display:grid;gap:14px;min-width:320px;padding:20px 22px;border-radius:14px;background:var(--panel,#1c1c1e);border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.quick-countdown-dialog h2{margin:0;font-size:17px;font-weight:650}
+.quick-countdown-dialog label{display:grid;gap:6px}
+.quick-countdown-dialog footer{display:flex;justify-content:flex-end;gap:8px}
+/* MAIN quick countdown: only the remaining time, large and centred. */
+.quick-overlay .quick-countdown-only{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.quick-overlay .quick-countdown-only>strong{font-size:calc(22 * var(--output-layout-unit,1cqw));font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;color:#fff}

@@ -467,3 +467,5 @@
 .production-app input[type=checkbox],.production-app input[type=radio],.production-app input[type=range]{accent-color:#608f9a}
 .production-app .filmstrip>div>button.active,.production-app .grid-slides button.selected{border-color:#608f9a}
 .service-item.sermon-marker{cursor:default}.service-item.sermon-marker:hover{background:transparent}
+/* A shared screen covers the slide completely (black letterbox, above every slide object). */
+.screen-share-output[data-active=true]{background:#000;z-index:2147483000}

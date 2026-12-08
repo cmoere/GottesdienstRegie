@@ -6,3 +6,6 @@
 .live-slide-progress .progress{stroke:currentColor;stroke-linecap:round;transition:stroke-dashoffset .18s linear}
 .live-slide-progress[data-paused=true]{opacity:.6}
 @media(prefers-reduced-motion:reduce){.live-slide-progress .progress{transition:none}}
+button.live-slide-progress{padding:0;border:0;background:none;border-radius:50%;cursor:pointer;appearance:none}
+button.live-slide-progress:hover{filter:brightness(1.2)}
+button.live-slide-progress:focus-visible{outline:2px solid var(--operator-accent,#608f9a);outline-offset:2px}

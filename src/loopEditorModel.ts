@@ -17,6 +17,7 @@ const automaticLoopTypes=new Set<ItemType>([
   'sermons',
   'losung',
   'socialNetworks',
+  'donation',
 ]);
 
 export function usesAutomaticLoopEditor(type:ItemType|string):boolean{

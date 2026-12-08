@@ -1,0 +1,3 @@
+.midi-settings{display:grid;gap:10px}.midi-settings h4{margin:8px 0 0;font-size:13px}
+.midi-mappings{list-style:none;margin:0;padding:0;display:grid;gap:6px}.midi-mappings li{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.midi-mappings li>span{min-width:140px}.midi-mappings code{padding:2px 8px;border-radius:6px;background:rgba(127,127,127,.16)}
+.midi-cue-editor{display:grid;gap:8px}.midi-cue-row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}.midi-cue-row label{display:grid;gap:4px}.midi-cue-row input{width:72px}

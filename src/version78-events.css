@@ -68,3 +68,5 @@
 .post-notice-overview-facts .ui-icon{font-size:20px;color:#608f9a;margin-top:1px}
 .post-notice-overview-frame .post-program-room-notice>header>span,.post-notice-overview-frame .post-program-clock{font-size:inherit}
 .post-notice-overview-frame .post-program-room-notice .post-program-leave>p{font-size:calc(4.2 * var(--output-layout-unit,1cqw))}
+.post-program-room-notice .event-cancel-swap-note{color:#ff4d4d;font-weight:700;font-size:1em}
+.post-program-room-notice[data-notice=leave-room]>header{font-size:calc(3.2 * var(--output-layout-unit,1cqw))}

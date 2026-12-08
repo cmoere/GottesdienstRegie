@@ -39,3 +39,12 @@ describe('RoomService',()=>{
     expect(service.resolve('SAE')?.building).toBe('Anbau');
   });
 });
+
+describe('rooms of the community database',()=>{
+ it('keeps every field of /rooms/{raumID} and resolves by number and English name',()=>{
+  const service=new RoomService({rooms:{r12:{raumname:'Gemeindesaal',raumkurzname:'Saal',raumnummer:'012',etage:'EG',gebaeude:'Gemeindehaus',kapazitaet:180,raumart:'Saal',standort:'Bielefeld',status:'aktiv',translations:{en:{raumname:'Church hall',raumkurzname:'Hall'}},updatedAt:'2026-12-01T10:00:00Z'}}});
+  expect(service.resolve('r12')).toMatchObject({name:'Gemeindesaal',shortName:'Saal',number:'012',floor:'EG',building:'Gemeindehaus',capacity:180,kind:'Saal',site:'Bielefeld',status:'aktiv',nameEn:'Church hall',shortNameEn:'Hall',updatedAt:'2026-12-01T10:00:00Z'});
+  expect(service.resolve('012')?.roomId).toBe('r12');expect(service.resolve('Church hall')?.roomId).toBe('r12');
+  expect(service.roomsById.size).toBe(1);
+ });
+});

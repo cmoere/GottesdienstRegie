@@ -1,0 +1,13 @@
+/* v0.99.41: behave like a desktop application, not a web page. */
+html,body{overscroll-behavior:none}
+img,svg,a{-webkit-user-drag:none}
+.production-app button,.production-app [role=button],.production-app [role=tab],.production-app summary,.production-app label{cursor:default}
+.production-app a[href]{cursor:pointer}
+input,textarea,[contenteditable=true],.selectable,code,pre{-webkit-user-select:text;user-select:text}
+:focus:not(:focus-visible){outline:none}
+.production-app *{-webkit-tap-highlight-color:transparent}
+.production-app ::-webkit-scrollbar{width:10px;height:10px}
+.production-app ::-webkit-scrollbar-thumb{background:rgba(128,128,128,.38);border-radius:999px;border:2px solid transparent;background-clip:padding-box}
+.production-app ::-webkit-scrollbar-thumb:hover{background-color:rgba(128,128,128,.55)}
+.production-app ::-webkit-scrollbar-track{background:transparent}
+@media(prefers-reduced-motion:no-preference){.production-app button:active:not(:disabled){transform:scale(.98)}}

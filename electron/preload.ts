@@ -19,6 +19,7 @@ const communityEvents=communityStream('community:events'),communityRooms=communi
 const startCommunity=onceSuccessful(()=>ipcRenderer.invoke('community:start'));
 
 contextBridge.exposeInMainWorld("desktop", {
+  systemAudio:{state:()=>ipcRenderer.invoke('system-audio:state'),onState:(callback:(state:import('./systemAudio/SystemVolumeMonitor').SystemVolumeState)=>void)=>{const listener=(_event:Electron.IpcRendererEvent,state:import('./systemAudio/SystemVolumeMonitor').SystemVolumeState)=>callback(state);ipcRenderer.on('system-audio:state',listener);return()=>{ipcRenderer.removeListener('system-audio:state',listener)}}},
   serviceReminder:{show:(copy:import('./OnAirReminderDialog').OnAirReminderCopy)=>ipcRenderer.invoke('service-reminder:show',copy),close:()=>ipcRenderer.invoke('service-reminder:close')},
   powerPoint:{
     thumbnail:(sourceHash:string,slideId:number)=>ipcRenderer.invoke(location.hash.startsWith('#output-next-preview')?'remote:next-thumbnail':'powerpoint:thumbnail',sourceHash,slideId),
