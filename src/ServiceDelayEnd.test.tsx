@@ -2,7 +2,7 @@ import {act,cleanup,render,screen} from '@testing-library/react';import {afterEa
 const backend=vi.hoisted(()=>({events:[] as any[],notify:()=>{},start:vi.fn(async()=>true),end:vi.fn(async(_eventKey:string,_at:number,_current:()=>boolean)=>true)}));
 vi.mock('./community/communityRuntime',()=>({getCommunityRuntimeSnapshot:()=>({events:backend.events,mode:'online'}),subscribeCommunityRuntime:(fn:()=>void)=>{backend.notify=fn;return()=>{backend.notify=()=>{}}}}));
 vi.mock('./events',()=>({updateEventDelayAt:backend.start,updateEventEndAt:backend.end}));
-import {ServiceDelayController} from './ServiceDelayController';import {usePresentation,createServiceItem} from './store';import {useLiveOutputPreview} from './liveOutputPreview';
+import {ServiceDelayController,useServiceDelay} from './ServiceDelayController';import {usePresentation,createServiceItem} from './store';import {useLiveOutputPreview} from './liveOutputPreview';
 const event={eventKey:'event',titel:'Gottesdienst',start_datum:'2026-11-30',start_uhrzeit:'10:30',ende_datum:'2026-11-30',ende_uhrzeit:'12:00'};
 const output=(section:'pre'|'service'|'post')=>{const item=createServiceItem('content',{sectionId:section});return {...item.slides[0],bannerContext:{liveSection:section,countdownActive:false}}};
 const goLive=(section:'pre'|'service'|'post')=>act(()=>{const item=usePresentation.getState().items.find(i=>i.sectionId===section)!;usePresentation.getState().goLive(item.id,item.slides[0].id);useLiveOutputPreview.setState({slide:output(section)})});
@@ -16,3 +16,21 @@ it('treats a pending write as stale when the operator has switched to the post-p
 it('never writes the end in test operation or a post-program test scenario',async()=>{usePresentation.getState().setOnAir(true);const view=render(<ServiceDelayController/>);goLive('service');advanceTo('12:03:00');await act(async()=>{});expect(backend.end).not.toHaveBeenCalled();act(()=>usePresentation.setState({testPostProgramScenario:'room-notice' as any}));view.rerender(<ServiceDelayController canSync/>);advanceTo('12:04:00');await act(async()=>{});expect(backend.end).not.toHaveBeenCalled()});
 it('shows a failed end write to the operator and retries after fifteen seconds',async()=>{backend.end.mockRejectedValueOnce(new Error('EVENT_UPDATE_UNAVAILABLE'));usePresentation.getState().setOnAir(true);render(<ServiceDelayController canSync/>);goLive('service');advanceTo('12:00:00');await act(async()=>{});expect(screen.getByRole('alert')).toHaveTextContent('EVENT_UPDATE_UNAVAILABLE');advanceTo('12:00:10');await act(async()=>{});expect(backend.end).toHaveBeenCalledTimes(1);advanceTo('12:00:16');await act(async()=>{});expect(backend.end).toHaveBeenCalledTimes(2);expect(screen.queryByRole('alert')).toBeNull()});
 it('pauses in the pre-program or post-program loop and continues after returning to service content',async()=>{usePresentation.getState().setOnAir(true);render(<ServiceDelayController canSync/>);goLive('service');goLive('pre');advanceTo('12:01:00');await act(async()=>{});goLive('post');advanceTo('12:04:00');await act(async()=>{});expect(backend.end).not.toHaveBeenCalled();goLive('service');expect(usePresentation.getState().items.find(i=>i.id===usePresentation.getState().liveItemId)?.sectionId).toBe('service');advanceTo('12:04:30');await act(async()=>{});expect(backend.end).toHaveBeenCalledTimes(1);expect(backend.end.mock.calls[0][1]).toBe(at('12:04:01'));act(()=>{backend.events=[{...event,Verspaetungsenddatum:'2026-11-30',Verspaetungsenduhrzeit:'12:05'}];backend.notify()});goLive('pre');advanceTo('12:07:00');await act(async()=>{});expect(backend.end).toHaveBeenCalledTimes(1);goLive('service');advanceTo('12:08:00');await act(async()=>{});expect(backend.end).toHaveBeenCalledTimes(2);expect(backend.end.mock.calls[1][1]).toBe(at('12:07:01'))});
+it('extends the event in advance when the rest of the service will clearly run past the end',async()=>{
+ const store=usePresentation.getState(),sermon=store.items.find(i=>i.sectionId==='service')!;
+ // Ten more service slides at about five minutes each: the forecast ends far after 12:00.
+ for(let index=0;index<10;index++)usePresentation.getState().addItem('content',{sectionId:'service',section:'',title:'Teil '+index,body:''} as any);
+ usePresentation.setState(state=>({items:state.items.map(item=>item.title.startsWith('Teil ')?{...item,plannedDuration:300000}:item)}));
+ usePresentation.getState().setOnAir(true);render(<ServiceDelayController canSync/>);
+ advanceTo('11:20:00');act(()=>{usePresentation.getState().goLive(sermon.id,sermon.slides[0].id);useLiveOutputPreview.setState({slide:output('service')})});
+ advanceTo('11:20:30');await act(async()=>{});
+expect(screen.getByText(/Ende voraussichtlich/)).toBeInTheDocument();expect(backend.end).not.toHaveBeenCalled();
+ advanceTo('11:22:31');await act(async()=>{});
+ expect(backend.end).toHaveBeenCalledTimes(1);expect(backend.end.mock.calls[0][0]).toBe('event');expect(backend.end.mock.calls[0][1]).toBeGreaterThan(at('12:05:00'));
+ await act(async()=>{});expect(screen.getByText(/Ende verlängert bis/)).toBeInTheDocument();
+});
+it('does not extend in advance while the forecast stays within five minutes of the end',async()=>{
+ usePresentation.getState().setOnAir(true);render(<ServiceDelayController canSync/>);goLive('service');
+ advanceTo('11:50:00');await act(async()=>{});advanceTo('11:55:00');await act(async()=>{});
+ expect(backend.end).not.toHaveBeenCalled();
+});

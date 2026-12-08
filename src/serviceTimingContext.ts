@@ -29,3 +29,13 @@ export function sermonEndsAtMs(state:Pick<State,'onAir'|'items'|'liveItemId'|'li
  const plan=planServiceTiming(entries,{currentSlideId:state.liveSlideId,slideStartedAtMs:state.liveTakenAtMs??nowMs,nowMs,endAtMs:serviceTimingEndAtMs(state,events)});
  return plan?Math.round(nowMs+plan.itemRemainingMs):undefined;
 }
+
+/** While service content is live: when the rest of the service will probably end at the current pace
+ *  (remaining time of the live slide plus the estimated time of every later service slide). */
+export function forecastServiceEndAtMs(state:Pick<State,'onAir'|'items'|'liveItemId'|'liveSlideId'|'liveTakenAtMs'|'eventLink'>,events:Array<Record<string,unknown>>,sources:{history:TimingHistory;ai:AiTimingEstimates;sermonPreacher?:string},nowMs:number){
+ const item=state.items.find(entry=>entry.id===state.liveItemId);
+ if(!state.onAir||!item||item.sectionId!=='service')return undefined;
+ const context=serviceTimingContext(state.eventLink?.eventKey,events,sources.sermonPreacher),entries=estimateServiceSlides(state.items,{history:sources.history,ai:sources.ai,context});
+ const plan=planServiceTiming(entries,{currentSlideId:state.liveSlideId,slideStartedAtMs:state.liveTakenAtMs??nowMs,nowMs});
+ return plan?Math.round(nowMs+Math.max(0,plan.slideRemainingMs)+plan.restPlannedMs):undefined;
+}

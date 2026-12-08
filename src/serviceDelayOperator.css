@@ -23,3 +23,4 @@
 .offline-notice button{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:4px;color:inherit}
 .offline-notice button:hover{background:rgba(255,255,255,.12)}
 .operator-service-delay[data-early=true]{background:rgba(96,143,154,.22);border-color:rgba(96,143,154,.6)}
+.operator-service-delay.operator-service-end{background:color-mix(in srgb,#608f9a 30%,transparent);border-color:#608f9a;color:inherit}.operator-service-delay.operator-service-end[data-extended=true]{background:color-mix(in srgb,#699f3e 26%,transparent);border-color:#699f3e}

@@ -3263,7 +3263,11 @@
     "operatorSource_b5ec2d757014b7ba": "Vorhören",
     "operatorSource_df1beb3fee6b72e8": "Vorhören beenden",
     "operatorSource_0acf2a25ef45c83d": "alle Monitore und Steuerungen",
-    "operatorSource_2a580dba9d323c31": "ein Gerät"
+    "operatorSource_2a580dba9d323c31": "ein Gerät",
+    "operatorSource_011b1b74138a4b38": "Die Veranstaltung wird verlängert, wenn dat so bleibt.",
+    "operatorSource_82bf73f98040ebcb": "Ende verlängert bis {time}",
+    "operatorSource_d304ceb2222c8c3b": "Ende voraussichtlich {time}",
+    "operatorSource_1a19b30c69b32650": "Prognose aus den geschätzten Foliendauern bis to’n Ende des Gottesdienstes"
   },
   "native": {
     "updateAvailableTitle": "Niege Verschoon tau krigen",

@@ -16019,6 +16019,30 @@
       "context": "BinaryExpression",
       "text": "POST",
       "reason": "2026-12-08: HTTP method; never shown."
+    },
+    "source.d4a1bb302b2b3b780a69.1": {
+      "source": "src/ServiceDelayController.tsx",
+      "context": "CallExpression",
+      "text": "Prognose aus den geschätzten Foliendauern bis zum Ende des Gottesdienstes",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.ded45a4e1a72e7fbe3f5.1": {
+      "source": "src/ServiceDelayController.tsx",
+      "context": "CallExpression",
+      "text": "Ende verlängert bis {time}",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.7fe329690217ff34a631.1": {
+      "source": "src/ServiceDelayController.tsx",
+      "context": "CallExpression",
+      "text": "Ende voraussichtlich {time}",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.fc9afff94808693010f4.1": {
+      "source": "src/ServiceDelayController.tsx",
+      "context": "CallExpression",
+      "text": "Die Veranstaltung wird verlängert, wenn das so bleibt.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
     }
   },
   "reviewedTechnicalFiles": {

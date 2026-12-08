@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "complete": true,
-  "sourceFingerprint": "3f7005a1e763d16869c6fee0d2bfc7848cea22198a9b291b268aac968f4a9f5c",
-  "note": "Post 0.99.43: control-desk messages, slide grid and reading mode for the web control, reworked media and audio browser, calmer operator shell; complete 31-region resource audit.",
+  "sourceFingerprint": "2517627290b68db07a5c123b8330cc231fd21fb56b531e68d34b9616bc563736",
+  "note": "Post 0.99.43: forecast service end with early event extension, control-desk messages, slide grid and reading mode, reworked media and audio browser, calmer operator shell; complete 31-region resource audit.",
   "preserveLiteral": [
     "TESTBETRIEB",
     "GottesdienstRegie",
@@ -28665,10 +28665,65 @@
       "technicalReviewHash": "aab22104c8fffefba699034e6b73a4548004a7d3638a0819698f6db6410bce8b"
     },
     {
+      "key": "source.e2d754ba1aca5766eb79.1",
+      "text": "Prognose aus den geschätzten Foliendauern bis zum Ende des Gottesdienstes",
+      "source": "src/ServiceDelayController.tsx",
+      "line": 104,
+      "context": "operator-copy-resource",
+      "status": "excluded",
+      "resourceKey": "ui.operatorSource_1a19b30c69b32650",
+      "exclusionReason": "Explicit operator-copy binding resolves canonical resource ui.operatorSource_1a19b30c69b32650; locale coverage is validated against that resource.",
+      "technicalReviewHash": "e8e846d9185f41e4cd607e6521351808535a54e1e108a28bfe2bbe5a570e7484"
+    },
+    {
+      "key": "source.2749e822d9de0a180428.1",
+      "text": "Ende verlängert bis {time}",
+      "source": "src/ServiceDelayController.tsx",
+      "line": 104,
+      "context": "operator-copy-resource",
+      "status": "excluded",
+      "resourceKey": "ui.operatorSource_82bf73f98040ebcb",
+      "exclusionReason": "Explicit operator-copy binding resolves canonical resource ui.operatorSource_82bf73f98040ebcb; locale coverage is validated against that resource.",
+      "technicalReviewHash": "94a1ffcc2f010f93f869a735b764ba2566407cd7b8293225ba383b7af30662c0"
+    },
+    {
+      "key": "source.1bdbe5eff5cbc716673f.1",
+      "text": "Ende voraussichtlich {time}",
+      "source": "src/ServiceDelayController.tsx",
+      "line": 104,
+      "context": "operator-copy-resource",
+      "status": "excluded",
+      "resourceKey": "ui.operatorSource_d304ceb2222c8c3b",
+      "exclusionReason": "Explicit operator-copy binding resolves canonical resource ui.operatorSource_d304ceb2222c8c3b; locale coverage is validated against that resource.",
+      "technicalReviewHash": "fc80c4f9cd5fe97e486afdf85f6172c7700fde9420c55ad9f7c56109a2b9537a"
+    },
+    {
+      "key": "source.dbbffe676124bc7f238b.1",
+      "text": "Min.",
+      "source": "src/ServiceDelayController.tsx",
+      "line": 104,
+      "context": "operator-copy-resource",
+      "status": "excluded",
+      "resourceKey": "ui.operatorSource_7c6fff45646ef3b4",
+      "exclusionReason": "Explicit operator-copy binding resolves canonical resource ui.operatorSource_7c6fff45646ef3b4; locale coverage is validated against that resource.",
+      "technicalReviewHash": "4233af6dc150dc0671039c49a49e89ff371ce38064419448832c1aaee96f1cf5"
+    },
+    {
+      "key": "source.b72644ce39f143c4805f.1",
+      "text": "Die Veranstaltung wird verlängert, wenn das so bleibt.",
+      "source": "src/ServiceDelayController.tsx",
+      "line": 104,
+      "context": "operator-copy-resource",
+      "status": "excluded",
+      "resourceKey": "ui.operatorSource_011b1b74138a4b38",
+      "exclusionReason": "Explicit operator-copy binding resolves canonical resource ui.operatorSource_011b1b74138a4b38; locale coverage is validated against that resource.",
+      "technicalReviewHash": "264f7f18e0df939ecca2d8e340bec15aabe5cf5a226d3ea2a11912addfa34536"
+    },
+    {
       "key": "source.38fc1a71d6bbcd402373.1",
       "text": "Die Veranstaltung konnte nicht synchronisiert werden.\n\n{value1}",
       "source": "src/ServiceDelayController.tsx",
-      "line": 84,
+      "line": 105,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_f7271e8b309b5e8f",
@@ -28679,7 +28734,7 @@
       "key": "source.0ac44b0ed9be65d1a4fb.1",
       "text": "Gottesdienst beginnt früher",
       "source": "src/ServiceDelayController.tsx",
-      "line": 85,
+      "line": 106,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_4ce03c375d1ec9a5",
@@ -28687,10 +28742,10 @@
       "technicalReviewHash": "f9e75027ee26d6d0ac22d5faf02b6b9626774d89cad1cecacddddd30892c6558"
     },
     {
-      "key": "source.dbbffe676124bc7f238b.1",
+      "key": "source.dbbffe676124bc7f238b.2",
       "text": "Min.",
       "source": "src/ServiceDelayController.tsx",
-      "line": 85,
+      "line": 106,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_7c6fff45646ef3b4",
@@ -28701,7 +28756,7 @@
       "key": "source.be9a10e15de2479402e3.1",
       "text": "Gottesdienst verspätet",
       "source": "src/ServiceDelayController.tsx",
-      "line": 85,
+      "line": 106,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.serviceDelayLive_6e03c3603a24",
@@ -28709,10 +28764,10 @@
       "technicalReviewHash": "cfcc0c8a19851406882e409f3b714acfa41ed14787ebf158cccb7e95e93faf60"
     },
     {
-      "key": "source.dbbffe676124bc7f238b.2",
+      "key": "source.dbbffe676124bc7f238b.3",
       "text": "Min.",
       "source": "src/ServiceDelayController.tsx",
-      "line": 85,
+      "line": 106,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_7c6fff45646ef3b4",
@@ -28723,7 +28778,7 @@
       "key": "source.38fc1a71d6bbcd402373.2",
       "text": "Die Veranstaltung konnte nicht synchronisiert werden.\n\n{value1}",
       "source": "src/ServiceDelayController.tsx",
-      "line": 85,
+      "line": 106,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_f7271e8b309b5e8f",
@@ -107395,6 +107450,34 @@
     {
       "key": "ui.operatorSource_2a580dba9d323c31",
       "text": "ein Gerät",
+      "source": "shared/regional/operatorSourceTemplates.json",
+      "context": "operator-source",
+      "status": "app-owned"
+    },
+    {
+      "key": "ui.operatorSource_011b1b74138a4b38",
+      "text": "Die Veranstaltung wird verlängert, wenn das so bleibt.",
+      "source": "shared/regional/operatorSourceTemplates.json",
+      "context": "operator-source",
+      "status": "app-owned"
+    },
+    {
+      "key": "ui.operatorSource_82bf73f98040ebcb",
+      "text": "Ende verlängert bis {time}",
+      "source": "shared/regional/operatorSourceTemplates.json",
+      "context": "operator-source",
+      "status": "app-owned"
+    },
+    {
+      "key": "ui.operatorSource_d304ceb2222c8c3b",
+      "text": "Ende voraussichtlich {time}",
+      "source": "shared/regional/operatorSourceTemplates.json",
+      "context": "operator-source",
+      "status": "app-owned"
+    },
+    {
+      "key": "ui.operatorSource_1a19b30c69b32650",
+      "text": "Prognose aus den geschätzten Foliendauern bis zum Ende des Gottesdienstes",
       "source": "shared/regional/operatorSourceTemplates.json",
       "context": "operator-source",
       "status": "app-owned"
