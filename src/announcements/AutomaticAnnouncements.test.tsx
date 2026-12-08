@@ -213,6 +213,12 @@ describe('single control shell announcement owner',()=>{
   act(()=>{usePresentation.setState({onAir:false});usePresentation.setState({onAir:true})});await act(async()=>{});
   await act(async()=>{await vi.advanceTimersByTimeAsync(60000)});expect(spoken).toEqual(['Erste.','Erste.']);
  });
+ it('keeps interval announcements coming while delay announcements repeat before a late service',async()=>{
+  const extra={...settings,intervalMinutes:4,delayAnnouncements:true};(window.desktop as any).announcements.readSettings=async()=>extra;
+  render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});
+  await act(async()=>{await vi.advanceTimersByTimeAsync(4*60000)});const first=boundary.events.filter(e=>e==='gong').length;expect(first).toBeGreaterThanOrEqual(1);
+  await act(async()=>{await vi.advanceTimersByTimeAsync(4*60000)});expect(boundary.events.filter(e=>e==='gong').length).toBeGreaterThan(first);
+ });
  it('runs gong and speech only after the configured interval and restores music',async()=>{render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});await act(async()=>{await vi.advanceTimersByTimeAsync(59000)});expect(boundary.events).toEqual([]);await act(async()=>{await vi.advanceTimersByTimeAsync(1000)});expect(boundary.events).toEqual(['duck:20','gong','speech','speech','duck:null']);expect(useSpeechStatus.getState().active).toBe(false)});
  it('cancels on OFF AIR and revocation while keeping the source out of the next run',async()=>{boundary.hold=true;render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});await act(async()=>{await vi.advanceTimersByTimeAsync(60000)});expect(useSpeechStatus.getState().active).toBe(true);act(()=>usePresentation.setState({onAir:false}));await act(async()=>{});expect(boundary.signal?.aborted).toBe(true);expect(useSpeechStatus.getState().active).toBe(false);expect(boundary.events).toEqual(['duck:20','gong','duck:null'])});
  it('does not schedule in the service section or OFF AIR',async()=>{usePresentation.setState({items:[{...usePresentation.getState().items[0],sectionId:'service'}]});render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});await act(async()=>{await vi.advanceTimersByTimeAsync(180000)});expect(boundary.events).toEqual([])});

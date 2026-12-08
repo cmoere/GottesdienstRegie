@@ -47,6 +47,8 @@ export const bundledFemaleAnnouncementVoice='marytts:bits1-hsmm';
 export const isBundledAnnouncementVoice=(id:unknown):id is BundledVoiceId=>bundledVoices.some(voice=>voice.id===id);
 const supportedVoice=(id:unknown)=>id===modelId||id==='espeak-ng:de'||isBundledAnnouncementVoice(id);
 const validVoiceSpeaker=(id:unknown,value:unknown)=>id==='espeak-ng:de'||isBundledAnnouncementVoice(id)?value===0:validSpeaker(value);
+/** A voice and speaker that belong together and can be used for announcements. */
+export const validVoicePair=(id:unknown,speaker:unknown)=>supportedVoice(id)&&speaker!==null&&speaker!==undefined&&validVoiceSpeaker(id,speaker);
 const inRange=(value:unknown,min:number,max:number):value is number=>typeof value==='number'&&Number.isFinite(value)&&value>=min&&value<=max;
 
 /** Read old/corrupt settings safely, but never activate an unchosen voice. */

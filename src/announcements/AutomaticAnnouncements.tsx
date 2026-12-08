@@ -99,7 +99,7 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
    if(useSpeechStatus.getState().active)void bridge.setIndicator!(true).catch(()=>{});
    if(delayRow){
     delay={row:delayRow,key:manualKey(),session:delaySession()!};useSpeechStatus.setState({message:''});
-    void run.start(delayRow,settings.musicRemainingPercent,valid).catch(reason=>{if(!disposed)useSpeechStatus.setState({message:announcementFailure(reason,'Verspätungsansage fehlgeschlagen. Stimme und Audioausgang prüfen.')})}).finally(()=>{delay=null;scheduler.finished(AppClock.now().getTime(),settings)});return;
+    void run.start(delayRow,settings.musicRemainingPercent,valid).catch(reason=>{if(!disposed)useSpeechStatus.setState({message:announcementFailure(reason,'Verspätungsansage fehlgeschlagen. Stimme und Audioausgang prüfen.')})}).finally(()=>{delay=null});return;
    }
    if(!row)return;
    activeKey=key();activeId=row.id;activeRevision=row.revision;useSpeechStatus.setState({message:''});

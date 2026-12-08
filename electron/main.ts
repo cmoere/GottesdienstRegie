@@ -89,6 +89,7 @@ import {sendToLiveWindow} from './windowSafety';
 import {localTestEvents} from '../shared/localTestEvents';
 import {SharedSettingsSync} from './SharedSettingsSync';
 import {YouTubeShareService} from './YouTubeShareService';
+import {mergeSharedAnnouncements,sharedAnnouncementPart} from '../src/announcements/sharedAnnouncementSettings';
 import {SystemVolumeMonitor,type SystemVolumeState} from './systemAudio/SystemVolumeMonitor';
 import {updatePromptAction} from './updatePromptModel';
 import {loginItemSettings,resolveLoginStartup,runBackgroundUpdateCheck,validateLoginPreferences,shouldCheckAfterWorkspace} from './loginStartup';
@@ -361,23 +362,24 @@ app.whenReady().then(async() => {
   ipcMain.handle('system-audio:state',()=>systemVolume);
   ipcMain.handle('announcements:settings-read',event=>announcementSettings.read(event));
   // Shared settings: areas that must be identical on all control PCs (see SharedSettingsSync).
-  const sharedAnnouncementKeys=['musicRemainingPercent','extraLanguages','intervalMinutes','delayAnnouncements','specialAnnouncements','reading','voiceId','speakerId'] as const;
   const pickShared=(value:Record<string,unknown>,keys:readonly string[])=>Object.fromEntries(keys.filter(key=>value[key]!==undefined).map(key=>[key,value[key]]));
   const sharedRendererSections=new Set(['quickScreens','slideDefaults','midiMappings']);
   let applySharedSermon:(value:Record<string,unknown>)=>Promise<void>=async()=>{};
   const sharedSettings=new SharedSettingsSync({token:createGitHubCredentialReader(),cacheFile:path.join(app.getPath('userData'),'shared-settings.json'),deviceName:os.hostname(),
    apply:async(section,value)=>{
-    if(section==='announcements'&&value&&typeof value==='object'){const current=await deviceSettings.readAnnouncements(),next={...current,...pickShared(value as Record<string,unknown>,sharedAnnouncementKeys)};if(JSON.stringify(next)!==JSON.stringify(current)){await deviceSettings.writeAnnouncements(next);sendToLiveWindow(controlWindow,'announcements:settings-changed',null)}}
+    if(section==='announcements'&&value&&typeof value==='object'){const current=await deviceSettings.readAnnouncements(),next=mergeSharedAnnouncements(current as unknown as Record<string,unknown>,value as Record<string,unknown>) as unknown as typeof current;if(JSON.stringify(next)!==JSON.stringify(current)){await deviceSettings.writeAnnouncements(next);sendToLiveWindow(controlWindow,'announcements:settings-changed',null)}}
     else if(section==='sermonRecording'&&value&&typeof value==='object')await applySharedSermon(value as Record<string,unknown>);
     else if(sharedRendererSections.has(section))sendToLiveWindow(controlWindow,'shared-settings:apply',{section,value});
    },
    onState:state=>sendToLiveWindow(controlWindow,'shared-settings:state',state)});
+  // Repairs a speaker that an earlier shared voice without speaker had removed (it silently disabled announcements).
+  void deviceSettings.readAnnouncements().then(async current=>{const repaired=mergeSharedAnnouncements(current as unknown as Record<string,unknown>,null);if(JSON.stringify(repaired)!==JSON.stringify(current)){await deviceSettings.writeAnnouncements(repaired as unknown as typeof current);sendToLiveWindow(controlWindow,'announcements:settings-changed',null)}}).catch(()=>{});
   void sharedSettings.start();app.on('will-quit',()=>sharedSettings.stop());
   ipcMain.handle('shared-settings:state',()=>sharedSettings.current());
   ipcMain.handle('shared-settings:get',event=>{requireLocalControl(event);return Object.fromEntries([...sharedRendererSections].map(name=>[name,sharedSettings.section(name as 'quickScreens')?.value]))});
-  ipcMain.handle('shared-settings:publish-all',async event=>{requireLocalControl(event);sharedSettings.publish('announcements',pickShared(await deviceSettings.readAnnouncements() as unknown as Record<string,unknown>,sharedAnnouncementKeys));sharedSettings.publish('sermonRecording',pickShared(sermonRecording.status().settings as unknown as Record<string,unknown>,['quality','destination','target','repository']));return true});
+  ipcMain.handle('shared-settings:publish-all',async event=>{requireLocalControl(event);sharedSettings.publish('announcements',sharedAnnouncementPart(await deviceSettings.readAnnouncements() as unknown as Record<string,unknown>));sharedSettings.publish('sermonRecording',pickShared(sermonRecording.status().settings as unknown as Record<string,unknown>,['quality','destination','target','repository']));return true});
   ipcMain.handle('shared-settings:publish',(event,section:unknown,value:unknown)=>{requireLocalControl(event);if(typeof section==='string'&&sharedRendererSections.has(section))sharedSettings.publish(section as 'quickScreens',value);return true});
-  ipcMain.handle('announcements:settings-write',async(event,value:unknown)=>{const before=await deviceSettings.readAnnouncements(),saved=await announcementSettings.write(event,value),after=await deviceSettings.readAnnouncements(),shared=pickShared(after as unknown as Record<string,unknown>,sharedAnnouncementKeys);if(JSON.stringify(pickShared(before as unknown as Record<string,unknown>,sharedAnnouncementKeys))!==JSON.stringify(shared))sharedSettings.publish('announcements',shared);return saved});
+  ipcMain.handle('announcements:settings-write',async(event,value:unknown)=>{const before=await deviceSettings.readAnnouncements(),saved=await announcementSettings.write(event,value),after=await deviceSettings.readAnnouncements(),shared=sharedAnnouncementPart(after as unknown as Record<string,unknown>);if(JSON.stringify(sharedAnnouncementPart(before as unknown as Record<string,unknown>))!==JSON.stringify(shared))sharedSettings.publish('announcements',shared);return saved});
   ipcMain.handle('announcements:engine-status',event=>{watchSpeechOwner(event);return speechAccess.status(event)});
   ipcMain.handle('announcements:engine-choose',async event=>{
     // Compatibility endpoint: older controls can query readiness, never open an executable picker.
