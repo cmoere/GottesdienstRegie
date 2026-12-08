@@ -24,9 +24,174 @@
       "line": "0.99",
       "builds": [
         {
+          "version": "0.99.45",
+          "releaseDate": "2026-12-09",
+          "current": true,
+          "overview": {
+            "label": {
+              "de": "Automatische Durchsagen kommen wieder",
+              "en": "Automatic announcements play again"
+            },
+            "text": {
+              "de": "Behebt, dass bei verspätetem Gottesdienst keine normalen Durchsagen mehr kamen, und schützt die Ansage-Stimme beim Teilen zwischen Regie-PCs.",
+              "en": "Fixes regular announcements stopping while the service was late and protects the announcement voice when shared between control PCs."
+            }
+          },
+          "sections": {
+            "new": [],
+            "improved": [
+              {
+                "label": {
+                  "de": "Gemeinsame Ansage-Einstellungen",
+                  "en": "Shared announcement settings"
+                },
+                "text": {
+                  "de": "Eine Stimme wird nur zusammen mit einem gültigen Sprecher an andere Regie-PCs weitergegeben; ein dadurch verlorener Sprecher wird automatisch wiederhergestellt.",
+                  "en": "A voice is only passed to other control PCs together with a valid speaker; a speaker lost that way is restored automatically."
+                }
+              }
+            ],
+            "fixed": [
+              {
+                "label": {
+                  "de": "Automatische Durchsagen",
+                  "en": "Automatic announcements"
+                },
+                "text": {
+                  "de": "Durchsagen kommen wieder: Verspätungsansagen vor einem verspäteten Gottesdienst schieben die normalen Durchsagen nicht mehr immer weiter hinaus.",
+                  "en": "Announcements play again: delay announcements before a late service no longer keep postponing the regular announcements."
+                }
+              }
+            ],
+            "known": [
+              {
+                "label": {
+                  "de": "Hinweise zum Live-Betrieb",
+                  "en": "Live operation notes"
+                },
+                "text": {
+                  "de": "Der Monitorwechsel ist bei PowerPoint-Originalwiedergabe und aktiver Bildschirmfreigabe gesperrt. KI-Modelle werden bei OFF AIR vorbereitet. Bei knappem Arbeitsspeicher bleibt der Textentwurf verfügbar.",
+                  "en": "Monitor switching is disabled during original PowerPoint playback and active screen sharing. AI models are prepared OFF AIR. If memory runs low, the text draft remains available."
+                }
+              },
+              {
+                "label": {
+                  "de": "Originalgetreue PowerPoint-Wiedergabe",
+                  "en": "Original PowerPoint playback"
+                },
+                "text": {
+                  "de": "Die originalgetreue Wiedergabe benötigt weiterhin Windows und installiertes Microsoft PowerPoint. Die neuen Vorbereitungs- und Diagnosefunktionen ersetzen diesen Wiedergabeweg nicht.",
+                  "en": "Original playback still requires Windows and installed Microsoft PowerPoint. The new preparation and diagnostics features do not replace this playback path."
+                }
+              },
+              {
+                "label": {
+                  "de": "Bildrate im lokalen Netzwerk",
+                  "en": "Frame rate on the local network"
+                },
+                "text": {
+                  "de": "Die tatsächliche Bildrate hängt von Ausgabeleistung, Browser und Netzwerk ab. Die Prüfungen umfassen einen lokalen Browser-Bildstrom und die native Bildaufnahme; sie ersetzen keine Prüfung im jeweiligen Saalnetz.",
+                  "en": "Actual frame rate depends on output performance, browser and network. Checks cover a local browser image stream and native capture; they do not replace testing on the venue’s own network."
+                }
+              },
+              {
+                "label": {
+                  "de": "Erreichbarkeit der Lichtoperator-Ansicht",
+                  "en": "Lighting Operator view access"
+                },
+                "text": {
+                  "de": "Solange der Lichtoperator aktiviert ist, kann jedes Gerät mit Zugriff auf den lokalen Regieserver seine ON-AIR-Inhalte über die feste Adresse sehen. Die Ansicht erlaubt keine Steuerbefehle. Lichtempfehlungen sind Vorschläge und ersetzen keine Prüfung am eingesetzten Scheinwerfer.",
+                  "en": "While the Lighting Operator is enabled, any device with access to the local control server can view its ON-AIR content at the fixed address. The view does not allow control commands. Lighting recommendations are suggestions and do not replace checking the actual fixture."
+                }
+              },
+              {
+                "label": {
+                  "de": "Lokales Netzwerk und Vertrauen des Zertifikats",
+                  "en": "Local network and certificate trust"
+                },
+                "text": {
+                  "de": "regie.local benötigt ein gemeinsames lokales Netzwerk, das mDNS zulässt. Die erfolgreiche Anmeldung ist keine Prüfung aller verbundenen Geräte. Beim ersten Öffnen kann es nötig sein, das erneuerte lokale Zertifikat anhand des angezeigten Fingerabdrucks zu bestätigen. Die Anwendung installiert kein Vertrauen automatisch. Ein zweites Gerät im tatsächlichen Saalnetz wurde hier nicht geprüft.",
+                  "en": "regie.local requires a shared local network that permits mDNS. Successful registration does not verify every connected device. When first opening the page, the renewed local certificate may need to be confirmed against the displayed fingerprint. The application does not install certificate trust automatically. A second device on the actual venue network was not tested here."
+                }
+              },
+              {
+                "label": {
+                  "de": "Räumliche Darstellung und lokale Farbpaletten",
+                  "en": "Spatial rendering and local palettes"
+                },
+                "text": {
+                  "de": "Die räumlichen Objekte verwenden projizierte SVG-Geometrie mit Schattierung. Eigene Farben, Favoriten und zuletzt verwendete Einträge werden lokal am jeweiligen Regie-PC beziehungsweise Browser gespeichert. Die Verfügbarkeit der Pipette hängt vom Browser und Betriebssystem ab.",
+                  "en": "Spatial objects use projected SVG geometry with shading. Custom colors, favorites and recently used entries are stored locally on each control PC or browser. Eyedropper availability depends on the browser and operating system."
+                }
+              },
+              {
+                "label": {
+                  "de": "Feste Haltestelle und regionale Fachbegriffe",
+                  "en": "Fixed stop and regional terminology"
+                },
+                "text": {
+                  "de": "Die ÖPNV-Anbindung ist auf Bielefeld, Beckhausstraße und die dort unterstützten Linien begrenzt. Eine freie Haltestellensuche ist nicht enthalten. Neue ÖPNV-Bedientexte verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Der vorhandene Worker und seine Verwaltungsoberfläche werden durch dieses Update nicht verändert.",
+                  "en": "The public transport integration is limited to Bielefeld, Beckhausstraße and its supported routes. Arbitrary stop search is not included. New public transport controls initially use standard German terminology in German regional variants. This update does not change the existing worker or its administration interface."
+                }
+              },
+              {
+                "label": {
+                  "de": "Originalquiz und fachliche Schreibweisen",
+                  "en": "Original quiz and technical wording"
+                },
+                "text": {
+                  "de": "Die unveränderte Quiz-Webseite benötigt eine Internetverbindung und wählt ihre Fragen je geöffnetem Fenster selbst zufällig. Getrennte Ausgaben können deshalb unterschiedliche Fragen zeigen. Neue Bedienbegriffe und Versionshinweise verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Radiotitel können nur angezeigt werden, wenn der Sender passende Metadaten bereitstellt.",
+                  "en": "The unchanged original quiz website requires internet and selects questions randomly in each open window, so separate outputs can show different questions. New controls and release additions initially use standard German terminology in German regional variants. Radio titles can only be displayed when the station supplies suitable metadata."
+                }
+              },
+              {
+                "label": {
+                  "de": "Verfügbarkeit und Textqualität der Losungs-API",
+                  "en": "Motto API availability and text quality"
+                },
+                "text": {
+                  "de": "Die Losungsfolie benötigt eine erreichbare PGB Losungs-API und gültige aktuelle Daten. Nicht verfügbare Endpunkte und veraltete Tageslosungen werden übersprungen. Einzelne Monatssprüche können bereits in der API einen Satzteil in der Bibelstellenzeile enthalten. Die Software übernimmt diese Quelldaten, ohne den Worker oder den Bibeltext stillschweigend zu verändern.",
+                  "en": "The motto slide requires a reachable PGB API and valid current data. Unavailable endpoints and outdated daily mottos are skipped. Some monthly verses may already contain part of the verse in the API reference field. The application preserves these source data without silently editing the Worker or Bible text."
+                }
+              },
+              {
+                "label": {
+                  "de": "Lokale Freischaltung nach dem Update einrichten",
+                  "en": "Set up local authorization after updating"
+                },
+                "text": {
+                  "de": "Auf diesem PC muss nach dem Update zunächst einmal eine vollständige Anmeldung mit erfolgreicher 2FA erfolgen. Alte gespeicherte Anmeldungen enthalten keinen ausreichenden Nachweis und werden nicht automatisch freigeschaltet. Die Freigabe benötigt einen geschützten Betriebssystemspeicher und gilt für das jeweilige OS-Benutzerprofil. Nicht lokal gespeicherte Cloud-Medien und Funktionen mit Cloudänderungen stehen im Notbetrieb nicht zur Verfügung.",
+                  "en": "This computer needs one successful full two-factor sign-in after updating. Older saved sessions contain insufficient proof and are not automatically authorized. Authorization requires protected operating-system storage and applies to the relevant OS user profile. Media not stored locally and functions that change cloud data are unavailable in local emergency mode."
+                }
+              },
+              {
+                "label": {
+                  "de": "Voraussetzungen für die Live-Speicherung",
+                  "en": "Requirements for live event updates"
+                },
+                "text": {
+                  "de": "Die automatische Speicherung benötigt eine verknüpfte, verfügbare Veranstaltung mit gültigen Zeiten, eine Berechtigung für ON AIR, eine Online-Verbindung und Schreibzugriff auf die vorhandenen Veranstaltungsfelder. Testbetrieb, lokaler Notbetrieb und OFF AIR schreiben keine automatischen Verspätungen in die Gemeindedaten. Die Firebase-Struktur und ihre Zugriffsregeln werden durch dieses Update nicht umgestellt.",
+                  "en": "Automatic saving requires an available linked event with valid times, editing permission, an online connection and write access to the existing event fields. Test operation, local emergency mode and OFF AIR do not automatically write delay updates to community data. This update does not replace the Firebase structure or access rules."
+                }
+              },
+              {
+                "label": {
+                  "de": "Erster Download und Prüfung englischer Texte",
+                  "en": "Initial download and review of English text"
+                },
+                "text": {
+                  "de": "Für die erste automatische Übersetzung eines fehlenden englischen Texts wird das lokale Übersetzungsmodell einmalig aus dem Internet geladen. Vorlagen und bereits gespeicherte englische Texte benötigen dieses Modell nicht. Automatische Übersetzungen können redaktionelle Nacharbeit benötigen; eine eigene englische Fassung bleibt vorrangig. Die mitgelieferten Ansagenstimmen benötigen keine separate Installation.",
+                  "en": "The first automatic translation of missing English text downloads the local translation model once. Templates and already saved English texts do not require that model. Automatic translations may need editorial review; authored English text takes precedence. The included announcement voices need no separate installation."
+                }
+              }
+            ],
+            "notes": []
+          }
+        },
+        {
           "version": "0.99.44",
           "releaseDate": "2026-12-08",
-          "current": true,
+          "current": false,
           "overview": {
             "label": {
               "de": "Regie-Nachrichten, Folienraster, Endprognose und neues Design",
