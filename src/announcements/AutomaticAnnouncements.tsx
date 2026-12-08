@@ -141,10 +141,10 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
   const deviceChanged=()=>run.cancel();
   const stopForEngineChange=()=>{settings={...settings,enabled:false};run.cancel();tick()};
   const offStore=usePresentation.subscribe(tick),offPrefs=usePreferences.subscribe(tick),offCommunity=subscribeCommunityRuntime(()=>{communityEvents=getCommunityRuntimeSnapshot().events;tick()});
-  window.addEventListener('gottesdienstregie:announcement-settings',reload);navigator.mediaDevices?.addEventListener('devicechange',deviceChanged);
+  window.addEventListener('gottesdienstregie:announcement-settings',reload);const offSharedSettings=bridge.onSettingsChanged?.(reload);navigator.mediaDevices?.addEventListener('devicechange',deviceChanged);
   window.addEventListener('gottesdienstregie:announcement-stop',stopForEngineChange);
   const timer=window.setInterval(tick,1000);reload();
-  return()=>{disposed=true;tickRef.current=()=>{};clearInterval(timer);offStore();offPrefs();offCommunity();offTest();offSpecial();window.removeEventListener('gottesdienstregie:announcement-settings',reload);window.removeEventListener('gottesdienstregie:announcement-stop',stopForEngineChange);navigator.mediaDevices?.removeEventListener('devicechange',deviceChanged);run.cancel();indicator(false);useSpeechStatus.setState({testing:false,manual:false})};
+  return()=>{disposed=true;offSharedSettings?.();tickRef.current=()=>{};clearInterval(timer);offStore();offPrefs();offCommunity();offTest();offSpecial();window.removeEventListener('gottesdienstregie:announcement-settings',reload);window.removeEventListener('gottesdienstregie:announcement-stop',stopForEngineChange);navigator.mediaDevices?.removeEventListener('devicechange',deviceChanged);run.cancel();indicator(false);useSpeechStatus.setState({testing:false,manual:false})};
  },[]);
  return null;
 }

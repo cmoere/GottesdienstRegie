@@ -21,6 +21,7 @@ export interface AnnouncementSettings {
   extraLanguages?:ExtraAnnouncementLanguage[];
 }
 
+export type SharedAnnouncementState={status:'synced'|'pending'|'offline'|'login-required'|'no-access'|'error';lastSyncAt?:string;repository:string};
 export interface AnnouncementSettingsBridge {
   readSettings(): Promise<AnnouncementSettings>;
   writeSettings(value: AnnouncementSettings): Promise<AnnouncementSettings>;
@@ -32,6 +33,10 @@ export interface AnnouncementSettingsBridge {
   setIndicator?(active:boolean):Promise<void>;
   getIndicator?():Promise<{revision:number;active:boolean}>;
   onIndicator?(callback:(state:{revision:number;active:boolean})=>void):()=>void;
+  /** Shared settings (music level, further languages) changed on another PC. */
+  onSettingsChanged?(callback:()=>void):()=>void;
+  sharedState?():Promise<SharedAnnouncementState>;
+  onSharedState?(callback:(state:SharedAnnouncementState)=>void):()=>void;
 }
 
 const fields=new Set(['enabled','intervalMinutes','musicRemainingPercent','voiceId','speakerId','voiceAccepted','reading','specialAnnouncements','delayAnnouncements','extraLanguages']);

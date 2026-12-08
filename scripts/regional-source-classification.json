@@ -15257,6 +15257,42 @@
       "context": "property:'content-security-policy'",
       "text": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob:; font-src data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
       "reason": "2026-12-08: Content-Security-Policy header syntax (adds font-src data: for the inline Inter font)."
+    },
+    "source.83516d0832449881fcc8.1": {
+      "source": "src/announcements/AnnouncementSettings.tsx",
+      "context": "CallExpression",
+      "text": "Gilt für alle Regie-PCs · zuletzt abgeglichen {value1} Uhr",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.05263e276b5730eca7ca.1": {
+      "source": "src/announcements/AnnouncementSettings.tsx",
+      "context": "CallExpression",
+      "text": "Gilt für alle Regie-PCs · wird gespeichert …",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.4c6a66c12be85ed12147.1": {
+      "source": "src/announcements/AnnouncementSettings.tsx",
+      "context": "CallExpression",
+      "text": "Gilt für alle Regie-PCs · gerade keine Verbindung, der letzte Stand gilt",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.ad79effd40c59a29ef37.1": {
+      "source": "src/announcements/AnnouncementSettings.tsx",
+      "context": "CallExpression",
+      "text": "Für alle Regie-PCs: Auf diesem PC fehlt die GitHub-Anmeldung (Git).",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.450abec5703f1e77065a.1": {
+      "source": "src/announcements/AnnouncementSettings.tsx",
+      "context": "CallExpression",
+      "text": "Für alle Regie-PCs: Kein Zugriff auf {value1}.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.49561ff3912fba08e2a5.1": {
+      "source": "src/announcements/AnnouncementSettings.tsx",
+      "context": "CallExpression",
+      "text": "Für alle Regie-PCs: Abgleich gerade nicht möglich.",
+      "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
     }
   },
   "reviewedTechnicalFiles": {
@@ -15575,6 +15611,10 @@
     "src/testPresentation.ts": {
       "sha256": "cb48d17a53447277003eb7aba2e0b1da6b9fbd2d298801eccd410d3e0e63f6d0",
       "reason": "2026-12-08: Sample content of the local test presentation (slide titles, a public-domain hymn verse, Psalm 23 in Luther 1912, sample labels) – congregation slide content in German, plus one operator error that is registered in operatorSourceTemplates."
+    },
+    "electron/SharedAnnouncementSync.ts": {
+      "sha256": "ce738d571404aa76a40a8ad12920b225275933c2c372d9bc0201b86f99a77749",
+      "reason": "2026-12-08: GitHub contents API wiring for shared announcement settings (HTTP method, authorization header, commit message in the private repository history); never shown in the interface."
     }
   }
 }

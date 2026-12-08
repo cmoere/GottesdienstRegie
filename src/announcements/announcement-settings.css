@@ -1,0 +1,1 @@
+.shared-settings-note{display:block;color:var(--text2);font-size:12px;margin-top:4px}.shared-settings-note[data-status=login-required],.shared-settings-note[data-status=no-access],.shared-settings-note[data-status=error]{color:#c27a00}

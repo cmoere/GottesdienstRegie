@@ -87,6 +87,7 @@ import {createGitHubCredentialReader} from './storage/gitCredential';
 import {sermonPreacherDisplayName,sermonPreacherIdentity} from '../shared/sermons';
 import {sendToLiveWindow} from './windowSafety';
 import {localTestEvents} from '../shared/localTestEvents';
+import {SharedAnnouncementSync} from './SharedAnnouncementSync';
 import {SystemVolumeMonitor,type SystemVolumeState} from './systemAudio/SystemVolumeMonitor';
 import {updatePromptAction} from './updatePromptModel';
 import {loginItemSettings,resolveLoginStartup,runBackgroundUpdateCheck,validateLoginPreferences,shouldCheckAfterWorkspace} from './loginStartup';
@@ -358,7 +359,13 @@ app.whenReady().then(async() => {
   systemVolumeMonitor.start();app.on('will-quit',()=>systemVolumeMonitor.stop());
   ipcMain.handle('system-audio:state',()=>systemVolume);
   ipcMain.handle('announcements:settings-read',event=>announcementSettings.read(event));
-  ipcMain.handle('announcements:settings-write',(event,value:unknown)=>announcementSettings.write(event,value));
+  // Music level and further announcement languages are shared by all control PCs through GitHub.
+  const sharedAnnouncements=new SharedAnnouncementSync({token:createGitHubCredentialReader(),cacheFile:path.join(app.getPath('userData'),'shared-announcement-settings.json'),deviceName:os.hostname(),
+   apply:async shared=>{const current=await deviceSettings.readAnnouncements();if(current.musicRemainingPercent===shared.musicRemainingPercent&&JSON.stringify(current.extraLanguages??[])===JSON.stringify(shared.extraLanguages))return;await deviceSettings.writeAnnouncements({...current,musicRemainingPercent:shared.musicRemainingPercent,extraLanguages:shared.extraLanguages});sendToLiveWindow(controlWindow,'announcements:settings-changed',null)},
+   onState:state=>sendToLiveWindow(controlWindow,'announcements:shared-state',state)});
+  void sharedAnnouncements.start();app.on('will-quit',()=>sharedAnnouncements.stop());
+  ipcMain.handle('announcements:shared-state',()=>sharedAnnouncements.current());
+  ipcMain.handle('announcements:settings-write',async(event,value:unknown)=>{const before=await deviceSettings.readAnnouncements(),saved=await announcementSettings.write(event,value),after=await deviceSettings.readAnnouncements();if(before.musicRemainingPercent!==after.musicRemainingPercent||JSON.stringify(before.extraLanguages??[])!==JSON.stringify(after.extraLanguages??[]))sharedAnnouncements.publish({musicRemainingPercent:after.musicRemainingPercent,extraLanguages:after.extraLanguages??[]});return saved});
   ipcMain.handle('announcements:engine-status',event=>{watchSpeechOwner(event);return speechAccess.status(event)});
   ipcMain.handle('announcements:engine-choose',async event=>{
     // Compatibility endpoint: older controls can query readiness, never open an executable picker.

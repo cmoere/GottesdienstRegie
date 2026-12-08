@@ -1,3 +1,4 @@
+import type {SharedAnnouncementState} from './settings';
 import {correctGermanAnnouncementText} from '../../shared/germanSpeechCorrections';
 import {useCallback, useEffect, useState,useRef} from 'react';
 import {AnnouncementService} from '../community/AnnouncementService';
@@ -8,6 +9,7 @@ import type {SpokenAnnouncement} from './types';
 import {useI18n} from '../i18n';
 import type {TranslationKey} from '../i18n';
 import './announcement-preparation.css';
+import './announcement-settings.css';
 import {useSpeechStatus} from './AnnouncementIndicator';
 import {usePreferences} from '../preferences';
 import {generalAnnouncementProbe,startAnnouncementTest,stopAnnouncementTest} from './AnnouncementTestRequests';
@@ -26,6 +28,7 @@ export function AnnouncementSettings({bridge, rows}: {bridge?: AnnouncementSetti
   const {t,tx}=useI18n();
   const native = bridge ?? window.desktop?.announcements;
   const [saved, setSaved] = useState<Settings>(() => normalizeAnnouncementSettings(undefined));
+  const [shared, setShared] = useState<SharedAnnouncementState|null>(null);
   const [interval, setIntervalValue] = useState('5');
   const [percent, setPercent] = useState('20');
   const [ready, setReady] = useState(false);
@@ -63,7 +66,11 @@ export function AnnouncementSettings({bridge, rows}: {bridge?: AnnouncementSetti
       setPercent(String(settings.musicRemainingPercent));
       setError('');setReady(true);
     }).catch(() => {if (active) setError('speechSettingsLoadError');});
-    return () => {active = false;};
+    // Music level and languages changed on another PC (shared through GitHub): show the new values.
+    const offShared=native?.onSettingsChanged?.(()=>{window.dispatchEvent(new Event('gottesdienstregie:announcement-settings'));void native.readSettings().then(value=>{if(!active)return;const settings=normalizeAnnouncementSettings(value);setSaved(previous=>({...previous,musicRemainingPercent:settings.musicRemainingPercent,extraLanguages:settings.extraLanguages}));setPercent(String(settings.musicRemainingPercent))}).catch(()=>{})});
+    void native?.sharedState?.().then(state=>{if(active)setShared(state)}).catch(()=>{});
+    const offState=native?.onSharedState?.(state=>{if(active)setShared(state)});
+    return () => {active = false;offShared?.();offState?.();};
   }, [native]);
 
   async function save(override:Partial<Settings>={}) {
@@ -112,6 +119,7 @@ export function AnnouncementSettings({bridge, rows}: {bridge?: AnnouncementSetti
     <p>{tx('Bei aktivierten automatischen Ansagen wird eine Verspätung vor Gottesdienstbeginn alle drei Minuten angesagt, auch im Testbetrieb. Eine geänderte Anfangszeit oder ein geänderter Grund löst eine neue Ansage aus. Ohne verknüpfte Veranstaltung und nach Beginn des Gottesdienstes bleibt sie aus.')}</p>
     <fieldset className="announcement-extra-languages">
       <legend>{tx('Weitere Ansagesprachen')}</legend>
+      <SharedSettingsNote state={shared}/>
       <p>{tx('Nach Deutsch und Englisch wird jede aktivierte Sprache nacheinander angesagt. Übersetzung und Stimme laufen lokal; beim ersten Aktivieren werden Stimme und Übersetzungsmodell einmalig geladen. Maschinelle Übersetzungen bitte mit der Tonprobe prüfen.')}</p>
       <div className="announcement-language-grid">
         {extraAnnouncementLanguages.map(language=>{const checked=saved.extraLanguages?.includes(language.code)??false,state=voiceState[language.code];return <label key={language.code}><input type="checkbox" checked={checked} disabled={!ready||busy} onChange={event=>{const on=event.target.checked,next=extraAnnouncementLanguages.map(item=>item.code).filter(code=>code===language.code?on:saved.extraLanguages?.includes(code));setSaved(value=>({...value,extraLanguages:next}));setMessage('');
@@ -121,6 +129,7 @@ export function AnnouncementSettings({bridge, rows}: {bridge?: AnnouncementSetti
       </div>
     </fieldset>
     <label>{t('speechSettingsMusicLevel')}<input className="settings-number-input" type="number" min="0" max="100" disabled={!ready || busy} value={percent} onChange={event => {setPercent(event.target.value);setMessage('');}}/></label>
+    <SharedSettingsNote state={shared}/>
     <p>{t('speechSettingsMusicHelp')}</p>
     <ReadingSettingsControls value={normalizeReadingSettings(saved.reading)} disabled={!ready||busy||testing||speaking||manual} german={german} onChange={reading=>{setSaved(value=>({...value,reading}));setMessage('')}}/>
     <button type="button" disabled={!ready || busy} onClick={() => {void save();}}>{t('speechSettingsSave')}</button>
@@ -146,4 +155,12 @@ export function AnnouncementSettings({bridge, rows}: {bridge?: AnnouncementSetti
     {!rows && <button type="button" onClick={refreshTexts}>{t('speechSettingsRefresh')}</button>}
     {texts.length ? <ol aria-label={t('speechSettingsPublicTexts')}>{texts.map(row => <li key={row.id}><strong>{(row.title||tx("Durchsage"))}</strong><p style={{whiteSpace:'pre-wrap'}}>{correctGermanAnnouncementText(row.text)}</p></li>)}</ol> : <p>{t(loaded || rows ? 'speechSettingsEmpty' : 'speechSettingsNotLoaded')}</p>}
   </section>;
+}
+
+/** Music level and further languages apply to all control PCs (shared through a file in GitHub). */
+function SharedSettingsNote({state}:{state:SharedAnnouncementState|null}){
+ const {tx}=useI18n();if(!state)return null;
+ const time=state.lastSyncAt?new Date(state.lastSyncAt).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):'';
+ const text=state.status==='synced'?tx('Gilt für alle Regie-PCs · zuletzt abgeglichen {value1} Uhr',{value1:time}):state.status==='pending'?tx('Gilt für alle Regie-PCs · wird gespeichert …'):state.status==='offline'?tx('Gilt für alle Regie-PCs · gerade keine Verbindung, der letzte Stand gilt'):state.status==='login-required'?tx('Für alle Regie-PCs: Auf diesem PC fehlt die GitHub-Anmeldung (Git).'):state.status==='no-access'?tx('Für alle Regie-PCs: Kein Zugriff auf {value1}.',{value1:state.repository}):tx('Für alle Regie-PCs: Abgleich gerade nicht möglich.');
+ return <small className="shared-settings-note" data-status={state.status} role="status">{text}</small>;
 }

@@ -3164,7 +3164,13 @@
     "operatorSource_acdae4ebc1cd07b6": "ohne Mikrofon",
     "operatorSource_1fea1c9313d410a7": "hochgerechnet",
     "operatorSource_bcc707f076b0f39d": "Aufgenommen werre des MAIN-Bild, des Mikrofon und alles, was der PC abspielt (Videos, Radio, Musik, Ansagen). Ist der MAIN-Bildschirm kleiner als die gewählte Qualität, wird des Bild auf diese Größe hochgerechnet; echte 4K-Schärfe entsteht nur mit einem 4K-Bildschirm für MAIN. Unter macOS muss GottesdienstRegie dafür die Bildschirmaufnahme erlauben (Systemeinstellungen → Datenschutz & Sicherheit).",
-    "operatorSource_72e1fa5bc92d03cc": "Die Testpräsentation is nur in der Desktop-Anwendung verfügbar."
+    "operatorSource_72e1fa5bc92d03cc": "Die Testpräsentation is nur in der Desktop-Anwendung verfügbar.",
+    "operatorSource_2e2224729d213d52": "Gilt für alle Regie-PCs · zuletzt abgeglichen {value1} Uhr",
+    "operatorSource_19f703ffcf842af8": "Gilt für alle Regie-PCs · wird gespeichert …",
+    "operatorSource_f7e157b867afbd1a": "Gilt für alle Regie-PCs · gerade keine Verbindung, der letzte Stand gilt",
+    "operatorSource_927b92ab46b4a542": "Für alle Regie-PCs: Auf diesem PC fehlt die GitHub-Anmeldung (Git).",
+    "operatorSource_26e71ee9d66fa077": "Für alle Regie-PCs: Kein Zugriff auf {value1}.",
+    "operatorSource_934fb5c4c67bad80": "Für alle Regie-PCs: Abgleich gerade net möglich."
   },
   "native": {
     "updateAvailableTitle": "Neie Version verfügbar",
