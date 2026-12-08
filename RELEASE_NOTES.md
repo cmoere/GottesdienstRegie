@@ -1,3 +1,117 @@
+# GottesdienstRegie 0.99.42
+
+Einstellungen gelten auf allen Regie-PCs gleich, auch die YouTube-Anmeldung, die Einstellungen sind neu geordnet, die Predigtaufnahme nimmt allen Ton auf und es gibt eine komplette Testpräsentation.
+
+## Neu
+
+### Gemeinsame Einstellungen aller Regie-PCs
+
+Ansagen (Musikpegel, Sprachen, Abstand, Verspätungs- und Sonderansagen), Vorlesestil, Schnellanzeigen, Predigtaufnahme-Ziel, Vorgaben für neue Texte und die MIDI-Belegung gelten auf allen Regie-PCs gleich. Abgeglichen wird über GitHub; Geräte, Ausgänge und Mikrofon bleiben pro PC.
+
+### YouTube-Anmeldung für alle PCs
+
+Die YouTube-Anmeldung lässt sich mit einem Freigabe-Passwort für alle Regie-PCs freigeben und auf jedem PC einmal übernehmen. Das Passwort wird nirgends gespeichert.
+
+### Testpräsentation
+
+„Datei → Testpräsentation öffnen“ zeigt einen kompletten Ablauf mit Vor- und Nachprogramm, Countdown und Gottesdienstinhalt samt Testveranstaltungen, die nur lokal existieren.
+
+### Audiotest im Bildschirmtest
+
+Der Bildschirmtest enthält Testtöne für links, rechts und beide Kanäle.
+
+### Durchsagetext als Lauftext
+
+Die Websteuerung für Prediger zeigt den Text laufender Durchsagen als Lauftext in allen Sprachen.
+
+## Verbessert
+
+### Einstellungen neu geordnet
+
+Die Einstellungen haben eigene Seiten für Licht & MIDI, Ansagen, Meldungen & Warnungen, Predigtaufnahme, Lokale KI und Alle Regie-PCs, eine Seitenleiste mit Symbolen und ein einheitliches Design.
+
+### Predigtaufnahme mit allem Ton
+
+Die Aufnahme enthält neben dem Mikrofon auch den Ton von Videos, Radio, Musik und Ansagen. 4K wird aus dem MAIN-Bild hochgerechnet, wenn MAIN kleiner ist.
+
+### Schrift Inter
+
+Folien, Folieninhalte und alle Webseiten verwenden die Schrift Inter; die Bedienoberfläche nutzt die Systemschrift.
+
+### Ansagen
+
+Die Aussprache und Pausen sind natürlicher, weitere Sprachen werden zuverlässig nach Deutsch und Englisch abgespielt, Schweizerdeutsch wurde entfernt.
+
+### Echte Logos
+
+Die Folie Soziale Netzwerke zeigt die echten Logos; die MAIN-Schnellanzeige zeigt das vollständige Gemeindelogo.
+
+### Radio-Liedbilder
+
+Liedbilder werden zuverlässiger gefunden; sonst erscheint das Senderlogo.
+
+## Behoben
+
+### Automatischer Raumhinweis
+
+Der Raumhinweis lässt sich nicht mehr überspringen, zeigt nur den Raumnamen und keine Zusätze hinter dem Titel; „Fällt aus“ und Verspätungen verhalten sich wie auf der Veranstaltungsfolie.
+
+### Restzeit-Kreis und Runden
+
+Der Kreis passt zur Foliendauer und lässt sich anklicken, ohne die Folie weiterzuschalten; „Alle N Runden“ wird zuverlässig gespeichert.
+
+## Bekannte Einschränkungen
+
+### Hinweise zum Live-Betrieb
+
+Der Monitorwechsel ist bei PowerPoint-Originalwiedergabe und aktiver Bildschirmfreigabe gesperrt. KI-Modelle werden bei OFF AIR vorbereitet. Bei knappem Arbeitsspeicher bleibt der Textentwurf verfügbar.
+
+### Originalgetreue PowerPoint-Wiedergabe
+
+Die originalgetreue Wiedergabe benötigt weiterhin Windows und installiertes Microsoft PowerPoint. Die neuen Vorbereitungs- und Diagnosefunktionen ersetzen diesen Wiedergabeweg nicht.
+
+### Bildrate im lokalen Netzwerk
+
+Die tatsächliche Bildrate hängt von Ausgabeleistung, Browser und Netzwerk ab. Die Prüfungen umfassen einen lokalen Browser-Bildstrom und die native Bildaufnahme; sie ersetzen keine Prüfung im jeweiligen Saalnetz.
+
+### Erreichbarkeit der Lichtoperator-Ansicht
+
+Solange der Lichtoperator aktiviert ist, kann jedes Gerät mit Zugriff auf den lokalen Regieserver seine ON-AIR-Inhalte über die feste Adresse sehen. Die Ansicht erlaubt keine Steuerbefehle. Lichtempfehlungen sind Vorschläge und ersetzen keine Prüfung am eingesetzten Scheinwerfer.
+
+### Lokales Netzwerk und Vertrauen des Zertifikats
+
+regie.local benötigt ein gemeinsames lokales Netzwerk, das mDNS zulässt. Die erfolgreiche Anmeldung ist keine Prüfung aller verbundenen Geräte. Beim ersten Öffnen kann es nötig sein, das erneuerte lokale Zertifikat anhand des angezeigten Fingerabdrucks zu bestätigen. Die Anwendung installiert kein Vertrauen automatisch. Ein zweites Gerät im tatsächlichen Saalnetz wurde hier nicht geprüft.
+
+### Räumliche Darstellung und lokale Farbpaletten
+
+Die räumlichen Objekte verwenden projizierte SVG-Geometrie mit Schattierung. Eigene Farben, Favoriten und zuletzt verwendete Einträge werden lokal am jeweiligen Regie-PC beziehungsweise Browser gespeichert. Die Verfügbarkeit der Pipette hängt vom Browser und Betriebssystem ab.
+
+### Feste Haltestelle und regionale Fachbegriffe
+
+Die ÖPNV-Anbindung ist auf Bielefeld, Beckhausstraße und die dort unterstützten Linien begrenzt. Eine freie Haltestellensuche ist nicht enthalten. Neue ÖPNV-Bedientexte verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Der vorhandene Worker und seine Verwaltungsoberfläche werden durch dieses Update nicht verändert.
+
+### Originalquiz und fachliche Schreibweisen
+
+Die unveränderte Quiz-Webseite benötigt eine Internetverbindung und wählt ihre Fragen je geöffnetem Fenster selbst zufällig. Getrennte Ausgaben können deshalb unterschiedliche Fragen zeigen. Neue Bedienbegriffe und Versionshinweise verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Radiotitel können nur angezeigt werden, wenn der Sender passende Metadaten bereitstellt.
+
+### Verfügbarkeit und Textqualität der Losungs-API
+
+Die Losungsfolie benötigt eine erreichbare PGB Losungs-API und gültige aktuelle Daten. Nicht verfügbare Endpunkte und veraltete Tageslosungen werden übersprungen. Einzelne Monatssprüche können bereits in der API einen Satzteil in der Bibelstellenzeile enthalten. Die Software übernimmt diese Quelldaten, ohne den Worker oder den Bibeltext stillschweigend zu verändern.
+
+### Lokale Freischaltung nach dem Update einrichten
+
+Auf diesem PC muss nach dem Update zunächst einmal eine vollständige Anmeldung mit erfolgreicher 2FA erfolgen. Alte gespeicherte Anmeldungen enthalten keinen ausreichenden Nachweis und werden nicht automatisch freigeschaltet. Die Freigabe benötigt einen geschützten Betriebssystemspeicher und gilt für das jeweilige OS-Benutzerprofil. Nicht lokal gespeicherte Cloud-Medien und Funktionen mit Cloudänderungen stehen im Notbetrieb nicht zur Verfügung.
+
+### Voraussetzungen für die Live-Speicherung
+
+Die automatische Speicherung benötigt eine verknüpfte, verfügbare Veranstaltung mit gültigen Zeiten, eine Berechtigung für ON AIR, eine Online-Verbindung und Schreibzugriff auf die vorhandenen Veranstaltungsfelder. Testbetrieb, lokaler Notbetrieb und OFF AIR schreiben keine automatischen Verspätungen in die Gemeindedaten. Die Firebase-Struktur und ihre Zugriffsregeln werden durch dieses Update nicht umgestellt.
+
+### Erster Download und Prüfung englischer Texte
+
+Für die erste automatische Übersetzung eines fehlenden englischen Texts wird das lokale Übersetzungsmodell einmalig aus dem Internet geladen. Vorlagen und bereits gespeicherte englische Texte benötigen dieses Modell nicht. Automatische Übersetzungen können redaktionelle Nacharbeit benötigen; eine eigene englische Fassung bleibt vorrangig. Die mitgelieferten Ansagenstimmen benötigen keine separate Installation.
+
+---
+
 # GottesdienstRegie 0.99.41
 
 Licht-Cues und Steuerung über MIDI, eine Spendenfolie, Hinweis-Objekte und Emojis, 4K-Predigtaufnahme sowie Veranstaltungsanzeigen, die blättern statt zu scrollen.
