@@ -43,3 +43,6 @@ it('shows the duration of live video, audio and announcements',()=>{
  const html=remotePage('monitor','Licht','de','t');
  expect(html).toContain('id="media-info"');expect(html).toContain('"announcement":"Durchsage"');
 });
+it('shows the running announcement text in all languages as a ticker for preachers and monitors',()=>{
+ for(const kind of ['remote','monitor'] as const){const html=remotePage(kind,'X','de','t');expect(html).toContain('id="announcement-ticker"');expect(html).toContain('white-space:nowrap')}
+});

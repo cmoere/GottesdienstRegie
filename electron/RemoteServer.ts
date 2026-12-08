@@ -94,7 +94,7 @@ export class RemoteServer{
    if(!access){this.json(res,403,{error:'forbidden'});return}
    if((!fixedLighting&&access.monitor?.profile==='lighting')||(fixedLighting&&url.search)){res.writeHead(308,{'location':'/lichtoperator','cache-control':'no-store'});res.end();return}
    const entry=access.monitor??access.remote!,language=(access.monitor?access.monitor.defaultLanguage:access.remote?.preferredLanguage)==='en'?'en':'de';
-   res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store','referrer-policy':'no-referrer','x-frame-options':'DENY','content-security-policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",'x-content-type-options':'nosniff'});res.end(remotePage(monitorRoute?'monitor':'remote',entry.name,language,fixedLighting?'lighting':monitorRoute?`monitor:${id}`:id,this.copy));return;
+   res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store','referrer-policy':'no-referrer','x-frame-options':'DENY','content-security-policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob:; font-src data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",'x-content-type-options':'nosniff'});res.end(remotePage(monitorRoute?'monitor':'remote',entry.name,language,fixedLighting?'lighting':monitorRoute?`monitor:${id}`:id,this.copy));return;
   }
   if(req.method==='GET'&&url.pathname==='/api/live'){
    const token=url.searchParams.get('token')??'',access=this.access(token);

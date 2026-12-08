@@ -100,7 +100,7 @@ describe('announcement live preparation',()=>{
     controller.setRecords([{...raw,textMeldung:'<p><strong>Bold</strong> <em>Italic</em> <u>Under</u></p><ol><li>First</li><li>Second</li></ol><script>secretScript()</script><img src=x onerror=alert(1)>'}]);
     const output=controller.outputForTake(item,item.slides[0],1,now)!;
     const properties=output.elements.find(element=>element.name==='Meldungstext')!.properties;
-    expect(properties.fontFamily).toBe('Cera Pro');
+    expect(properties.fontFamily).toBe('Inter');
     expect(JSON.parse(String(properties.announcementRichLines))).toEqual([
       [{text:'Bold',bold:true},{text:' '},{text:'Italic',italic:true},{text:' '},{text:'Under',underline:true}],
       [{text:'1. First'}], [{text:'2. Second'}],

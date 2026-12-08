@@ -20,7 +20,7 @@ import {getLocalTlsIdentity} from './LocalTlsIdentity';
 import {readShareDescription} from './ScreenShareBroker';
 import {localizeImportWarning} from './importReportText';
 import {installPowerPointOutputRuntime} from './PowerPointOutputRuntime';
-import { powerSaveBlocker, app, BrowserWindow, ipcMain as nativeIpcMain, session as electronSession, screen, safeStorage, Menu, shell, dialog, protocol, net, clipboard, ClipboardItem, nativeImage, nativeTheme, Notification, type MenuItemConstructorOptions } from 'electron';
+import { desktopCapturer, powerSaveBlocker, app, BrowserWindow, ipcMain as nativeIpcMain, session as electronSession, screen, safeStorage, Menu, shell, dialog, protocol, net, clipboard, ClipboardItem, nativeImage, nativeTheme, Notification, type MenuItemConstructorOptions } from 'electron';
 import {LocalEmergencyAccess} from './LocalEmergencyAccess';
 import {LocalEmergencyStore} from './LocalEmergencyStore';
 import {guardLocalEmergencyIpc,blockLocalAccountRequest} from './LocalEmergencyPolicy';
@@ -86,6 +86,7 @@ import {withEmbedReferrer} from './embedReferrer';
 import {createGitHubCredentialReader} from './storage/gitCredential';
 import {sermonPreacherDisplayName,sermonPreacherIdentity} from '../shared/sermons';
 import {sendToLiveWindow} from './windowSafety';
+import {localTestEvents} from '../shared/localTestEvents';
 import {SystemVolumeMonitor,type SystemVolumeState} from './systemAudio/SystemVolumeMonitor';
 import {updatePromptAction} from './updatePromptModel';
 import {loginItemSettings,resolveLoginStartup,runBackgroundUpdateCheck,validateLoginPreferences,shouldCheckAfterWorkspace} from './loginStartup';
@@ -335,6 +336,7 @@ app.whenReady().then(async() => {
   app.once('will-quit',()=>externalLoopService.dispose());
   ipcMain.handle('community:delay-reasons',()=>fetchDelayReasons());
   ipcMain.handle('community:start',(event)=>{const sender=event.sender;communityStops.get(sender.id)?.forEach(stop=>stop());communityStops.set(sender.id,[communityService.subscribeEvents(value=>!sender.isDestroyed()&&sender.send('community:events',value)),communityService.subscribeRooms(value=>!sender.isDestroyed()&&sender.send('community:rooms',value)),communityService.subscribeAnnouncements(value=>!sender.isDestroyed()&&sender.send('community:announcements',value)),communityService.subscribeConnection(value=>!sender.isDestroyed()&&sender.send('community:connection',value))]);sender.once('destroyed',()=>{communityStops.get(sender.id)?.forEach(stop=>stop());communityStops.delete(sender.id)});return true});
+  ipcMain.handle('community:local-test-events',(event,enabled:unknown,roomId:unknown)=>{requireLocalControl(event);communityService.setLocalTestEvents(enabled===true&&typeof roomId==='string'&&roomId.length<200?localTestEvents(new Date(),roomId) as never:[]);return true});
   ipcMain.handle('community:update-event',(_event,eventKey:string,patch:Record<string,unknown>)=>communityService.updateEvent(String(eventKey),patch));
   const translationPacks=new TranslationPackService(path.join(app.getPath('userData'),'translation-packs'),async(item,target,signal,progress)=>{const files=item.requiredFiles??[];let downloadedBytes=0,knownTotal=0,totalKnown=true;for(const fileName of files){const response=await fetch(`https://huggingface.co/${item.model}/resolve/${item.revision}/${fileName}`,{signal});if(!response.ok||!response.body)throw Error(`MODEL_DOWNLOAD_${response.status}`);const length=Number(response.headers.get('content-length')??0);if(length>0)knownTotal+=length;else totalKnown=false;const destination=path.join(target,fileName);await fs.mkdir(path.dirname(destination),{recursive:true});const handle=await fs.open(destination,'w');try{const reader=response.body.getReader();for(;;){if(signal.aborted)throw Error('ABORT');const{done,value}=await reader.read();if(done)break;if(value?.byteLength){await handle.write(value);downloadedBytes+=value.byteLength;progress({key:item.key,status:'downloading',downloadedBytes,totalBytes:totalKnown?knownTotal:undefined,percent:totalKnown&&knownTotal?Math.min(99,Math.round(downloadedBytes/knownTotal*100)):0})}}}finally{await handle.close()}}},translationPackCatalog);
   translationPacks.onProgress(value=>sendToLiveWindow(controlWindow,'translation-packs:progress',value));
@@ -793,6 +795,18 @@ app.whenReady().then(async() => {
   ipcMain.handle('sermon-recording:status',event=>{requireLocalControl(event);return sermonRecording.status()});
   ipcMain.handle('sermon-recording:configure',(event,value:unknown)=>{requireLocalControl(event);return sermonRecording.configure(value)});
   ipcMain.handle('sermon-recording:choose-folder',async event=>{requireLocalControl(event);const picked=await dialog.showOpenDialog(controlWindow!,{properties:['openDirectory','createDirectory']});return picked.canceled||!picked.filePaths[0]?sermonRecording.status():sermonRecording.configure({...sermonRecording.status().settings,folder:picked.filePaths[0]})});
+  // Sermon recording: the next screen-capture request of the control window gets the MAIN window as picture and
+  // the computer's whole playback (videos, radio, music, announcements) as loopback sound. Armed for 10 s only.
+  let sermonCaptureArmedUntil=0;
+  ipcMain.handle('sermon-recording:arm-capture',event=>{requireLocalControl(event);sermonCaptureArmedUntil=Date.now()+10_000;return true});
+  electronSession.defaultSession.setDisplayMediaRequestHandler((request,callback)=>{
+   if(Date.now()>sermonCaptureArmedUntil||request.frame?.top?.url!==controlWindow?.webContents.getURL()){callback({});return}
+   sermonCaptureArmedUntil=0;
+   const main=outputManager.getNativeCompositionWindows().find(entry=>entry.role==='main');
+   if(!main||main.window.isDestroyed()){callback({});return}
+   const id=main.window.getMediaSourceId();
+   void desktopCapturer.getSources({types:['window'],thumbnailSize:{width:0,height:0}}).then(sources=>{const source=sources.find(entry=>entry.id===id);source?callback({video:source,audio:'loopback'}):callback({})}).catch(()=>callback({}));
+  },{useSystemPicker:false});
   ipcMain.handle('sermon-recording:source',event=>{requireLocalControl(event);const main=outputManager.getNativeCompositionWindows().find(entry=>entry.role==='main');return main&&!main.window.isDestroyed()?main.window.getMediaSourceId():null});
   ipcMain.handle('sermon-recording:begin',(event,value:{date?:unknown;title?:unknown;container?:unknown;startedAtMs?:unknown})=>{requireLocalControl(event);const date=String(value?.date??'');let preacher:string|undefined;try{sermonCatalog.start();preacher=/^\d{4}-\d{2}-\d{2}$/.test(date)?sermonPreacherDisplayName(sermonCatalog.rawSermons(),date):undefined}catch{preacher=undefined}return sermonRecording.begin({date,title:typeof value?.title==='string'?value.title.slice(0,200):undefined,preacher,container:value?.container==='mp4'?'mp4':'webm',startedAtMs:Number(value?.startedAtMs)||Date.now()})});
   ipcMain.handle('sermon-recording:append',(event,chunk:unknown)=>{requireLocalControl(event);if(!(chunk instanceof Uint8Array)||chunk.byteLength>64*1024*1024)throw Error('SERMON_RECORDING_INVALID');return sermonRecording.append(chunk)});

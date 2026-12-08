@@ -12,7 +12,7 @@ let context:CanvasRenderingContext2D|null|undefined;
 function width(text:string,size:number,weight:number,italic=false){
  if(typeof document!=='undefined'&&!navigator.userAgent.includes('jsdom')){
   context??=document.createElement('canvas').getContext('2d');
-  if(context){context.font=`${italic?'italic ':''}${weight} ${size}px "Cera Pro", sans-serif`;return context.measureText(text).width}
+  if(context){context.font=`${italic?'italic ':''}${weight} ${size}px "Inter", sans-serif`;return context.measureText(text).width}
  }
  return Array.from(text).length*size*.68;
 }
@@ -72,5 +72,5 @@ export function prepareAnnouncementPages(input:{title:string;body:string;qrCode:
  return [{referenceLayout:reference,background,color,titleElement,bodyElement,qrElement:input.qrCode?qrElement:undefined,titleFontSize,bodyFontSize,titleHeight,bodyHeight,titleText:titleLines.map(line=>line.text).join('\n'),bodyText:bodyLines.map(line=>line.source).join(''),bodyLines:bodyLines.map(line=>line.text),titleRichLines:titleLines.map(line=>line.runs),bodyRichLines:bodyLines.map(line=>line.runs),scrollPlan,decorations}];
 }
 export function announcementTextElement(id:string,name:string,box:Box,text:string,size:number,color:string,weight:number,richLines?:AnnouncementRichLines):SlideElement{
- return {id,type:'text',name,...box,rotation:0,opacity:1,locked:true,visible:true,zIndex:2,properties:{text,fontFamily:'Cera Pro',fontSize:size,fontWeight:weight,color,align:'left',verticalAlign:'top',lineHeight:weight===600?1.25:1.3,padding:0,preparedAnnouncementText:true,...(richLines?{announcementRichLines:JSON.stringify(richLines)}:{})}};
+ return {id,type:'text',name,...box,rotation:0,opacity:1,locked:true,visible:true,zIndex:2,properties:{text,fontFamily:'Inter',fontSize:size,fontWeight:weight,color,align:'left',verticalAlign:'top',lineHeight:weight===600?1.25:1.3,padding:0,preparedAnnouncementText:true,...(richLines?{announcementRichLines:JSON.stringify(richLines)}:{})}};
 }

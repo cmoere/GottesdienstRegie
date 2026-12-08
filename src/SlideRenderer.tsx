@@ -71,7 +71,7 @@ export function elementStyle(element: SlideElement): CSSProperties {
     transform: `rotate(${element.rotation}deg) scaleX(${value.flipX === true ? -1 : 1}) scaleY(${value.flipY === true ? -1 : 1})`,
     zIndex: element.zIndex,
     color: String(value.color ?? "#fff"),
-    fontFamily: fontStack(String(value.fontFamily ?? "Cera Pro")),
+    fontFamily: fontStack(String(value.fontFamily ?? "Inter")),
     fontWeight: Number(value.fontWeight ?? 400),
     fontStyle: String(
       value.fontStyle ?? "normal",

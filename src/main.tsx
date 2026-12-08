@@ -6,6 +6,7 @@ import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
+import './inter-font.css';
 import './cera-pro.css';
 import './icons/ui-icons.css';
 import 'flag-icons/css/flag-icons.min.css';

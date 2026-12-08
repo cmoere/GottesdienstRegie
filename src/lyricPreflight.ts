@@ -15,7 +15,7 @@ export async function checkLyricLayouts(items:ServiceItem[],settings?:LyricScrol
    const slide=translatedSlide(original,usePreferences.getState().songTranslationMode);
    const primary=original.elements.find(element=>element.visible&&element.type==='text');
    for(const text of slide.elements.filter(element=>element.visible&&element.type==='text'&&(element.id===primary?.id||element.id===`${primary?.id}:translation`))){
-   const p=text.properties,size=Number(p.fontSize||72),font=`${String(p.fontStyle||'normal')} ${Number(p.fontWeight||400)} ${size}px ${fontStack(String(p.fontFamily||'Cera Pro'))}`;
+   const p=text.properties,size=Number(p.fontSize||72),font=`${String(p.fontStyle||'normal')} ${Number(p.fontWeight||400)} ${size}px ${fontStack(String(p.fontFamily||'Inter'))}`;
    if(!loaded.has(font)&&performance.now()<deadline){loaded.add(font);try{await Promise.race([document.fonts.load(font),new Promise(resolve=>setTimeout(resolve,Math.max(0,deadline-performance.now())))])}catch{}}
    let fontReady=false;try{fontReady=document.fonts.check(font)}catch{}
    if(!fontReady)warnings.push(copy("Song „{value1}“: Schrift ist noch nicht geladen. Vorschau und Ersatzschrift prüfen.",{value1:String(item.title)}));

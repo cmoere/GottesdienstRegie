@@ -10,3 +10,6 @@ input,textarea,[contenteditable=true],.selectable,code,pre{-webkit-user-select:t
 .production-app ::-webkit-scrollbar-thumb{background:rgba(128,128,128,.38);border-radius:999px;border:2px solid transparent;background-clip:padding-box}
 .production-app ::-webkit-scrollbar-thumb:hover{background-color:rgba(128,128,128,.55)}
 .production-app ::-webkit-scrollbar-track{background:transparent}
+/* The application itself uses the system typeface (SF Pro on macOS, Segoe UI on Windows); slides use Inter. */
+:root,.production-app{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+.slide-renderer,.output-composition,[data-output-layout],.quick-overlay,.output-window,.post-program-room-notice{font-family:Inter,"Segoe UI",system-ui,sans-serif}

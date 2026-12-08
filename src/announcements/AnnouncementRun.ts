@@ -18,6 +18,8 @@ export interface AnnouncementRunIO{
  indicator(active:boolean):void;
  /** Short, natural pause between two languages. */
  pause?(signal:AbortSignal):Promise<void>;
+ /** Spoken texts of this announcement (all languages), e.g. for the preacher's web view. */
+ texts?(texts:{language:string;text:string}[]):void;
 }
 /** One owner for preparation, audio and attenuation; cancellation cannot release a newer run. */
 export class AnnouncementRun{
@@ -41,10 +43,11 @@ export class AnnouncementRun{
    // Extra languages are prepared one after another (one speech engine) while German and English play, and each is
    // played as soon as it is ready. A language that is not ready within the waiting time is skipped and reported,
    // so the announcement never hangs after English and the music is never left lowered.
+   const spoken=[{language:'de',text:row.text},{language:'en',text:english}];this.io.texts?.(spoken);
    const failed:ExtraAnnouncementLanguage[]=[],codes=[...(this.io.extraLanguages?.()??[])];
    const slots=codes.map(()=>{let resolve!:(value:Uint8Array|null)=>void;const promise=new Promise<Uint8Array|null>(done=>{resolve=done});return {promise,resolve}});
    void (async()=>{for(const [index,code] of codes.entries()){
-    try{if(!current())break;const route=extraLanguage(code).translation,text=await this.io.translate?.(route.source==='de'?row.text:english!,controller.signal,code);if(!current())break;slots[index].resolve(text?.trim()&&[...text].length<=10000?await this.io.synthesize(text.trim(),code):null)}
+    try{if(!current())break;const route=extraLanguage(code).translation,text=await this.io.translate?.(route.source==='de'?row.text:english!,controller.signal,code);if(!current())break;if(text?.trim()&&[...text].length<=10000){spoken.push({language:code,text:text.trim()});this.io.texts?.([...spoken])}slots[index].resolve(text?.trim()&&[...text].length<=10000?await this.io.synthesize(text.trim(),code):null)}
     catch{slots[index].resolve(null)}
    }for(const slot of slots)slot.resolve(null)})();
    ducked=true;await this.io.duck(percent);

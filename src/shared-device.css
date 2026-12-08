@@ -95,7 +95,7 @@
   background: transparent;
   color: var(--muted);
   font:
-    9px/1.2 "Cera Pro",
+    9px/1.2 Inter,
     Inter,
     sans-serif;
 }

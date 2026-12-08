@@ -3153,7 +3153,18 @@
     "operatorSource_99ccb97354244bd7": "Frequenzdurchlauf",
     "operatorSource_119dcfc512db75bc": "Audiotest",
     "operatorSource_0239953c51c69090": "Spielt eenen Testton über den Background-Audio-Ausgang. Der Ton erklingt im Saal nur, wenn du eine Taste drückst.",
-    "operatorSource_268829685bf7f35f": "Stopp"
+    "operatorSource_268829685bf7f35f": "Stopp",
+    "operatorSource_3695cce388d3ff90": "Testpräsentation öffnen",
+    "operatorSource_651c72184265f3ee": "Lege fest, wie neue Texte und neue Folien beginnen. Folien und Webseiten verwenden Inter; die Schrift wird mitgeliefert und funktioniert up jedem Rechner. Die Bedienoberfläche verwendet die Systemschrift.",
+    "operatorSource_99b620cc9d0f5be0": "Inter · GottesdienstRegie",
+    "operatorSource_ba762215797ad46d": "Nur Ton",
+    "operatorSource_f92cebe528100b1b": "mit Ton des PCs",
+    "operatorSource_9343deb2c2fedc3e": "ohne Ton des PCs",
+    "operatorSource_98d83f6d95b78d1a": "mit Mikrofon",
+    "operatorSource_acdae4ebc1cd07b6": "ohne Mikrofon",
+    "operatorSource_1fea1c9313d410a7": "hochgerechnet",
+    "operatorSource_bcc707f076b0f39d": "Aufgenommen wäert dat MAIN-Bild, dat Mikrofon und alles, wat der PC abspielt (Videos, Radio, Musik, Ansagen). Ist der MAIN-Bildschirm kleiner als die gewählte Qualität, wird dat Bild up diese Größe hochgerechnet; echte 4K-Schärfe entsteht nur mit einem 4K-Bildschirm für MAIN. Unter macOS muss GottesdienstRegie dafür die Bildschirmaufnahme erlauben (Systemeinstellungen → Datenschutz & Sicherheit).",
+    "operatorSource_72e1fa5bc92d03cc": "Die Testpräsentation is nur in der Desktop-Anwendung verfügbar."
   },
   "native": {
     "updateAvailableTitle": "Niege Version to kriegen",

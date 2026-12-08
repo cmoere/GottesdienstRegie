@@ -38,3 +38,10 @@ it('records in 4K by default, Full HD on request and stays below the GitHub limi
  expect(sermonVideoBitrate({quality:'fullhd',destination:'local',target:'github'})).toBe(6_000_000);
  expect(sermonVideoBitrate({destination:'cloud',target:'github'})).toBe(3_300_000);
 });
+it('records the MAIN picture with the sound the computer plays (loopback) when screen capture is armed',async()=>{
+ const display={getVideoTracks:()=>[{kind:'video',stop:vi.fn(),getSettings:()=>({width:3840,height:2160})}],getAudioTracks:()=>[{kind:'audio',label:'system',stop:vi.fn()}],getTracks:()=>[]};
+ (navigator.mediaDevices as any).getDisplayMedia=vi.fn(async()=>display);api.armCapture=vi.fn(async()=>true);
+ render(<SermonRecorder canSync/>);await act(async()=>{useSermonSession.getState().start(1000);await new Promise(resolve=>setTimeout(resolve,0))});
+ expect(api.armCapture).toHaveBeenCalled();expect((navigator.mediaDevices as any).getDisplayMedia).toHaveBeenCalledWith(expect.objectContaining({audio:true}));
+ expect(api.source).not.toHaveBeenCalled();expect(useSermonRecordingState.getState().info).toMatchObject({systemAudio:true,microphone:true,width:3840,upscaled:false});
+});

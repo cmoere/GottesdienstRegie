@@ -1,3 +1,4 @@
+import {isLocalTestEventKey} from '../shared/localTestEvents';
 export type RawCommunityRecord=Record<string,unknown>;
 export type RawChurchEvent=RawCommunityRecord&{eventKey:string};
 export type RawAnnouncement=RawCommunityRecord&{messageId:string};
@@ -29,15 +30,21 @@ export class FirebaseGemeindeService{
   private flushTimer?:ReturnType<typeof setTimeout>;private persistTimer?:ReturnType<typeof setTimeout>;
   private cacheRestore?:Promise<void>;private disposed=false;
   constructor(private readonly adapter:CommunityRealtimeAdapter,private readonly cache?:CommunitySnapshotCache){}
-  updateEvent(eventKey:string,patch:Record<string,unknown>){if(!eventKey.trim()||!this.adapter.updateEvent)throw new Error('EVENT_UPDATE_UNAVAILABLE');return this.adapter.updateEvent(eventKey,patch)}
+  updateEvent(eventKey:string,patch:Record<string,unknown>){
+    if(isLocalTestEventKey(eventKey)){this.localTestEvents=this.localTestEvents.map(event=>(event as {eventKey?:string}).eventKey===eventKey?{...event,...patch}:event);this.dirty.add('events');this.scheduleFlush();return Promise.resolve()}
+    if(!eventKey.trim()||!this.adapter.updateEvent)throw new Error('EVENT_UPDATE_UNAVAILABLE');return this.adapter.updateEvent(eventKey,patch)}
 
+  /** Local test events (test presentation): delivered with the real events, never persisted or written to Firebase. */
+  private localTestEvents:RawChurchEvent[]=[];
+  setLocalTestEvents(events:RawChurchEvent[]){this.localTestEvents=events;this.dirty.add('events');this.scheduleFlush()}
+  private eventValues(){const local=new Set(this.localTestEvents.map(event=>(event as {eventKey?:string}).eventKey));return [...[...this.events.values()].filter(event=>!local.has((event as {eventKey?:string}).eventKey)),...this.localTestEvents]}
   subscribeEvents(listener:Listener<RawChurchEvent>):()=>void{
     const revision=this.revision.events;this.eventListeners.add(listener);
     if(!this.stopEvents)this.stopEvents=this.adapter.watchChildren('veranstaltungen',{
       added:(key,value)=>this.upsert('events',key,value),changed:(key,value)=>this.upsert('events',key,value),
       removed:key=>{this.events.delete(key);this.changed('events')},synced:keys=>this.synchronize('events',keys),
     });
-    if(revision===this.revision.events&&(this.synced.has('events')||this.cached.has('events')))listener([...this.events.values()]);
+    if(revision===this.revision.events&&(this.synced.has('events')||this.cached.has('events')||this.localTestEvents.length))listener(this.eventValues());
     return()=>this.eventListeners.delete(listener);
   }
   subscribeAnnouncements(listener:Listener<RawAnnouncement>):()=>void{
@@ -100,7 +107,7 @@ export class FirebaseGemeindeService{
   }
   private deliver(kind:Collection){
     this.dirty.delete(kind);this.revision[kind]++;
-    if(kind==='events'){const values=[...this.events.values()];this.eventListeners.forEach(next=>next(values))}
+    if(kind==='events'){const values=this.eventValues();this.eventListeners.forEach(next=>next(values))}
     else if(kind==='rooms'){const values=[...this.rooms.values()];this.roomListeners.forEach(next=>next(values))}
     else{const values=[...this.announcements.values()];this.announcementListeners.forEach(next=>next(values))}
   }

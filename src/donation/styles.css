@@ -1,4 +1,4 @@
-.donation-view{position:absolute;inset:0;box-sizing:border-box;display:flex;align-items:center;gap:5cqw;padding:5cqw 6cqw;background:linear-gradient(135deg,#13333d 0%,#1d4a52 55%,#2c5f3c 100%);color:#fff;container-type:size;font-family:'Cera Pro',Inter,system-ui,sans-serif}
+.donation-view{position:absolute;inset:0;box-sizing:border-box;display:flex;align-items:center;gap:5cqw;padding:5cqw 6cqw;background:linear-gradient(135deg,#13333d 0%,#1d4a52 55%,#2c5f3c 100%);color:#fff;container-type:size;font-family:Inter,Inter,system-ui,sans-serif}
 .donation-copy{flex:1;min-width:0;display:grid;gap:1.6cqw;align-content:center}
 .donation-kicker{font-size:1.6cqw;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a9d18e}
 .donation-view h2{margin:0;font-size:5cqw;line-height:1.08;font-weight:750;overflow-wrap:anywhere}

@@ -186,6 +186,7 @@ import {useSpeechStatus} from './announcements/AnnouncementIndicator';
 import {isAlarmQuickScreen} from './quickScreenUi';
 import {SermonRecordingSettings} from './SermonRecordingSettings';
 import {MidiSettings} from './midi/MidiSettings';
+import {openTestPresentation} from './testPresentation';
 import {MidiController} from './midi/MidiController';
 import {useSlideTiming} from './slideTimingStore';
 import {sermonEndsAtMs} from './serviceTimingContext';
@@ -4508,7 +4509,7 @@ function FontSettings() {
   return (
     <section className="font-settings">
       <h3>{tx("Schriftarten")}</h3>
-      <p>{tx("Lege fest, wie neue Texte und neue Folien beginnen. Cera Pro ist die Standardschrift. Ist sie auf einem Gerät nicht installiert, verwendet GottesdienstRegie automatisch Aptos, Inter oder Segoe UI.")}</p>
+      <p>{tx("Lege fest, wie neue Texte und neue Folien beginnen. Folien und Webseiten verwenden Inter; die Schrift wird mitgeliefert und funktioniert auf jedem Rechner. Die Bedienoberfläche verwendet die Systemschrift.")}</p>
       <div className="settings-group">
         <h4>{tx("STANDARD FÜR NEUE TEXTE")}</h4>
         <label>{tx("Standardschrift")}<select
@@ -4575,7 +4576,7 @@ function FontSettings() {
             fontStyle: defaultFontStyle,
           }}
         >
-          <span>{tx("Cera Pro · GottesdienstRegie")}</span>
+          <span>{tx("Inter · GottesdienstRegie")}</span>
           <small>{tx("So sehen neue Texte in der Präsentation aus.")}</small>
         </div>
         <button
@@ -5764,7 +5765,7 @@ export function SettingsModal({
                 <QuickScreenSettings />
               ) : tab === "fonts" ? (
                 <>
-                  <CeraFontSettings />
+                  {/* Slides use Inter now; the former Cera Pro file option is no longer shown. */}
                   <FontSettings />
                 </>
               ) : (
@@ -8016,7 +8017,7 @@ function AppShell({
     });
     return dispose;
   }, []);
-  const speechStartedAt=useRef<number|undefined>(undefined),speechActive=useSpeechStatus(s=>s.active);
+  const speechStartedAt=useRef<number|undefined>(undefined),speechActive=useSpeechStatus(s=>s.active),speechTexts=useSpeechStatus(s=>s.texts);
   const timingHistory=useSlideTiming(s=>s.history),timingAi=useSlideTiming(s=>s.ai),sermonSessionState=useSermonSession(s=>s.session);
   useEffect(() => {
     const update=()=>{
@@ -8034,7 +8035,7 @@ function AppShell({
       const timing=useSlideTiming.getState(),sermonSession=useSermonSession.getState().session,sermonEndsAt=sermonEndsAtMs(state,getCommunityRuntimeSnapshot().events,{history:timing.history,ai:timing.ai,sermonPreacher:sermonPreacherFor(state.date),sermonStartedAtMs:sermonSession.endedAtMs===undefined?sermonSession.startedAtMs:undefined},now);
       // Video, audio and running announcements are shown with their duration in the web control.
       const liveItem=state.items.find(entry=>entry.id===state.liveItemId),speech=useSpeechStatus.getState();
-      const media=speech.active?{kind:'announcement',durationSeconds:null,startedAtMs:speechStartedAt.current??=now}:liveItem&&(liveItem.type==='video'||liveItem.type==='audio')?{kind:liveItem.type,durationSeconds:Number(liveItem.timing?.mediaDurationSeconds)||null,startedAtMs:state.liveTakenAtMs??now}:undefined;
+      const media=speech.active?{kind:'announcement',durationSeconds:null,startedAtMs:speechStartedAt.current??=now,texts:speech.texts}:liveItem&&(liveItem.type==='video'||liveItem.type==='audio')?{kind:liveItem.type,durationSeconds:Number(liveItem.timing?.mediaDurationSeconds)||null,startedAtMs:state.liveTakenAtMs??now}:undefined;
       if(!speech.active)speechStartedAt.current=undefined;
       void(window.desktop as any)?.remote?.updateLive({...metadata,quickActive:Boolean(previewQuick),sermonEndsAtMs:sermonEndsAt??null,media});
     };
@@ -8050,7 +8051,7 @@ function AppShell({
     previewQuick,
     loopForecast,
     state.date,state.liveLoopRound,state.liveTransitionRevision,state.eventLink,state.testPostProgramScenario,
-    state.serviceSession?.plannedAtMs,state.serviceSession?.startedAtMs,state.serviceSession?.announcedAtMs,timingHistory,timingAi,sermonSessionState,speechActive,
+    state.serviceSession?.plannedAtMs,state.serviceSession?.startedAtMs,state.serviceSession?.announcedAtMs,timingHistory,timingAi,sermonSessionState,speechActive,speechTexts,
   ]);
   useEffect(() => {
     if (
@@ -8173,6 +8174,11 @@ function AppShell({
         label: tx("Präsentation öffnen"),
         icon: "folder_open",
         action: () => setLibraryOpen(true),
+      },
+      {
+        label: tx("Testpräsentation öffnen"),
+        icon: "experiment",
+        action: () => {void openTestPresentation().catch(error=>alert(error instanceof Error?error.message:String(error)))},
       },
       {
         label: tx("Duplizieren"),

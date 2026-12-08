@@ -915,7 +915,7 @@ export function SongEditor({
               disabled={!canEdit}
               value={String(
                 structure.sections[0]?.slides[0]?.elements[0]?.properties
-                  .fontFamily || "Cera Pro",
+                  .fontFamily || "Inter",
               )}
               onChange={(event) =>
                 applyText({ fontFamily: event.target.value })
@@ -4813,7 +4813,7 @@ export function FormatToolbar({
     <div className="format-toolbar" ref={root}>
       <select
         aria-label={tx("Schriftart")}
-        value={String(element?.properties.fontFamily ?? "Cera Pro")}
+        value={String(element?.properties.fontFamily ?? "Inter")}
         onChange={(event) => update({ fontFamily: event.target.value })}
       >
         {editorFonts.map((font) => (

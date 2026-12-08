@@ -6,7 +6,7 @@ let measurementContext:CanvasRenderingContext2D|null|undefined;
 export function eventTextWidth(text:string,fontSize:number,fontWeight=400){
  if(typeof document!=='undefined'&&!navigator.userAgent.includes('jsdom')){
   const context=measurementContext??(measurementContext=document.createElement('canvas').getContext('2d'));
-  if(context){context.font=`${fontWeight} ${fontSize}px "Cera Pro", "Segoe UI", sans-serif`;return context.measureText(text).width}
+  if(context){context.font=`${fontWeight} ${fontSize}px "Inter", "Segoe UI", sans-serif`;return context.measureText(text).width}
  }
  return Array.from(text).length*fontSize;
 }

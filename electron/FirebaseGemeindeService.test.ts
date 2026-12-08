@@ -118,3 +118,12 @@ it('preserves fresh child values when the initial disk cache completes later',as
 it('persists a complete burst once and cancels outstanding delivery when disposed',async()=>{const f=fakeAdapter(),write=vi.fn(async(_value:{events:unknown[]})=>{}),s=new FirebaseGemeindeService(f.adapter,{write,read:async()=>({mode:'empty',events:[],rooms:[],announcements:[]})} as any),seen=vi.fn();s.subscribeConnection(()=>{});s.subscribeEvents(seen);s.subscribeRooms(()=>{});s.subscribeAnnouncements(()=>{});f.sync('veranstaltungen',[]);f.sync('rooms',[]);f.sync('meldungen',[]);for(let i=0;i<100;i++)f.emit('veranstaltungen','added',String(i),{titel:'Neu'});await vi.advanceTimersByTimeAsync(70);expect(write).toHaveBeenCalledOnce();expect(write.mock.calls[0][0].events).toHaveLength(100);f.emit('veranstaltungen','removed','0');const n=seen.mock.calls.length;s.dispose();await vi.advanceTimersByTimeAsync(70);expect(seen).toHaveBeenCalledTimes(n)});
 
 it('retains the synchronized freshness time when connection observation starts after the catalogs',()=>{vi.setSystemTime(1500);const f=fakeAdapter(),s=new FirebaseGemeindeService(f.adapter),seen:any[]=[];s.subscribeEvents(()=>{});s.subscribeRooms(()=>{});s.subscribeAnnouncements(()=>{});f.sync('veranstaltungen',[]);f.sync('rooms',[]);f.sync('meldungen',[]);s.subscribeConnection(v=>seen.push(v));expect(seen.at(-1)).toMatchObject({connected:true,updatedAt:1500,loaded:{events:true,rooms:true,announcements:true}});s.dispose()});
+it('delivers local test events with the real ones, updates them only locally and never writes them to Firebase',async()=>{
+  const fake=fakeAdapter(),updates:unknown[]=[];fake.adapter.updateEvent=async(key,patch)=>{updates.push([key,patch])};
+  const service=new FirebaseGemeindeService(fake.adapter),seen:any[][]=[];service.subscribeEvents(values=>seen.push([...values]));fake.sync('veranstaltungen',[]);
+  fake.emit('veranstaltungen','added','real',{titel:'Echt'});service.setLocalTestEvents([{eventKey:'gdr-local-test-gottesdienst',titel:'Test'} as any]);vi.advanceTimersByTime(20);
+  expect(seen.at(-1)!.map(event=>event.titel)).toEqual(['Echt','Test']);
+  await service.updateEvent('gdr-local-test-gottesdienst',{Verspaetungsminuten:10});vi.advanceTimersByTime(20);
+  expect(updates).toEqual([]);expect(seen.at(-1)!.find(event=>event.titel==='Test').Verspaetungsminuten).toBe(10);
+  service.setLocalTestEvents([]);vi.advanceTimersByTime(20);expect(seen.at(-1)!.map(event=>event.titel)).toEqual(['Echt']);
+ });

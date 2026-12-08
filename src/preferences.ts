@@ -154,7 +154,8 @@ export function migratePreferencesForV84(persisted:unknown){
   const quickScreens=Array.isArray(previous.quickScreens)?previous.quickScreens:undefined;
   const normalized=quickScreens?[...quickScreens]:undefined;
   if(normalized)for(const item of [technicalIssueQuickScreen,screenTestQuickScreen,fireAlarmQuickScreen,amokAlarmQuickScreen])if(!normalized.some(quick=>quick?.id===item.id))normalized.push({...item,order:normalized.length});
-  return {...previous,germanRegion:normalizeReleasedGermanRegion(previous.germanRegion),...(normalized?{quickScreens:normalized}:{})};
+  // Slides now use Inter: the former default font Cera Pro becomes Inter.
+  return {...previous,germanRegion:normalizeReleasedGermanRegion(previous.germanRegion),...(normalized?{quickScreens:normalized}:{}),...(previous.defaultFont==='Cera Pro'?{defaultFont:'Inter'}:{})};
 }
 
 export const usePreferences=create<PreferencesState>()(persist(set=>({
@@ -195,7 +196,7 @@ export const usePreferences=create<PreferencesState>()(persist(set=>({
   setWeatherWarningsEnglish:weatherWarningsEnglish=>set({weatherWarningsEnglish}),
   setShowServiceCountdown:showServiceCountdown=>set({showServiceCountdown}),
   keyboardShortcuts:defaultKeyboardShortcuts,
-  defaultFont:'Cera Pro',
+  defaultFont:'Inter',
   defaultFontSize:72,
   defaultFontWeight:600,
   defaultFontStyle:'normal',

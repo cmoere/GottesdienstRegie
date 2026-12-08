@@ -1,4 +1,4 @@
-.clock-loop-view{box-sizing:border-box;width:100%;height:100%;padding:calc(3.125 * var(--output-layout-unit, 1cqw));display:flex;flex-direction:column;justify-content:center;gap:calc(1.5625 * var(--output-layout-unit, 1cqw));font-family:"Cera Pro",sans-serif;overflow:hidden}
+.clock-loop-view{box-sizing:border-box;width:100%;height:100%;padding:calc(3.125 * var(--output-layout-unit, 1cqw));display:flex;flex-direction:column;justify-content:center;gap:calc(1.5625 * var(--output-layout-unit, 1cqw));font-family:Inter,sans-serif;overflow:hidden}
 .clock-loop-view .clock-digits{font-size:calc(11.45833 * var(--output-layout-unit, 1cqw));font-weight:500;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
 .clock-loop-view.digital-compact .clock-digits{font-size:calc(8.33333 * var(--output-layout-unit, 1cqw));border-left:calc(.41667 * var(--output-layout-unit, 1cqw)) solid var(--clock-accent);padding-left:calc(2.08333 * var(--output-layout-unit, 1cqw))}
 .clock-loop-view.digital-seconds .clock-digits{font-size:calc(10.41667 * var(--output-layout-unit, 1cqw));color:var(--clock-accent);letter-spacing:calc(.20833 * var(--output-layout-unit, 1cqw))}
@@ -7,7 +7,7 @@
 .clock-face{fill:#fff;stroke:var(--clock-accent);stroke-width:3}
 .clock-analog.dark{color:#fff}.clock-analog.dark .clock-face{fill:#000}
 .clock-tick,.clock-hour-mark{stroke:currentColor;stroke-width:1}.clock-hour-mark{stroke-width:3}
-.clock-analog text{fill:currentColor;font-family:"Cera Pro",sans-serif;font-size:25px}
+.clock-analog text{fill:currentColor;font-family:Inter,sans-serif;font-size:25px}
 .clock-hour-hand,.clock-minute-hand{stroke:currentColor;stroke-linecap:round;stroke-width:9}.clock-minute-hand{stroke-width:6}
 .clock-second-hand{stroke:var(--clock-accent);stroke-width:2}.clock-center{fill:var(--clock-accent)}
 .clock-loop-view.analog-digital .clock-analog{width:calc(26.04167 * var(--output-layout-unit, 1cqw));height:calc(26.04167 * var(--output-layout-unit, 1cqw))}

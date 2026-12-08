@@ -75,7 +75,7 @@ interface State{
 
 const uuid=()=>crypto.randomUUID(),iso=()=>new Date().toISOString();
 const cloneItem=(source:ServiceItem,title=source.title):ServiceItem=>{const item=structuredClone(source),itemId=uuid(),stamp=iso();return{...item,id:itemId,title,groupId:undefined,linkedContentId:undefined,createdAt:stamp,updatedAt:stamp,slides:item.slides.map(slide=>({...slide,id:uuid(),itemId,elements:slide.elements.map(element=>({...element,id:uuid()}))}))}};
-const textDefaults=()=>{const preferences=usePreferences.getState();return{fontFamily:preferences.defaultFont||'Cera Pro',fontSize:preferences.defaultFontSize||72,fontWeight:preferences.defaultFontWeight||600,fontStyle:preferences.defaultFontStyle||'normal'}};
+const textDefaults=()=>{const preferences=usePreferences.getState();return{fontFamily:preferences.defaultFont||'Inter',fontSize:preferences.defaultFontSize||72,fontWeight:preferences.defaultFontWeight||600,fontStyle:preferences.defaultFontStyle||'normal'}};
 const textElement=(text:string):SlideElement=>({id:uuid(),type:'text',name:'Text',x:210,y:320,width:1500,height:280,rotation:0,opacity:1,locked:false,visible:true,zIndex:1,properties:{text,...textDefaults(),color:'#ffffff',align:'center',verticalAlign:'center',lineHeight:1.15,letterSpacing:0,padding:24}});
 export const defaultTransition:SlideTransition={type:'fade',durationMs:500,direction:'left',easing:'standard',reverseOnPrevious:true};
 const makeSlide=(itemId:string,title='Neue Folie',body='',background='#3b4652'):Slide=>({id:uuid(),itemId,order:0,enabled:true,title,body,background,elements:[textElement(body)],transition:'fade',transitionDuration:500,transitionOverride:null,notes:'',timing:{}});

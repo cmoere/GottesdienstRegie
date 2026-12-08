@@ -12,7 +12,7 @@ export function slideSvgDataUrl(slide:Slide){
     if(element.type==='line')return `<rect x="${element.x}" y="${element.y}" width="${element.width}" height="${Math.max(2,element.height)}" fill="${xml(p.fill??'#fff')}" opacity="${element.opacity}"/>`;
     if(element.type!=='text')return '';
     const text=String(p.text??slide.body??''),lines=text.split(/\n/),size=Number(p.fontSize??72),lineHeight=size*Number(p.lineHeight??1.15),anchor=p.align==='left'?'start':p.align==='right'?'end':'middle',x=anchor==='start'?element.x+Number(p.padding??0):anchor==='end'?element.x+element.width-Number(p.padding??0):element.x+element.width/2,y=element.y+element.height/2-(lines.length-1)*lineHeight/2;
-    return `<text x="${x}" y="${y}" text-anchor="${anchor}" dominant-baseline="middle" fill="${xml(p.color??'#fff')}" font-family="${xml(p.fontFamily??'Cera Pro')}" font-size="${size}" font-weight="${xml(p.fontWeight??600)}" opacity="${element.opacity}">${lines.map((line,index)=>`<tspan x="${x}" dy="${index?lineHeight:0}">${xml(line)}</tspan>`).join('')}</text>`;
+    return `<text x="${x}" y="${y}" text-anchor="${anchor}" dominant-baseline="middle" fill="${xml(p.color??'#fff')}" font-family="${xml(p.fontFamily??'Inter')}" font-size="${size}" font-weight="${xml(p.fontWeight??600)}" opacity="${element.opacity}">${lines.map((line,index)=>`<tspan x="${x}" dy="${index?lineHeight:0}">${xml(line)}</tspan>`).join('')}</text>`;
   }).join('');
   return `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">${background}${elements}</svg>`)))}`;
 }
