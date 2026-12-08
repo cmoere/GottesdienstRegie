@@ -1,7 +1,6 @@
 import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest';
 import {mkdtempSync} from 'node:fs';import os from 'node:os';import path from 'node:path';
 import {SharedSettingsSync,mergeSharedDocuments,readSharedDocument} from './SharedSettingsSync';
-import {openSecret,sealSecret} from './secretShare';
 const json=(status:number,body:unknown)=>({ok:status>=200&&status<300,status,json:async()=>body}) as Response;
 const remote=(document:object,sha='abc')=>({sha,content:Buffer.from(JSON.stringify(document)).toString('base64')});
 const cache=()=>path.join(mkdtempSync(path.join(os.tmpdir(),'gdr-')),'c.json');
@@ -33,11 +32,5 @@ describe('shared settings of all control PCs through GitHub',()=>{
  it('merges area by area, newest wins, and ignores malformed areas',()=>{
   const a=readSharedDocument({sections:{announcements:{value:1,updatedAt:'2026-01-01T00:00:00Z'},midiMappings:{value:[],updatedAt:'2026-03-01T00:00:00Z'}}}),b=readSharedDocument({sections:{announcements:{value:2,updatedAt:'2026-02-01T00:00:00Z'},midiMappings:{value:['old'],updatedAt:'2026-01-01T00:00:00Z'},quickScreens:{value:[],updatedAt:'nope'}}});
   const merged=mergeSharedDocuments(a,b);expect(merged.sections.announcements?.value).toBe(2);expect(merged.sections.midiMappings?.value).toEqual([]);expect(merged.sections.quickScreens).toBeUndefined();
- });
-});
-describe('sharing a sign-in between PCs',()=>{
- it('seals with a password and opens only with the same password',()=>{
-  const sealed=sealSecret('{"refreshToken":"x"}','geheim-123');expect(JSON.stringify(sealed)).not.toContain('refreshToken');
-  expect(openSecret(sealed,'geheim-123')).toBe('{"refreshToken":"x"}');expect(()=>openSecret(sealed,'falsch-123')).toThrow('SHARE_PASSPHRASE_WRONG');expect(()=>sealSecret('x','kurz')).toThrow('SHARE_PASSPHRASE_TOO_SHORT');
  });
 });

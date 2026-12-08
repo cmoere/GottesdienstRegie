@@ -5,6 +5,9 @@ import {extraVoiceUrls,isExtraAnnouncementLanguage,type ExtraAnnouncementLanguag
 type Fetch=(url:string,init:{signal?:AbortSignal})=>Promise<{ok:boolean;status:number;arrayBuffer():Promise<ArrayBuffer>}>;
 const maximumModelBytes=200*1024*1024,maximumConfigBytes=256*1024;
 
+/** Longest time one optional voice may take to download before it is given up. */
+export const extraVoiceDownloadTimeoutMs=180_000;
+
 /** Optional voices are downloaded once from a pinned revision into the device profile. */
 export class ExtraVoiceStore{
  private pending=new Map<ExtraAnnouncementLanguage,Promise<string>>();
@@ -19,7 +22,9 @@ export class ExtraVoiceStore{
  ensure(code:unknown,signal?:AbortSignal):Promise<string>{
   if(!isExtraAnnouncementLanguage(code))return Promise.reject(Error('Ungültige Ansagesprache.'));
   const running=this.pending.get(code);if(running)return running;
-  const task=this.install(code,signal).finally(()=>this.pending.delete(code));this.pending.set(code,task);return task;
+  // A stalled download must not block later announcements forever.
+  const bounded=signal?AbortSignal.any([signal,AbortSignal.timeout(extraVoiceDownloadTimeoutMs)]):AbortSignal.timeout(extraVoiceDownloadTimeoutMs);
+  const task=this.install(code,bounded).finally(()=>this.pending.delete(code));this.pending.set(code,task);return task;
  }
  private async install(code:ExtraAnnouncementLanguage,signal?:AbortSignal){
   const folder=this.folder(code);if(await this.installed(code))return folder;

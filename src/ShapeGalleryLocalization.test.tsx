@@ -21,7 +21,9 @@ it('localizes the real gallery, search and accessible artwork without changing s
  const choice=choices.find(button=>button.querySelector('small')?.textContent==='Left arrow')!;
  expect(choice).toHaveTextContent('Left arrow');
  expect(choice).toHaveAttribute('title','Arrows');
- expect(within(choice).getByRole('img',{name:'Left arrow'})).toBeInTheDocument();
+ // The label is read once: the artwork is decorative inside the labelled button.
+ expect(choice).toHaveAccessibleName('Left arrow');
+ expect(within(choice).queryByRole('img')).toBeNull();
  fireEvent.click(choice);
  expect(selected).toEqual([['arrow-left','Pfeil links']]);
  expect(screen.queryByRole('dialog')).toBeNull();
@@ -54,7 +56,8 @@ it('labels every gallery item and keeps arrow directions and church symbols dist
  render(<ShapeGallery onSelect={()=>{}}/>);
  fireEvent.click(screen.getByRole('button',{name:'Objects'}));
  const dialog=screen.getByRole('dialog');
- const names=[...dialog.querySelectorAll('.shape-gallery-choice svg[role=img]')].map(node=>node.getAttribute('aria-label'));
+ const names=[...dialog.querySelectorAll<HTMLElement>('.shape-gallery-choice')].map(node=>node.querySelector('small')?.textContent);
+ expect(dialog.querySelectorAll('.shape-gallery-choice svg[role=img]')).toHaveLength(0);
  expect(names).toHaveLength(shapeCatalog.length);
  expect(names).not.toContain('Unknown shape');
  for(const name of ['Right arrow','Left arrow','Up arrow','Down arrow','Cross','Fish','Church','Bible','Candle','Dove']){

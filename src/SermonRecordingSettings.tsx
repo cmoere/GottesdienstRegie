@@ -9,7 +9,7 @@ export function SermonRecordingSettings(){
  useEffect(()=>{void navigator.mediaDevices?.enumerateDevices?.().then(list=>setDevices(list.filter(device=>device.kind==='audioinput'&&device.deviceId!=='default'))).catch(()=>{})},[]);
  if(!api||!status)return null;
  const save=(patch:Partial<Settings>)=>void api.configure({...status.settings,...patch}).then(setStatus).catch(()=>{});
- const run=(action:()=>Promise<SermonRecordingStatus>)=>{setBusy(true);setActionError(undefined);void action().then(setStatus).catch(error=>{const raw=error instanceof Error?error.message.replace(/^Error invoking remote method '[^']+': (Error: )?/,''):String(error);const known:Record<string,string>={SHARE_PASSPHRASE_WRONG:tx('Das Freigabe-Passwort ist falsch.'),SHARE_PASSPHRASE_TOO_SHORT:tx('Mindestens 8 Zeichen.'),YOUTUBE_SHARED_MISSING:tx('Es ist keine YouTube-Anmeldung freigegeben.'),YOUTUBE_LOGIN_REQUIRED:tx('YouTube ist noch nicht verbunden.'),YOUTUBE_SHARED_INVALID:tx('Die freigegebene YouTube-Anmeldung ist ungültig. Bitte auf dem freigebenden PC neu freigeben.')};setActionError(known[raw]??raw)}).finally(()=>setBusy(false))};
+ const run=(action:()=>Promise<SermonRecordingStatus>)=>{setBusy(true);setActionError(undefined);void action().then(setStatus).catch(error=>{const raw=error instanceof Error?error.message.replace(/^Error invoking remote method '[^']+': (Error: )?/,''):String(error);const known:Record<string,string>={YOUTUBE_LOGIN_REQUIRED:tx('YouTube ist noch nicht verbunden.'),YOUTUBE_SHARED_INVALID:tx('Die gemeinsame YouTube-Anmeldung ist ungültig. Bitte an einem Regie-PC neu mit YouTube verbinden.')};setActionError(known[raw]??raw)}).finally(()=>setBusy(false))};
  const youtube=status.youtube;
  return <section className="settings-group sermon-recording-settings"><h3>{tx('Predigtaufnahme')}</h3>
   <label className="toggle-row"><input type="checkbox" checked={status.settings.enabled} onChange={event=>save({enabled:event.currentTarget.checked})}/> {tx('Ton und Beamerbild der Predigt aufnehmen')}</label>
@@ -41,25 +41,27 @@ export function SermonRecordingSettings(){
  </section>;
 }
 
-/** YouTube sign-in for all control PCs, sealed with a sharing password that is never stored. */
-function YouTubeSharing({connected,busy,run}:{connected:boolean;busy:boolean;run:(action:()=>Promise<SermonRecordingStatus>)=>void}){
- const {tx}=useI18n(),api=window.desktop?.sermonRecording as unknown as {youtubeShare?:(p:string)=>Promise<SermonRecordingStatus>;youtubeImportShared?:(p:string)=>Promise<SermonRecordingStatus>;youtubeUnshare?:()=>Promise<SermonRecordingStatus>}|undefined;
- const [shared,setShared]=useState(false),[mode,setMode]=useState<'share'|'import'|null>(null),[password,setPassword]=useState(''),[repeat,setRepeat]=useState('');
- useEffect(()=>{const bridge=(window.desktop as unknown as {sharedSettings?:{state():Promise<{youtubeShared?:boolean}>}}|undefined)?.sharedSettings;let alive=true;const refresh=()=>void bridge?.state().then(value=>{if(alive)setShared(Boolean(value?.youtubeShared))}).catch(()=>{});refresh();const timer=setInterval(refresh,5000);return()=>{alive=false;clearInterval(timer)}},[]);
- if(!api?.youtubeShare)return null;
- const submit=()=>{const value=password;setPassword('');setRepeat('');setMode(null);run(()=>mode==='share'?api.youtubeShare!(value):api.youtubeImportShared!(value))};
+type YouTubeShareStatus={state:'shared'|'waiting'|'missing'|'no-access'|'login-required'|'offline'|'error';updatedAt?:string;updatedBy?:string};
+/** YouTube sign-in for all control PCs: one sign-in, taken over automatically through GitHub on every other PC. */
+export function YouTubeSharing({connected,busy}:{connected:boolean;busy:boolean;run?:unknown}){
+ const {tx,locale}=useI18n(),api=window.desktop?.sermonRecording as unknown as {youtubeShareState?:()=>Promise<YouTubeShareStatus>;youtubeShareCheck?:()=>Promise<YouTubeShareStatus>;youtubeUnshare?:()=>Promise<YouTubeShareStatus>;onYoutubeShareState?:(callback:(state:YouTubeShareStatus)=>void)=>()=>void}|undefined;
+ const [share,setShare]=useState<YouTubeShareStatus|null>(null),[working,setWorking]=useState(false);
+ useEffect(()=>{let alive=true;void api?.youtubeShareState?.().then(value=>{if(alive)setShare(value)}).catch(()=>{});const off=api?.onYoutubeShareState?.(value=>{if(alive)setShare(value)});return()=>{alive=false;off?.()}},[api]);
+ if(!api?.youtubeShareState||!share)return null;
+ const act=(action?:()=>Promise<YouTubeShareStatus>)=>{if(!action)return;setWorking(true);void action().then(setShare).catch(()=>{}).finally(()=>setWorking(false))};
+ const since=share.updatedAt?new Date(share.updatedAt).toLocaleString(locale,{dateStyle:'medium',timeStyle:'short'}):'';
+ const message=share.state==='shared'?tx('Die YouTube-Anmeldung gilt für alle Regie-PCs.')
+  :share.state==='waiting'?tx('Die gemeinsame YouTube-Anmeldung wird über GitHub für diesen PC bereitgestellt. Das dauert meist eine bis zwei Minuten.')
+  :share.state==='missing'?(connected?tx('Die Anmeldung dieses PCs wird beim nächsten Verbinden für alle Regie-PCs übernommen.'):tx('Einmal an einem beliebigen Regie-PC mit YouTube verbinden – alle anderen PCs übernehmen die Anmeldung automatisch.'))
+  :share.state==='login-required'?tx('Für die gemeinsame YouTube-Anmeldung muss Git mit einer GitHub-Anmeldung eingerichtet sein.')
+  :share.state==='no-access'?tx('Die GitHub-Anmeldung dieses PCs darf im Repository GottesdienstRegie-Media keine Freigabe einrichten. Bitte Schreib- und Workflow-Rechte prüfen.')
+  :share.state==='offline'?tx('GitHub ist gerade nicht erreichbar. Die YouTube-Anmeldung wird später abgeglichen.')
+  :tx('Die gemeinsame YouTube-Anmeldung konnte nicht abgeglichen werden.');
  return <div className="youtube-sharing">
-  {connected&&!shared&&mode!=='share'&&<button type="button" disabled={busy} onClick={()=>setMode('share')}>{tx('Für alle Regie-PCs freigeben')}</button>}
-  {connected&&shared&&<p role="status">{tx('Die YouTube-Anmeldung ist für alle Regie-PCs freigegeben.')} <button type="button" disabled={busy} onClick={()=>run(api.youtubeUnshare!)}>{tx('Freigabe entfernen')}</button></p>}
-  {!connected&&shared&&mode!=='import'&&<button type="button" disabled={busy} onClick={()=>setMode('import')}>{tx('Freigegebene YouTube-Anmeldung übernehmen')}</button>}
-  {mode&&<form onSubmit={event=>{event.preventDefault();if(mode==='share'&&(password.length<8||password!==repeat))return;submit()}}>
-   <p>{mode==='share'?tx('Lege ein Freigabe-Passwort fest (mindestens 8 Zeichen). Es wird nirgends gespeichert und wird auf den anderen PCs einmal eingegeben.'):tx('Freigabe-Passwort eingeben, das beim Freigeben festgelegt wurde.')}</p>
-   <input type="password" autoComplete="new-password" aria-label={tx('Freigabe-Passwort')} value={password} onChange={event=>setPassword(event.target.value)}/>
-   {mode==='share'&&<input type="password" autoComplete="new-password" aria-label={tx('Freigabe-Passwort wiederholen')} placeholder={tx('Wiederholen')} value={repeat} onChange={event=>setRepeat(event.target.value)}/>}
-   {mode==='share'&&password.length>0&&password.length<8&&<small role="alert">{tx('Mindestens 8 Zeichen.')}</small>}
-   {mode==='share'&&repeat.length>0&&password!==repeat&&<small role="alert">{tx('Die Passwörter stimmen nicht überein.')}</small>}
-   <button type="submit" disabled={busy||!password||(mode==='share'&&(password.length<8||password!==repeat))}>{mode==='share'?tx('Freigeben'):tx('Übernehmen')}</button>
-   <button type="button" onClick={()=>{setMode(null);setPassword('');setRepeat('')}}>{tx('Abbrechen')}</button>
-  </form>}
+  <p role="status">{message}{share.state==='shared'&&share.updatedBy?<> <small>{tx('Angemeldet über {pc}, {time}.').replace('{pc}',share.updatedBy).replace('{time}',since)}</small></>:null}</p>
+  <div className="tool-row">
+   <button type="button" disabled={busy||working} onClick={()=>act(api.youtubeShareCheck)}>{tx('Jetzt abgleichen')}</button>
+   {share.state==='shared'&&<button type="button" disabled={busy||working} onClick={()=>{if(window.confirm(tx('Gemeinsame YouTube-Anmeldung entfernen? Jeder PC behält die Anmeldung, die er schon hat; neue PCs bekommen sie nicht mehr automatisch.')))act(api.youtubeUnshare)}}>{tx('Freigabe entfernen')}</button>}
+  </div>
  </div>;
 }

@@ -73,8 +73,10 @@ export class OutputWindowManager{
   getAppMode(){return {...this.appMode}}
   constructor(private readonly preload:string,private readonly load:(window:BrowserWindow,route:string)=>Promise<void>,private readonly status:(role:OutputRole,state:'ready'|'missing'|'closed')=>void){}
   private createOutput(role:OutputRole,display:Electron.Display):ManagedOutput{
-    const window=new BrowserWindow({...display.bounds,frame:false,fullscreen:true,show:false,backgroundColor:'#000000',autoHideMenuBar:true,resizable:false,movable:false,skipTaskbar:true,webPreferences:{preload:this.preload,contextIsolation:true,nodeIntegration:false,backgroundThrottling:false}});
+    const window=new BrowserWindow({...display.bounds,frame:false,fullscreen:true,show:false,backgroundColor:'#000000',autoHideMenuBar:true,resizable:false,movable:false,minimizable:false,skipTaskbar:false,title:outputWindowTitle(role),webPreferences:{preload:this.preload,contextIsolation:true,nodeIntegration:false,backgroundThrottling:false}});
     window.setMenu(null);
+    // Own taskbar entry so MAIN and STAGE are reachable with Alt+Tab; the title stays the role name.
+    window.on('page-title-updated',event=>event.preventDefault());
     window.on('closed',()=>{
       if(this.outputs.get(role)?.window!==window)return;
       this.outputs.delete(role);
@@ -148,3 +150,6 @@ export class OutputWindowManager{
   handleRemoved(displayId:number){for(const [role,entry] of this.outputs)if(entry.displayId===displayId){if(!entry.window.isDestroyed())entry.window.close();this.outputs.delete(role);this.status(role,'missing')}}
   identify(assignments:DisplayAssignments){screen.getAllDisplays().forEach((display,index)=>{const role=(assignments[String(display.id)]??(display.id===screen.getPrimaryDisplay().id?'operator':'unused')).toUpperCase(),label=display.label||`Anzeige ${index+1}`,resolution=`${display.bounds.width} × ${display.bounds.height}`;const window=new BrowserWindow({x:display.bounds.x+Math.max(20,Math.round(display.bounds.width/2-190)),y:display.bounds.y+Math.max(20,Math.round(display.bounds.height/2-145)),width:380,height:290,frame:false,transparent:false,alwaysOnTop:true,skipTaskbar:true,focusable:false,show:false,backgroundColor:'#111820',webPreferences:{contextIsolation:true,nodeIntegration:false}});const html=`<!doctype html><meta charset="utf-8"><style>html,body{margin:0;height:100%;display:grid;place-items:center;background:#111820;color:white;font:600 17px Segoe UI,sans-serif}main{text-align:center}.n{font-size:118px;line-height:1;color:#67adb5}.r{margin:10px 0 13px;letter-spacing:.14em;color:#ef5c63}.d{font-size:14px;color:#c2cbd1;line-height:1.5}</style><main><div class=n>${index+1}</div><div class=r>${role}</div><div class=d>${label}<br>${resolution}</div></main>`;void window.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`).then(()=>window.showInactive());setTimeout(()=>{if(!window.isDestroyed())window.close()},5000)});return true}
 }
+
+/** Window title of an output, shown in the taskbar and the Alt+Tab switcher. */
+export function outputWindowTitle(role:string){return `${role.toUpperCase()} – GottesdienstRegie`}

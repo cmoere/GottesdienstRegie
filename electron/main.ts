@@ -88,7 +88,7 @@ import {sermonPreacherDisplayName,sermonPreacherIdentity} from '../shared/sermon
 import {sendToLiveWindow} from './windowSafety';
 import {localTestEvents} from '../shared/localTestEvents';
 import {SharedSettingsSync} from './SharedSettingsSync';
-import {isSealedSecret,openSecret,sealSecret} from './secretShare';
+import {YouTubeShareService} from './YouTubeShareService';
 import {SystemVolumeMonitor,type SystemVolumeState} from './systemAudio/SystemVolumeMonitor';
 import {updatePromptAction} from './updatePromptModel';
 import {loginItemSettings,resolveLoginStartup,runBackgroundUpdateCheck,validateLoginPreferences,shouldCheckAfterWorkspace} from './loginStartup';
@@ -370,11 +370,10 @@ app.whenReady().then(async() => {
     if(section==='announcements'&&value&&typeof value==='object'){const current=await deviceSettings.readAnnouncements(),next={...current,...pickShared(value as Record<string,unknown>,sharedAnnouncementKeys)};if(JSON.stringify(next)!==JSON.stringify(current)){await deviceSettings.writeAnnouncements(next);sendToLiveWindow(controlWindow,'announcements:settings-changed',null)}}
     else if(section==='sermonRecording'&&value&&typeof value==='object')await applySharedSermon(value as Record<string,unknown>);
     else if(sharedRendererSections.has(section))sendToLiveWindow(controlWindow,'shared-settings:apply',{section,value});
-    else if(section==='youtubeAccount')sendToLiveWindow(controlWindow,'shared-settings:state',sharedSettings.current());
    },
    onState:state=>sendToLiveWindow(controlWindow,'shared-settings:state',state)});
   void sharedSettings.start();app.on('will-quit',()=>sharedSettings.stop());
-  ipcMain.handle('shared-settings:state',()=>({...sharedSettings.current(),youtubeShared:isSealedSecret(sharedSettings.section('youtubeAccount')?.value)}));
+  ipcMain.handle('shared-settings:state',()=>sharedSettings.current());
   ipcMain.handle('shared-settings:get',event=>{requireLocalControl(event);return Object.fromEntries([...sharedRendererSections].map(name=>[name,sharedSettings.section(name as 'quickScreens')?.value]))});
   ipcMain.handle('shared-settings:publish-all',async event=>{requireLocalControl(event);sharedSettings.publish('announcements',pickShared(await deviceSettings.readAnnouncements() as unknown as Record<string,unknown>,sharedAnnouncementKeys));sharedSettings.publish('sermonRecording',pickShared(sermonRecording.status().settings as unknown as Record<string,unknown>,['quality','destination','target','repository']));return true});
   ipcMain.handle('shared-settings:publish',(event,section:unknown,value:unknown)=>{requireLocalControl(event);if(typeof section==='string'&&sharedRendererSections.has(section))sharedSettings.publish(section as 'quickScreens',value);return true});
@@ -415,7 +414,7 @@ app.whenReady().then(async() => {
   // Sermon recordings: local file first, upload to a private GitHub repository only outside ON AIR.
   const youtubeAccount=new YouTubeAccount(path.join(app.getPath('userData'),'youtube-account.bin'),{available:()=>safeStorage.isEncryptionAvailable(),encrypt:value=>safeStorage.encryptString(value),decrypt:value=>safeStorage.decryptString(value)},url=>shell.openExternal(url));
   const sermonRecording=new SermonRecordingService({settings:path.join(app.getPath('userData'),'sermon-recording.json'),queue:path.join(app.getPath('userData'),'sermon-recording-uploads.json')},{enabled:false,folder:path.join(app.getPath('videos'),'GottesdienstRegie Predigten'),destination:'both',target:'youtube',repository:'cmoere/GottesdienstRegie-Predigten',audioDeviceId:''},createGitHubCredentialReader(),draftingBlocked,undefined,undefined,youtubeAccount);
-  void youtubeAccount.initialize([app.getPath('downloads')]).finally(()=>void sermonRecording.initialize());
+  const youtubeAccountReady=youtubeAccount.initialize([app.getPath('downloads')]).finally(()=>void sermonRecording.initialize());
   const sharedSermonKeys=['quality','destination','target','repository'] as const;
   applySharedSermon=async value=>{const current=sermonRecording.status().settings as unknown as Record<string,unknown>,next={...current,...pickShared(value,sharedSermonKeys)};if(JSON.stringify(next)!==JSON.stringify(current))await sermonRecording.configure(next)};
   { const shared=sharedSettings.section('sermonRecording')?.value;if(shared&&typeof shared==='object')void applySharedSermon(shared as Record<string,unknown>) }app.once('will-quit',()=>sermonRecording.dispose());
@@ -817,10 +816,14 @@ app.whenReady().then(async() => {
   });
   ipcMain.handle('sermon-recording:status',event=>{requireLocalControl(event);return sermonRecording.status()});
   ipcMain.handle('sermon-recording:configure',async(event,value:unknown)=>{requireLocalControl(event);const before=JSON.stringify(pickShared(sermonRecording.status().settings as unknown as Record<string,unknown>,sharedSermonKeys)),result=await sermonRecording.configure(value),after=pickShared(result.settings as unknown as Record<string,unknown>,sharedSermonKeys);if(JSON.stringify(after)!==before)sharedSettings.publish('sermonRecording',after);return result});
-  // YouTube sign-in for all control PCs: sealed with a passphrase that is never stored or uploaded.
-  ipcMain.handle('sermon-recording:youtube-share',async(event,passphrase:unknown)=>{requireLocalControl(event);const exported=youtubeAccount.exportShared();if(!exported)throw Error('YOUTUBE_LOGIN_REQUIRED');if(typeof passphrase!=='string'||passphrase.length<8||passphrase.length>200)throw Error('SHARE_PASSPHRASE_TOO_SHORT');sharedSettings.publish('youtubeAccount',sealSecret(exported,passphrase));return sermonRecording.status()});
-  ipcMain.handle('sermon-recording:youtube-import-shared',async(event,passphrase:unknown)=>{requireLocalControl(event);const sealed=sharedSettings.section('youtubeAccount')?.value;if(!isSealedSecret(sealed))throw Error('YOUTUBE_SHARED_MISSING');if(typeof passphrase!=='string'||passphrase.length>200)throw Error('SHARE_PASSPHRASE_WRONG');await youtubeAccount.importShared(openSecret(sealed,passphrase));sermonRecording.retryNow();return sermonRecording.status()});
-  ipcMain.handle('sermon-recording:youtube-unshare',event=>{requireLocalControl(event);sharedSettings.publish('youtubeAccount',null);return sermonRecording.status()});
+  // YouTube sign-in for all control PCs: one sign-in, handed to new PCs by a GitHub Actions job (no password, no PC online).
+  const youtubeShare=new YouTubeShareService({token:createGitHubCredentialReader(),account:youtubeAccount,stateFile:path.join(app.getPath('userData'),'youtube-share-device.bin'),deviceName:os.hostname(),
+   protect:{available:()=>safeStorage.isEncryptionAvailable(),encrypt:value=>safeStorage.encryptString(value),decrypt:value=>safeStorage.decryptString(value)},
+   onStatus:status=>{if(status.state==='shared')sermonRecording.retryNow();sendToLiveWindow(controlWindow,'sermon-recording:youtube-share-state',status)}});
+  void youtubeAccountReady.then(()=>youtubeShare.start());app.once('will-quit',()=>youtubeShare.stop());
+  ipcMain.handle('sermon-recording:youtube-share-state',event=>{requireLocalControl(event);return youtubeShare.current()});
+  ipcMain.handle('sermon-recording:youtube-share-check',async event=>{requireLocalControl(event);await youtubeShare.check();return youtubeShare.current()});
+  ipcMain.handle('sermon-recording:youtube-unshare',async event=>{requireLocalControl(event);await youtubeShare.unshare();return youtubeShare.current()});
   ipcMain.handle('sermon-recording:choose-folder',async event=>{requireLocalControl(event);const picked=await dialog.showOpenDialog(controlWindow!,{properties:['openDirectory','createDirectory']});return picked.canceled||!picked.filePaths[0]?sermonRecording.status():sermonRecording.configure({...sermonRecording.status().settings,folder:picked.filePaths[0]})});
   // Sermon recording: the next screen-capture request of the control window gets the MAIN window as picture and
   // the computer's whole playback (videos, radio, music, announcements) as loopback sound. Armed for 10 s only.
@@ -841,7 +844,7 @@ app.whenReady().then(async() => {
   ipcMain.handle('sermon-recording:youtube-import',async event=>{requireLocalControl(event);
    if(!await youtubeAccount.importFromFolder(app.getPath('downloads'))){const picked=await dialog.showOpenDialog(controlWindow!,{properties:['openFile'],filters:[{name:'Google OAuth',extensions:['json']}]});if(!picked.canceled&&picked.filePaths[0]){const raw=await fs.readFile(picked.filePaths[0],'utf8').catch(()=>'');let parsed:unknown;try{parsed=JSON.parse(raw)}catch{}if(!await youtubeAccount.importClient(parsed))throw Error('YOUTUBE_CLIENT_INVALID')}}
    return sermonRecording.status()});
-  ipcMain.handle('sermon-recording:youtube-connect',async event=>{requireLocalControl(event);await youtubeAccount.connect();sermonRecording.retryNow();return sermonRecording.status()});
+  ipcMain.handle('sermon-recording:youtube-connect',async event=>{requireLocalControl(event);await youtubeAccount.connect();sermonRecording.retryNow();void youtubeShare.publish().catch(()=>{});return sermonRecording.status()});
   ipcMain.handle('local-slides:cancel',event=>{requireDraftOperator(event);localSlideService.cancel();liveSlideService.cancel()});
   ipcMain.handle('local-images:status',async event=>{requireDraftOperator(event);return{...await imagePackForMode().status(),busy:localImageService.busy,progress:imageProgress}});
   ipcMain.handle('local-images:generate',async(event,prompt:unknown)=>{requireDraftOperator(event);localModels.pause();imageProgress=0;const cancel=()=>localImageService.cancel();event.sender.once('destroyed',cancel);try{return await localImageService.generate(prompt)}finally{event.sender.removeListener('destroyed',cancel);localModels.resume()}});

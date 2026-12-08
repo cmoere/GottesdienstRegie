@@ -1,7 +1,7 @@
 import {promises as fs} from 'node:fs';
 
 /** Areas shared by all control PCs. Device-bound settings (outputs, audio devices, sign-ins of a PC) are never shared. */
-export const sharedSettingSections=['announcements','quickScreens','sermonRecording','slideDefaults','midiMappings','youtubeAccount'] as const;
+export const sharedSettingSections=['announcements','quickScreens','sermonRecording','slideDefaults','midiMappings'] as const;
 export type SharedSettingSection=typeof sharedSettingSections[number];
 export type SharedSection={value:unknown;updatedAt:string;updatedBy:string};
 export type SharedSettingsDocument={version:1;sections:Partial<Record<SharedSettingSection,SharedSection>>};

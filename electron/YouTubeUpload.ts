@@ -62,7 +62,7 @@ export class YouTubeAccount{
   try{const stored=JSON.parse(this.box.decrypt(await fsp.readFile(this.file))) as {client?:unknown;refreshToken?:unknown};this.client=readGoogleClient(stored.client)??undefined;this.refreshToken=typeof stored.refreshToken==='string'?stored.refreshToken:undefined}catch{}
   if(!this.client)for(const folder of importFolders){if(await this.importFromFolder(folder))break}
  }
- /** Client and sign-in for sharing with the other control PCs (sealed with a passphrase before it leaves this PC). */
+ /** Client and sign-in for the other control PCs (sealed before it leaves this PC, see YouTubeShareService). */
  exportShared(){return this.client&&this.refreshToken?JSON.stringify({client:{client_id:this.client.clientId,client_secret:this.client.clientSecret},refreshToken:this.refreshToken}):null}
  async importShared(value:string){
   const parsed=JSON.parse(value) as {client?:unknown;refreshToken?:unknown},client=readGoogleClient(parsed.client);

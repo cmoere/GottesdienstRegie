@@ -18,6 +18,9 @@ import type {SpokenAnnouncement} from './types';
 import {extraLanguage,type ExtraAnnouncementLanguage} from './languages';
 const warmedLanguages=new Set<ExtraAnnouncementLanguage>();
 /** 16-bit mono silence as a WAV file. */
+/** One language may prepare this long; then the next language is prepared and this one is retried later. */
+export const warmUpTimeoutMs=120_000;
+
 export function silentWav(ms:number){const rate=16000,samples=Math.round(rate*ms/1000),buffer=new ArrayBuffer(44+samples*2),view=new DataView(buffer),text=(offset:number,value:string)=>[...value].forEach((char,index)=>view.setUint8(offset+index,char.charCodeAt(0)));text(0,'RIFF');view.setUint32(4,36+samples*2,true);text(8,'WAVE');text(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,rate,true);view.setUint32(28,rate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);text(36,'data');view.setUint32(40,samples*2,true);return new Uint8Array(buffer)}let warmChain:Promise<unknown>=Promise.resolve();
 
 /** Mounted once by the control shell, never by MAIN or preview/output renderers. */
@@ -135,7 +138,7 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
   let readRevision=0;
   // Voices and translation models of the enabled further languages are loaded ahead (once per language and app start),
   // so the first real announcement does not wait for downloads.
-  const warmUp=()=>{for(const code of settings.extraLanguages??[]){if(warmedLanguages.has(code))continue;warmedLanguages.add(code);const route=extraLanguage(code).translation;warmChain=warmChain.then(()=>Promise.all([bridge.prepareLanguage?.(code),translateAnnouncement(route.source==='de'?'Bitte nehmen Sie Platz.':'Please take your seats.',new AbortController().signal,code)])).catch(()=>{warmedLanguages.delete(code)})}};
+  const warmUp=()=>{for(const code of settings.extraLanguages??[]){if(warmedLanguages.has(code))continue;warmedLanguages.add(code);const route=extraLanguage(code).translation;warmChain=warmChain.then(()=>{const signal=AbortSignal.timeout(warmUpTimeoutMs);return Promise.race([Promise.all([bridge.prepareLanguage?.(code),translateAnnouncement(route.source==='de'?'Bitte nehmen Sie Platz.':'Please take your seats.',signal,code)]),new Promise((_resolve,reject)=>signal.addEventListener('abort',()=>reject(signal.reason),{once:true}))])}).catch(()=>{warmedLanguages.delete(code)})}};
   const reload=()=>{const revision=++readRevision;void bridge.readSettings().then(value=>{if(disposed||revision!==readRevision)return;settings=normalizeAnnouncementSettings(value);warmUp();tick()}).catch(()=>{settings=normalizeAnnouncementSettings(null);run.cancel();if(!disposed)useSpeechStatus.setState({message:'Ansageneinstellungen konnten nicht geladen werden.'})})};
   tickRef.current=tick;
   const deviceChanged=()=>run.cancel();

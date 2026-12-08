@@ -3223,7 +3223,19 @@
     "operatorSource_a5046ec4c60a2686": "Standardübergang und Song-Scrolling für neue Folien.",
     "operatorSource_382163c7e4679921": "Tastenkombinationen für häufige Aktionen.",
     "operatorSource_c257949195991b69": "Vorschau, Liveansicht, MAIN-Infoleiste und Timeline.",
-    "operatorSource_ecac853b38b1e2d3": "Wohin Musik, Videos und Ansagen ausgegeben warrt."
+    "operatorSource_ecac853b38b1e2d3": "Wohin Musik, Videos und Ansagen ausgegeben warrt.",
+    "operatorSource_397235022f38f78c": "Angemeldet über {pc}, {time}.",
+    "operatorSource_42b28faf910aa20d": "Die Anmeldung dieses PCs wird beim nächsten Verbinden für alle Regie-PCs übernommen.",
+    "operatorSource_1ec84257f72de064": "Die GitHub-Anmeldung dieses PCs darf im Repository GottesdienstRegie-Media keine Freigabe einrichten. Bitte Schreib- und Workflow-Rechte prüfen.",
+    "operatorSource_ee7012d4640abe68": "Die YouTube-Anmeldung gilt für alle Regie-PCs.",
+    "operatorSource_6e681cc2526b8728": "Die gemeinsame YouTube-Anmeldung is ungültig. Bitte an einem Regie-PC neu mit YouTube verbinden.",
+    "operatorSource_2c9096aae0a13458": "Die gemeinsame YouTube-Anmeldung konnte nich abgeglichen warrt.",
+    "operatorSource_48ad1baed7d9b466": "Die gemeinsame YouTube-Anmeldung wird über GitHub für diesen PC bereitgestellt. Das dauert meist eine bis zwei Minuten.",
+    "operatorSource_292d5b17d361a0dd": "Einmal an einem beliebigen Regie-PC mit YouTube verbinden – alle annern PCs übernehmen die Anmeldung automatisch.",
+    "operatorSource_a2796daf87b35415": "Für die gemeinsame YouTube-Anmeldung muss Git mit een GitHub-Anmeldung eingerichtet sein.",
+    "operatorSource_05eb84946af8b416": "Gemeinsame YouTube-Anmeldung entfernen? Jeder PC behält die Anmeldung, die er schon hat; neue PCs bekommen sie nich mehr automatisch.",
+    "operatorSource_c3c2916b31c0e3a0": "GitHub is gerade nich erreichbar. Die YouTube-Anmeldung wird später abgeglichen.",
+    "operatorSource_6c746fe98d166844": "Jetzt abgleichen"
   },
   "native": {
     "updateAvailableTitle": "Neei Version is to kriegen",
