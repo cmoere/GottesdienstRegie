@@ -24,3 +24,13 @@ it('skips links removed during live playback within the loop and refuses a stale
 it('never enters a service countdown merely because the last social link was removed',async()=>{
  const {skipEmptySocialTake}=await import('./navigation');const item=createServiceItem('socialNetworks',{sectionId:'pre'}),countdown=createServiceItem('countdown',{sectionId:'service'});usePresentation.setState({items:[item,countdown],onAir:true,liveItemId:item.id,liveSlideId:item.slides[0].id,liveTransitionRevision:20,liveTimerPausedSlideId:undefined});skipEmptySocialTake(item.id,item.slides[0].id,20);expect(usePresentation.getState().liveItemId).toBe(item.id);expect(usePresentation.getState().liveTimerPausedSlideId).toBe(item.slides[0].id);
 });
+it('offers more networks with their own brand symbols and recognises pasted links',async()=>{
+ const {detectSocialPlatform,socialPlatforms}=await import('./model');
+ expect(socialPlatforms.map(p=>p.id)).toEqual(expect.arrayContaining(['instagram','x','threads','bluesky','mastodon','spotify','discord','website']));
+ expect(detectSocialPlatform('https://www.instagram.com/gemeinde')).toBe('instagram');
+ expect(detectSocialPlatform('https://music.youtube.com/channel/1')).toBe('youtubemusic');
+ expect(detectSocialPlatform('https://bsky.app/profile/gemeinde')).toBe('bluesky');
+ expect(detectSocialPlatform('https://example.org')).toBeUndefined();
+ const view=render(<SocialNetworksView properties={{socialLinks:JSON.stringify([{platform:'instagram',url:'https://instagram.com/g'}])}}/>);
+ expect(view.container.querySelector('[data-social-icon="instagram"] svg path')?.getAttribute('d')?.length).toBeGreaterThan(100);
+});

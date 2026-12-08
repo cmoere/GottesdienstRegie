@@ -11,7 +11,7 @@ import {ActiveClockLoopView} from './clockLoop/ClockLoopView';
 import {normalizeClockSettings} from './clockLoop/model';
 import {paginateReducedMotionEvents} from './eventPagination';
 import {EventScrollViewport,useEventPresentationClock} from './EventScrollViewport';
-import {prepareEventOverview} from './eventOverviewPresentation';
+import {prepareEventOverview,EVENT_TABLE_ROWS_PER_PAGE} from './eventOverviewPresentation';
 import {EventOverviewTable} from './EventOverviewTable';
 import {prepareAnnouncementPages} from './announcementDesign';
 import {buildAnnouncementSlide} from './announcementLive';
@@ -549,7 +549,8 @@ function EventLoopElement({
   live?:boolean;
 }) {
   const [startedAt]=useState(()=>Date.now());
-  const {elapsed}=useEventPresentationClock(Number(properties.eventStartedAtMs)||startedAt);
+  // The table design turns pages instead of scrolling, so it needs a steady one-second clock.
+  const {elapsed}=useEventPresentationClock(Number(properties.eventStartedAtMs)||startedAt,false,normalizeEventSlideSettings(properties).design==='table');
   const [events, setEvents] = useState<LatestPublicEvent[]>(() =>
     getLatestPublicEvents(),
   );
@@ -563,16 +564,16 @@ function EventLoopElement({
   }, [live]);
   const [reducedMotion,setReducedMotion]=useState(()=>window.matchMedia?.("(prefers-reduced-motion: reduce)").matches??false);
   useEffect(()=>{const query=window.matchMedia?.("(prefers-reduced-motion: reduce)");const update=()=>setReducedMotion(query?.matches??false);query?.addEventListener("change",update);return()=>query?.removeEventListener("change",update)},[]);
-  const pageDurationMs=8000;
-  const eventPage=Math.floor(elapsed/pageDurationMs);
   const settings = normalizeEventSlideSettings(properties),
     source = !live&&events.length
       ? { ...properties, eventItemsJson: JSON.stringify(events) }
       : properties,
     allItems = eventSlideItems(source),
     prepared=prepareEventOverview(source),
-    pages=reducedMotion?(settings.design==='table'?Array.from({length:Math.ceil(allItems.length/5)},(_,index)=>allItems.slice(index*5,index*5+5)):paginateReducedMotionEvents(allItems,prepared.titleWidth)):[],
-    items=reducedMotion?(pages[eventPage%pages.length]??[]):allItems;
+    pageDurationMs=prepared.pageDurationMs??8000,
+    eventPage=Math.floor(elapsed/pageDurationMs),
+    pages=settings.design==='table'?Array.from({length:Math.max(1,Math.ceil(allItems.length/EVENT_TABLE_ROWS_PER_PAGE))},(_,index)=>allItems.slice(index*EVENT_TABLE_ROWS_PER_PAGE,(index+1)*EVENT_TABLE_ROWS_PER_PAGE)):reducedMotion?paginateReducedMotionEvents(allItems,prepared.titleWidth):[],
+    items=settings.design==='table'||reducedMotion?(pages[eventPage%pages.length]??[]):allItems;
   return (
     <div
       data-reduced-motion={reducedMotion}
@@ -584,7 +585,7 @@ function EventLoopElement({
       }}
     >
       {settings.design==="table"?(properties.eventHeaderVisible!==false&&<EventOverviewHeader/>):<small>NÄCHSTE VERANSTALTUNGEN</small>}
-      {settings.design==='table'?<EventOverviewTable items={items} plan={prepared.plan} elapsed={elapsed} reduced={reducedMotion}/>:<EventScrollViewport plan={prepared.plan} elapsed={elapsed} reduced={reducedMotion}><div className="event-loop-list">
+      {settings.design==='table'?<EventOverviewTable key={eventPage%Math.max(1,pages.length)} items={items} elapsed={elapsed%pageDurationMs} reduced={reducedMotion}/>:<EventScrollViewport plan={prepared.plan} elapsed={elapsed} reduced={reducedMotion}><div className="event-loop-list">
         {items.map((event, index) => (
           <article key={`${event.title}:${event.details}:${index}`}>
             <b>{String("eventNumber" in event?event.eventNumber:index + 1).padStart(2, "0")}</b>

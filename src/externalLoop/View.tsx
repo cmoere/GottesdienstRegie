@@ -13,11 +13,13 @@ function ClubLogo({src,name}:{src?:string;name:string}){const [failed,setFailed]
 function date(value:string|null){if(!value)return '';const parsed=new Date(value);return Number.isFinite(parsed.getTime())?parsed.toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}):''}
 function time(value:string){return new Date(value).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}
 type Props={snapshot:ExternalSnapshot;startedAt:number;settings:ExternalSettings;staticPreview?:boolean};
-function Frame({snapshot,settings,elapsed,reduced}:{snapshot:ExternalSnapshot;settings:ExternalSettings;elapsed:number;reduced:boolean}){
+function Frame({snapshot,settings,elapsed,reduced,staticPreview=false}:{snapshot:ExternalSnapshot;settings:ExternalSettings;elapsed:number;reduced:boolean;staticPreview?:boolean}){
  const prepared=useMemo(()=>prepareExternalPresentation(snapshot,settings),[snapshot,settings]),payload=prepared.payload;
  if(payload.kind==='losung')return <LosungView payload={payload} durationSeconds={settings.durationSeconds} elapsed={elapsed} staticPreview={reduced}/>;
  if(payload.kind==='transit')return settings.kind==='transit'?<TransitView snapshot={snapshot} payload={payload} settings={settings} elapsed={elapsed} reduced={reduced}/>:null;
- if(payload.kind==='weather')return <WeatherView snapshot={snapshot} payload={payload} elapsed={elapsed} reduced={reduced}/>;
+ // The weather ambience follows the app's own "Bewegung reduzieren" setting only: Windows often reports reduced motion
+ // on hall PCs with animation effects switched off, which would freeze the weather slide.
+ if(payload.kind==='weather')return <WeatherView snapshot={snapshot} payload={payload} elapsed={elapsed} reduced={staticPreview}/>;
  if(payload.kind==='news')return <NewsStoryView snapshot={snapshot} entries={settings.kind==='news'&&settings.newsRotation!=='interval'?payload.entries.slice(0,1):payload.entries} durationSeconds={settings.kind==='news'&&settings.newsRotation==='interval'?settings.newsIntervalSeconds??20:settings.durationSeconds} fixedInterval={settings.kind==='news'&&settings.newsRotation==='interval'} elapsed={elapsed} reduced={reduced}/>;
  const pages=reduced?externalReducedPages(snapshot,settings):[],page=pages[Math.floor(elapsed/10000)%Math.max(1,pages.length)];
  const visible=(index:number)=>!page||page.some(row=>row.index===index);

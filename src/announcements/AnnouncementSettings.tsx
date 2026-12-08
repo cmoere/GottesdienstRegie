@@ -17,6 +17,7 @@ import {bundledVoices} from './voices';
 import {SpecialAnnouncementsPanel} from './SpecialAnnouncementsPanel';
 import {extraAnnouncementLanguages,type ExtraAnnouncementLanguage} from './languages';
 import {LanguageFlag} from './LanguageFlag';
+import {translateAnnouncement} from './translation';
 
 const service = new AnnouncementService();
 
@@ -113,7 +114,10 @@ export function AnnouncementSettings({bridge, rows}: {bridge?: AnnouncementSetti
       <legend>{tx('Weitere Ansagesprachen')}</legend>
       <p>{tx('Nach Deutsch und Englisch wird jede aktivierte Sprache nacheinander angesagt. Übersetzung und Stimme laufen lokal; beim ersten Aktivieren werden Stimme und Übersetzungsmodell einmalig geladen. Maschinelle Übersetzungen bitte mit der Tonprobe prüfen.')}</p>
       <div className="announcement-language-grid">
-        {extraAnnouncementLanguages.map(language=>{const checked=saved.extraLanguages?.includes(language.code)??false,state=voiceState[language.code];return <label key={language.code}><input type="checkbox" checked={checked} disabled={!ready||busy} onChange={event=>{const on=event.target.checked;setSaved(value=>({...value,extraLanguages:extraAnnouncementLanguages.map(item=>item.code).filter(code=>code===language.code?on:value.extraLanguages?.includes(code))}));setMessage('');if(on&&native?.prepareLanguage){setVoiceState(value=>({...value,[language.code]:'loading'}));void native.prepareLanguage(language.code).then(()=>{if(alive.current)setVoiceState(value=>({...value,[language.code]:'ready'}))}).catch(()=>{if(alive.current)setVoiceState(value=>({...value,[language.code]:'failed'}))})}}}/><LanguageFlag code={language.code}/><span>{tx(language.label)} <span lang={language.code} className="announcement-language-native">{language.native}</span>{state==='loading'?<small> · {tx('Stimme wird geladen …')}</small>:state==='failed'?<small role="alert"> · {tx('Stimme konnte nicht geladen werden. Internetverbindung prüfen.')}</small>:null}</span></label>})}
+        {extraAnnouncementLanguages.map(language=>{const checked=saved.extraLanguages?.includes(language.code)??false,state=voiceState[language.code];return <label key={language.code}><input type="checkbox" checked={checked} disabled={!ready||busy} onChange={event=>{const on=event.target.checked,next=extraAnnouncementLanguages.map(item=>item.code).filter(code=>code===language.code?on:saved.extraLanguages?.includes(code));setSaved(value=>({...value,extraLanguages:next}));setMessage('');
+          // Saved at once (no separate save click), then voice and translation model are loaded so the next announcement can use them.
+          void save({extraLanguages:next});
+          if(on){setVoiceState(value=>({...value,[language.code]:'loading'}));const sample=language.translation.source==='de'?'Bitte nehmen Sie Platz.':'Please take your seats.';void Promise.all([native?.prepareLanguage?native.prepareLanguage(language.code):Promise.resolve(),translateAnnouncement(sample,new AbortController().signal,language.code)]).then(()=>{if(alive.current)setVoiceState(value=>({...value,[language.code]:'ready'}))}).catch(()=>{if(alive.current)setVoiceState(value=>({...value,[language.code]:'failed'}))})}}}/><LanguageFlag code={language.code}/><span>{tx(language.label)} <span lang={language.code} className="announcement-language-native">{language.native}</span>{state==='loading'?<small> · {tx('Stimme wird geladen …')}</small>:state==='ready'?<small> · {tx('Bereit')}</small>:state==='failed'?<small role="alert"> · {tx('Stimme konnte nicht geladen werden. Internetverbindung prüfen.')}</small>:null}</span></label>})}
         <label className="announcement-language-unavailable"><input type="checkbox" checked={false} disabled/><LanguageFlag code="gsw"/><span>{tx('Schweizerdeutsch')} <small>· {tx('Nicht verfügbar: Es gibt keine freie Offline-Stimme und kein Übersetzungsmodell für Schweizerdeutsch.')}</small></span></label>
       </div>
     </fieldset>

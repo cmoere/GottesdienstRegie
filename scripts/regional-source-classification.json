@@ -14717,6 +14717,24 @@
       "context": "ArrayLiteralExpression",
       "text": "Dear guests, please note: the start of today’s service is delayed by {expression1}.",
       "reason": "2026-12-07: Spoken visitor delay and early-start announcement with the approximate shift (circa, rounded to five minutes), station-announcement style; German with English version by design."
+    },
+    "source.92b2754f713c01d061ce.1": {
+      "source": "src/announcements/AnnouncementSettings.tsx",
+      "context": "ConditionalExpression",
+      "text": "Bitte nehmen Sie Platz.",
+      "reason": "2026-12-08: Never shown: sample sentence sent to the translation model when an extra announcement language is ticked, so the model and voice are downloaded before the first real announcement. Source language input, not operator UI."
+    },
+    "source.30b26882cd0df979e250.1": {
+      "source": "src/announcements/AnnouncementSettings.tsx",
+      "context": "ConditionalExpression",
+      "text": "Please take your seats.",
+      "reason": "2026-12-08: Never shown: English sample sentence used to prefetch translation for extra announcement languages that translate from English. Source language input, not operator UI."
+    },
+    "source.87e80f206423b836eb9f.1": {
+      "source": "src/announcements/AutomaticAnnouncements.tsx",
+      "context": "property:message",
+      "text": "Ansage in weiteren Sprachen nicht möglich. Internetverbindung beim ersten Laden prüfen.",
+      "reason": "2026-12-08: Canonical operator speech status; AnnouncementSettings renders it through tx(status). Registered in operatorSourceTemplates with all regional packs."
     }
   },
   "reviewedTechnicalFiles": {
@@ -14789,8 +14807,8 @@
       "reason": "Manually read in full 2026-10-19: Output animation/clock and CSS reduced-motion media-query tokens only; no operator prose. Any source content change revokes this exact review. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/PostProgramRoomNotice.tsx": {
-      "sha256": "89faaa202ad2cd69425bf8acb84346a4d98686f896bc7eb65932141c377dbaeb",
-      "reason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
+      "sha256": "211fe5c3bb92d444b286420168e22116056f87f860da9f70f55f9a461fc00733",
+      "reason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI."
     },
     "src/CountdownView.tsx": {
       "sha256": "d1f2996e0154840ac173a6fd7ad3eb2e5344b466d0dedd5c3d5d207e2d441a9a",
@@ -14889,8 +14907,8 @@
       "reason": "Reviewed entire module: visitor announcement scroll composition, supplied public content and geometry only. No settings or other operator controls in this module. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/SlideRenderer.tsx": {
-      "sha256": "42d862406fe222aded3fbe1019479ba12a29497c37e06910a1bc01bc67ea5978",
-      "reason": "Reviewed 0.99.26 additions: typed visitor loop dispatch for sermons and PGB mottos only. Existing visitor content, geometry and media tokens retain their canonical presentation purpose; no operator controls were added here. Reviewed 2026-12-06 diff: only the local SocialNetworksView import and loop dispatch were added; no renderer-owned literal or geometry changed. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. Reviewed 2026-12-07 diff: only the text-runs import, a textDecoration style value and the ImportedTextContent wrapper that renders imported PowerPoint text runs; no operator-visible text was added. Reviewed 2026-12-07 diff: entrance-animation style (withEntrance, keyframe names), cssDropShadow conversion, ImageElement with crop/shape/outline and the vector-image hook; CSS tokens and identifiers only, no operator-visible text."
+      "sha256": "734b186427657c0f9e698ae54fdea6a5c6ac18e6c8367f4cc00ed711b33e1403",
+      "reason": "Reviewed 0.99.26 additions: typed visitor loop dispatch for sermons and PGB mottos only. Existing visitor content, geometry and media tokens retain their canonical presentation purpose; no operator controls were added here. Reviewed 2026-12-06 diff: only the local SocialNetworksView import and loop dispatch were added; no renderer-owned literal or geometry changed. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. Reviewed 2026-12-07 diff: only the text-runs import, a textDecoration style value and the ImportedTextContent wrapper that renders imported PowerPoint text runs; no operator-visible text was added. Reviewed 2026-12-07 diff: entrance-animation style (withEntrance, keyframe names), cssDropShadow conversion, ImageElement with crop/shape/outline and the vector-image hook; CSS tokens and identifiers only, no operator-visible text. 2026-12-08: Event table design now pages six rows per page instead of scrolling; only paging wiring changed, no new operator text."
     },
     "src/languageCatalog.ts": {
       "sha256": "f01c17273e48b2e62eabca71cd1a3f7b5c7d7fe69cc0c8a042f5df36006e7a31",
@@ -14901,8 +14919,8 @@
       "reason": "Reviewed 2026-10-29: versioned terms document data (TERMS_VERSION/effective date, sections, existing language editions and plain-document export), not operator controls. Regional interface selection does not rewrite the published document body or its version. Consent/dialog controls live outside this module and remain independently inventoried/localized. No terms content or acceptance behavior was changed."
     },
     "src/externalLoop/View.tsx": {
-      "sha256": "559b308b58b8ee2017127c8d3919f29bc4a072ce3953226db6d12c93d8f4993b",
-      "reason": "Reviewed 0.99.26: additional visitor-only motto renderer and its synchronized presentation clock. Football/provider presentation remains unchanged; no operator controls."
+      "sha256": "a5ff12b6da028cdeaec3eb5e44e437de1926d30fe53a8f982594523de88aaa3e",
+      "reason": "Reviewed 0.99.26: additional visitor-only motto renderer and its synchronized presentation clock. Football/provider presentation remains unchanged; no operator controls. 2026-12-08: Weather scenes animate regardless of the OS reduced-motion setting (only the static editor preview stays still); no new text."
     },
     "src/externalLoop/WeatherView.tsx": {
       "sha256": "ed4ebdf365303995007175e496a6f26aee720d641f4dd01c2269efe3e73f6a84",
@@ -14991,6 +15009,10 @@
     "src/announcements/LanguageFlag.tsx": {
       "sha256": "09b8ef50ce8f7203b65c53e635e0412a8bfbfdae8371493aa1191c2cef5fcc53",
       "reason": "2026-12-07: Decorative SVG flag geometry and colours beside announcement language checkboxes; aria-hidden, no text."
+    },
+    "src/socialNetworks/brandIcons.ts": {
+      "sha256": "96ab483b0f52b6be11877912c64671386d1f1967cdb316cd7360a60b3cd88bee",
+      "reason": "2026-12-08: Generated brand icon data from simple-icons (CC0): official network names (Instagram, YouTube, …) and SVG path geometry. Brand names are proper names and must not be translated or rewritten in dialect; path data is geometry."
     }
   }
 }

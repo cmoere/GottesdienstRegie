@@ -86,7 +86,6 @@
 @keyframes weather-wind-flow{0%,100%{transform:translateX(-2px);opacity:.65}50%{transform:translateX(3px);opacity:1}}
 @keyframes weather-cloud-drift{0%,100%{transform:translateX(-2px)}50%{transform:translateX(3px)}}
 @keyframes weather-storm-glow{0%,100%{opacity:.7}50%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.native-weather .weather-icon g{animation:none!important}}
 .native-weather>.weather-effect-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;opacity:.42}
 .native-weather>:not(.weather-effect-layer){position:relative;z-index:1}
 
@@ -129,7 +128,7 @@
 
 /* Weather ambience v2: layered sun rays, drifting clouds, slanted rain with splashes, swaying snow, lightning. */
 .weather-effect-layer{color:var(--weather-muted,#608f9a)}
-.weather-effect-layer :is(g,rect,circle,ellipse,path){animation-play-state:paused;animation-delay:calc(0ms - var(--weather-phase,0ms) - var(--particle-offset,0ms))}
+.weather-effect-layer :is(g,rect,circle,ellipse,path){animation-play-state:running;animation-delay:calc(0ms - var(--weather-phase,0ms) - var(--particle-offset,0ms))}
 .weather-effect-rays{animation:wfx-spin 120s linear infinite;transform-box:fill-box;transform-origin:center}
 .weather-effect-sun .weather-effect-halo,.weather-effect-night .weather-effect-halo{animation:wfx-breathe 14s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .weather-effect-star{animation:wfx-twinkle var(--particle-speed,5s) ease-in-out infinite}
@@ -155,7 +154,7 @@
 @keyframes wfx-flash{0%,61%,63.5%,66%,100%{opacity:0}62%,64.5%{opacity:.75}}
 .weather-effect-layer[data-reduced-motion=true] :is(g,rect,circle,ellipse,path){animation:none!important}
 .weather-effect-layer[data-reduced-motion=true] :is(.weather-effect-flash,.weather-effect-bolt){opacity:0}
-@media(prefers-reduced-motion:reduce){.weather-effect-layer :is(g,rect,circle,ellipse,path){animation:none!important}.weather-effect-layer :is(.weather-effect-flash,.weather-effect-bolt){opacity:0}}
+
 .weather-effect-snow{color:#f2f7fa}.weather-effect-rain,.weather-effect-splash{color:#b9d1dc}
 /* Weather ambience v2 extras: rainbow after showers, snow drift, frost, wind-blown leaves, meteors and light motes. */
 .weather-effect-rainbow{animation:wfx-rainbow 24s ease-in-out infinite}

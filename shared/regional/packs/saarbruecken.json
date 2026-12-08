@@ -3091,7 +3091,13 @@
     "operatorSource_1a97b202b4de62e2": "{value1} Folie",
     "operatorSource_41425e36bbf36d6b": "Geschätzt Lesedauer",
     "operatorSource_21dc521841312d20": "Feieralarm",
-    "operatorSource_f80ba2f3cdb42334": "Amokalarm"
+    "operatorSource_f80ba2f3cdb42334": "Amokalarm",
+    "operatorSource_b84e2b35de138536": "Mindeschtens 60 Sekunde se siehn.",
+    "operatorSource_380d127605c6336a": "Sechs Veranstaltunge pro Seit, e nei Seit alle zeh Sekunde.",
+    "operatorSource_53ad6c44b447a0fb": "Systemfolie",
+    "operatorSource_d61b4f724c98e2b1": "Nägschde Veranstaltunge",
+    "operatorSource_928e7b2c567aa29f": "Vorschau mit Beispieldate",
+    "operatorSource_043e8c6e191a1166": "Aansaa in weitere Sprooche geht net. Internetverbindung beim erschde Laade priefe."
   },
   "native": {
     "updateAvailableTitle": "Neie Version is do",

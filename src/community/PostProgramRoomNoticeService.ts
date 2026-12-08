@@ -17,7 +17,8 @@ export function preparePostEventPresentation(events:PostProgramEventRow[]){
  const reducedMotionPages:PreparedPostRow[][]=[];let page:PreparedPostRow[]=[],usedHeight=0;
  for(const event of events){const titleLines=wrapEventText(postEventTitle(event),widths[2],46.08),roomLines=wrapEventText(event.room,widths[3],46.08);for(let offset=0;offset<Math.max(titleLines.length,roomLines.length);offset+=6){const title=titleLines.slice(offset,offset+6),room=roomLines.slice(offset,offset+6),lines=Math.max(1,title.length,room.length),height=Math.max(103.68,lines*64.512+39.4);if(usedHeight+height>808.176&&page.length){reducedMotionPages.push(page);page=[];usedHeight=0}page.push({...event,status:event.status??'normal',title:title.join('\n'),room:room.join('\n'),lines});usedHeight+=height}}
  if(page.length)reducedMotionPages.push(page);
- return {scrollPlan,reducedMotionPages,minDurationMs:Math.max(scrollPlan.minDurationMs,reducedMotionPages.length*12000)};
+ // The notice turns pages of six rows every ten seconds; every page must be shown once.
+ return {scrollPlan,reducedMotionPages,minDurationMs:Math.max(scrollPlan.minDurationMs,reducedMotionPages.length*12000,Math.ceil(events.length/6)*10000)};
 }
 export type PresentationEventLink={presentationId?:string;linkedEventKey?:string;eventLink?:{eventKey?:string}};
 export type PostProgramTestScenario=TestEventScenario;

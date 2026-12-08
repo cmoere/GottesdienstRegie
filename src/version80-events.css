@@ -134,3 +134,13 @@
 .event-table-row [data-cancelled=true]{color:#d40000}
 .event-table-row [data-cancelled=true] .event-table-title,.event-table-row .event-table-time[data-cancelled=true],.event-table-row .event-table-room[data-cancelled=true]{text-decoration:line-through;text-decoration-color:#d40000;text-decoration-thickness:.09em}
 .event-table-cancelled-badge{flex:none;padding:.1em .45em;border-radius:.3em;background:#d40000;color:#fff;font-size:.62em;font-weight:800;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+/* v0.99.41: the table fills the whole slide and turns pages (no vertical scrolling). */
+.event-loop-surface.event-design-table{display:flex;flex-direction:column;padding:0!important}
+.event-loop-surface.event-design-table>.event-overview-table{flex:1 1 auto;display:flex;flex-direction:column;width:100%;min-height:0}
+.event-overview-table>.event-table-page{flex:1 1 auto;height:auto!important;min-height:0;overflow:hidden;animation:event-page-in .6s ease-out both}
+.event-overview-table>.event-table-page>[role=rowgroup]{display:grid;grid-template-rows:repeat(var(--event-rows,6),1fr);height:100%}
+.event-overview-table>.event-table-page .event-table-row{height:auto!important;min-height:0}
+@keyframes event-page-in{from{opacity:0;transform:translateY(1.5%)}to{opacity:1;transform:none}}
+.event-loop-surface[data-reduced-motion=true] .event-table-page{animation:none}
+.event-loop-surface.event-design-table .event-table-row{grid-template-columns:16% 13% 53% 18%}
+.event-loop-surface.event-design-table .event-table-date,.event-loop-surface.event-design-table .event-table-time{white-space:nowrap}

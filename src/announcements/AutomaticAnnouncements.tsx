@@ -72,6 +72,7 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
   const indicator=(active:boolean)=>{useSpeechStatus.setState({active});void bridge.setIndicator!(active).catch(()=>{})};
   const run=new AnnouncementRun({
    translate:translateAnnouncement,extraLanguages:()=>settings.extraLanguages??[],
+   extraFailed:()=>{if(!disposed)useSpeechStatus.setState({message:'Ansage in weiteren Sprachen nicht möglich. Internetverbindung beim ersten Laden prüfen.'})},
    synthesize:(text,language)=>bridge.synthesize!(text,language),cancelSynthesis:()=>{void bridge.cancel!().catch(()=>{})},
    duck:percent=>backgroundAudioEngine.setAnnouncementDucking(percent),indicator,
    play:async(kind,data,signal,playing)=>{

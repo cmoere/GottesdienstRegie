@@ -1,4 +1,4 @@
-import {useId,type CSSProperties} from 'react';
+import {useId,useRef,type CSSProperties} from 'react';
 import {weatherAppearance} from './weatherCondition';
 
 /** Deterministic pseudo-random positions: the same frame looks identical on every output. */
@@ -11,17 +11,20 @@ function Cloud({x,y,scale,fill}:{x:number;y:number;scale:number;fill:string}){
 
 /**
  * Ambient graphics share the prepared slide epoch; no independent random animation clock.
- * Every moving group is paused and positioned by a negative delay from --weather-phase.
+ * Every moving group starts at a negative delay from --weather-phase (taken once on mount) and then runs.
  */
 export function WeatherEffects({code,wind,elapsed=0,reduced=false,isDay=true}:{code:number;wind:number;elapsed?:number;reduced?:boolean;isDay?:boolean}){
  const id=useId().replace(/:/g,''),{kind,windy}=weatherAppearance(code,wind);
+ // The shared slide phase only sets the starting point; afterwards the animations run freely. Changing the
+ // delay on every frame would restart them, which made the ambience look frozen.
+ const startPhase=useRef<number|null>(null);if(startPhase.current===null)startPhase.current=Math.max(0,elapsed);
  const rain=['rain','freezing-rain','thunder'].includes(kind),drizzle=kind==='drizzle',hail=kind==='hail',snow=kind==='snow',fog=kind==='fog';
  const cloudy=['cloud','partly-cloudy','thunder','rain','drizzle','freezing-rain','hail','snow'].includes(kind)||windy,clear=kind==='sun'||kind==='partly-cloudy',storm=kind==='thunder'||kind==='hail';
  const speed=Math.max(0,Math.min(90,wind)),slant=Math.round(speed/90*260),cloudColor=storm?'#56606b':isDay?'#e6edf1':'#7e93a6';
  const heavy=[65,67,75,82,86,99].includes(code),showers=[80,81,82].includes(code),freezing=kind==='freezing-rain'||[56,57,66,67].includes(code);
  const drops=rain?(heavy?74:54):drizzle?40:0,flakes=snow?(heavy?72:46):0,stones=hail?34:0;
  const leaves=windy&&!rain&&!drizzle&&!snow&&!hail&&!fog,motes=isDay&&kind==='sun'&&!windy;
- return <svg className="weather-effect-layer" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-weather-effect={kind} data-is-day={isDay} data-reduced-motion={reduced} style={style({'--weather-phase':Math.max(0,elapsed)+'ms','--weather-wind':speed/90,'--weather-slant':slant+'px'})}>
+ return <svg className="weather-effect-layer" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-weather-effect={kind} data-is-day={isDay} data-reduced-motion={reduced} style={style({'--weather-phase':startPhase.current+'ms','--weather-wind':speed/90,'--weather-slant':slant+'px'})}>
   <defs>
    <radialGradient id={id+'-halo'}><stop stopColor={isDay?'#ffe2a3':'#dfe9f2'} stopOpacity=".95"/><stop offset=".35" stopColor={isDay?'#ffc864':'#a9c3d8'} stopOpacity=".4"/><stop offset="1" stopColor={isDay?'#ffc864':'#a9c3d8'} stopOpacity="0"/></radialGradient>
    <linearGradient id={id+'-ray'} x1="0" x2="1"><stop stopColor="#fff2cc" stopOpacity=".55"/><stop offset="1" stopColor="#fff2cc" stopOpacity="0"/></linearGradient>

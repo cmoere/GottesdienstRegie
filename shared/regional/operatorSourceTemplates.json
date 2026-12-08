@@ -1936,5 +1936,11 @@
   "operatorSource_1a97b202b4de62e2": "{value1} Folien",
   "operatorSource_41425e36bbf36d6b": "Geschätzte Lesedauer",
   "operatorSource_21dc521841312d20": "Feueralarm",
-  "operatorSource_f80ba2f3cdb42334": "Amokalarm"
+  "operatorSource_f80ba2f3cdb42334": "Amokalarm",
+  "operatorSource_b84e2b35de138536": "Mindestens 60 Sekunden sichtbar.",
+  "operatorSource_380d127605c6336a": "Sechs Veranstaltungen pro Seite, neue Seite alle zehn Sekunden.",
+  "operatorSource_53ad6c44b447a0fb": "Systemfolie",
+  "operatorSource_d61b4f724c98e2b1": "Nächste Veranstaltungen",
+  "operatorSource_928e7b2c567aa29f": "Vorschau mit Beispieldaten",
+  "operatorSource_043e8c6e191a1166": "Ansage in weiteren Sprachen nicht möglich. Internetverbindung beim ersten Laden prüfen."
 }

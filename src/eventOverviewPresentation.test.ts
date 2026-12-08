@@ -14,21 +14,17 @@ describe('event overview scrolling',()=>{
   // jsdom estimates 22 × 34 = 748px: fits the 759.52px title column.
   expect(prepared.plan.endPauseMs).toBe(5000);
  });
- it('keeps the first long title visible until its complete horizontal reading finishes',()=>{
+ it('pages the table six rows at a time and keeps each page until its longest title has been read',()=>{
   const title='A'.repeat(100);
   const prepared=prepareEventOverview({eventLimit:8,eventItemsJson:JSON.stringify(Array.from({length:8},(_,i)=>({title:i===0?title:`Termin ${i}`,effectiveStart:'2026-10-13T12:00:00Z'})))});
-  expect(prepared.plan.startPauseMs).toBeCloseTo(85442.286,2);
-  const speed=prepared.plan.distance/prepared.plan.travelMs;
-  expect(564/speed+0.001).toBeGreaterThanOrEqual(prepared.plan.endPauseMs);
+  expect(prepared.plan.distance).toBe(0);
+  expect(prepared.pageDurationMs).toBe(80000);
+  expect(prepared.minDurationMs).toBe(2*80000);
  });
- it('holds the default table long enough to read all overflowing rows',()=>{
+ it('uses ten seconds per page for short table titles',()=>{
   const prepared=prepareEventOverview({eventLimit:8,eventItemsJson:JSON.stringify(Array.from({length:8},(_,i)=>({title:`Termin ${i+1}`,effectiveStart:'2026-10-13T12:00:00Z'})))});
-  expect(prepared.plan.distance).toBe(388);
-  expect(prepared.minDurationMs).toBeGreaterThanOrEqual(29400);
- });
- it('adds reading time for long single-line table titles',()=>{
-  const prepared=prepareEventOverview({eventItemsJson:JSON.stringify([{title:'A'.repeat(100),effectiveStart:'2026-10-13T12:00:00Z'}])});
-  expect(prepared.minDurationMs).toBeCloseTo(90442.286,2);
+  expect(prepared.pageDurationMs).toBe(10000);
+  expect(prepared.minDurationMs).toBe(20000);
  });
  it('extends the timer until all overflowing rows have crossed the viewport',()=>{
   const prepared=prepareEventOverview({eventDesign:'timeline',eventLimit:8,eventItemsJson:JSON.stringify(Array.from({length:8},(_,i)=>({title:`Veranstaltung ${i+1}`,effectiveStart:'2026-10-13T12:00:00Z'})))});

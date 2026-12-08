@@ -1,5 +1,6 @@
 import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest';
 import {act,cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react';
+vi.mock('./translation',()=>({translateAnnouncement:vi.fn(async()=>'ok')}));
 import {AnnouncementSettings} from './AnnouncementSettings';
 import type {AnnouncementSettings as Settings} from './settings';
 import {usePreferences} from '../preferences';
@@ -9,6 +10,17 @@ beforeEach(()=>usePreferences.setState({language:'de',germanRegion:null}));
 afterEach(()=>{cleanup();usePreferences.setState(savedPreferences,true)});
 
 describe('inactive announcement preparation settings',()=>{
+ it('saves an extra announcement language at once and prepares its voice',async()=>{
+  let stored:Settings={...initial,voiceAccepted:true,speakerId:0};
+  const prepareLanguage=vi.fn(async()=>undefined);
+  render(<AnnouncementSettings rows={[]} bridge={{readSettings:async()=>stored,writeSettings:async (value:Settings)=>{stored=value;return value},engineStatus:async()=>({ready:true,name:'Stimmen verfügbar'}),prepareLanguage} as never}/>);
+  const danish=await screen.findByRole('checkbox',{name:/Dänisch/});
+  await waitFor(()=>expect(danish).toBeEnabled());
+  fireEvent.click(danish);
+  await waitFor(()=>expect(stored.extraLanguages).toEqual(['da']));
+  expect(prepareLanguage).toHaveBeenCalledWith('da');
+  expect(await screen.findByText(/Bereit/)).toBeInTheDocument();
+ });
  it('shows only the fixed chime and discards an obsolete saved gong choice',async()=>{
   const writeSettings=vi.fn(async(value:Settings)=>value);
   render(<AnnouncementSettings rows={[]} bridge={{readSettings:async()=>({...initial,gongId:'soft'}),writeSettings}}/>);

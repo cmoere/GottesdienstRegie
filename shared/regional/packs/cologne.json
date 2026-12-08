@@ -3091,7 +3091,13 @@
     "operatorSource_1a97b202b4de62e2": "{value1} Folie",
     "operatorSource_41425e36bbf36d6b": "Jeschätzte Lesedauer",
     "operatorSource_21dc521841312d20": "Füüralarm",
-    "operatorSource_f80ba2f3cdb42334": "Amokalarm"
+    "operatorSource_f80ba2f3cdb42334": "Amokalarm",
+    "operatorSource_b84e2b35de138536": "Winnichstens 60 Sekunde ze sinn.",
+    "operatorSource_380d127605c6336a": "Sechs Veranstaltunge pro Sigg, en neu Sigg all zehn Sekunde.",
+    "operatorSource_53ad6c44b447a0fb": "Systemfolie",
+    "operatorSource_d61b4f724c98e2b1": "Nächste Veranstaltunge",
+    "operatorSource_928e7b2c567aa29f": "Vürschau met Beispilldate",
+    "operatorSource_043e8c6e191a1166": "Aansag en wiggere Sprooche jeiht nit. Internetverbindung beim eetste Lade prööfe."
   },
   "native": {
     "updateAvailableTitle": "En neue Version es do",

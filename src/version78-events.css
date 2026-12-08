@@ -27,3 +27,44 @@
 .post-program-struck{color:#ff4d4d;text-decoration:line-through;text-decoration-thickness:.09em}
 .post-program-row[data-cancelled=true] .post-program-struck span{text-decoration:line-through}
 .post-program-cancelled{align-self:flex-start;padding:.05em .4em;border-radius:.25em;background:#d40000;color:#fff;font-size:.55em;font-style:normal;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+/* v0.99.41: room notice turns pages (six rows), shows a clock and a calmer leave screen. */
+.post-program-room-notice>header{display:flex;align-items:center;justify-content:space-between;gap:1em}
+.post-program-clock{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.post-program-page{flex:1 1 auto;min-height:0;display:grid;grid-template-rows:repeat(var(--post-rows,6),1fr);animation:post-program-page-in .6s ease-out both}
+.post-program-page>.post-program-row{height:auto;min-height:0}
+.post-program-body[data-reduced-motion="true"] .post-program-page{animation:none}
+@keyframes post-program-page-in{from{opacity:0;transform:translateY(1.5%)}to{opacity:1;transform:none}}
+.post-program-title-line{display:flex;align-items:center;gap:.4em;min-width:0}
+.post-program-title-line>.post-program-cancelled{align-self:center;flex:none}
+.post-program-title-line>.post-program-title{min-width:0;overflow:hidden}
+.post-program-room-notice .post-program-reason{display:block;letter-spacing:normal;text-transform:none;font-family:inherit;color:#aab4b9;margin-top:.15em}
+.post-program-footer{flex:none;display:flex;justify-content:space-between;padding-top:calc(.8 * var(--output-layout-unit,1cqw));border-top:1px solid #ffffff45;color:#b8c3c6;font-size:calc(1.15 * var(--output-layout-unit,1cqw))}
+.post-program-leave{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2.4 * var(--output-layout-unit,1cqw));text-align:center}
+.post-program-leave-icon{width:calc(9 * var(--output-layout-unit,1cqw));height:calc(9 * var(--output-layout-unit,1cqw));color:#699f3e;opacity:.95}
+.post-program-leave-icon svg{width:100%;height:100%}
+.post-program-room-notice .post-program-leave>p{font-size:calc(4.2 * var(--output-layout-unit,1cqw));font-weight:600;max-width:80%;line-height:1.25;padding:0}
+.post-program-room-notice .post-program-title-line,.post-program-room-notice .post-program-title-line>.post-program-title{font-size:1em;line-height:1.3}
+.post-program-room-notice .post-program-title-line>.post-program-title{font-weight:600}
+.post-program-room-notice .post-program-change{line-height:1.05}
+.post-program-room-notice .post-program-footer{font-size:calc(1.15 * var(--output-layout-unit,1cqw));line-height:1.2}
+.post-program-room-notice .post-program-leave-icon{font-size:calc(9 * var(--output-layout-unit,1cqw))}
+.post-program-room-notice .post-program-leave-icon>svg{width:1em;height:1em}
+.post-program-room-notice .post-program-leave{gap:calc(1.6 * var(--output-layout-unit,1cqw))}
+.post-program-room-notice .post-program-footer>span{font-size:inherit}
+/* Overview page of the protected room notice in the production workspace. */
+.production-workspace.production-empty.post-notice-overview{display:flex;flex-direction:column;gap:20px;padding:24px 28px;overflow:auto;align-items:stretch;justify-content:flex-start;text-align:left}
+.post-notice-overview-head h2{margin:8px 0 4px;font-size:22px;font-weight:650}
+.post-notice-overview-head p{margin:0;color:var(--text2)}
+.post-notice-overview-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(105,159,62,.16);color:#699f3e;font-size:12px;font-weight:600}
+.post-notice-overview-badge .ui-icon{font-size:14px}
+.post-notice-overview-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.post-notice-overview-body{grid-template-columns:1fr}}
+.post-notice-overview-preview{display:grid;gap:10px;min-width:0}
+.post-notice-overview-preview>small{color:var(--text2)}
+.post-notice-overview-frame{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 8px 28px rgba(0,0,0,.35);container-type:inline-size}
+.post-notice-overview-frame>.post-program-room-notice{--output-layout-unit:1cqw}
+.post-notice-overview-facts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.post-notice-overview-facts li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:10px;background:var(--surface2,rgba(127,127,127,.1));line-height:1.45}
+.post-notice-overview-facts .ui-icon{font-size:20px;color:#608f9a;margin-top:1px}
+.post-notice-overview-frame .post-program-room-notice>header>span,.post-notice-overview-frame .post-program-clock{font-size:inherit}
+.post-notice-overview-frame .post-program-room-notice .post-program-leave>p{font-size:calc(4.2 * var(--output-layout-unit,1cqw))}

@@ -3091,7 +3091,13 @@
     "operatorSource_1a97b202b4de62e2": "{value1} Folie",
     "operatorSource_41425e36bbf36d6b": "Gschätzti Läsduur",
     "operatorSource_21dc521841312d20": "Füüralarm",
-    "operatorSource_f80ba2f3cdb42334": "Amokalarm"
+    "operatorSource_f80ba2f3cdb42334": "Amokalarm",
+    "operatorSource_b84e2b35de138536": "Mindeschtens 60 Sekunde z'seh.",
+    "operatorSource_380d127605c6336a": "Sechs Veraastaltige pro Siite, e neui Siite alli zeh Sekunde.",
+    "operatorSource_53ad6c44b447a0fb": "Systemfolie",
+    "operatorSource_d61b4f724c98e2b1": "Nächschti Veraastaltige",
+    "operatorSource_928e7b2c567aa29f": "Vorschau mit Biispilldate",
+    "operatorSource_043e8c6e191a1166": "Aasag in wiitere Sprooche goht nit. Internetverbindig bim erschte Lade prüefe."
   },
   "native": {
     "updateAvailableTitle": "Neii Version verfügbar",

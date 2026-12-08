@@ -19,8 +19,8 @@ describe('event overview table',()=>{
   const motion={currentTime:0,cancel:vi.fn()};
   Object.defineProperty(HTMLElement.prototype,'animate',{configurable:true,value:()=>motion});
   const prepared=prepareEventOverview({eventItemsJson:JSON.stringify([{title:'Gebet',effectiveStart:'2020-01-01T18:00:00+01:00'}])});
-  const view=render(<EventOverviewTable items={prepared.items} plan={prepared.plan} elapsed={0}/>);
-  view.rerender(<EventOverviewTable items={prepared.items} plan={prepared.plan} elapsed={20000}/>);
+  const view=render(<EventOverviewTable items={prepared.items} elapsed={0}/>);
+  view.rerender(<EventOverviewTable items={prepared.items} elapsed={20000}/>);
   expect(motion.currentTime).toBe(20000);
  });
  it('renders separate date, time, title and room columns in the live output',()=>{
@@ -44,22 +44,19 @@ describe('event overview table',()=>{
   width=900;act(()=>resize());
   expect(animate).toHaveBeenCalledWith(expect.arrayContaining([expect.objectContaining({transform:'translateX(-600px)'})]),expect.objectContaining({easing:'linear',fill:'forwards'}));
   // A scaled preview must preserve the same reading speed as the 1920px output.
-  expect(animate.mock.calls[0][1].duration).toBeCloseTo(53401.143,2);
+  expect(animate.mock.calls[0][1].duration).toBeCloseTo(65067.429,2);
   expect(screen.getAllByText(title).at(-1)).toHaveStyle({whiteSpace:'nowrap'});
   vi.unstubAllGlobals();
  });
- it('starts the sixth title after its row has fully entered the vertical viewport',()=>{
-  vi.spyOn(HTMLElement.prototype,'clientWidth','get').mockReturnValue(300);
-  vi.spyOn(HTMLElement.prototype,'scrollWidth','get').mockReturnValue(900);
-  const animate=vi.fn((_frames:Keyframe[],_options:KeyframeAnimationOptions)=>({currentTime:0,cancel:vi.fn()}));
-  Object.defineProperty(HTMLElement.prototype,'animate',{configurable:true,value:animate});
+ it('shows six rows per page instead of scrolling and names only the room',()=>{
   const slide=tableSlide();
-  slide.elements[0].properties.eventLimit=8;
-  slide.elements[0].properties.eventItemsJson=JSON.stringify(Array.from({length:6},(_,index)=>({title:`Veranstaltung ${index}`,effectiveStart:'2020-01-01T18:00:00+01:00'})));
+  slide.elements[0].properties.eventLimit=10;
+  slide.elements[0].properties.eventItemsJson=JSON.stringify(Array.from({length:8},(_,index)=>({title:`Veranstaltung ${index}`,effectiveStart:'2020-01-01T18:00:00+01:00',effectiveLocation:'Saal, EG, Gemeindehaus',effectiveLocationDetails:{type:'room',roomId:'r1',name:'Saal',floor:'EG',building:'Gemeindehaus'}})));
   render(<SlideRenderer slide={slide} mode="live"/>);
-  const titleCalls=animate.mock.calls.filter(([frames])=>frames[0].transform==='translateX(0)');
-  expect(titleCalls).toHaveLength(6);
-  expect(titleCalls[5][1].delay).toBe(10800);
+  expect(screen.getAllByRole('row')).toHaveLength(7);
+  expect(screen.queryByText('Veranstaltung 6')).toBeNull();
+  expect(screen.getAllByText('Saal')).toHaveLength(6);
+  expect(screen.queryByText(/Gemeindehaus/)).toBeNull();
  });
  it('keeps full unbroken titles on reduced-motion pages',()=>{
   const media=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -73,7 +70,7 @@ describe('event overview table',()=>{
 describe('Saalscreen change markers',()=>{
  it('strikes the planned time and room, shows the new values in red and marks cancelled events',()=>{
   const items=[{title:'Royal Rangers',date:'Fr., 11.12.2026',time:'17:00–20:00',location:'Gemeindehaus, UG',status:'',cancelled:false,previousTime:'17:00–19:00',previousLocation:'Außengelände',reason:'Mehr Zeit für das Programm',details:'',coverUrl:''},{title:'Chorprobe',date:'Sa., 12.12.2026',time:'19:00–20:00',location:'Saal',status:'Fällt aus',cancelled:true,previousTime:'',previousLocation:'',reason:'',details:'',coverUrl:''}];
-  render(<EventOverviewTable items={items} plan={prepareEventOverview({loopType:'nextEvents',eventItemsJson:'[]'}).plan} elapsed={0} reduced/>);
+  render(<EventOverviewTable items={items} elapsed={0} reduced/>);
   expect(screen.getByText('17:00–19:00').tagName).toBe('S');expect(screen.getByText('17:00–20:00')).toHaveClass('event-table-changed');
   expect(screen.getByText('Außengelände').tagName).toBe('S');expect(screen.getByText('Gemeindehaus, UG')).toHaveClass('event-table-changed');
   expect(screen.getByText('Mehr Zeit für das Programm')).toBeVisible();

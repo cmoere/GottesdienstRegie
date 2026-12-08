@@ -10,6 +10,8 @@ export interface AnnouncementRunIO{
  synthesize(text:string,language?:AnnouncementLanguage):Promise<Uint8Array>;
  /** Enabled additional languages, read at start so a saved change applies to the next announcement. */
  extraLanguages?():readonly ExtraAnnouncementLanguage[];
+ /** Languages that could not be translated or spoken in this run. */
+ extraFailed?(languages:readonly ExtraAnnouncementLanguage[]):void;
  cancelSynthesis():void;
  duck(percent:number|null):Promise<void>;
  play(kind:'gong'|'speech',data:Uint8Array,signal:AbortSignal,playing:()=>void):Promise<void>;
@@ -32,13 +34,13 @@ export class AnnouncementRun{
    if(!current())return;
    const englishData=await this.io.synthesize(english,'en');
    if(!current())return;
-   // A missing model or voice for one extra language never silences German and English.
-   const extras:Uint8Array[]=[];
-   for(const code of this.io.extraLanguages?.()??[]){
-    try{const route=extraLanguage(code).translation,text=await this.io.translate?.(route.source==='de'?row.text:english,controller.signal,code);if(!current())return;if(!text?.trim()||[...text].length>10000)continue;extras.push(await this.io.synthesize(text.trim(),code))}
-    catch{if(!current())return}
-   }
-   if(!current())return;
+   // Extra languages are prepared while German and English play, one after another (one speech engine).
+   // A missing model or voice for one language never silences the others; failures are reported once per run.
+   const failed:ExtraAnnouncementLanguage[]=[];
+   const extras=(async()=>{const ready:Uint8Array[]=[];for(const code of this.io.extraLanguages?.()??[]){
+    try{const route=extraLanguage(code).translation,text=await this.io.translate?.(route.source==='de'?row.text:english!,controller.signal,code);if(!current())break;if(!text?.trim()||[...text].length>10000){failed.push(code);continue}ready.push(await this.io.synthesize(text.trim(),code))}
+    catch{if(!current())break;failed.push(code)}
+   }return ready})();
    ducked=true;await this.io.duck(percent);
    if(!current())return;
    const playing=()=>{if(current())this.io.indicator(true);else controller.abort()};
@@ -47,7 +49,8 @@ export class AnnouncementRun{
    await this.io.play('speech',data,controller.signal,playing);
    if(!current())return;
    await this.io.play('speech',englishData,controller.signal,playing);
-   for(const data of extras){if(!current())return;await this.io.play('speech',data,controller.signal,playing)}
+   const prepared=await extras;if(failed.length)this.io.extraFailed?.(failed);
+   for(const data of prepared){if(!current())return;await this.io.play('speech',data,controller.signal,playing)}
   }catch(error){if(!controller.signal.aborted)throw error}
   finally{
    try{if(ducked){this.io.indicator(false);await this.io.duck(null)}}

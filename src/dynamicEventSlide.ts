@@ -5,8 +5,12 @@ export type LatestPublicEvent = {
   effectiveEnd?: string;
   effectiveLocation?: string;
   coverUrl?: string;
+  /** Structured rooms: slides show only the room name, never building or floor. */
+  effectiveLocationDetails?:{name?:string}|null;plannedLocationDetails?:{name?:string}|null;
   plannedStart?:string;plannedEnd?:string;plannedLocation?:string;delayed?:boolean;cancelled?:boolean;locationChanged?:boolean;delayReason?:string;
 };
+/** Room name only: "Gruppenraum 2, OG1" → "Gruppenraum 2". */
+export const roomOnly=(name?:string,label?:string)=>(name?.trim()||label?.split(',')[0]?.trim()||'');
 export const EVENT_SLIDE_DESIGNS = [
   "table",
   "cards",
@@ -62,13 +66,13 @@ function formatted(event: LatestPublicEvent) {
   const fullDay = formatEventDate;
   const date = validStart ? `${fullDay(start)}${validEnd && dayFormatter.format(start)!==dayFormatter.format(end)?` – ${fullDay(end)}`:''}` : "";
   const time = validStart ? `${timeFormatter.format(start)}${validEnd?`–${timeFormatter.format(end)}`:''}` : "";
-  const location = event.effectiveLocation?.trim() ?? "";
+  const location = roomOnly(event.effectiveLocationDetails?.name,event.effectiveLocation);
   const planned=new Date(event.plannedStart??''),plannedTime=Number.isFinite(planned.getTime())?timeFormatter.format(planned):'';
   const plannedMs=new Date(event.plannedStart??'').getTime(),earlier=Boolean(event.delayed&&validStart&&Number.isFinite(plannedMs)&&start.getTime()<plannedMs);
-  const status=event.cancelled?'Fällt aus':[event.delayed?(earlier?'Früher':'Verspätet')+(plannedTime?' · '+plannedTime+' → '+(validStart?timeFormatter.format(start):''):''):'',event.delayed?event.delayReason:'',event.locationChanged?'Raumwechsel'+(event.plannedLocation?' · '+event.plannedLocation+' → '+location:''):''].filter(Boolean).join(' · ');
+  const status=event.cancelled?'Fällt aus':[event.delayed?(earlier?'Früher':'Verspätet')+(plannedTime?' · '+plannedTime+' → '+(validStart?timeFormatter.format(start):''):''):'',event.delayed?event.delayReason:'',event.locationChanged?'Raumwechsel'+(roomOnly(event.plannedLocationDetails?.name,event.plannedLocation)?' · '+roomOnly(event.plannedLocationDetails?.name,event.plannedLocation)+' → '+location:''):''].filter(Boolean).join(' · ');
   // Saalscreen view: the planned value is struck through and the effective one shown in red.
   const plannedEnd=new Date(event.plannedEnd??''),plannedRange=plannedTime?`${plannedTime}${Number.isFinite(plannedEnd.getTime())?`–${timeFormatter.format(plannedEnd)}`:''}`:'';
-  const previousTime=event.delayed&&plannedRange&&plannedRange!==time?plannedRange:'',previousLocation=event.locationChanged&&event.plannedLocation?.trim()&&event.plannedLocation.trim()!==location?event.plannedLocation.trim():'';
+  const previousTime=event.delayed&&plannedRange&&plannedRange!==time?plannedRange:'',plannedRoom=roomOnly(event.plannedLocationDetails?.name,event.plannedLocation),previousLocation=event.locationChanged&&plannedRoom&&plannedRoom!==location?plannedRoom:'';
   return {
     status,cancelled:event.cancelled===true,previousTime,previousLocation,reason:event.delayReason?.trim()??'',
     title: event.title.trim(),

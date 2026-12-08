@@ -3091,7 +3091,13 @@
     "operatorSource_1a97b202b4de62e2": "{value1} Folien",
     "operatorSource_41425e36bbf36d6b": "Schätzte Leesduer",
     "operatorSource_21dc521841312d20": "Füüralarm",
-    "operatorSource_f80ba2f3cdb42334": "Amokalarm"
+    "operatorSource_f80ba2f3cdb42334": "Amokalarm",
+    "operatorSource_b84e2b35de138536": "Tominnst 60 Sekunnen to sehn.",
+    "operatorSource_380d127605c6336a": "Söss Veranstalten per Siet, nee Siet all teihn Sekunnen.",
+    "operatorSource_53ad6c44b447a0fb": "Systemfolie",
+    "operatorSource_d61b4f724c98e2b1": "Nächste Veranstalten",
+    "operatorSource_928e7b2c567aa29f": "Vörschau mit Bispilldaten",
+    "operatorSource_043e8c6e191a1166": "Ansaag in annere Spraken geiht nich. Internetverbinnen bi't eerste Laden pröven."
   },
   "native": {
     "updateAvailableTitle": "Niege Verschoon to hebben",

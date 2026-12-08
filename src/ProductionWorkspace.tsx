@@ -107,6 +107,7 @@ import {OutputComposition} from './OutputComposition';
 import{useWeatherWarnings}from'./weatherWarnings/controller';
 import {useAnnouncementBanner} from './AnnouncementBannerController';
 import {PostProgramRoomNoticeView} from './PostProgramRoomNotice';
+import {PostProgramNoticeOverview} from './PostProgramNoticeOverview';
 import {isPostProgramSystemItem} from './postProgramSystemSlide';
 
 const Icon = ({ name }: { name: string }) => (
@@ -4104,7 +4105,7 @@ export function ProductionWorkspace({
     return (
       <section className="production-workspace production-empty">{tx("Wähle ein Element im Ablauf aus.")}</section>
     );
-  if(isPostProgramSystemItem(item))return <section className="production-workspace production-empty"><div className="system-slide-explanation"><h2>{tx("Nächste Veranstaltung / Raum verlassen")}</h2><p>{tx("Geschützte Systemfolie · wird automatisch aus der verknüpften Veranstaltung und dem Raum vorbereitet.")}</p><p>{tx("Diese Folie steht immer am Anfang des Nachprogramms. Sie kann nicht bearbeitet, entfernt oder dupliziert werden.")}</p><p>{tx("Zum Prüfen: Testbetrieb starten → Raum verlassen oder Testveranstaltung.")}</p></div></section>;
+  if(isPostProgramSystemItem(item))return <PostProgramNoticeOverview/>;
   return (
     <section className="production-workspace">
       <div className="context-editor">

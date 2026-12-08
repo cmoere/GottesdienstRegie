@@ -2,19 +2,17 @@ import {eventSlideItems,normalizeEventSlideSettings} from './dynamicEventSlide';
 import {eventTextWidth,paginateReducedMotionEvents} from './eventPagination';
 import {prepareEventScrollPlan} from './eventScroll';
 import {EVENT_TABLE_TITLE_WIDTH,eventOverviewTitleWidth} from './autoSlideLayout';
+export const EVENT_TABLE_ROWS_PER_PAGE=6,EVENT_TABLE_PAGE_MS=10000;
 export function prepareEventOverview(properties:Record<string,unknown>){
  const items=eventSlideItems(properties),{design}=normalizeEventSlideSettings(properties);
  if(design==='table'){
-  const horizontalOverflow=Math.max(0,...items.map(item=>Math.max(eventTextWidth(item.title,34,500),eventTextWidth(item.status,22,500))-EVENT_TABLE_TITLE_WIDTH));
-  const plan=prepareEventScrollPlan({contentHeight:items.length*136,viewportHeight:700,horizontalOverflow});
-  if(plan.distance>0&&horizontalOverflow>0){
-   // Every fully visible row must have time for its own horizontal title motion.
-   const firstOverflow=Math.max(0,...items.slice(0,5).map(item=>Math.max(eventTextWidth(item.title,34,500),eventTextWidth(item.status,22,500))-EVENT_TABLE_TITLE_WIDTH));
-   plan.startPauseMs=Math.max(5000,firstOverflow>0?firstOverflow/35*1000+10000:5000);
-   plan.travelMs=Math.max(plan.travelMs,plan.distance/564*plan.endPauseMs);
-   plan.minDurationMs=plan.startPauseMs+plan.travelMs+plan.endPauseMs;
-  }
-  return {items,plan,minDurationMs:Math.max(plan.minDurationMs,Math.ceil(items.length/5)*8000)};
+  // The table turns pages (six rows each) instead of scrolling. A page stays long
+  // enough for its longest title to finish its horizontal motion.
+  const overflow=(item:typeof items[number])=>Math.max(0,eventTextWidth(item.title,34,500)-EVENT_TABLE_TITLE_WIDTH,eventTextWidth(item.status,22,500)-EVENT_TABLE_TITLE_WIDTH);
+  const pageDurationMs=Math.max(EVENT_TABLE_PAGE_MS,Math.ceil((Math.max(0,...items.map(overflow))/35*1000+10000)/1000)*1000);
+  const pages=Math.max(1,Math.ceil(items.length/EVENT_TABLE_ROWS_PER_PAGE));
+  const plan=prepareEventScrollPlan({contentHeight:0,viewportHeight:700});
+  return {items,plan,pageDurationMs,minDurationMs:Math.max(plan.minDurationMs,pages*pageDurationMs)};
  }
  const columns=design==='cards'||design==='poster'?2:1;
  const rows=Math.ceil(items.length/columns),rowHeight=150,gap=design==='cards'?67.2:22.08;

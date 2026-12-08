@@ -1,6 +1,10 @@
 import type {ServiceItem,SlideElement} from '../store';
-export const socialPlatforms=[{id:'instagram',name:'Instagram'},{id:'facebook',name:'Facebook'},{id:'youtube',name:'YouTube'},{id:'tiktok',name:'TikTok'},{id:'whatsapp',name:'WhatsApp'},{id:'telegram',name:'Telegram'},{id:'website',name:'Webseite'}] as const;
-export type SocialPlatform=typeof socialPlatforms[number]['id'];
+import {brandIcons,type BrandIconId} from './brandIcons';
+export type SocialPlatform=BrandIconId|'website';
+export const socialPlatforms:readonly {id:SocialPlatform;name:string}[]=[...(Object.keys(brandIcons) as BrandIconId[]).map(id=>({id,name:brandIcons[id].name})),{id:'website',name:'Webseite'}];
+const hostPlatforms:[RegExp,SocialPlatform][]=[[/(^|\.)instagram\.com$/,'instagram'],[/(^|\.)(facebook\.com|fb\.com|fb\.me)$/,'facebook'],[/(^|\.)music\.youtube\.com$/,'youtubemusic'],[/(^|\.)(youtube\.com|youtu\.be)$/,'youtube'],[/(^|\.)tiktok\.com$/,'tiktok'],[/(^|\.)(whatsapp\.com|wa\.me)$/,'whatsapp'],[/(^|\.)(t\.me|telegram\.me|telegram\.org)$/,'telegram'],[/(^|\.)(x\.com|twitter\.com)$/,'x'],[/(^|\.)threads\.(net|com)$/,'threads'],[/(^|\.)bsky\.app$/,'bluesky'],[/(^|\.)signal\.(me|group|org)$/,'signal'],[/(^|\.)(m\.me|messenger\.com)$/,'messenger'],[/(^|\.)(discord\.gg|discord\.com)$/,'discord'],[/(^|\.)twitch\.tv$/,'twitch'],[/(^|\.)vimeo\.com$/,'vimeo'],[/(^|\.)spotify\.com$/,'spotify'],[/(^|\.)podcasts\.apple\.com$/,'applepodcasts'],[/(^|\.)music\.apple\.com$/,'applemusic'],[/(^|\.)soundcloud\.com$/,'soundcloud'],[/(^|\.)(pinterest\.[a-z.]+|pin\.it)$/,'pinterest'],[/(^|\.)snapchat\.com$/,'snapchat'],[/(^|\.)xing\.com$/,'xing'],[/(^|\.)reddit\.com$/,'reddit'],[/(^|\.)substack\.com$/,'substack'],[/(^|\.)patreon\.com$/,'patreon'],[/(^|\.)(paypal\.com|paypal\.me)$/,'paypal'],[/(^|\.)(linktr\.ee|linktree\.com)$/,'linktree']];
+/** Recognises the network from a pasted link; Mastodon servers have no common domain. */
+export function detectSocialPlatform(value:string):SocialPlatform|undefined{try{const host=new URL(value.trim()).hostname.toLowerCase().replace(/^www\./,'');return hostPlatforms.find(([pattern])=>pattern.test(host))?.[1]}catch{return undefined}}
 export type SocialLink={id:string;platform:SocialPlatform;url:string;label:string};
 export function publicSocialUrl(value:string):string{try{const u=new URL(value.trim());return u.protocol==='https:'&&!u.username&&!u.password&&u.href.length<=1000?u.href:''}catch{return ''}}
 export function socialLinks(properties:Record<string,unknown>):SocialLink[]{
