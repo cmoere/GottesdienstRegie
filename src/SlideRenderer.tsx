@@ -53,6 +53,8 @@ import {
 
 export type SlideRendererMode = "editor" | "preview" | "thumbnail" | "live" | "mirror";
 
+/** Song cover; a cover that cannot be loaded falls back to the symbol instead of a broken image. */
+function NowPlayingCover({url,icon}:{url:string;icon:string}){const [failed,setFailed]=useState(false);return url&&!failed?<img src={url} alt="" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>:<UiIcon name={icon}/>}
 export function elementStyle(element: SlideElement): CSSProperties {
   const value = element.properties;
   const systemHeader=element.id.endsWith("-announcement-info-mark")||element.id.endsWith("-announcement-info-label");
@@ -668,15 +670,7 @@ function NowPlayingLoopElement({
     >
       {settings.showArtwork && (
         <div className="now-playing-art">
-          {live.artworkUrl ? (
-            <img
-              key={`${live.title}:${live.artworkUrl}`}
-              src={live.artworkUrl}
-              alt=""
-            />
-          ) : (
-            <UiIcon name={settings.design === "radio" ? "radio" : "album"} />
-          )}
+          <NowPlayingCover key={`${live.title}:${live.artworkUrl}`} url={live.artworkUrl} icon={settings.design === "radio" ? "radio" : "album"} />
         </div>
       )}
       <div className="now-playing-copy">

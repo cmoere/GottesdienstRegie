@@ -18,7 +18,7 @@ if sys.argv[1:2] and sys.argv[1] in EXTRA:
         raise ValueError("Invalid voice folder")
 elif len(sys.argv) not in (2, 3) or sys.argv[1] not in BUNDLED:
     raise ValueError("Invalid voice")
-reading = {"speed": 1.0, "sentencePauseMs": 280, "paragraphPauseMs": 600, "loudnessPercent": 150, "emphasis": "calm"}
+reading = {"speed": 1.0, "sentencePauseMs": 420, "paragraphPauseMs": 800, "loudnessPercent": 150, "emphasis": "calm"}
 if len(sys.argv) >= 3:
     candidate = json.loads(sys.argv[2])
     if not isinstance(candidate, dict) or set(candidate) != set(reading):
@@ -66,7 +66,8 @@ with wave.open(output, "wb") as wav:
     wav.setframerate(voice.config.sample_rate)
     # Paragraph/sentence pauses remain deliberate and bounded. Each sentence
     # keeps Piper's prosody, and the same voice is used for the complete text.
-    parts = re.split(r"(\n\s*\n|(?<=[.!?])\s+)", text.strip())
+    # Sentences end with . ! ?; clauses with ; : or a dash get a shorter breath pause.
+    parts = re.split(r"(\n\s*\n|(?<=[.!?])\s+|(?<=[;:])\s+|\s+[\u2013\u2014]\s+)", text.strip())
     for index in range(0, len(parts), 2):
         part = parts[index]
         if not part.strip():
@@ -74,7 +75,12 @@ with wave.open(output, "wb") as wav:
         voice.synthesize_wav(part.strip(), wav, syn_config=syn, set_wav_format=False)
         if index < len(parts) - 1:
             separator = parts[index + 1]
-            pause = reading["paragraphPauseMs"] if "\n" in separator else reading["sentencePauseMs"]
+            if "\n" in separator:
+                pause = reading["paragraphPauseMs"]
+            elif part.rstrip()[-1:] in ".!?":
+                pause = reading["sentencePauseMs"]
+            else:
+                pause = round(reading["sentencePauseMs"] * .55)
             wav.writeframes(b"\0\0" * round(voice.config.sample_rate * pause / 1000))
         if output.tell() > 32 * 1024 * 1024:
             raise ValueError("Announcement too long")

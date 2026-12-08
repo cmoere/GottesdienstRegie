@@ -90,3 +90,10 @@ it('continues with the requested post-program element after the mandatory notice
 it('extends the mandatory take when the complete event notice requires more than sixty seconds',()=>{extendPostProgramProtection(120000);vi.advanceTimersByTime(60100);const next=target();usePresentation.getState().goLive(next.id,next.slides[0].id);expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_SYSTEM_ID);vi.advanceTimersByTime(60000);usePresentation.getState().goLive(next.id,next.slides[0].id);expect(usePresentation.getState().liveItemId).toBe(next.id)});
 
 it('clears deferred takes and the session epoch on OFF AIR or document replacement',()=>{const state=usePresentation.getState();expect(state.liveSessionStartedAtMs).toBeDefined();state.setOnAir(false);expect(usePresentation.getState().liveSessionStartedAtMs).toBeUndefined();const item=target();usePresentation.getState().goLive(item.id,item.slides[0].id);usePresentation.getState().setOnAir(true);expect(usePresentation.getState().postProgramPendingTarget).toBeDefined();usePresentation.getState().newDocument('Neu');expect(usePresentation.getState().postProgramPendingTarget).toBeUndefined();expect(usePresentation.getState().liveProtectedUntilMs).toBeUndefined()});
+it('cannot be skipped in the test mode either',()=>{
+ usePresentation.setState({testPostProgramScenario:'next-events:3:normal' as never});
+ extendPostProgramProtection(90000);
+ const item=target();usePresentation.getState().nextLive();usePresentation.getState().goLive(item.id,item.slides[0].id);
+ expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_SYSTEM_ID);
+ vi.advanceTimersByTime(90100);usePresentation.getState().goLive(item.id,item.slides[0].id);expect(usePresentation.getState().liveItemId).toBe(item.id);
+});

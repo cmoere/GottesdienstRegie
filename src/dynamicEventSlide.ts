@@ -1,3 +1,4 @@
+import {roomNameOnly} from '../shared/roomName';
 export type LatestPublicEvent = {
   id?: string;
   title: string;
@@ -10,7 +11,7 @@ export type LatestPublicEvent = {
   plannedStart?:string;plannedEnd?:string;plannedLocation?:string;delayed?:boolean;cancelled?:boolean;locationChanged?:boolean;delayReason?:string;
 };
 /** Room name only: "Gruppenraum 2, OG1" → "Gruppenraum 2". */
-export const roomOnly=(name?:string,label?:string)=>(name?.trim()||label?.split(',')[0]?.trim()||'');
+export const roomOnly=(name?:string,label?:string)=>roomNameOnly(name,label);
 export const EVENT_SLIDE_DESIGNS = [
   "table",
   "cards",

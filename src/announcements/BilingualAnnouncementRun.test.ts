@@ -10,3 +10,11 @@ it('speaks enabled extra languages after English, translating from German or Eng
  expect(events.filter(event=>event.startsWith('synth'))).toEqual(['synth:de:Bitte nehmen Sie Platz.','synth:en:Please take your seats.','synth:es:es<Bitte nehmen Sie Platz.>','synth:pl:pl<Please take your seats.>']);
  expect(events.filter(event=>!event.startsWith('synth'))).toEqual(['gong:1','speech:1','speech:2','speech:3','speech:4']);expect(failed).toEqual([['uk']]);
 });
+it('does not hang after English when a further language is not ready in time and restores the music',async()=>{
+ const events:string[]=[],failed:string[][]=[];
+ const run=new AnnouncementRun({extraLanguages:()=>['da','fr'],extraFailed:languages=>failed.push([...languages]),translate:async(text,_signal,target)=>target==='da'?new Promise<string>(()=>{}):`${target}<${text}>`,synthesize:async(_text,language)=>new Uint8Array([language==='de'?1:language==='en'?2:5]),cancelSynthesis:()=>{},duck:async value=>{events.push(`duck:${value}`)},pause:async()=>{events.push('pause')},play:async(kind,data,_signal,playing)=>{playing();events.push(`${kind}:${data[0]}`)},indicator:()=>{}});
+ run.extraWaitMs=30;
+ await run.start(row,20,()=>true);
+ expect(events).toEqual(['duck:20','gong:1','speech:1','pause','speech:2','duck:null']);
+ expect(failed).toEqual([['da','fr']]);
+});

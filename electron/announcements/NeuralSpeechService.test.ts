@@ -10,7 +10,7 @@ it('passes prepared dates and bounded device reading settings to the private wor
  let args:string[]=[],text='';const service=new NeuralSpeechService(root,'win32','x64',async(_binary,a,t)=>{args=a;text=t;return b});
  expect((await service.status()).ready).toBe(false);
  await service.synthesize('Am 25.10.2026.','marytts:bits1-hsmm',{...defaultReadingSettings,speed:.85});
- expect(text).toBe('Am fünfundzwanzigsten Oktober zweitausendsechsundzwanzig.');expect(args.at(-2)).toBe('female');expect(JSON.parse(args.at(-1)!)).toMatchObject({speed:.85,paragraphPauseMs:600});
+ expect(text).toBe('Am fünfundzwanzigsten Oktober zweitausendsechsundzwanzig.');expect(args.at(-2)).toBe('female');expect(JSON.parse(args.at(-1)!)).toMatchObject({speed:.85,paragraphPauseMs:800});
  await fs.mkdir(path.join(root,'voices/english_female'),{recursive:true});await fs.writeFile(path.join(root,'voices/english_female/en_US-ljspeech-medium.onnx'),'fixture');
  await service.synthesize('On 25 October 2026.','marytts:bits1-hsmm',defaultReadingSettings,'en');
  expect(text).toBe('On 25 October 2026.');expect(args.at(-2)).toBe('english_female');

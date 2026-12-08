@@ -235,6 +235,7 @@ export class BackgroundAudioEngine {
     const stationId = track.assetId.slice("radio:".length),
       stationName = track.name, sessionId=crypto.randomUUID();
     this.radioSessionId=sessionId;let previousKey='';
+    const stationImage=String((track as {imageUrl?:string}).imageUrl??'');
     this.radioMetadataOff = radio.onMetadata?.(
       (value: {
         stationId: string;
@@ -253,7 +254,8 @@ export class BackgroundAudioEngine {
           name: value.title || stationName,
           artist: value.artist || "Online-Radio",
           album: value.album || (changed?'':tracks[index].album) || '',
-          imageUrl: value.imageUrl || (changed?'':tracks[index].imageUrl) || '',
+          // Until the song cover is found, the station logo stays visible instead of an empty placeholder.
+          imageUrl: value.imageUrl || (changed?stationImage:tracks[index].imageUrl) || stationImage || '',
         };
         this.config = { ...this.config, tracks };
         this.publish();

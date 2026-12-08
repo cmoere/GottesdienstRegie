@@ -1,3 +1,4 @@
+import {roomNameOnly} from '../../shared/roomName';
 import {paginatePostEvents,eventTextWidth,wrapEventText,type PreparedPostRow} from '../eventPagination';
 import {prepareEventScrollPlan,type EventScrollPlan} from '../eventScroll';
 import {EventService} from './EventService';
@@ -24,7 +25,7 @@ export type PresentationEventLink={presentationId?:string;linkedEventKey?:string
 export type PostProgramTestScenario=TestEventScenario;
 export type PostProgramTestOptions={mode:'normal'|'test';scenario:PostProgramTestScenario};
 
-const roomLabel=(location:{name:string;floor?:string})=>location.name;
+const roomLabel=(location:{name:string;floor?:string})=>roomNameOnly(location.name);
 const clock=(date:Date)=>new Intl.DateTimeFormat('de-DE',{hour:'2-digit',minute:'2-digit'}).format(date)+' Uhr';
 
 export class PostProgramRoomNoticeService{

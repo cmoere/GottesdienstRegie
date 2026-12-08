@@ -16,10 +16,14 @@ export interface AnnouncementRunIO{
  duck(percent:number|null):Promise<void>;
  play(kind:'gong'|'speech',data:Uint8Array,signal:AbortSignal,playing:()=>void):Promise<void>;
  indicator(active:boolean):void;
+ /** Short, natural pause between two languages. */
+ pause?(signal:AbortSignal):Promise<void>;
 }
 /** One owner for preparation, audio and attenuation; cancellation cannot release a newer run. */
 export class AnnouncementRun{
  busy=false;private controller:AbortController|null=null;
+ /** Longest wait for a further language after the previous one has finished playing. */
+ extraWaitMs=45_000;
  constructor(private io:AnnouncementRunIO){}
  cancel(){this.controller?.abort();this.io.cancelSynthesis()}
  async start(row:SpokenAnnouncement,percent:number,isCurrent:()=>boolean){
@@ -34,13 +38,15 @@ export class AnnouncementRun{
    if(!current())return;
    const englishData=await this.io.synthesize(english,'en');
    if(!current())return;
-   // Extra languages are prepared while German and English play, one after another (one speech engine).
-   // A missing model or voice for one language never silences the others; failures are reported once per run.
-   const failed:ExtraAnnouncementLanguage[]=[];
-   const extras=(async()=>{const ready:Uint8Array[]=[];for(const code of this.io.extraLanguages?.()??[]){
-    try{const route=extraLanguage(code).translation,text=await this.io.translate?.(route.source==='de'?row.text:english!,controller.signal,code);if(!current())break;if(!text?.trim()||[...text].length>10000){failed.push(code);continue}ready.push(await this.io.synthesize(text.trim(),code))}
-    catch{if(!current())break;failed.push(code)}
-   }return ready})();
+   // Extra languages are prepared one after another (one speech engine) while German and English play, and each is
+   // played as soon as it is ready. A language that is not ready within the waiting time is skipped and reported,
+   // so the announcement never hangs after English and the music is never left lowered.
+   const failed:ExtraAnnouncementLanguage[]=[],codes=[...(this.io.extraLanguages?.()??[])];
+   const slots=codes.map(()=>{let resolve!:(value:Uint8Array|null)=>void;const promise=new Promise<Uint8Array|null>(done=>{resolve=done});return {promise,resolve}});
+   void (async()=>{for(const [index,code] of codes.entries()){
+    try{if(!current())break;const route=extraLanguage(code).translation,text=await this.io.translate?.(route.source==='de'?row.text:english!,controller.signal,code);if(!current())break;slots[index].resolve(text?.trim()&&[...text].length<=10000?await this.io.synthesize(text.trim(),code):null)}
+    catch{slots[index].resolve(null)}
+   }for(const slot of slots)slot.resolve(null)})();
    ducked=true;await this.io.duck(percent);
    if(!current())return;
    const playing=()=>{if(current())this.io.indicator(true);else controller.abort()};
@@ -48,9 +54,20 @@ export class AnnouncementRun{
    if(!current())return;
    await this.io.play('speech',data,controller.signal,playing);
    if(!current())return;
+   await this.io.pause?.(controller.signal);
+   if(!current())return;
    await this.io.play('speech',englishData,controller.signal,playing);
-   const prepared=await extras;if(failed.length)this.io.extraFailed?.(failed);
-   for(const data of prepared){if(!current())return;await this.io.play('speech',data,controller.signal,playing)}
+   for(const [index,code] of codes.entries()){
+    if(!current())return;
+    let timer:ReturnType<typeof setTimeout>|undefined;
+    const audio=await Promise.race([slots[index].promise,new Promise<null>(done=>{timer=setTimeout(()=>done(null),this.extraWaitMs)})]);clearTimeout(timer);
+    if(!current())return;
+    if(!audio){failed.push(code);continue}
+    await this.io.pause?.(controller.signal);
+    if(!current())return;
+    await this.io.play('speech',audio,controller.signal,playing);
+   }
+   if(failed.length)this.io.extraFailed?.(failed);
   }catch(error){if(!controller.signal.aborted)throw error}
   finally{
    try{if(ducked){this.io.indicator(false);await this.io.duck(null)}}

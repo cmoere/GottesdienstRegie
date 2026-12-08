@@ -197,7 +197,7 @@ export function liveProtectionRemainingMs(state:Pick<State,'onAir'|'liveProtecte
  return state.onAir?Math.max(0,(state.liveProtectedUntilMs??0)-AppClock.now().getTime()):0;
 }
 export function extendPostProgramProtection(minimumMs:number){
- const state=usePresentation.getState();if(!state.onAir||state.testPostProgramScenario||!isPostProgramSystemItem(state.items.find(item=>item.id===state.liveItemId))||!Number.isFinite(minimumMs))return;
+ const state=usePresentation.getState();if(!state.onAir||!isPostProgramSystemItem(state.items.find(item=>item.id===state.liveItemId))||!Number.isFinite(minimumMs))return;
  const until=(state.liveTakenAtMs??AppClock.now().getTime())+Math.max(60000,minimumMs);if(until>(state.liveProtectedUntilMs??0))usePresentation.setState({liveProtectedUntilMs:until});
 }
 export function firstServiceContentTarget(state:State){
@@ -378,7 +378,8 @@ selectServiceItems:(ids,primary)=>set(state=>{const selectedServiceItemIds=[...n
     const sameTake=state.liveItemId===liveItemId&&state.liveSlideId===liveSlideId;
     // All navigation routes converge here. Quick screens and OFF AIR are
     // independent output controls and remain available during this minimum take.
-    if(state.onAir&&!state.testPostProgramScenario&&isPostProgramSystemItem(state.items.find(item=>item.id===state.liveItemId))&&now<(state.liveProtectedUntilMs??0))return state;
+    // The automatic room notice cannot be skipped, in the test mode either.
+    if(state.onAir&&isPostProgramSystemItem(state.items.find(item=>item.id===state.liveItemId))&&now<(state.liveProtectedUntilMs??0))return state;
     let workingItems=state.items,pending=state.postProgramPendingTarget;const requested=state.items.find(item=>item.id===liveItemId),previous=state.items.find(item=>item.id===state.liveItemId);
     if(state.onAir&&!state.testPostProgramScenario&&requested?.sectionId==='post'&&previous?.sectionId!=='post'){workingItems=state.items.some(isPostProgramSystemItem)?state.items:ensurePostProgramSystemSlide(state.items);const gate=workingItems.find(isPostProgramSystemItem);if(gate){if(!isPostProgramSystemItem(requested))pending={itemId:liveItemId,slideId:liveSlideId};liveItemId=gate.id;liveSlideId=gate.slides[0].id}}
     const finalSameTake=state.liveItemId===liveItemId&&state.liveSlideId===liveSlideId;

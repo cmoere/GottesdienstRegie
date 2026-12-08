@@ -1,5 +1,5 @@
 export interface SpeechReadingSettings{loudnessPercent:number;speed:number;sentencePauseMs:number;paragraphPauseMs:number;emphasis:'calm'|'clear'}
-export const defaultReadingSettings:Readonly<SpeechReadingSettings>={loudnessPercent:150,speed:1,sentencePauseMs:280,paragraphPauseMs:600,emphasis:'calm'};
+export const defaultReadingSettings:Readonly<SpeechReadingSettings>={loudnessPercent:150,speed:1,sentencePauseMs:420,paragraphPauseMs:800,emphasis:'calm'};
 const ranges={loudnessPercent:[50,200],speed:[.7,1.3],sentencePauseMs:[0,1000],paragraphPauseMs:[0,2000]} as const;
 export function validateReadingSettings(value:unknown):SpeechReadingSettings{
  if(!value||typeof value!=='object'||Array.isArray(value))throw Error('Ungültige Vorleseeinstellungen.');

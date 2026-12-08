@@ -16,3 +16,9 @@ it('handles date ranges with and without a year without changing the original re
  expect(prepareGermanSpeech('Zeitraum 14.04.–08.12.')).toBe('Zeitraum der vierzehnte April bis zum achten Dezember');
  expect(prepareGermanSpeech('Mo., 01.06.2026, 18:05–20:00 Uhr')).toBe('Montag, der erste Juni zweitausendsechsundzwanzig, achtzehn Uhr fünf bis zwanzig Uhr');
 });
+import {improveGermanPronunciation as speak} from '../../shared/germanPronunciation';
+it('says English first parts of compounds and more church words the German way',()=>{
+ expect(speak('Teenkreis und Kidsgottesdienst')).toBe('Tienkreis und Kiddsgottesdienst');
+ expect(speak('Worship-Abend im GD, mind. 20 Plätze')).toBe('Wörschipp Abend im Gottesdienst, mindestens 20 Plätze');
+ expect(speak('Live-Stream')).toBe('Laif Striem');
+});
