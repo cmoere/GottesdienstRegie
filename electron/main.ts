@@ -715,6 +715,11 @@ app.whenReady().then(async() => {
   ipcMain.handle('remote:next-get',event=>nextPreview.get(event.sender.id));
   ipcMain.handle('remote:next-ready',(event,revision:number)=>nextPreview.ready(event.sender.id,revision));
   ipcMain.handle('remote:get',(event)=>{requireRemoteControl(event);return remoteServer.get()});
+  // Messages from the control desk to web monitors and web controls.
+  remoteServer.onMessages(snapshot=>sendToLiveWindow(controlWindow,'remote:messages',snapshot));
+  ipcMain.handle('remote:messages',event=>{requireRemoteControl(event);return {...remoteServer.messages.snapshot(),recipients:remoteServer.recipients()}});
+  ipcMain.handle('remote:message-send',(event,text:unknown,target:unknown)=>{requireRemoteControl(event);remoteServer.sendMessage(text,target);return {...remoteServer.messages.snapshot(),recipients:remoteServer.recipients()}});
+  ipcMain.handle('remote:message-clear',event=>{requireRemoteControl(event);remoteServer.messages.clear();return {...remoteServer.messages.snapshot(),recipients:remoteServer.recipients()}});
   ipcMain.handle('remote:export-certificate',async event=>{
     requireRemoteControl(event);
     const certificate=remoteServer.getPublicCertificate();

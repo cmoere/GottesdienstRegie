@@ -231,6 +231,11 @@ export function MediaBrowser() {
     [unsplashQuery, setUnsplashQuery] = useState(""),
     [unsplashLoadingMore, setUnsplashLoadingMore] = useState(false);
   const requestRef=useRef(0);
+  // One shared player for listening into audio files right in the list.
+  const previewAudio=useRef<HTMLAudioElement|null>(null),[previewId,setPreviewId]=useState("");
+  const stopPreview=()=>{previewAudio.current?.pause();previewAudio.current=null;setPreviewId("")};
+  const togglePreview=(item:CloudMediaAsset)=>{if(previewId===item.id){stopPreview();return}previewAudio.current?.pause();const audio=new Audio(item.downloadUrl);audio.addEventListener("ended",()=>{if(previewAudio.current===audio)stopPreview()});previewAudio.current=audio;setPreviewId(item.id);const routing={...defaultAudioRouting,...usePreferences.getState().audioRouting,preview:{...defaultAudioRouting.preview,...usePreferences.getState().audioRouting?.preview}};void applyAudioRoute(audio,routing,"preview").catch(()=>{}).then(()=>audio.play()).catch(()=>{if(previewAudio.current===audio)stopPreview()})};
+  useEffect(()=>()=>{previewAudio.current?.pause()},[]);
   const searchRef = useRef<HTMLInputElement>(null),
     api = (window.desktop as any)?.media,
     mediaWindow = (window.desktop as any)?.mediaWindow,
@@ -844,6 +849,7 @@ export function MediaBrowser() {
           title={(cloudStatus?.message?tx(cloudStatus.message):tx("Cloudstatus wird geprüft"))}
         >
           <Icon name={cloudStatus?.online ? "cloud_done" : "cloud_off"} />
+          <span>{cloudStatus===null?tx("Cloudstatus wird geprüft"):cloudStatus.online?tx("Cloud verbunden"):tx("Cloud nicht erreichbar")}</span>
         </div>
       </header>
       {isAudio&&<SpotifyBrowser/>}
@@ -1020,9 +1026,20 @@ export function MediaBrowser() {
                       (entry) => entry.id === item.id,
                     );
                     return (
+                      <div key={item.id} className={`audio-media-row ${selected?.id === item.id ? "selected" : ""}`}>
                       <button
-                        key={item.id}
+                        type="button"
+                        className="audio-preview-toggle"
+                        aria-pressed={previewId === item.id}
+                        aria-label={(previewId === item.id ? tx("Vorhören beenden") : tx("Vorhören"))+": "+item.name}
+                        title={previewId === item.id ? tx("Vorhören beenden") : tx("Vorhören")}
+                        disabled={!item.downloadUrl}
+                        onClick={() => togglePreview(item)}
+                      ><Icon name={previewId === item.id ? "stop" : "play_arrow"} /></button>
+                      <button
+                        type="button"
                         className={`${selected?.id === item.id ? "selected" : ""} ${checked ? "checked" : ""}`}
+                        aria-pressed={checked}
                         onClick={() => choose(item)}
                       >
                         <Icon
@@ -1046,6 +1063,7 @@ export function MediaBrowser() {
                         </small>
                         <small>{bytes(item.size)}</small>
                       </button>
+                      </div>
                     );
                   })}
                 </div>
@@ -1076,9 +1094,13 @@ export function MediaBrowser() {
                           />
                         </span>
                       )}
+                      <span className="media-card-badges" aria-hidden="true">
+                        {item.kind !== "image" && <span><Icon name={item.kind === "video" ? "movie" : item.kind === "audio" ? "music_note" : "picture_as_pdf"} />{tx(typeName(item.kind))}</span>}
+                        {item.favorite && <span className="favorite-badge"><Icon name="star" /></span>}
+                      </span>
                       <strong>{item.name}</strong>
                       <small>
-                        {tx(typeName(item.kind))} · {bytes(item.size)}
+                        {tx(typeName(item.kind))} · {bytes(item.size)}{item.favorite ? " · " + tx("Favorit") : ""}
                       </small>
                     </button>
                   ))}
@@ -1180,7 +1202,7 @@ export function MediaBrowser() {
                   onClick={() => void toggleFavorite(selected)}
                 >
                   {selected.favorite?<span className="favorite-star-icon"><Icon name="star"/></span>:<Icon name="star_outline"/>}
-                  {selected.favorite ? tx("FAVORIT ENTFERNEN") : tx("ALS FAVORIT")}
+                  {selected.favorite ? tx("Favorit entfernen") : tx("Als Favorit")}
                 </button>
                 {context === "select" && !isAudio && (
                   <button className="primary" onClick={useSelected}>{tx("Verwenden")}</button>
@@ -1240,7 +1262,7 @@ export function MediaBrowser() {
             ))}
           </div>
           <button onClick={() => setAudioSelection([])}>{tx("Leeren")}</button>
-          <button onClick={() => void mediaWindow?.close()}>{tx("ABBRECHEN")}</button>
+          <button onClick={() => void mediaWindow?.close()}>{tx("Abbrechen")}</button>
           <button
             className="primary"
             disabled={!audioSelection.length || !targetId}

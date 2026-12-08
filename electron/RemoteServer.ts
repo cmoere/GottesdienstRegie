@@ -1,3 +1,4 @@
+import {RegieMessages,type RegieMessagesSnapshot} from './RegieMessages';
 import {readRemoteMedia} from '../shared/remoteMedia';
 import {LOCAL_MONITOR_HOSTNAME,type LocalMonitorAddressState} from '../shared/localMonitorAddress';
 import type {ServiceTiming} from '../shared/serviceTiming';
@@ -21,12 +22,20 @@ export interface PersonalMonitor{id:string;slug:string;name:string;profile?:Moni
 type StoredMonitor=PersonalMonitor&{token:string};
 export interface RemoteDevice{id:string;name:string;permissionRole:'view'|'preacher'|'control'|'advanced';preferredLanguage:'de'|'en';permissions:string[];token:string;revoked:boolean;createdAt:string;lastSeenAt?:string}
 interface Stored{monitors:StoredMonitor[];remotes:RemoteDevice[]}
-interface LiveState{media?:unknown;lightingColorsAllowed?:boolean;upcoming?:NextPreviewPacket[];nextPreviewRevision?:number;quickActive?:boolean;title?:string;current?:unknown;next?:unknown;onAir?:boolean;serviceTime?:string;clock?:string;notes?:string;order?:string[];annotationTakeId?:string;serviceCountdownAtMs?:number;serviceTiming?:ServiceTiming;sermonEndsAtMs?:number|null}
+type ItemSlides={itemId:string;itemTitle:string;currentSlideId:string;slides:{id:string;title:string;body:string}[]};
+interface LiveState{itemSlides?:ItemSlides|null;media?:unknown;lightingColorsAllowed?:boolean;upcoming?:NextPreviewPacket[];nextPreviewRevision?:number;quickActive?:boolean;title?:string;current?:unknown;next?:unknown;onAir?:boolean;serviceTime?:string;clock?:string;notes?:string;order?:string[];annotationTakeId?:string;serviceCountdownAtMs?:number;serviceTiming?:ServiceTiming;sermonEndsAtMs?:number|null}
 const permissions=new Set(['remote.view','remote.viewNotes','remote.next','remote.previous','remote.selectSlide','remote.selectItem','remote.quickScreen','remote.stageMessage','remote.viewRecording','remote.annotate','remote.share']);
 function address(){for(const group of Object.values(networkInterfaces()))for(const item of group??[])if(item.family==='IPv4'&&!item.internal)return item.address;return '127.0.0.1'}
+function publicItemSlides(value:ItemSlides|null|undefined){if(!value||typeof value.itemId!=='string'||!Array.isArray(value.slides))return undefined;return {itemId:value.itemId,itemTitle:String(value.itemTitle??'').slice(0,200),currentSlideId:String(value.currentSlideId??''),slides:value.slides.slice(0,200).map(slide=>({id:String(slide.id),title:String(slide.title??'').slice(0,200),body:String(slide.body??'').slice(0,600)}))}}
 function publicSlide(value:unknown){if(!value||typeof value!=='object')return typeof value==='string'?value.slice(0,50000):null;const slide=value as Record<string,unknown>;return{id:typeof slide.id==='string'?slide.id:'',title:typeof slide.title==='string'?slide.title.slice(0,1000):'',body:typeof slide.body==='string'?slide.body.slice(0,50000):''}}
 
 export class RemoteServer{
+ private messageListener?:(snapshot:RegieMessagesSnapshot)=>void;
+ readonly messages=new RegieMessages(snapshot=>this.messageListener?.(snapshot));
+ onMessages(listener:(snapshot:RegieMessagesSnapshot)=>void){this.messageListener=listener}
+ /** Monitors and web controls that can receive a message from the control desk. */
+ recipients(){return [...this.value.monitors.filter(item=>item.enabled).map(item=>({id:item.id,name:item.name})),...this.value.remotes.filter(item=>!item.revoked).map(item=>({id:item.id,name:item.name}))]}
+ sendMessage(text:unknown,target:unknown){return this.messages.send(text,target,this.recipients())}
  readonly sharing=new ScreenShareBroker(event=>this.command({action:'screen-share',event}));
  private localAddress?:LocalMonitorAddressState;
  setLocalAddress(state:LocalMonitorAddressState){this.localAddress={...state}}
@@ -129,12 +138,18 @@ export class RemoteServer{
    const monitor=access.monitor,remote=access.remote,canNotes=monitor?monitor.showNotes:remote!.permissions.includes('remote.viewNotes');
    const upcoming=monitor?.profile==='lighting'?(lightingOffAir?[]:(this.live.upcoming??[]).slice(0,4).map(packet=>({slide:publicSlide(packet.slide),lightingColorsAllowed:packet.lightingColorsAllowed!==false,itemTitle:typeof packet.itemTitle==='string'?packet.itemTitle.slice(0,1000):''}))):undefined;
    const streamAt=this.streamTimes.get((url.searchParams.get('token')??'')+'\0'+(url.searchParams.get('view')??''));
-   this.json(res,200,{liveFrameAgeMs:streamAt===undefined?null:Date.now()-streamAt,title:lightingOffAir?monitor?.name:this.live.title,current:lightingOffAir?null:publicSlide(this.live.current),next:lightingOffAir?null:publicSlide(this.live.next),upcoming,onAir:this.live.onAir===true,lightingColorsAllowed:!lightingOffAir&&this.live.lightingColorsAllowed!==false,serviceTime:lightingOffAir?undefined:this.live.serviceTime,serviceCountdownAtMs:lightingOffAir?undefined:this.live.serviceCountdownAtMs,serviceTiming:!lightingOffAir&&this.live.onAir===true&&(remote||monitor?.profile==='lighting'||monitor?.sourceType==='stage')?readServiceTiming(this.live.serviceTiming):undefined,serviceTimingVisibleAfterStartMs:monitor?.profile!=='lighting'&&monitor?.sourceType==='stage'?120000:undefined,sermonEndsAtMs:!lightingOffAir&&this.live.onAir===true&&monitor?.profile!=='lighting'&&monitor?.sourceType==='stage'&&typeof this.live.sermonEndsAtMs==='number'&&Number.isFinite(this.live.sermonEndsAtMs)?this.live.sermonEndsAtMs:undefined,serverNowMs:Date.now(),media:lightingOffAir||this.live.onAir!==true?undefined:readRemoteMedia(this.live.media),annotationTakeId:lightingOffAir?undefined:this.live.annotationTakeId,nextPreviewRevision:lightingOffAir?undefined:this.live.nextPreviewRevision,canAnnotate:Boolean(remote?.permissions.includes('remote.annotate')&&!this.live.quickActive),permissions:remote?.permissions??[],monitor:monitor?{profile:monitor.profile??'personal',layout:monitor.layout,showCurrent:monitor.showCurrent,showNext:monitor.showNext,showClock:monitor.showClock,showCountdown:monitor.showCountdown}:undefined,notes:canNotes&&!lightingOffAir?this.live.notes:undefined,order:monitor?.showOrderOfService&&!lightingOffAir?this.live.order:undefined});return;
+   this.json(res,200,{liveFrameAgeMs:streamAt===undefined?null:Date.now()-streamAt,title:lightingOffAir?monitor?.name:this.live.title,current:lightingOffAir?null:publicSlide(this.live.current),next:lightingOffAir?null:publicSlide(this.live.next),upcoming,onAir:this.live.onAir===true,lightingColorsAllowed:!lightingOffAir&&this.live.lightingColorsAllowed!==false,serviceTime:lightingOffAir?undefined:this.live.serviceTime,serviceCountdownAtMs:lightingOffAir?undefined:this.live.serviceCountdownAtMs,serviceTiming:!lightingOffAir&&this.live.onAir===true&&(remote||monitor?.profile==='lighting'||monitor?.sourceType==='stage')?readServiceTiming(this.live.serviceTiming):undefined,serviceTimingVisibleAfterStartMs:monitor?.profile!=='lighting'&&monitor?.sourceType==='stage'?120000:undefined,sermonEndsAtMs:!lightingOffAir&&this.live.onAir===true&&monitor?.profile!=='lighting'&&monitor?.sourceType==='stage'&&typeof this.live.sermonEndsAtMs==='number'&&Number.isFinite(this.live.sermonEndsAtMs)?this.live.sermonEndsAtMs:undefined,serverNowMs:Date.now(),media:lightingOffAir||this.live.onAir!==true?undefined:readRemoteMedia(this.live.media),annotationTakeId:lightingOffAir?undefined:this.live.annotationTakeId,nextPreviewRevision:lightingOffAir?undefined:this.live.nextPreviewRevision,canAnnotate:Boolean(remote?.permissions.includes('remote.annotate')&&!this.live.quickActive),permissions:remote?.permissions??[],monitor:monitor?{profile:monitor.profile??'personal',layout:monitor.layout,showCurrent:monitor.showCurrent,showNext:monitor.showNext,showClock:monitor.showClock,showCountdown:monitor.showCountdown}:undefined,notes:canNotes&&!lightingOffAir?this.live.notes:undefined,order:monitor?.showOrderOfService&&!lightingOffAir?this.live.order:undefined,message:this.messages.forDevice((monitor??remote)!.id),itemSlides:monitor?.profile==='lighting'||this.live.onAir!==true?undefined:publicItemSlides(this.live.itemSlides),canJump:Boolean(remote?.permissions.includes('remote.next'))});return;
+  }
+  if(req.method==='POST'&&url.pathname==='/api/message-ack'){
+   try{const body=await this.body(req),access=typeof body.token==='string'?this.access(body.token):null,device=access?.monitor??access?.remote;
+    if(!device){this.json(res,403,{error:'forbidden'});return}
+    this.json(res,this.messages.acknowledge(body.id,{id:device.id,name:device.name})?200:409,{});
+   }catch{this.json(res,400,{error:'invalid'})}return;
   }
   if(req.method==='POST'&&url.pathname==='/api/command'){
    try{
     const body=await this.body(req),remote=this.value.remotes.find(item=>item.token===body.token&&!item.revoked&&item.permissions.includes('remote.view'));
-    const annotation=body.action==='annotate'||body.action==='annotation-clear',permission=annotation?'remote.annotate':body.action==='next'?'remote.next':body.action==='previous'?'remote.previous':'';
+    const annotation=body.action==='annotate'||body.action==='annotation-clear',permission=annotation?'remote.annotate':body.action==='next'||body.action==='goto'?'remote.next':body.action==='previous'?'remote.previous':'';
     if(!remote||!permission||!remote.permissions.includes(permission)){this.json(res,403,{error:'forbidden'});return}
     const now=Date.now();for(const [id,time]of this.seen)if(now-time>30000)this.seen.delete(id);
     if(typeof body.commandId!=='string'||body.commandId.length>100||!body.commandId||this.seen.has(body.commandId)||typeof body.timestamp!=='number'||!Number.isFinite(body.timestamp)||Math.abs(now-body.timestamp)>15000){this.json(res,409,{error:'stale-or-duplicate'});return}
@@ -144,8 +159,14 @@ export class RemoteServer{
      stroke=readAnnotationStroke(body.stroke);if(!stroke){this.json(res,400,{error:'invalid-stroke'});return}
      if(now-(this.annotationRate.get(remote.id)??-Infinity)<50){this.json(res,429,{error:'too-many-commands'});return}this.annotationRate.set(remote.id,now);
     }
+    let jump;
+    if(body.action==='goto'){
+     const slides=this.live.onAir?this.live.itemSlides:null;
+     if(!slides||body.itemId!==slides.itemId||typeof body.slideId!=='string'||!slides.slides.some(slide=>slide.id===body.slideId)){this.json(res,409,{error:'slide-changed'});return}
+     jump={itemId:slides.itemId,slideId:body.slideId as string};
+    }
     if(this.seen.size>=2000){this.json(res,429,{error:'too-many-commands'});return}this.seen.set(body.commandId,now);
-    this.command({action:body.action,commandId:body.commandId,timestamp:body.timestamp,...(stroke?{stroke,takeId:body.takeId}:{}),deviceId:remote.id,sessionId:remote.id});this.json(res,202,{accepted:true});
+    this.command({action:body.action,commandId:body.commandId,timestamp:body.timestamp,...(stroke?{stroke,takeId:body.takeId}:{}),...(jump??{}),deviceId:remote.id,sessionId:remote.id});this.json(res,202,{accepted:true});
    }catch{this.json(res,400,{error:'invalid'})}return;
   }
   this.json(res,404,{error:'not-found'});

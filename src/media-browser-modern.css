@@ -1,0 +1,135 @@
+/* Media library and audio browser: one calm window in the operator design (dark by default, light follows). */
+main.cloud-media-browser{--mb-gap:12px;display:flex!important;flex-direction:column;height:100vh;min-height:0;overflow:hidden;background:var(--operator-surface)!important;color:var(--operator-text)!important;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main.cloud-media-browser *{box-sizing:border-box}
+
+/* Header */
+main.cloud-media-browser>.media-window-header{display:flex!important;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px 12px!important;margin:0!important;background:none!important;border:0!important;color:var(--operator-text)!important}
+main.cloud-media-browser>.media-window-header h1{margin:0!important;font-size:20px!important;font-weight:600!important;letter-spacing:-.01em;color:var(--operator-text)!important}
+main.cloud-media-browser>.media-window-header p{margin:3px 0 0!important;font-size:13px!important;color:var(--operator-secondary)!important}
+main.cloud-media-browser .media-cloud-status{display:inline-flex;align-items:center;gap:6px;padding:4px 10px!important;border-radius:999px!important;font-size:12px!important;background:color-mix(in srgb,var(--operator-text) 8%,transparent)!important;color:var(--operator-secondary)!important;border:0!important}
+main.cloud-media-browser .media-cloud-status.online .ui-icon{color:var(--operator-positive,#6fb44a)}
+
+/* Tabs as a segmented control */
+main.cloud-media-browser>.media-tabs{display:flex!important;flex-wrap:wrap;justify-content:flex-start!important;gap:4px!important;margin:0 24px 4px!important;padding:3px!important;width:max-content;max-width:calc(100% - 48px);border-radius:10px!important;background:color-mix(in srgb,var(--operator-text) 7%,transparent)!important;border:0!important;box-shadow:none!important}
+main.cloud-media-browser>.media-tabs>button{display:inline-flex;align-items:center;gap:6px;min-height:30px!important;padding:5px 12px!important;border:0!important;border-radius:8px!important;background:none!important;color:var(--operator-secondary)!important;font-size:13px!important;font-weight:500!important;box-shadow:none!important}
+main.cloud-media-browser>.media-tabs>button::after{display:none!important}
+main.cloud-media-browser>.media-tabs>button:hover{color:var(--operator-text)!important}
+main.cloud-media-browser>.media-tabs>button.active{background:var(--operator-field)!important;color:var(--operator-text)!important;box-shadow:0 1px 3px rgba(0,0,0,.25)!important}
+
+/* Command bar */
+main.cloud-media-browser>.media-commandbar,main.cloud-media-browser>.spotify-browser{margin:0!important;padding:10px 24px!important;background:none!important;border:0!important;box-shadow:none!important}
+main.cloud-media-browser>.media-commandbar{display:flex!important;align-items:center;flex-wrap:wrap;gap:10px!important}
+main.cloud-media-browser .media-search{position:relative;display:flex!important;align-items:center;flex:1 1 320px;max-width:560px;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+main.cloud-media-browser .media-search>.ui-icon{position:absolute;left:11px;z-index:1;font-size:16px;color:var(--operator-secondary);pointer-events:none}
+main.cloud-media-browser .media-search input{width:100%;height:36px!important;margin:0!important;padding:0 12px 0 34px!important;border-radius:10px!important;border:1px solid var(--operator-field-border,#5a6670)!important;background:var(--operator-field)!important;color:var(--operator-text)!important;font-size:14px!important}
+main.cloud-media-browser>.media-commandbar select{height:36px!important;padding:0 30px 0 12px!important;border-radius:10px!important;border:1px solid var(--operator-field-border,#5a6670)!important;background-color:var(--operator-field)!important;color:var(--operator-text)!important;font-size:13px!important}
+main.cloud-media-browser>.media-commandbar>button.primary{display:inline-flex;align-items:center;gap:7px;margin-left:auto!important;height:36px!important;min-height:36px!important;padding:0 16px!important;border-radius:10px!important;font-size:13.5px!important;font-weight:600!important}
+main.cloud-media-browser :is(input,select,button):focus-visible{outline:3px solid var(--operator-focus,#9bd36f)!important;outline-offset:1px}
+
+/* Spotify link as a slim card */
+main.cloud-media-browser>.spotify-browser{padding-bottom:0!important}
+main.cloud-media-browser>.spotify-browser>header{display:flex!important;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;position:static!important;height:auto!important;padding:10px 14px!important;margin:0!important;border-radius:12px!important;background:var(--operator-field)!important;border:1px solid var(--operator-divider)!important;color:var(--operator-text)!important}
+main.cloud-media-browser>.spotify-browser>header>div{display:grid;gap:2px}
+main.cloud-media-browser>.spotify-browser b{font-size:14px;color:var(--operator-text)!important}
+main.cloud-media-browser>.spotify-browser small{font-size:12px;color:var(--operator-secondary)!important}
+main.cloud-media-browser>.spotify-browser label{display:flex!important;align-items:center;gap:8px;flex:1 1 360px;max-width:560px;margin:0!important}
+main.cloud-media-browser>.spotify-browser label>span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+main.cloud-media-browser>.spotify-browser input{flex:1;min-width:0;height:34px!important;padding:0 12px!important;border-radius:9px!important;border:1px solid var(--operator-field-border,#5a6670)!important;background:var(--operator-surface)!important;color:var(--operator-text)!important;font-size:13px!important}
+main.cloud-media-browser>.spotify-browser button{height:34px!important;min-height:34px!important;padding:0 14px!important;border-radius:9px!important;font-size:13px!important}
+
+/* View bar */
+main.cloud-media-browser>.media-viewbar{display:flex!important;align-items:center;justify-content:space-between;gap:12px;height:auto!important;min-height:0!important;margin:0!important;padding:6px 24px 10px!important;background:none!important;border:0!important;border-bottom:1px solid var(--operator-divider)!important;color:var(--operator-secondary)!important;font-size:12.5px!important}
+main.cloud-media-browser>.media-viewbar b{color:var(--operator-text)}
+main.cloud-media-browser>.media-viewbar label{display:flex;align-items:center;gap:8px;color:var(--operator-secondary)}
+main.cloud-media-browser>.media-viewbar input[type=range]{width:120px;accent-color:var(--operator-accent)}
+
+/* Body: sidebar · content · details */
+main.cloud-media-browser>.media-browser-body{flex:1 1 auto;display:grid!important;grid-template-columns:210px minmax(0,1fr) 320px!important;min-height:0;height:auto!important;margin:0!important;background:none!important}
+main.cloud-media-browser .media-navigation{display:flex!important;flex-direction:column;gap:1px;min-height:0;overflow:auto;padding:14px 10px!important;background:var(--operator-sidebar)!important;border:0!important;border-right:1px solid var(--operator-divider)!important}
+main.cloud-media-browser .media-navigation>b{margin:12px 10px 6px!important;font-size:11px!important;font-weight:600!important;letter-spacing:.06em!important;text-transform:uppercase;color:var(--operator-secondary)!important}
+main.cloud-media-browser .media-navigation>b:first-child{margin-top:0!important}
+main.cloud-media-browser .media-navigation>button{display:flex!important;align-items:center;gap:10px;width:100%;min-height:32px!important;padding:6px 10px!important;border:0!important;border-radius:8px!important;background:none!important;color:var(--operator-text)!important;font-size:13px!important;font-weight:400!important;opacity:1!important;text-align:start;box-shadow:none!important}
+main.cloud-media-browser .media-navigation>button .ui-icon{font-size:16px;color:var(--operator-secondary)!important}
+main.cloud-media-browser .media-navigation>button:hover{background:color-mix(in srgb,var(--operator-text) 7%,transparent)!important}
+main.cloud-media-browser .media-navigation>button.active{background:var(--operator-selection)!important;font-weight:600!important}
+main.cloud-media-browser .media-navigation>button.active .ui-icon{color:var(--operator-text)!important}
+main.cloud-media-browser .media-navigation>p{margin:0 10px!important;font-size:12.5px!important;color:var(--operator-secondary)!important}
+main.cloud-media-browser .media-content{min-height:0;overflow:auto;padding:16px 20px 32px!important;background:none!important;scrollbar-width:thin}
+
+/* Grid cards */
+main.cloud-media-browser .cloud-media-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(var(--media-card-size,190px),1fr))!important;gap:14px!important}
+main.cloud-media-browser .cloud-media-grid>button{position:relative;display:flex!important;flex-direction:column;align-items:stretch;gap:2px;min-width:0;height:auto!important;padding:0 0 10px!important;overflow:hidden;border:1px solid var(--operator-divider)!important;border-radius:12px!important;background:var(--operator-field)!important;color:var(--operator-text)!important;text-align:start;box-shadow:none!important;transition:transform .12s ease,border-color .12s ease}
+main.cloud-media-browser .cloud-media-grid>button:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--operator-text) 28%,transparent)!important}
+main.cloud-media-browser .cloud-media-grid>button.selected{border-color:var(--operator-accent)!important;box-shadow:0 0 0 2px var(--operator-accent)!important}
+main.cloud-media-browser .cloud-media-grid>button>img,main.cloud-media-browser .cloud-media-grid>button>.media-kind{display:grid;place-items:center;width:100%!important;height:auto!important;aspect-ratio:16/9;margin:0 0 6px!important;object-fit:cover;border:0!important;border-radius:0!important;background:color-mix(in srgb,var(--operator-text) 6%,var(--operator-surface))!important}
+main.cloud-media-browser .cloud-media-grid>button>.media-kind .ui-icon{font-size:38px!important;color:var(--operator-secondary)!important}
+main.cloud-media-browser .cloud-media-grid>button>strong{display:block;padding:0 10px!important;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px!important;font-weight:600!important;color:var(--operator-text)!important}
+main.cloud-media-browser .cloud-media-grid>button>small{padding:0 10px!important;font-size:12px!important;color:var(--operator-secondary)!important}
+main.cloud-media-browser .media-card-badges{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none}
+main.cloud-media-browser .media-card-badges>span{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:600;backdrop-filter:blur(6px)}
+main.cloud-media-browser .media-card-badges .favorite-badge{margin-left:auto;color:#f5c542}
+
+/* Audio list */
+main.cloud-media-browser .audio-media-list{display:flex!important;flex-direction:column;gap:0!important;padding:0!important;border:1px solid var(--operator-divider)!important;border-radius:12px!important;overflow:hidden;background:var(--operator-field)!important}
+main.cloud-media-browser .audio-media-row{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;border-bottom:1px solid var(--operator-divider)}
+main.cloud-media-browser .audio-media-row:last-child{border-bottom:0}
+main.cloud-media-browser .audio-media-list .audio-media-row>button,main.cloud-media-browser .audio-media-list>button{display:grid!important;grid-template-columns:24px 24px minmax(0,1fr) 56px 72px!important;align-items:center;gap:10px!important;width:100%;min-height:52px!important;height:auto!important;margin:0!important;padding:8px 14px 8px 4px!important;border:0!important;border-radius:0!important;background:none!important;color:var(--operator-text)!important;text-align:start;box-shadow:none!important}
+main.cloud-media-browser .audio-media-list>button{padding-left:14px!important;border-bottom:1px solid var(--operator-divider)!important}
+main.cloud-media-browser .audio-media-row:hover,main.cloud-media-browser .audio-media-list>button:hover{background:color-mix(in srgb,var(--operator-text) 5%,transparent)!important}
+main.cloud-media-browser .audio-media-row.selected,main.cloud-media-browser .audio-media-list>button.selected{background:var(--operator-selection)!important}
+main.cloud-media-browser .audio-media-list button .ui-icon{font-size:18px;color:var(--operator-secondary)!important}
+main.cloud-media-browser .audio-media-list button.checked>.ui-icon:first-child{color:var(--operator-accent)!important}
+main.cloud-media-browser .audio-media-list button>span{display:grid;gap:2px;min-width:0}
+main.cloud-media-browser .audio-media-list button>span>b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13.5px!important;font-weight:600!important;color:var(--operator-text)!important}
+main.cloud-media-browser .audio-media-list button small{font-size:12px!important;color:var(--operator-secondary)!important;font-variant-numeric:tabular-nums}
+main.cloud-media-browser .audio-preview-toggle{display:grid!important;place-items:center;width:30px!important;height:30px!important;min-height:30px!important;margin-left:8px!important;padding:0!important;border:0!important;border-radius:999px!important;background:color-mix(in srgb,var(--operator-text) 9%,transparent)!important;color:var(--operator-text)!important}
+main.cloud-media-browser .audio-preview-toggle[aria-pressed=true]{background:var(--operator-accent)!important;color:#fff!important}
+main.cloud-media-browser .audio-preview-toggle .ui-icon{font-size:16px!important;color:inherit!important}
+
+/* States */
+main.cloud-media-browser .media-state{display:grid;place-items:center;align-content:center;gap:8px;min-height:320px;text-align:center;color:var(--operator-secondary)}
+main.cloud-media-browser .media-state h2{margin:0;font-size:16px!important;color:var(--operator-text)!important}
+main.cloud-media-browser .media-state>.ui-icon{font-size:40px;color:var(--operator-secondary)}
+main.cloud-media-browser .media-load-controls{display:flex;justify-content:center;gap:8px;margin-top:16px}
+
+/* Details */
+main.cloud-media-browser .media-details{display:flex!important;flex-direction:column;gap:14px;min-height:0;overflow:auto;padding:16px!important;background:var(--operator-sidebar)!important;border:0!important;border-left:1px solid var(--operator-divider)!important;color:var(--operator-text)!important}
+main.cloud-media-browser .detail-empty{display:grid!important;place-items:center;align-content:center;gap:8px;height:100%;min-height:200px;margin:0!important;padding:16px;border:1px dashed var(--operator-divider)!important;border-radius:12px;background:none!important;color:var(--operator-secondary)!important;font-size:13px;text-align:center}
+main.cloud-media-browser .detail-empty .ui-icon{font-size:26px}
+main.cloud-media-browser .detail-preview{display:grid!important;place-items:center;gap:10px;width:100%;min-height:0!important;aspect-ratio:16/9;height:auto!important;padding:0!important;overflow:hidden;border:0!important;border-radius:12px!important;background:#0b0f12!important;color:#c8d0d5}
+main.cloud-media-browser .detail-preview>:is(img,video){width:100%;height:100%;object-fit:contain}
+main.cloud-media-browser .detail-preview audio{width:calc(100% - 24px)}
+main.cloud-media-browser .detail-preview>.ui-icon{font-size:40px}
+main.cloud-media-browser .media-details dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:13px}
+main.cloud-media-browser .media-details dt{color:var(--operator-secondary)}
+main.cloud-media-browser .media-details dd{margin:0;text-align:end;overflow-wrap:anywhere}
+main.cloud-media-browser .detail-actions{display:flex!important;flex-wrap:wrap;gap:8px}
+main.cloud-media-browser .detail-actions>button{display:inline-flex;align-items:center;gap:6px;min-height:32px!important;padding:6px 12px!important;border-radius:8px!important;font-size:12.5px!important;text-transform:none!important;letter-spacing:normal!important}
+main.cloud-media-browser .detail-actions>button.primary{flex:1 1 100%;justify-content:center;min-height:36px!important;font-size:13.5px!important}
+
+/* Playlist tray of the audio browser */
+main.cloud-media-browser>.audio-selection-tray{display:flex!important;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 24px!important;margin:0!important;background:var(--operator-field)!important;border:0!important;border-top:1px solid var(--operator-divider)!important;color:var(--operator-text)!important;box-shadow:0 -6px 24px rgba(0,0,0,.18)}
+main.cloud-media-browser>.audio-selection-tray>div:first-child{display:grid;gap:1px;margin-right:6px}
+main.cloud-media-browser>.audio-selection-tray>div:first-child span{font-size:12px;color:var(--operator-secondary)}
+main.cloud-media-browser .audio-selection-chips{display:flex;flex:1;flex-wrap:wrap;gap:6px;min-width:0}
+main.cloud-media-browser .audio-selection-chips>span{display:inline-flex;align-items:center;gap:4px;max-width:260px;padding:3px 4px 3px 6px;border-radius:999px;background:color-mix(in srgb,var(--operator-text) 9%,transparent);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:grab}
+main.cloud-media-browser .audio-selection-chips button{display:grid;place-items:center;width:20px;height:20px;min-height:20px!important;padding:0!important;border:0!important;border-radius:999px!important;background:none!important}
+main.cloud-media-browser>.audio-selection-tray>button{width:auto!important;flex:none;min-height:34px!important;padding:6px 16px!important;border-radius:8px!important;text-transform:none!important;letter-spacing:normal!important;font-size:13px!important}
+main.cloud-media-browser>.audio-selection-tray>button:not(.primary){border:1px solid var(--operator-field-border,#5a6670)!important;background:var(--operator-surface)!important;color:var(--operator-text)!important}
+main.cloud-media-browser>.audio-selection-tray>button.primary{font-weight:600!important}
+main.cloud-media-browser>.media-window-header,main.cloud-media-browser>.media-tabs,main.cloud-media-browser>.media-commandbar,main.cloud-media-browser>.spotify-browser,main.cloud-media-browser>.media-viewbar,main.cloud-media-browser>.audio-selection-tray{flex:none}
+
+/* Light appearance: page slightly darker than cards */
+:root[data-theme=light] main.cloud-media-browser{background:#f2f4f6!important}
+:root[data-theme=light] main.cloud-media-browser .cloud-media-grid>button,:root[data-theme=light] main.cloud-media-browser .audio-media-list,:root[data-theme=light] main.cloud-media-browser .media-search input,:root[data-theme=light] main.cloud-media-browser>.media-commandbar select{background:#fff!important}
+
+@media(max-width:1100px){main.cloud-media-browser>.media-browser-body{grid-template-columns:180px minmax(0,1fr) 280px!important}}
+@media(max-width:860px){main.cloud-media-browser>.media-browser-body{grid-template-columns:minmax(0,1fr)!important}main.cloud-media-browser .media-navigation,main.cloud-media-browser .media-details{display:none!important}}
+main.cloud-media-browser .media-cloud-status{width:auto!important;height:auto!important;min-width:0!important;min-height:26px}
+main.cloud-media-browser .media-cloud-status>span:not(.ui-icon){display:inline!important;font-size:12px}
+main.cloud-media-browser.audio-browser>.media-viewbar label{display:none!important}
+main.cloud-media-browser .detail-actions>button:not(.primary){border:1px solid var(--operator-field-border,#5a6670)!important;background:var(--operator-surface)!important;color:var(--operator-text)!important}
+main.cloud-media-browser .detail-actions>button.danger{border-color:color-mix(in srgb,var(--operator-error,#e5484d) 55%,transparent)!important;background:none!important;color:var(--operator-error,#f07a7e)!important}
+main.cloud-media-browser .detail-actions>button.favorite.active .ui-icon{color:#f5c542!important}
+main.cloud-media-browser .media-details h2,main.cloud-media-browser .media-details .media-rename{color:var(--operator-text)}
+:root[data-theme=light] main.cloud-media-browser .detail-actions>button.danger{color:#b4232a!important;border-color:#e3a3a6!important}

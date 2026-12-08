@@ -47,5 +47,12 @@ export function serviceTimingFor(state:PresentationState,currentItem?:ServiceIte
 export function remoteLiveMetadata(state:PresentationState,events:Record<string,unknown>[],forecast?:Forecast,context:PreviewContext={}){
  const currentItem=state.items.find(item=>item.id===state.liveItemId),current=currentItem?.slides.find(slide=>slide.id===state.liveSlideId)??null;
  const upcoming = remoteUpcomingSlides(state, forecast,context);
- return{title:state.title,onAir:state.onAir,lightingColorsAllowed:currentItem?.sectionId!=='pre'&&currentItem?.sectionId!=='post',serviceTime:state.serviceTime,serviceTiming:serviceTimingFor(state,currentItem),serviceCountdownAtMs:prepareServiceCountdown({enabled:true,sectionId:'pre',eventKey:state.eventLink?.eventKey,date:state.date,serviceTime:state.serviceTime},events),annotationTakeId:annotationTakeId(state),current,upcoming,nextSourceHash:upcoming[0]?.sourceHash,next:upcoming[0]?.slide??null,notes:[currentItem?.notes,current?.notes].filter(Boolean).join('\n\n'),order:state.items.filter(item=>item.enabled&&!item.disabled).sort((a,b)=>a.order-b.order).map(item=>item.title)};
+ return{title:state.title,onAir:state.onAir,lightingColorsAllowed:currentItem?.sectionId!=='pre'&&currentItem?.sectionId!=='post',serviceTime:state.serviceTime,serviceTiming:serviceTimingFor(state,currentItem),serviceCountdownAtMs:prepareServiceCountdown({enabled:true,sectionId:'pre',eventKey:state.eventLink?.eventKey,date:state.date,serviceTime:state.serviceTime},events),annotationTakeId:annotationTakeId(state),current,upcoming,nextSourceHash:upcoming[0]?.sourceHash,next:upcoming[0]?.slide??null,notes:[currentItem?.notes,current?.notes].filter(Boolean).join('\n\n'),order:state.items.filter(item=>item.enabled&&!item.disabled).sort((a,b)=>a.order-b.order).map(item=>item.title),itemSlides:remoteItemSlides(state,currentItem)};
+}
+
+/** All slides of the live element for the slide grid of the web control (loops run on their own and are left out). */
+export function remoteItemSlides(state:PresentationState,item=state.items.find(entry=>entry.id===state.liveItemId)){
+ if(!state.onAir||!item||item.itemCategory==='loop'||item.sectionId==='pre'||item.sectionId==='post')return null;
+ const slides=item.slides.filter(slide=>(slide as {enabled?:boolean}).enabled!==false).slice(0,200);
+ return {itemId:item.id,itemTitle:String(item.title??'').slice(0,200),currentSlideId:state.liveSlideId??'',slides:slides.map(slide=>({id:slide.id,title:String(slide.title??'').slice(0,200),body:String(slide.body??'').slice(0,600)}))};
 }

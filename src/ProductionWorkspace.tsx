@@ -4,6 +4,7 @@ import {MidiCueEditor} from './midi/MidiCueEditor';
 import {useLiveSlideProgress} from './LiveSlideProgress';
 import './midi/midi.css';
 import {SpecialAnnouncementsAction} from './announcements/SpecialAnnouncementsDialog';
+import {RegieMessageAction} from './RegieMessages';
 import {useServiceDelay} from './ServiceDelayController';
 import {operatorSectionTitle} from '../shared/operatorTypography';
 import {useLiveViewRevision} from './liveViewRecovery';
@@ -3989,6 +3990,7 @@ function PreviewRightSidebar({
         <h2>{tx("MAIN-SCHNELLANZEIGEN")}</h2>
         <div>
           <SpecialAnnouncementsAction/>
+          <RegieMessageAction/>
           {quickScreens
             .filter((quick) => quick.enabled)
             .sort((a, b) => a.order - b.order)

@@ -784,8 +784,8 @@ function PresentationLibrary({
             <h2>{tx("Präsentationen")}</h2>
             <p>{tx("Lokale Präsentationsbibliothek")}</p>
           </div>
-          <button onClick={close}>
-            <X />
+          <button onClick={close} aria-label={tx("Schließen")} title={tx("Schließen")}>
+            <X aria-hidden="true" />
           </button>
         </header>
         <div className="library-tools">
@@ -7128,7 +7128,7 @@ function CloudHealth({ status }: { status: MediaStorageStatus | null }) {
   );
 }
 
-function AppShell({
+export function AppShell({
   session,
   onLogout,
   device,
@@ -8048,11 +8048,14 @@ function AppShell({
   useEffect(() => {
     const api = (window.desktop as any)?.remote;
     if (!api) return;
-    const dispose = api.onCommand((payload: { action: string }) => {
-      if (!usePresentation.getState().onAir) return;
-      if (payload.action === "next") usePresentation.getState().nextLive();
-      if (payload.action === "previous")
-        usePresentation.getState().previousLive();
+    const dispose = api.onCommand((payload: { action: string; itemId?: string; slideId?: string }) => {
+      const state = usePresentation.getState();
+      if (!state.onAir) return;
+      if (payload.action === "next") state.nextLive();
+      if (payload.action === "previous") state.previousLive();
+      // Slide grid of the web control: only slides of the element that is live right now.
+      if (payload.action === "goto" && payload.itemId === state.liveItemId && typeof payload.slideId === "string" && state.items.find((item) => item.id === payload.itemId)?.slides.some((slide) => slide.id === payload.slideId))
+        state.goLive(payload.itemId, payload.slideId);
     });
     return dispose;
   }, []);

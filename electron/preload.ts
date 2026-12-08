@@ -287,6 +287,8 @@ contextBridge.exposeInMainWorld("desktop", {
   },
   remote: {
     shareOutputReady:()=>ipcRenderer.invoke('remote:share-output-ready'),
+    messages:()=>ipcRenderer.invoke('remote:messages'),sendMessage:(text:string,target:string)=>ipcRenderer.invoke('remote:message-send',text,target),clearMessage:()=>ipcRenderer.invoke('remote:message-clear'),
+    onMessages:(callback:(snapshot:import('./RegieMessages').RegieMessagesSnapshot)=>void)=>{const listener=(_event:Electron.IpcRendererEvent,snapshot:import('./RegieMessages').RegieMessagesSnapshot)=>callback(snapshot);ipcRenderer.on('remote:messages',listener);return()=>{ipcRenderer.removeListener('remote:messages',listener)}},
     getNextPreview:()=>ipcRenderer.invoke('remote:next-get'),nextPreviewReady:(revision:number)=>ipcRenderer.invoke('remote:next-ready',revision),
     onNextPreview:(callback:(payload:any)=>void)=>{const listener=(_event:Electron.IpcRendererEvent,payload:unknown)=>callback(payload);ipcRenderer.on('remote:next-preview',listener);return()=>ipcRenderer.removeListener('remote:next-preview',listener)},
     shareControl:(action:string,id:string,value?:unknown)=>ipcRenderer.invoke('remote:share-control',action,id,value),

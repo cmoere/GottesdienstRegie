@@ -1,0 +1,83 @@
+/* Operator window: calmer bars, legible type (never below 11 px), one rhythm of heights and radii.
+   Slides and outputs are not affected; only the control surface around them. */
+.production-app{--shell-bar:var(--operator-sidebar);--shell-line:var(--operator-divider);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.production-app ::-webkit-scrollbar{width:10px;height:10px}
+.production-app ::-webkit-scrollbar-thumb{border:3px solid transparent;border-radius:999px;background:color-mix(in srgb,var(--operator-text) 22%,transparent) padding-box}
+.production-app ::-webkit-scrollbar-track{background:transparent}
+
+/* Menu bar */
+.production-app>.menubar{height:34px!important;background:var(--shell-bar)!important;border-bottom:1px solid var(--shell-line)!important}
+.production-app>.menubar .menu-root>button,.production-app>.menubar>button:not(.menu-icon){height:34px!important;padding:0 10px!important;font-size:13px!important;font-weight:400!important;color:var(--operator-text)!important;border-radius:6px}
+.production-app>.menubar .menu-root>button:hover,.production-app>.menubar>button:not(.menu-icon):hover{background:color-mix(in srgb,var(--operator-text) 8%,transparent)!important}
+.production-app>.menubar .menu-icon{height:34px!important;min-width:32px;font-size:13px!important}
+.production-app .top-profile-root{width:auto!important;max-width:220px}
+.production-app .top-profile-button{width:auto!important;max-width:220px;height:34px!important;font-size:13px!important}
+.production-app .top-profile-button>span:not(.ui-icon):not(.top-profile-avatar){font-size:13px!important}
+
+/* Main toolbar: notices left, mode switch and live controls right */
+.production-app>.toolbar{min-height:56px!important;padding:8px 16px!important;background:var(--operator-surface)!important;border-bottom:1px solid var(--shell-line)!important;font-size:13px!important}
+.production-app .mode-switch{padding:3px!important;border-radius:10px!important;background:color-mix(in srgb,var(--operator-text) 7%,transparent)!important;border:0!important}
+.production-app .mode-switch>button{min-height:32px!important;padding:0 16px!important;border:0!important;border-radius:8px!important;background:none!important;color:var(--operator-secondary)!important;font-size:13px!important;font-weight:500!important}
+.production-app .mode-switch>button.active{background:var(--operator-field)!important;color:var(--operator-text)!important;box-shadow:0 1px 3px rgba(0,0,0,.25)!important}
+.production-app .live-session-controls>button{min-height:34px!important;padding:0 14px!important;border-radius:9px!important;font-size:13px!important;font-weight:600!important}
+
+/* Output tabs and format toolbar of the editor */
+.production-app>.output-tabs{min-height:34px!important;background:var(--operator-surface)!important;border-bottom:1px solid var(--shell-line)!important}
+.production-app>.output-tabs>button{font-size:12px!important;font-weight:500!important}
+.production-app .format-toolbar{min-height:42px!important;padding:6px 12px!important;gap:6px!important;background:var(--operator-surface)!important;border-bottom:1px solid var(--shell-line)!important}
+.production-app .format-toolbar :is(select,input:not([type=range]):not([type=checkbox]):not([type=color]),button){min-height:28px!important;font-size:12px!important;border-radius:7px!important}
+.production-app .format-toolbar label{font-size:12px!important}
+
+/* Order of service */
+.production-app aside.service{background:var(--operator-sidebar)!important}
+.production-app .presentation-event-header{display:flex!important;flex-direction:column;gap:8px;height:auto!important;padding:12px 10px!important;border-bottom:1px solid var(--shell-line)}
+.production-app .presentation-title-button{display:block!important;width:100%;height:auto!important;min-height:0!important;padding:2px 4px!important;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:start;font-size:15px!important;font-weight:600!important;line-height:1.3!important;color:var(--operator-text)!important}
+.production-app .presentation-notes-entry{position:static!important;width:auto!important;margin:0!important}
+.production-app .presentation-notes-button{width:100%!important;min-height:30px!important;padding:5px 10px!important;border:1px solid var(--shell-line)!important;border-radius:8px!important;background:color-mix(in srgb,var(--operator-text) 5%,transparent)!important;color:var(--operator-secondary)!important;font-size:12.5px!important;text-align:start}
+.production-app .event-link-row{position:static!important;margin:0!important}
+.production-app aside.service>header{min-height:36px!important;padding:0 10px!important;font-size:11px!important}
+.production-app aside.service>header b{font-size:11px!important;font-weight:600!important;letter-spacing:.06em;text-transform:uppercase;color:var(--operator-secondary)!important}
+.production-app .section-label{font-size:12px!important}
+.production-app .section-label :is(b,strong,span){font-size:12px!important}
+.production-app .service-item{border-radius:8px!important}
+.production-app .service-item .service-copy b{font-size:12.5px!important;font-weight:500!important}
+.production-app .service-item .item-duration{font-size:11px!important;font-variant-numeric:tabular-nums}
+.production-app .service-item.selected,.production-app .service-item.active{background:var(--operator-selection)!important}
+
+/* Inspector next to the preview */
+.production-app .context-editor{background:var(--operator-surface)!important;border-right:1px solid var(--shell-line)!important;font-size:13px}
+.production-app .context-editor .loop-round-setting{display:flex!important;align-items:center;justify-content:space-between;gap:12px;min-height:48px!important;padding:8px 14px!important;font-size:13px!important;border-bottom:1px solid var(--shell-line)}
+.production-app .context-editor .loop-round-setting input{width:72px!important;height:32px!important;font-size:13px!important;border-radius:8px!important;text-align:center}
+.production-app .context-editor>div>header,.production-app .context-editor>section>header{font-size:13px!important}
+.production-app .context-editor :is(h2,h3){font-size:14px!important;font-weight:600!important}
+.production-app .context-editor :is(label,legend,summary,p,small,footer){font-size:12px!important}
+.production-app .context-editor fieldset{margin:12px 14px!important;padding:12px 14px!important;border:1px solid var(--shell-line)!important;border-radius:12px!important;background:var(--operator-field)!important;min-inline-size:0}
+.production-app .context-editor fieldset>legend{padding:0 6px!important;font-size:11px!important;font-weight:600!important;letter-spacing:.06em;text-transform:uppercase;color:var(--operator-secondary)!important}
+.production-app .context-editor :is(select,input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),textarea){min-height:30px;border-radius:8px!important;font-size:13px!important}
+.production-app .context-editor input:is([type=checkbox],[type=radio]){width:16px!important;height:16px!important;accent-color:var(--operator-accent)}
+
+/* Right panel in preview mode */
+.production-app .quick-screens-panel>h2,.production-app .live-slide-panel>h2,.production-app .preview-next-card>h2{font-size:11px!important;font-weight:600!important;letter-spacing:.06em!important;text-transform:uppercase;color:var(--operator-secondary)!important}
+.production-app .live-slide-panel p{font-size:12px!important}
+.production-app .quick-screens-panel>div>button>span{font-size:11.5px!important;line-height:1.25!important;color:var(--operator-text)!important}
+.production-app .quick-screens-panel .quick-screen-thumb{border-radius:8px!important;overflow:hidden}
+.production-app .quick-screen-shortcut{font-size:10px!important;min-width:20px;padding:1px 4px!important;border-radius:4px!important}
+.production-app .preview-layout-switch{padding:3px!important;border-radius:10px!important;background:color-mix(in srgb,var(--operator-text) 7%,transparent)!important;border:0!important}
+.production-app .preview-layout-switch>button{min-height:30px!important;border:0!important;border-radius:8px!important;background:none!important;color:var(--operator-secondary)!important;font-size:12.5px!important}
+.production-app .preview-layout-switch>button.active{background:var(--operator-field)!important;color:var(--operator-text)!important;box-shadow:0 1px 3px rgba(0,0,0,.25)!important}
+
+/* Timeline header and status bar */
+.production-app>.status{min-height:26px!important;padding:0 12px!important;gap:14px!important;background:var(--shell-bar)!important;border-top:1px solid var(--shell-line)!important}
+.production-app>.status>*{font-size:11px!important;line-height:26px!important}
+.production-app .transition-controls :is(.transition-scope,footer){font-size:11.5px!important}
+
+/* Dialogs share one look */
+.production-app .library-dialog,.modal-backdrop>.library-dialog{border-radius:14px!important;border:1px solid var(--shell-line)!important;background:var(--operator-field)!important;color:var(--operator-text)!important;box-shadow:0 24px 60px rgba(0,0,0,.45)!important}
+.library-dialog>header h2{font-size:19px!important;font-weight:600!important}
+.library-dialog>header p{font-size:12.5px!important;color:var(--operator-secondary)!important}
+.library-dialog .library-tools :is(input,button){min-height:34px!important;font-size:13px!important;border-radius:9px!important}
+.library-dialog .library-tools label{font-size:13px!important}
+
+:root[data-theme=light] .production-app .context-editor fieldset{background:#fff!important}
+
+.production-app .context-editor :is(header,.content-context>header) :is(small,span,em){font-size:11px!important}
