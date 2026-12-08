@@ -47,7 +47,14 @@ export class RadioArtworkService{
     const response=await this.fetcher(url,{headers:{Accept:'application/json','User-Agent':'GottesdienstRegie/67 (cmoere@users.noreply.github.com)'},signal:AbortSignal.timeout(12000)});
     if(!response.ok)return null;
     const data=await response.json() as any;
-    const releases=(data.recordings??[]).filter((entry:any)=>sameText(entry.title,title)&&(entry['artist-credit']??[]).some((credit:any)=>sameArtist(credit.name??credit.artist?.name,artist))).flatMap((entry:any)=>entry.releases??[]).slice(0,6);
+    const credited=(entry:any)=>(entry['artist-credit']??[]).some((credit:any)=>sameArtist(credit.name??credit.artist?.name,artist));
+    let releases=(data.recordings??[]).filter((entry:any)=>sameText(entry.title,title)&&credited(entry)).flatMap((entry:any)=>entry.releases??[]).slice(0,6);
+    if(!releases.length){
+      // 3. Singles are often catalogued as a release with the song title.
+      const releaseQuery=`release:"${escapeQuery(title)}" AND artist:"${escapeQuery(artist)}"`;
+      const releaseResponse=await this.fetcher(`https://musicbrainz.org/ws/2/release/?query=${encodeURIComponent(releaseQuery)}&fmt=json&limit=5`,{headers:{Accept:'application/json','User-Agent':'GottesdienstRegie/67 (cmoere@users.noreply.github.com)'},signal:AbortSignal.timeout(12000)});
+      if(releaseResponse.ok){const releaseData=await releaseResponse.json() as any;releases=(releaseData.releases??[]).filter((entry:any)=>sameText(entry.title,title)&&credited(entry)).slice(0,6)}
+    }
     for(const release of releases){
       const artworkResponse=await this.fetcher(`https://coverartarchive.org/release/${encodeURIComponent(String(release.id))}`,{headers:{Accept:'application/json','User-Agent':'GottesdienstRegie/67 (cmoere@users.noreply.github.com)'},signal:AbortSignal.timeout(12000)});
       if(!artworkResponse.ok)continue;

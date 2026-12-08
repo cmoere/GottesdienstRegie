@@ -15659,6 +15659,12 @@
       "context": "CallExpression",
       "text": "Hinweise offizieller Stellen",
       "reason": "2026-12-08: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx."
+    },
+    "source.fbbcbb0501c6e34096b7.3": {
+      "source": "electron/RadioArtworkService.ts",
+      "context": "property:'User-Agent'",
+      "text": "GottesdienstRegie/67 (cmoere@users.noreply.github.com)",
+      "reason": "2026-12-08: HTTP User-Agent header for the MusicBrainz release search; never shown."
     }
   },
   "reviewedTechnicalFiles": {

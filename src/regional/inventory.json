@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "complete": true,
-  "sourceFingerprint": "07c426dd57a1fe91fe917b3256ab7f3f3e434d174b27ca82e5867e271c3f5dbb",
+  "sourceFingerprint": "d7db276b9d91d6999e00a98df2099f54167125291419e387d8b8fcf1eeeb869c",
   "note": "Release 0.99.42: shared settings of all control PCs through GitHub (incl. YouTube sign-in), reorganized settings, sermon capture with all sound, test presentation, Inter; complete 31-region resource audit.",
   "preserveLiteral": [
     "TESTBETRIEB",
@@ -67472,14 +67472,34 @@
       "technicalReviewHash": "1c42ea1d56bb88e2aca0bf5bb4d43fa04d7028e602002908c44ab71e09ab4dd2"
     },
     {
+      "key": "source.8f0e92f415205cde2a6a.1",
+      "text": "release:\"{expression1}\" AND artist:\"{expression2}\"",
+      "source": "electron/RadioArtworkService.ts",
+      "line": 54,
+      "context": "VariableDeclaration",
+      "status": "excluded",
+      "exclusionReason": "2026-10-29: Reviewed artwork lookup path: NFKD normalization, MusicBrainz query grammar and HTTP User-Agent identifier are interoperability code. They are not UI text.",
+      "technicalReviewHash": "34f2a2a499180efddfb41d2987311cb38c2ed25176b21d277d9f433d38ec2ace"
+    },
+    {
       "key": "source.fbbcbb0501c6e34096b7.2",
       "text": "GottesdienstRegie/67 (cmoere@users.noreply.github.com)",
       "source": "electron/RadioArtworkService.ts",
-      "line": 52,
+      "line": 55,
       "context": "property:'User-Agent'",
       "status": "excluded",
       "exclusionReason": "2026-10-29: Reviewed artwork lookup path: NFKD normalization, MusicBrainz query grammar and HTTP User-Agent identifier are interoperability code. They are not UI text.",
       "technicalReviewHash": "3554d683efddcef2bc8d07540b4e05d7a6fca211920644268a76f1d8e0ffec29"
+    },
+    {
+      "key": "source.fbbcbb0501c6e34096b7.3",
+      "text": "GottesdienstRegie/67 (cmoere@users.noreply.github.com)",
+      "source": "electron/RadioArtworkService.ts",
+      "line": 59,
+      "context": "property:'User-Agent'",
+      "status": "excluded",
+      "exclusionReason": "2026-12-08: HTTP User-Agent header for the MusicBrainz release search; never shown.",
+      "technicalReviewHash": "8f1b77ac1bc88f069b09f0cc5e8552b2e00cb53bf59c9a7a2069a60134bb09e0"
     },
     {
       "key": "source.248e956410324cc89632.1",
