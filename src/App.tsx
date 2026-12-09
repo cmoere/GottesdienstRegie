@@ -834,6 +834,7 @@ function PresentationLibrary({
                   </span>
                   <small>{tx("Geändert")} {new Date(entry.updatedAt).toLocaleString(locale)}
                   </small>
+                  <small className="presentation-id-text">ID {entry.id}</small>
                 </button>
                 <div>
                   <button
@@ -1231,6 +1232,8 @@ function SortableItem({
     losung: "menu_book",
     socialNetworks: "share",
     donation: "volunteer_activism",
+    communionOverview: "communion",
+    serviceOverview: "church",
   };
   const commit = () => {
     const seconds = parseDuration(durationValue);
@@ -1667,6 +1670,8 @@ export function AddPopover({
     { type: "losung", label: tx("Losung"), title: "Losung", icon: "menu_book" },
     { type: "socialNetworks", label: tx("Soziale Netzwerke"), title: "Soziale Netzwerke", icon: "share" },
     { type: "donation", label: tx("Spenden"), title: "Spenden", icon: "volunteer_activism" },
+    { type: "communionOverview", label: tx("Abendmahl"), title: "Abendmahl", icon: "communion" },
+    { type: "serviceOverview", label: tx("Gottesdienste"), title: "Gottesdienste", icon: "church" },
   ];
   async function addImported(option: (typeof options)[number]) {
     void option;
@@ -1766,7 +1771,7 @@ export function AddPopover({
   function addLoopElement(option: (typeof loopOptions)[number]) {
     if (!isLoopItemType(String(option.type))) return;
     const type = option.type as LoopItemType;
-    const loopSectionId=loopAvailable&&(!['siteMap','screenQuiz','sermons','losung','socialNetworks','donation'].includes(type)||canPlaceItem({id:'',type,itemCategory:'loop'},state.sections.find(section=>section.id===sectionId)))?sectionId:(state.sections.find(section=>section.id==='pre')?.id??state.sections.find(section=>section.id==='post')?.id);
+    const loopSectionId=loopAvailable&&(!['siteMap','screenQuiz','sermons','losung','socialNetworks','donation','communionOverview','serviceOverview'].includes(type)||canPlaceItem({id:'',type,itemCategory:'loop'},state.sections.find(section=>section.id===sectionId)))?sectionId:(state.sections.find(section=>section.id==='pre')?.id??state.sections.find(section=>section.id==='post')?.id);
     if(!loopSectionId)return;
     let body = "";
     let url = "";
@@ -1788,7 +1793,7 @@ export function AddPopover({
     }
     const draft = createLoopItem(type, loopSectionId, Date.now(), { body, url });
     state.addItem(type, { title: type==="siteMap"?option.title:draft.title, section: "", sectionId:loopSectionId, body: draft.body, metadata: draft.metadata });
-    if(type==="siteMap"||type==="socialNetworks"||type==="donation"){close();return}
+    if(type==="siteMap"||type==="socialNetworks"||type==="donation"||type==="communionOverview"||type==="serviceOverview"){close();return}
     const current = usePresentation.getState();
     current.addElement("loop");
     const latest = usePresentation.getState();
@@ -2148,6 +2153,7 @@ function PresentationEventHeader() {
           {state.title}
         </button>
       )}
+      {state.presentationId&&<PresentationIdLine id={state.presentationId}/>}
       <PersonalNotesPanel noteKey={{userId:state.historyUserId||'local',presentationId:state.presentationId||'local'}} label={tx("Präsentationsnotizen")} presentation />
       <div className="event-link-row">
         <EventLinkStatus buttonRef={eventTrigger} link={state.eventLink} event={linked} onClick={() => (open ? setOpen(false) : showPicker())} />
@@ -7126,6 +7132,12 @@ function CloudHealth({ status }: { status: MediaStorageStatus | null }) {
       <Icon name={status?.online ? "cloud_done" : "cloud_off"} />
     </div>
   );
+}
+
+/** The presentation's unique id, visible and copyable (e.g. for support or linking). */
+function PresentationIdLine({id}:{id:string}){
+  const {tx}=useI18n(),[copied,setCopied]=useState(false);
+  return <div className="presentation-id-line"><span>{tx("Präsentations-ID")}</span><code title={id}>{id}</code><button type="button" aria-label={tx("Präsentations-ID kopieren")} title={copied?tx("Kopiert"):tx("Präsentations-ID kopieren")} onClick={()=>{void navigator.clipboard?.writeText(id).then(()=>{setCopied(true);setTimeout(()=>setCopied(false),1500)}).catch(()=>{})}}><Icon name={copied?"check_circle":"content_copy"}/></button></div>;
 }
 
 export function AppShell({

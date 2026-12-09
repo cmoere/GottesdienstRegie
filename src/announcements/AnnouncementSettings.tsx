@@ -118,10 +118,15 @@ export function AnnouncementSettings({bridge, rows}: {bridge?: AnnouncementSetti
     <label><input type="checkbox" checked={saved.delayAnnouncements!==false} disabled={!ready||busy} onChange={event=>{setSaved(value=>({...value,delayAnnouncements:event.target.checked}));setMessage('')}}/>{tx('Verspätung der verknüpften Veranstaltung automatisch ansagen')}</label>
     <p>{tx('Bei aktivierten automatischen Ansagen wird eine Verspätung vor Gottesdienstbeginn alle drei Minuten angesagt, auch im Testbetrieb. Eine geänderte Anfangszeit oder ein geänderter Grund löst eine neue Ansage aus. Ohne verknüpfte Veranstaltung und nach Beginn des Gottesdienstes bleibt sie aus.')}</p>
     <fieldset className="announcement-extra-languages">
-      <legend>{tx('Weitere Ansagesprachen')}</legend>
+      <legend>{tx('Ansagesprachen')}</legend>
       <SharedSettingsNote state={shared}/>
-      <p>{tx('Nach Deutsch und Englisch wird jede aktivierte Sprache nacheinander angesagt. Übersetzung und Stimme laufen lokal; beim ersten Aktivieren werden Stimme und Übersetzungsmodell einmalig geladen. Maschinelle Übersetzungen bitte mit der Tonprobe prüfen.')}</p>
+      <p>{tx('Jede aktivierte Sprache wird nacheinander angesagt, zuerst Deutsch, dann Englisch, dann die weiteren. Deutsch lässt sich nur abschalten, wenn mindestens eine andere Sprache an ist. Übersetzung und Stimme laufen lokal; beim ersten Aktivieren werden Stimme und Übersetzungsmodell einmalig geladen. Maschinelle Übersetzungen bitte mit der Tonprobe prüfen.')}</p>
       <div className="announcement-language-grid">
+        {(()=>{const english=saved.englishEnabled!==false,others=english||(saved.extraLanguages?.length??0)>0,german=saved.germanEnabled!==false||!others;
+          return <>
+           <label title={!others?tx('Erst eine andere Sprache aktivieren, dann lässt sich Deutsch abschalten.'):undefined}><input type="checkbox" checked={german} disabled={!ready||busy||(german&&!others)} onChange={event=>{const next=event.target.checked;setSaved(value=>({...value,germanEnabled:next}));setMessage('');void save({germanEnabled:next})}}/><LanguageFlag code="de"/><span>{tx('Deutsch')} <span lang="de" className="announcement-language-native">Deutsch</span>{german&&!others?<small> · {tx('Immer an, solange keine andere Sprache aktiv ist')}</small>:null}</span></label>
+           <label><input type="checkbox" checked={english} disabled={!ready||busy} onChange={event=>{const next=event.target.checked,keepGerman=!next&&!(saved.extraLanguages?.length);setSaved(value=>({...value,englishEnabled:next,...(keepGerman?{germanEnabled:true}:{})}));setMessage('');void save({englishEnabled:next,...(keepGerman?{germanEnabled:true}:{})})}}/><LanguageFlag code="en"/><span>{tx('Englisch')} <span lang="en" className="announcement-language-native">English</span></span></label>
+          </>})()}
         {extraAnnouncementLanguages.map(language=>{const checked=saved.extraLanguages?.includes(language.code)??false,state=voiceState[language.code];return <label key={language.code}><input type="checkbox" checked={checked} disabled={!ready||busy} onChange={event=>{const on=event.target.checked,next=extraAnnouncementLanguages.map(item=>item.code).filter(code=>code===language.code?on:saved.extraLanguages?.includes(code));setSaved(value=>({...value,extraLanguages:next}));setMessage('');
           // Saved at once (no separate save click), then voice and translation model are loaded so the next announcement can use them.
           void save({extraLanguages:next});

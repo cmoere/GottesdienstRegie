@@ -65,7 +65,8 @@ describe('OutputWindowManager app mode',()=>{
     manager.sendQuick(['main'],{type:'black'});
     finishReplacement();
     expect(await switching).toBe(true);
-    expect(windows[1].options).toMatchObject({x:-1280,width:1280});
+    // Created fully inside the new screen, then sized to it.
+    expect(windows[1].options).toMatchObject({x:-960,width:640,fullscreen:false});
     expect(manager.getStateForSender(windows[1].webContents.id)).toMatchObject({
       slide:{id:'current'},quick:{type:'black'},appMode:{mode:'test',onAir:true},
     });
@@ -163,4 +164,9 @@ describe('OutputWindowManager app mode',()=>{
 });
 it('shares captures between viewers while allowing fresh frames sooner than the old 200 ms limit',async()=>{
  vi.useFakeTimers();try{const manager=new OutputWindowManager('preload',async()=>{},()=>{});await manager.start({'1':'main'} as any,{});const entry=manager.getNativeCompositionWindows()[0].window as any;entry.id=100;const jpeg=Buffer.from('jpeg'),image={isEmpty:()=>false,getSize:()=>({width:1920}),resize:vi.fn(function(this:any){return this}),toJPEG:()=>jpeg};entry.webContents.capturePage=vi.fn(async()=>image);await Promise.all(Array.from({length:8},()=>manager.captureFrame('main')));expect(entry.webContents.capturePage).toHaveBeenCalledTimes(1);await vi.advanceTimersByTimeAsync(90);await manager.captureFrame('main');expect(entry.webContents.capturePage).toHaveBeenCalledTimes(2);await manager.stop()}finally{vi.useRealTimers()}
+});
+import {insideBounds} from './OutputWindowManager';
+it('creates output windows well inside their screen so they never reach into the operator screen',()=>{
+ const box=insideBounds({bounds:{x:1920,y:0,width:3840,height:2160}});
+ expect(box.x).toBeGreaterThan(1920);expect(box.x+box.width).toBeLessThan(1920+3840);expect(box.y+box.height).toBeLessThan(2160);
 });

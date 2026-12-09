@@ -19,6 +19,9 @@ export interface AnnouncementSettings {
   delayAnnouncements?:boolean;
   /** Spoken after German and English, in fixed order. */
   extraLanguages?:ExtraAnnouncementLanguage[];
+  /** German and English can be switched off; German only while at least one other language stays on. */
+  germanEnabled?:boolean;
+  englishEnabled?:boolean;
 }
 
 export type SharedAnnouncementState={status:'synced'|'pending'|'offline'|'login-required'|'no-access'|'error';lastSyncAt?:string;repository:string};
@@ -39,7 +42,7 @@ export interface AnnouncementSettingsBridge {
   onSharedState?(callback:(state:SharedAnnouncementState)=>void):()=>void;
 }
 
-const fields=new Set(['enabled','intervalMinutes','musicRemainingPercent','voiceId','speakerId','voiceAccepted','reading','specialAnnouncements','delayAnnouncements','extraLanguages']);
+const fields=new Set(['enabled','intervalMinutes','musicRemainingPercent','voiceId','speakerId','voiceAccepted','reading','specialAnnouncements','delayAnnouncements','extraLanguages','germanEnabled','englishEnabled']);
 const modelId='de_DE-mls-medium';
 const validSpeaker=(value:unknown):value is number=>typeof value==='number'&&Number.isInteger(value)&&value>=0&&value<236;
 export const bundledAnnouncementVoice='marytts:dfki-pavoque-neutral';
@@ -64,6 +67,8 @@ export function normalizeAnnouncementSettings(value:unknown):AnnouncementSetting
     ...(typeof raw.delayAnnouncements==='boolean'?{delayAnnouncements:raw.delayAnnouncements}:{}),
     ...(raw.extraLanguages!==undefined?{extraLanguages:(()=>{try{return validateExtraLanguages(raw.extraLanguages)}catch{return []}})()}:{}),
     ...(raw.reading!==undefined?{reading:normalizeReadingSettings(raw.reading)}:{}),
+    ...(raw.englishEnabled===false?{englishEnabled:false}:{}),
+    ...(raw.germanEnabled===false&&(raw.englishEnabled!==false||(Array.isArray(raw.extraLanguages)&&raw.extraLanguages.length>0))?{germanEnabled:false}:{}),
     enabled:raw.enabled===true&&voiceAccepted,
     intervalMinutes:inRange(raw.intervalMinutes,1,120)?raw.intervalMinutes:5,
     musicRemainingPercent:inRange(raw.musicRemainingPercent,0,100)?raw.musicRemainingPercent:20,
@@ -79,6 +84,7 @@ export function validateAnnouncementSettings(value:unknown):AnnouncementSettings
   if(raw.specialAnnouncements!==undefined)validateSpecialAnnouncements(raw.specialAnnouncements);
   if(raw.extraLanguages!==undefined)validateExtraLanguages(raw.extraLanguages);
   if(raw.delayAnnouncements!==undefined&&typeof raw.delayAnnouncements!=='boolean')throw Error('Ungültige Einstellung für Verspätungsansagen.');
+  if((raw.germanEnabled!==undefined&&typeof raw.germanEnabled!=='boolean')||(raw.englishEnabled!==undefined&&typeof raw.englishEnabled!=='boolean'))throw Error('Ungültige Ansagesprachen.');
   if(Object.keys(raw).some(key=>!fields.has(key))
     ||typeof raw.enabled!=='boolean'||typeof raw.voiceAccepted!=='boolean'
     ||!inRange(raw.intervalMinutes,1,120)||!inRange(raw.musicRemainingPercent,0,100)
@@ -87,4 +93,10 @@ export function validateAnnouncementSettings(value:unknown):AnnouncementSettings
     ||(raw.enabled===true&&(raw.voiceAccepted!==true||raw.speakerId===null)))
       throw Error('Bitte Intervall, Musikpegel und eine bewusst gewählte Stimme prüfen.');
   return normalizeAnnouncementSettings(raw);
+}
+
+/** Languages that are spoken, in order: German (if on), English (if on), then the further languages. */
+export function spokenAnnouncementLanguages(settings:Pick<AnnouncementSettings,'germanEnabled'|'englishEnabled'|'extraLanguages'>){
+ const extra=settings.extraLanguages??[],english=settings.englishEnabled!==false,german=settings.germanEnabled!==false||(!english&&!extra.length);
+ return {german,english,extra};
 }

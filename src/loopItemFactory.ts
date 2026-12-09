@@ -40,6 +40,8 @@ const titles: Record<LoopItemType, string> = {
   losung: 'Losung',
   socialNetworks: 'Soziale Netzwerke',
   donation: 'Spenden',
+  communionOverview: 'Abendmahl',
+  serviceOverview: 'Gottesdienste',
 };
 
 export function createLoopItem(
@@ -48,13 +50,14 @@ export function createLoopItem(
   _now = Date.now(),
   input: { body?: string; url?: string } = {},
 ): LoopItemDraft {
-  const durationMs = type==='socialNetworks'||type==='donation'?20000:type==='losung'?30000:type==='sermons'?60000:type === 'weather' ? WEATHER_SCREEN_DURATION_MS : type==='transit'?30000:type==='screenQuiz'?SCREEN_QUIZ_ROUND_SECONDS*1000:15_000;
+  const durationMs = type==='socialNetworks'||type==='donation'||type==='communionOverview'||type==='serviceOverview'?20000:type==='losung'?30000:type==='sermons'?60000:type === 'weather' ? WEATHER_SCREEN_DURATION_MS : type==='transit'?30000:type==='screenQuiz'?SCREEN_QUIZ_ROUND_SECONDS*1000:15_000;
   let body = input.body ?? '';
   const metadata: Record<string, string | number | boolean> = {
     source: ['announcement', 'birthday', 'event'].includes(type) ? 'firebase' : 'local',
   };
   if(type==='socialNetworks'){Object.assign(metadata,{socialHeading:'Folge uns',socialLinks:'[]'});
   } else if(type==='donation'){Object.assign(metadata,donationDefaults);
+  } else if(type==='communionOverview'||type==='serviceOverview'){Object.assign(metadata,{source:'firebase',overviewDays:type==='communionOverview'?15:21,overviewLimit:6});
   } else if(type==='losung'){
     Object.assign(metadata,{source:'external',externalKind:'losung',losungMode:'random',losungYear:0,losungExcludeTag:false,durationSeconds:30});
   } else if(type==='sermons'){

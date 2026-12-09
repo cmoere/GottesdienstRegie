@@ -16,7 +16,7 @@ async function account(options:{put?:any;request?:any}={}){
 describe('YouTube account',()=>{
  it('reads only Google desktop client files and builds a title without topic or preacher',()=>{
   expect(readGoogleClient(clientJson)).toEqual({clientId:clientJson.installed.client_id,clientSecret:clientJson.installed.client_secret});
-  expect(readGoogleClient({installed:{client_id:'x',client_secret:'y'}})).toBeNull();expect(youtubeTitle('2026-12-06')).toBe('Predigt 06.12.2026');
+  expect(readGoogleClient({installed:{client_id:'x',client_secret:'y'}})).toBeNull();expect(youtubeTitle('2026-12-06')).toBe('Predigt vom So., 06.12.2026');
  });
  it('imports the downloaded client file, signs in once in the browser and stores everything encrypted',async()=>{
   const {dir,file,opened,request,account:yt}=await account();
@@ -47,7 +47,7 @@ describe('YouTube upload',()=>{
   const put=vi.fn(async()=>({status:200,headers:{},body:JSON.stringify({id:'vid1'})}));const {yt,calls}=await connected(put);const sessions:Array<string|undefined>=[];
   expect(await yt.upload({file:'/x/a.webm',date:'2026-12-06',size:10},async session=>{sessions.push(session)})).toBe('vid1');
   const init=calls.find(call=>call.url.includes('uploadType=resumable'))!;const meta=JSON.parse(init.init.body);
-  expect(meta.status.privacyStatus).toBe('private');expect(meta.snippet.title).toBe('Predigt 06.12.2026');expect(init.init.headers['x-upload-content-length']).toBe('10');
+  expect(meta.status.privacyStatus).toBe('private');expect(meta.snippet.title).toBe('Predigt vom So., 06.12.2026');expect(init.init.headers['x-upload-content-length']).toBe('10');
   expect(sessions).toEqual(['https://www.googleapis.com/upload/youtube/v3/videos?upload_id=S1',undefined]);expect((put.mock.calls[0] as any)[0]).toMatchObject({start:0,size:10});
  });
  it('continues an interrupted upload from the byte Google already has',async()=>{
@@ -95,7 +95,7 @@ describe('YouTube upload',()=>{
 import {youtubeDescription} from './YouTubeUpload';
 it('writes a long German description with the service date',()=>{
  const text=youtubeDescription('2026-12-13');
- expect(text).toContain('Sonntag, 13. Dezember 2026');expect(text.length).toBeGreaterThan(900);expect(text.length).toBeLessThan(5000);
+ expect(text).toContain('vom So., 13.12.2026.');expect(youtubeDescription('2026-12-13','P-20261213-AB12CD').trim().endsWith('Predigt-ID: P-20261213-AB12CD')).toBe(true);expect(text.length).toBeGreaterThan(900);expect(text.length).toBeLessThan(5000);
 });
 it('takes over a sign-in shared by another control PC after checking it',async()=>{
  const source=await account();await source.account.importClient(clientJson);(source.account as any).refreshToken='refresh-1';
@@ -103,4 +103,11 @@ it('takes over a sign-in shared by another control PC after checking it',async()
  const target=await account();await target.account.importShared(exported);expect(target.account.status().connected).toBe(true);
  const broken=await account({request:vi.fn(async()=>new Response(JSON.stringify({error:'invalid_grant'}),{status:400}))});
  await expect(broken.account.importShared(exported)).rejects.toThrow();expect(broken.account.status().connected).toBe(false);
+});
+
+import {createSermonId,sermonDateLabel} from './YouTubeUpload';
+it('writes every service date as "Do., 01.01.2020" and gives each sermon its own id',()=>{
+ expect(sermonDateLabel('2020-01-02')).toBe('Do., 02.01.2020');
+ const ids=new Set(Array.from({length:200},()=>createSermonId('2026-12-13')));
+ expect(ids.size).toBe(200);for(const id of ids)expect(id).toMatch(/^P-20261213-[A-Z0-9]{6}$/);
 });

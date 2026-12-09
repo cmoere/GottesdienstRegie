@@ -9,7 +9,7 @@ import path from 'node:path';
 export type GoogleClient={clientId:string;clientSecret:string};
 export type SecretBox={available:()=>boolean;encrypt:(value:string)=>Buffer;decrypt:(value:Buffer)=>string};
 export type YouTubeStatus={client:boolean;connected:boolean;lastError?:string};
-export type YouTubeVideo={file:string;date:string;size:number;session?:string};
+export type YouTubeVideo={file:string;date:string;size:number;session?:string;sermonId?:string};
 type Fetch=typeof fetch;
 type PutResult={status:number;headers:Record<string,string|string[]|undefined>;body:string};
 type Put=(input:{url:string;token:string;file:string;start:number;size:number})=>Promise<PutResult>;
@@ -27,9 +27,9 @@ export function readGoogleClient(value:unknown):GoogleClient|null{
 /** German date in the title; the title never contains the sermon topic or preacher. */
 /** Long German description of the private sermon video. It names the church and the service date and explains
  * how the recording came about; it contains no internal planning details. */
-export function youtubeDescription(date:string){
+export function youtubeDescription(date:string,sermonId?:string){
  const [year,month,day]=date.split('-').map(Number),when=new Date(Date.UTC(year,month-1,day,12));
- const label=Number.isFinite(when.getTime())?new Intl.DateTimeFormat('de-DE',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(when):date;
+ const label=sermonDateLabel(date);void when;
  return [
   `Predigt aus dem Gottesdienst der Philippus Gemeinde Bielefeld (Ev. Freikirche) vom ${label}.`,
   '',
@@ -47,9 +47,21 @@ export function youtubeDescription(date:string){
   'Wir freuen uns, wenn du beim nächsten Gottesdienst vorbeikommst. Gott segne dich!',
   '',
   '#Predigt #Gottesdienst #PhilippusGemeinde #Bielefeld #Freikirche',
+  ...(sermonId?['',`Predigt-ID: ${sermonId}`]:[]),
  ].join('\n');
 }
-export function youtubeTitle(date:string){const [year,month,day]=date.split('-');return `Predigt ${day}.${month}.${year}`}
+/** Service date as "Do., 01.01.2026" everywhere in YouTube. */
+export function sermonDateLabel(date:string){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return date;
+ const [year,month,day]=date.split('-').map(Number),weekday=['So.','Mo.','Di.','Mi.','Do.','Fr.','Sa.'][new Date(Date.UTC(year,month-1,day)).getUTCDay()];
+ return `${weekday}, ${date.slice(8,10)}.${date.slice(5,7)}.${date.slice(0,4)}`;
+}
+/** Unique, stable id of one sermon recording: date plus a random part (kept with the upload queue for retries). */
+export function createSermonId(date:string,random:()=>string=()=>Math.random().toString(36).slice(2,8)){
+ const part=(random()+'000000').replace(/[^a-z0-9]/gi,'').slice(0,6).toUpperCase();
+ return `P-${date.replace(/-/g,'')}-${part}`;
+}
+export function youtubeTitle(date:string){return `Predigt vom ${sermonDateLabel(date)}`}
 
 /**
  * Keeps the YouTube connection of the operator PC: Google client and refresh token are stored encrypted
@@ -129,7 +141,7 @@ export class YouTubeAccount{
    if(probe.status===308)start=nextByte(probe.headers.range);else session=undefined;
   }
   if(!session){
-   const response=await this.request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',{method:'POST',signal:AbortSignal.timeout(30000),headers:{authorization:`Bearer ${token}`,'content-type':'application/json; charset=UTF-8','x-upload-content-length':String(video.size),'x-upload-content-type':videoContentType(video.file)},body:JSON.stringify({snippet:{title:youtubeTitle(video.date),description:youtubeDescription(video.date),categoryId:'29'},status:{privacyStatus:'private',selfDeclaredMadeForKids:false}})});
+   const response=await this.request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',{method:'POST',signal:AbortSignal.timeout(30000),headers:{authorization:`Bearer ${token}`,'content-type':'application/json; charset=UTF-8','x-upload-content-length':String(video.size),'x-upload-content-type':videoContentType(video.file)},body:JSON.stringify({snippet:{title:youtubeTitle(video.date),description:youtubeDescription(video.date,video.sermonId),categoryId:'29'},status:{privacyStatus:'private',selfDeclaredMadeForKids:false}})});
    const location=response.headers.get('location');if(!response.ok||!location)throw Error(`YOUTUBE_HTTP_${response.status}`);
    session=location;start=0;await saveSession(session);
   }

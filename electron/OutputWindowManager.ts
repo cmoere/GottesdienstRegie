@@ -71,9 +71,15 @@ export class OutputWindowManager{
   setWeatherWarnings(weatherWarnings:WeatherWarningState|null){this.update('main',{weatherWarnings});return true}
   setAnnotations(annotations:import('../shared/liveAnnotations').AnnotationState|null){for(const role of outputRoles)this.update(role,{annotations});return true}
   getAppMode(){return {...this.appMode}}
+  private watchingScreens=false;
+  /** Keeps every output exactly on its screen when resolution, scaling or arrangement change. */
+  private watchScreens(){if(this.watchingScreens)return;this.watchingScreens=true;(screen as {on?:typeof screen.on}).on?.('display-metrics-changed',()=>{for(const entry of this.outputs.values())if(!entry.window.isDestroyed())placeOnDisplay(entry.window,entry.displayId)})}
   constructor(private readonly preload:string,private readonly load:(window:BrowserWindow,route:string)=>Promise<void>,private readonly status:(role:OutputRole,state:'ready'|'missing'|'closed')=>void){}
   private createOutput(role:OutputRole,display:Electron.Display):ManagedOutput{
-    const window=new BrowserWindow({...display.bounds,frame:false,fullscreen:true,show:false,backgroundColor:'#000000',autoHideMenuBar:true,resizable:false,movable:false,minimizable:false,skipTaskbar:false,title:outputWindowTitle(role),webPreferences:{preload:this.preload,contextIsolation:true,nodeIntegration:false,backgroundThrottling:false}});
+    this.watchScreens();
+    // Created small and fully inside the target screen, then sized to it: with different scaling on the screens a window
+    // created with the full bounds can end up partly on the neighbouring (operator) screen.
+    const window=new BrowserWindow({...insideBounds(display),frame:false,fullscreen:false,show:false,backgroundColor:'#000000',autoHideMenuBar:true,resizable:false,movable:false,minimizable:false,skipTaskbar:false,title:outputWindowTitle(role),webPreferences:{preload:this.preload,contextIsolation:true,nodeIntegration:false,backgroundThrottling:false}});
     window.setMenu(null);
     // Own taskbar entry so MAIN and STAGE are reachable with Alt+Tab; the title stays the role name.
     window.on('page-title-updated',event=>event.preventDefault());
@@ -108,7 +114,7 @@ export class OutputWindowManager{
       const state=this.states.get('main');
       if(state)this.update('main',{slide:state.slide});
       replacement.window.showInactive();
-      replacement.window.setFullScreen(true);
+      placeOnDisplay(replacement.window,display.id);
       if(previous&&!previous.window.isDestroyed())previous.window.close();
       this.status('main','ready');
       return true;
@@ -138,7 +144,7 @@ export class OutputWindowManager{
       entry.window.webContents.send('outputs:app-mode',this.appMode);
       entry.window.webContents.send('outputs:slide',payload);
     }
-    for(const {window,role} of this.outputs.values())if(!window.isDestroyed()){window.showInactive();window.setFullScreen(true);this.status(role,'ready')}
+    for(const {window,role,displayId} of this.outputs.values())if(!window.isDestroyed()){window.showInactive();placeOnDisplay(window,displayId);this.status(role,'ready')}
     return true;
   }
   send(payload:unknown){for(const role of outputRoles)this.update(role,{slide:payload})}
@@ -153,3 +159,18 @@ export class OutputWindowManager{
 
 /** Window title of an output, shown in the taskbar and the Alt+Tab switcher. */
 export function outputWindowTitle(role:string){return `${role.toUpperCase()} – GottesdienstRegie`}
+
+/** A small rectangle well inside the screen, used to create a window on the right screen before sizing it. */
+export function insideBounds(display:Pick<Electron.Display,'bounds'>){const {x,y,width,height}=display.bounds;return {x:x+Math.round(width/4),y:y+Math.round(height/4),width:Math.max(320,Math.round(width/2)),height:Math.max(180,Math.round(height/2))}}
+const sameBounds=(a:Electron.Rectangle,b:Electron.Rectangle)=>a.x===b.x&&a.y===b.y&&a.width===b.width&&a.height===b.height;
+/** Sets a window exactly to its screen and full screen; checks again shortly after, when Windows has applied scaling. */
+export function placeOnDisplay(window:BrowserWindow,displayId:number){
+ const apply=()=>{
+  const display=screen.getAllDisplays().find(entry=>entry.id===displayId);if(!display||window.isDestroyed())return;
+  if(typeof window.getBounds!=='function'||typeof window.setBounds!=='function'){window.setFullScreen(true);return}
+  if(window.isFullScreen?.()&&sameBounds(window.getBounds(),display.bounds))return;
+  if(window.isFullScreen?.())window.setFullScreen(false);
+  window.setBounds(display.bounds);window.setFullScreen(true);
+ };
+ apply();for(const delay of [250,1000])setTimeout(apply,delay);
+}

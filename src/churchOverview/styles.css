@@ -1,0 +1,31 @@
+.church-overview{position:absolute;inset:0;box-sizing:border-box;display:flex;flex-direction:column;gap:1.6cqw;padding:3cqw 5cqw;background:linear-gradient(135deg,#13333d 0%,#1d4a52 55%,#2c5f3c 100%);color:#fff;container-type:size;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+.church-overview>header{display:flex;align-items:center;gap:2cqw}
+.church-overview-mark{display:grid;place-items:center;width:5.4cqw;height:5.4cqw;border-radius:1.6cqw;background:rgba(255,255,255,.12);font-size:3.6cqw;color:#c8e6a8}
+.church-overview>header small{display:block;font-size:1.5cqw;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a9d18e}
+.church-overview>header h2{margin:.2cqw 0 0;font-size:3.8cqw;line-height:1.05;font-weight:750}
+.church-overview ol{display:flex;flex-direction:column;gap:.8cqw;margin:0;padding:0;list-style:none;min-height:0}
+.church-overview-row{display:grid;grid-template-columns:24cqw minmax(0,1fr) 22cqw;align-items:center;gap:2cqw;padding:.9cqw 1.8cqw;border-radius:1.1cqw;background:rgba(255,255,255,.94);color:#1d252c}
+.church-overview-when{display:grid;gap:.3cqw}
+.church-overview-when b{font-size:2.1cqw;font-weight:700;font-variant-numeric:tabular-nums}
+.church-overview-when>span{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3cqw 1cqw;font-size:1.9cqw;font-variant-numeric:tabular-nums;color:#33424d}
+.church-overview-when small{font-size:1.4cqw;color:#5d6c76}
+.church-overview em{font-style:normal;font-weight:700;color:#c62f3a}
+.church-overview s{color:#8a959c;text-decoration-thickness:.18cqw}
+.church-overview-what{display:grid;gap:.5cqw;min-width:0}
+.church-overview-what strong{display:flex;align-items:center;gap:1cqw;font-size:2.4cqw;font-weight:700;min-width:0}
+.church-overview-title{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.church-overview-cup{display:grid;place-items:center;flex:none;width:3.2cqw;height:3.2cqw;border-radius:50%;background:#699f3e;color:#fff;font-size:1.9cqw}
+.church-overview-cup[data-off=true]{background:#c62f3a}
+.church-overview-tags{display:flex;flex-wrap:wrap;gap:.5cqw}
+.church-overview-tags:empty{display:none}
+.church-overview-tags i{font-style:normal;padding:.25cqw .9cqw;border-radius:99cqw;background:#e7ecef;color:#33424d;font-size:1.35cqw;font-weight:600;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.church-overview-tags i.danger{background:#c62f3a;color:#fff}
+.church-overview-tags i.warn{background:#f2b33d;color:#1d252c}
+.church-overview-tags i.info{background:#608f9a;color:#fff}
+.church-overview-where{display:grid;justify-items:end;gap:.2cqw;font-size:1.9cqw;font-weight:600;text-align:end;color:#33424d}
+.church-overview-row[data-struck=true] .church-overview-title,.church-overview-row[data-struck=true] .church-overview-when b{text-decoration:line-through;text-decoration-color:#c62f3a;text-decoration-thickness:.2cqw;color:#7d888f}
+.church-overview-row[data-cancelled=true]{background:rgba(255,255,255,.8)}
+.church-overview-empty{margin:auto 0;font-size:2.6cqw;color:#e1eaec}
+.church-overview-mark .ui-icon{font-size:3.2cqw!important;width:auto;height:auto}
+.church-overview-mark .ui-icon svg,.church-overview-cup .ui-icon svg{width:1em!important;height:1em!important}
+.church-overview-cup .ui-icon{font-size:1.9cqw!important;width:auto;height:auto}

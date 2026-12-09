@@ -6,7 +6,7 @@ export type LoopCoreLayer = Readonly<{ id: `loop-core:${string}`; protected: tru
 
 const kinds: Readonly<Record<string, LoopCoreKind>> = Object.freeze({
   weather: 'weather', clock: 'clock', birthday: 'birthdays', event: 'events',
-  news: 'news', football: 'football', transit:'transit',screenQuiz:'screenQuiz',sermons:'sermons',losung:'losung',socialNetworks:'socialNetworks',donation:'donation',
+  news: 'news', football: 'football', transit:'transit',screenQuiz:'screenQuiz',sermons:'sermons',losung:'losung',socialNetworks:'socialNetworks',donation:'donation',communionOverview:'events',serviceOverview:'events',
   announcement: 'screen-message', infoCard: 'screen-message', today: 'events', nextEvents: 'events',
 });
 

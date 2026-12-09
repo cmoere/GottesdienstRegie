@@ -1,7 +1,7 @@
 import {validVoicePair} from './settings';
 
 /** Announcement settings that are the same on every control PC (enabled state and voice acceptance stay per PC). */
-export const SHARED_ANNOUNCEMENT_KEYS=['musicRemainingPercent','extraLanguages','intervalMinutes','delayAnnouncements','specialAnnouncements','reading','voiceId','speakerId'] as const;
+export const SHARED_ANNOUNCEMENT_KEYS=['musicRemainingPercent','extraLanguages','germanEnabled','englishEnabled','intervalMinutes','delayAnnouncements','specialAnnouncements','reading','voiceId','speakerId'] as const;
 
 /** The shared part of this PC's settings; the voice is only shared together with a valid speaker. */
 export function sharedAnnouncementPart(local:Record<string,unknown>){

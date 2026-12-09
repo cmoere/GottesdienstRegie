@@ -1,5 +1,6 @@
 import {SocialNetworksView} from './socialNetworks/SocialNetworksView';
 import {DonationView} from './donation/DonationView';
+import {ChurchOverviewView} from './churchOverview/ChurchOverviewView';
 import {slideOutputLayout,outputLength} from './slideOutputLayout';
 import {shapeByKind,shapeGeometry} from './shapeCatalog';
 import {ShapeVector} from './ShapeVector';
@@ -342,6 +343,7 @@ function RenderElement({
     if(loopType==='losung'||loopType==='news'||loopType==='football'||loopType==='weather'||loopType==='transit')return <ExternalLoopElement properties={properties} style={style} mode={mode}/>;
     if(loopType==='socialNetworks')return <div className="slide-renderer-element" style={style}><SocialNetworksView properties={properties}/></div>;
     if(loopType==='donation')return <div className="slide-renderer-element" style={style}><DonationView properties={properties}/></div>;
+    if(loopType==='communionOverview'||loopType==='serviceOverview')return <div className="slide-renderer-element" style={style}><ChurchOverviewView kind={loopType==='communionOverview'?'communion':'services'} properties={properties}/></div>;
     if(loopType==='sermons')return <div className="slide-renderer-element" style={style}><SermonElement properties={properties} startedAtMs={startedAtMs} staticPreview={mode==='thumbnail'||mode==='editor'}/></div>;
     if(loopType==='screenQuiz')return <div className="slide-renderer-element" style={style}><ScreenQuizFrame properties={properties} startedAtMs={startedAtMs} staticPreview={mode!=='live'&&mode!=='mirror'}/></div>;
     if (loopType === "clock") return <div className="slide-renderer-element" style={style}><ActiveClockLoopView settings={normalizeClockSettings(properties)} staticPreview={mode==='thumbnail'||mode==='editor'}/></div>;

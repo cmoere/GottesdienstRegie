@@ -10,6 +10,8 @@ export interface AnnouncementRunIO{
  synthesize(text:string,language?:AnnouncementLanguage):Promise<Uint8Array>;
  /** Enabled additional languages, read at start so a saved change applies to the next announcement. */
  extraLanguages?():readonly ExtraAnnouncementLanguage[];
+ /** Whether German and English are spoken (both by default). */
+ baseLanguages?():{german:boolean;english:boolean};
  /** Languages that could not be translated or spoken in this run. */
  extraFailed?(languages:readonly ExtraAnnouncementLanguage[]):void;
  cancelSynthesis():void;
@@ -33,18 +35,23 @@ export class AnnouncementRun{
   this.busy=true;const controller=new AbortController();this.controller=controller;let ducked=false;
   const current=()=>!controller.signal.aborted&&isCurrent();
   try{
-   let english:string|undefined;try{english=(row.englishText?.trim()||await this.io.translate?.(row.text,controller.signal))?.trim()}catch{if(!current())return;throw new EnglishAnnouncementError()}
+   const codes=[...(this.io.extraLanguages?.()??[])],base=this.io.baseLanguages?.()??{german:true,english:true};
+   const speakEnglish=base.english,speakGerman=base.german||(!speakEnglish&&!codes.length);
+   // English is also needed as the source of languages that are translated from English.
+   const needEnglish=speakEnglish||codes.some(code=>extraLanguage(code).translation.source!=='de');
+   let english:string|undefined;
+   if(needEnglish){try{english=(row.englishText?.trim()||await this.io.translate?.(row.text,controller.signal))?.trim()}catch{if(!current())return;throw new EnglishAnnouncementError()}
+    if(!current())return;
+    if(!english||[...english].length>10000)throw new EnglishAnnouncementError();}
+   const germanData=speakGerman?await this.io.synthesize(row.text,'de'):null;
    if(!current())return;
-   if(!english||[...english].length>10000)throw new EnglishAnnouncementError();
-   const data=await this.io.synthesize(row.text,'de');
-   if(!current())return;
-   const englishData=await this.io.synthesize(english,'en');
+   const englishData=speakEnglish&&english?await this.io.synthesize(english,'en'):null;
    if(!current())return;
    // Extra languages are prepared one after another (one speech engine) while German and English play, and each is
    // played as soon as it is ready. A language that is not ready within the waiting time is skipped and reported,
    // so the announcement never hangs after English and the music is never left lowered.
-   const spoken=[{language:'de',text:row.text},{language:'en',text:english}];this.io.texts?.(spoken);
-   const failed:ExtraAnnouncementLanguage[]=[],codes=[...(this.io.extraLanguages?.()??[])];
+   const spoken=[...(speakGerman?[{language:'de',text:row.text}]:[]),...(englishData?[{language:'en',text:english!}]:[])];if(spoken.length)this.io.texts?.(spoken);
+   const failed:ExtraAnnouncementLanguage[]=[];
    const slots=codes.map(()=>{let resolve!:(value:Uint8Array|null)=>void;const promise=new Promise<Uint8Array|null>(done=>{resolve=done});return {promise,resolve}});
    void (async()=>{for(const [index,code] of codes.entries()){
     try{if(!current())break;const route=extraLanguage(code).translation,text=await this.io.translate?.(route.source==='de'?row.text:english!,controller.signal,code);if(!current())break;if(text?.trim()&&[...text].length<=10000){spoken.push({language:code,text:text.trim()});this.io.texts?.([...spoken])}slots[index].resolve(text?.trim()&&[...text].length<=10000?await this.io.synthesize(text.trim(),code):null)}
@@ -53,22 +60,18 @@ export class AnnouncementRun{
    ducked=true;await this.io.duck(percent);
    if(!current())return;
    const playing=()=>{if(current())this.io.indicator(true);else controller.abort()};
-   await this.io.play('gong',data,controller.signal,playing);
+   const first=germanData??englishData;let spokenBefore=false;
+   await this.io.play('gong',first??new Uint8Array(),controller.signal,playing);
    if(!current())return;
-   await this.io.play('speech',data,controller.signal,playing);
-   if(!current())return;
-   await this.io.pause?.(controller.signal);
-   if(!current())return;
-   await this.io.play('speech',englishData,controller.signal,playing);
+   for(const audio of [germanData,englishData]){if(!audio)continue;if(spokenBefore){await this.io.pause?.(controller.signal);if(!current())return}await this.io.play('speech',audio,controller.signal,playing);spokenBefore=true;if(!current())return}
    for(const [index,code] of codes.entries()){
     if(!current())return;
     let timer:ReturnType<typeof setTimeout>|undefined;
     const audio=await Promise.race([slots[index].promise,new Promise<null>(done=>{timer=setTimeout(()=>done(null),this.extraWaitMs)})]);clearTimeout(timer);
     if(!current())return;
     if(!audio){failed.push(code);continue}
-    await this.io.pause?.(controller.signal);
-    if(!current())return;
-    await this.io.play('speech',audio,controller.signal,playing);
+    if(spokenBefore){await this.io.pause?.(controller.signal);if(!current())return}
+    await this.io.play('speech',audio,controller.signal,playing);spokenBefore=true;
    }
    if(failed.length)this.io.extraFailed?.(failed);
   }catch(error){if(!controller.signal.aborted)throw error}

@@ -2,6 +2,7 @@ import type { Slide } from "./store";
 import { getLatestPublicEvents } from "./dynamicEventSlide";
 import {prepareEventOverview} from './eventOverviewPresentation';
 import {nowPlayingDisplay} from './nowPlayingModel';
+import {currentOverviewRows} from './churchOverview/live';
 
 export function hydrateNowPlayingData(slide:Slide):Slide{
  const audio=nowPlayingDisplay();
@@ -21,6 +22,8 @@ export function hydrateDynamicEventData(slide: Slide): Slide {
     ...structuredClone(slide),
     elements: slide.elements.map((element) => {
       const loopType = String(element.properties.loopType ?? "");
+      if(element.type==="loop"&&(loopType==="communionOverview"||loopType==="serviceOverview"))
+        return {...structuredClone(element),properties:{...element.properties,overviewRowsJson:JSON.stringify(currentOverviewRows(loopType==="communionOverview"?"communion":"services",element.properties))}};
       if (
         element.type !== "loop" ||
         (!["event","nextEvents","today"].includes(loopType))

@@ -8,7 +8,7 @@ import {AnnouncementService} from '../community/AnnouncementService';
 import {AppClock} from '../community/AppClock';
 import {getCommunityAnnouncementRecords,getCommunityRuntimeSnapshot,subscribeCommunityRuntime} from '../community/communityRuntime';
 import {AnnouncementRun,AnnouncementScheduler,announcementFailure} from './AnnouncementRun';
-import {announcementGongPath,specialAnnouncementGongPath,delayAnnouncementGongPath,normalizeAnnouncementSettings,isBundledAnnouncementVoice} from './settings';
+import {announcementGongPath,specialAnnouncementGongPath,delayAnnouncementGongPath,normalizeAnnouncementSettings,isBundledAnnouncementVoice,spokenAnnouncementLanguages} from './settings';
 import {playAnnouncementAudio} from './AnnouncementPlayer';
 import {useSpeechStatus} from './AnnouncementIndicator';
 import {generalAnnouncementProbe,registerAnnouncementTestController,registerSpecialAnnouncementController,type SpecialAnnouncementSelection} from './AnnouncementTestRequests';
@@ -78,7 +78,7 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
   };
   const indicator=(active:boolean)=>{useSpeechStatus.setState(active?{active}:{active,texts:undefined});void bridge.setIndicator!(active).catch(()=>{})};
   const run=new AnnouncementRun({
-   translate:translateAnnouncement,extraLanguages:()=>settings.extraLanguages??[],
+   translate:translateAnnouncement,extraLanguages:()=>settings.extraLanguages??[],baseLanguages:()=>{const spoken=spokenAnnouncementLanguages(settings);return {german:spoken.german,english:spoken.english}},
    extraFailed:()=>{if(!disposed)useSpeechStatus.setState({message:'Ansage in weiteren Sprachen nicht möglich. Internetverbindung beim ersten Laden prüfen.'})},
    synthesize:(text,language)=>bridge.synthesize!(text,language),cancelSynthesis:()=>{void bridge.cancel!().catch(()=>{})},
    duck:percent=>backgroundAudioEngine.setAnnouncementDucking(percent),indicator,texts:texts=>{if(!disposed)useSpeechStatus.setState({texts})},

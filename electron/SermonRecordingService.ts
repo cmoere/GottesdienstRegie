@@ -3,13 +3,15 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import https from 'node:https';
 import type {YouTubeStatus,YouTubeVideo} from './YouTubeUpload';
+import {createSermonId} from './YouTubeUpload';
+import crypto from 'node:crypto';
 
 export type SermonCloudTarget='youtube'|'github';
 /** Where a finished recording goes: only the folder on the PC, only the cloud (local file removed after the upload is confirmed) or both. */
 export type SermonDestination='local'|'cloud'|'both';
 export type SermonRecordingSettings={enabled:boolean;folder:string;destination:SermonDestination;target:SermonCloudTarget;repository:string;audioDeviceId:string;/** Picture quality of the recording; 4K unless Full HD was chosen. */quality?:SermonRecordingQuality};
 export type SermonRecordingQuality='4k'|'fullhd';
-export type SermonUpload={file:string;date:string;attempts:number;nextAtMs:number;lastError?:string;session?:string;keepLocal?:boolean};
+export type SermonUpload={file:string;date:string;attempts:number;nextAtMs:number;lastError?:string;session?:string;keepLocal?:boolean;sermonId?:string};
 export type SermonRecordingStatus={settings:SermonRecordingSettings;recording:boolean;pending:number;lastError?:string;lastFile?:string;youtube?:YouTubeStatus};
 /** YouTube side of the upload; see YouTubeAccount. */
 export type YouTubeTarget={status:()=>YouTubeStatus;upload:(video:YouTubeVideo,saveSession:(session:string|undefined)=>Promise<void>)=>Promise<string>};
@@ -48,7 +50,7 @@ export class SermonRecordingService{
  constructor(private readonly files:{settings:string;queue:string},defaults:SermonRecordingSettings,private readonly token:(owner:string)=>Promise<string|null>,private readonly onAir:()=>boolean,private readonly request:Fetch=fetch,private readonly upload:Uploader=uploadAsset,private readonly youtube?:YouTubeTarget){this.settings=defaults}
  async initialize(){
   this.settings=readSermonRecordingSettings(await readJson(this.files.settings),this.settings);
-  const queue=await readJson(this.files.queue);this.queue=Array.isArray(queue)?queue.filter((entry):entry is SermonUpload=>Boolean(entry)&&typeof entry.file==='string'&&path.isAbsolute(entry.file)&&typeof entry.date==='string'&&DATE.test(entry.date)).map(entry=>({file:entry.file,date:entry.date,attempts:Number(entry.attempts)||0,nextAtMs:Number(entry.nextAtMs)||0,...(typeof entry.session==='string'&&entry.session.startsWith('https://www.googleapis.com/')?{session:entry.session}:{}),...(entry.keepLocal===false?{keepLocal:false}:{})})):[];
+  const queue=await readJson(this.files.queue);this.queue=Array.isArray(queue)?queue.filter((entry):entry is SermonUpload=>Boolean(entry)&&typeof entry.file==='string'&&path.isAbsolute(entry.file)&&typeof entry.date==='string'&&DATE.test(entry.date)).map(entry=>({file:entry.file,date:entry.date,attempts:Number(entry.attempts)||0,nextAtMs:Number(entry.nextAtMs)||0,...(typeof entry.session==='string'&&entry.session.startsWith('https://www.googleapis.com/')?{session:entry.session}:{}),...(entry.keepLocal===false?{keepLocal:false}:{}),...(typeof entry.sermonId==='string'&&/^P-\d{8}-[A-Z0-9]{6}$/.test(entry.sermonId)?{sermonId:entry.sermonId}:{})})):[];
   this.schedule(5000);
  }
  status():SermonRecordingStatus{return {settings:{...this.settings},recording:Boolean(this.current),pending:this.queue.length,...(this.lastError?{lastError:this.lastError}:{}),...(this.lastFile?{lastFile:this.lastFile}:{}),...(this.youtube?{youtube:this.youtube.status()}:{})}}
@@ -61,6 +63,8 @@ export class SermonRecordingService{
  whenIdle(signal?:AbortSignal){return new Promise<void>(resolve=>{const check=()=>{if(signal?.aborted||!this.hasPendingWork()){clearInterval(timer);resolve()}};const timer=setInterval(check,500);check()})}
  /** Called after a new YouTube sign-in so waiting recordings go up right away. */
  retryNow(){for(const entry of this.queue)entry.nextAtMs=0;this.schedule(1000)}
+ /** A sermon id that no queued recording uses yet. */
+ private uniqueSermonId(date:string){const used=new Set(this.queue.map(entry=>entry.sermonId));let id=createSermonId(date,()=>crypto.randomBytes(6).toString('base64url'));while(used.has(id))id=createSermonId(date,()=>crypto.randomBytes(6).toString('base64url'));return id}
  async begin(input:{date:string;title?:string;preacher?:string;container?:'mp4'|'webm';startedAtMs:number}){
   if(this.current)throw Error('SERMON_RECORDING_BUSY');if(!this.settings.enabled)throw Error('SERMON_RECORDING_DISABLED');if(!DATE.test(input.date))throw Error('SERMON_RECORDING_INVALID');
   await fsp.mkdir(this.settings.folder,{recursive:true});
@@ -80,7 +84,7 @@ export class SermonRecordingService{
   if(current.bytes===0){await fsp.rm(current.part,{force:true});return null}
   await fsp.rename(current.part,current.target);this.lastFile=current.target;
   // The destination is fixed when the recording ends, so later setting changes never delete a file the operator meant to keep.
-  if(this.settings.destination!=='local'){this.queue.push({file:current.target,date:current.date,attempts:0,nextAtMs:0,...(this.settings.destination==='cloud'?{keepLocal:false}:{})});await writeJson(this.files.queue,this.queue);this.schedule(1000)}
+  if(this.settings.destination!=='local'){this.queue.push({file:current.target,date:current.date,attempts:0,nextAtMs:0,sermonId:this.uniqueSermonId(current.date),...(this.settings.destination==='cloud'?{keepLocal:false}:{})});await writeJson(this.files.queue,this.queue);this.schedule(1000)}
   return {file:current.target};
  }
  /** Uploads run only outside ON AIR so the service keeps its bandwidth. */
@@ -112,7 +116,8 @@ export class SermonRecordingService{
  private async uploadToYouTube(entry:SermonUpload){
   if(!this.youtube)throw Error('YOUTUBE_UNAVAILABLE');
   const stat=await fsp.stat(entry.file).catch(()=>null);if(!stat)return;
-  await this.youtube.upload({file:entry.file,date:entry.date,size:stat.size,...(entry.session?{session:entry.session}:{})},async session=>{if(session)entry.session=session;else delete entry.session;await writeJson(this.files.queue,this.queue)});
+  if(!entry.sermonId){entry.sermonId=this.uniqueSermonId(entry.date);await writeJson(this.files.queue,this.queue)}
+  await this.youtube.upload({file:entry.file,date:entry.date,size:stat.size,sermonId:entry.sermonId,...(entry.session?{session:entry.session}:{})},async session=>{if(session)entry.session=session;else delete entry.session;await writeJson(this.files.queue,this.queue)});
  }
  dispose(){clearTimeout(this.timer);const current=this.current;this.current=undefined;current?.stream.end()}
 }

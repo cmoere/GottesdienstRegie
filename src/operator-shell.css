@@ -81,3 +81,8 @@
 :root[data-theme=light] .production-app .context-editor fieldset{background:#fff!important}
 
 .production-app .context-editor :is(header,.content-context>header) :is(small,span,em){font-size:11px!important}
+.production-app .presentation-id-line{display:flex;align-items:center;gap:6px;min-width:0;padding:0 4px;font-size:11px;color:var(--operator-secondary)}
+.production-app .presentation-id-line code{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;color:var(--operator-text)}
+.production-app .presentation-id-line button{display:grid;place-items:center;width:22px;height:22px;min-height:22px!important;padding:0!important;border:0!important;border-radius:6px!important;background:none!important;color:var(--operator-secondary)}
+.production-app .presentation-id-line button:hover{background:color-mix(in srgb,var(--operator-text) 8%,transparent)!important}
+.library-dialog .presentation-id-text{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px!important;opacity:.75;overflow-wrap:anywhere}
