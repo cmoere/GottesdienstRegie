@@ -1,6 +1,6 @@
 import {expect, it} from 'vitest';
 import {createServiceItem, usePresentation} from './store';
-import {remoteLiveMetadata, remoteUpcomingSlides} from './remoteLiveMetadata';
+import {remoteItemContext, remoteLiveMetadata, remoteUpcomingSlides} from './remoteLiveMetadata';
 
 function presentation() {
  const items = Array.from({length: 7}, (_, index) => {
@@ -86,4 +86,21 @@ it('uses the announced start as reference and hides the deviation in the post-pr
  expect(remoteLiveMetadata(state,[]).serviceTiming).toEqual({plannedAtMs:4000,startedAtMs:5000});
  const post=createServiceItem('content',{sectionId:'post'});const inPost={...state,items:[...state.items,post],liveItemId:post.id,liveSlideId:post.slides[0].id};
  expect(remoteLiveMetadata(inPost,[]).serviceTiming).toBeUndefined();
+});
+
+it('names the current and the next service element for lighting desks, even when the current element has many slides', () => {
+ const state = presentation();
+ const first = state.items[0];
+ first.slides = Array.from({length: 9}, (_, index) => ({...first.slides[0], id: 'strophe-' + index, title: 'Strophe ' + index}));
+ state.liveSlideId = first.slides[0].id;
+ state.items[1].disabled = true;
+ expect(remoteItemContext(state)).toEqual({
+  currentItem: {id: first.id, title: 'Inhalt 0', lightingColorsAllowed: true},
+  nextItem: {id: state.items[2].id, title: 'Inhalt 2', lightingColorsAllowed: true}
+ });
+ const metadata = remoteLiveMetadata(state, []);
+ expect(metadata.nextItem?.title).toBe('Inhalt 2');
+ state.liveItemId = state.items[6].id;
+ state.liveSlideId = state.items[6].slides[0].id;
+ expect(remoteItemContext(state).nextItem).toBeNull();
 });

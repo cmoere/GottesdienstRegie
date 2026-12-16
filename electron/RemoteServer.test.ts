@@ -132,8 +132,10 @@ it('serves the read-only lighting view at a fixed path without a device code',as
  const state=await(await request('/api/state?token=lighting')).json();expect(state.current.title).toBe('Visible');expect(state.order).toEqual(['Intro','Song']);expect(state.notes).toBeUndefined();
  expect((await request('/api/command',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:'lighting',action:'next'})})).status).toBe(403);
  const old=await request('/monitor/'+monitor.token);expect(old.status).toBe(308);expect(old.headers.get('location')).toBe('/lichtoperator');
+ server.updateLive({currentItem:{id:'song',title:'Großer Gott',lightingColorsAllowed:true},nextItem:{id:'reading',title:'Lesung'}});
+ const items=await(await request('/api/state?token=lighting')).json();expect(items.currentItem).toEqual({id:'song',title:'Großer Gott',lightingColorsAllowed:true});expect(items.nextItem.title).toBe('Lesung');
  server.updateLive({lightingColorsAllowed:false});expect((await(await request('/api/state?token=lighting')).json()).lightingColorsAllowed).toBe(false);
- server.updateLive({onAir:false,title:'Second'});const off=await(await request('/api/state?token=lighting')).json();expect(off.current).toBeNull();expect(off.order).toBeUndefined();expect((await request('/api/frame?token=lighting')).status).toBe(409);
+ server.updateLive({onAir:false,title:'Second'});const off=await(await request('/api/state?token=lighting')).json();expect(off.current).toBeNull();expect(off.nextItem).toBeNull();expect(off.order).toBeUndefined();expect((await request('/api/frame?token=lighting')).status).toBe(409);
  expect((await request('/lichtoperator')).status).toBe(200);expect(command).not.toHaveBeenCalled();await server.removeMonitor(monitor.id);expect((await request('/api/state?token=lighting')).status).toBe(403);
 });
 it('migrates the lighting path without changing an existing monitor identity',async()=>{

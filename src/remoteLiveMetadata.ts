@@ -44,10 +44,24 @@ export function serviceTimingFor(state:PresentationState,currentItem?:ServiceIte
  if(!state.onAir||currentItem?.sectionId==='post'||reference===undefined||!Number.isFinite(reference))return undefined;
  return {plannedAtMs:reference,...(Number.isFinite(session?.startedAtMs)?{startedAtMs:session!.startedAtMs!}:{})};
 }
+/** Current and next service element (not slide) for lighting desks such as PGB Light: "next song", "next reading". */
+export function remoteItemContext(state:PresentationState){
+ const currentItem=state.items.find(item=>item.id===state.liveItemId);
+ let cursor=state,nextItem:ServiceItem|undefined;
+ for(let step=0;step<400&&currentItem;step++){
+  const target=nextLiveTarget(cursor);
+  if(!target)break;
+  if(target.itemId!==currentItem.id){nextItem=state.items.find(item=>item.id===target.itemId);break}
+  if(target.slideId===cursor.liveSlideId&&target.itemId===cursor.liveItemId)break;
+  cursor={...cursor,liveItemId:target.itemId,liveSlideId:target.slideId,liveLoopRound:target.loopRound??cursor.liveLoopRound};
+ }
+ const describe=(item?:ServiceItem)=>item?{id:item.id,title:item.title,lightingColorsAllowed:item.sectionId!=='pre'&&item.sectionId!=='post'}:null;
+ return{currentItem:describe(currentItem),nextItem:describe(nextItem)};
+}
 export function remoteLiveMetadata(state:PresentationState,events:Record<string,unknown>[],forecast?:Forecast,context:PreviewContext={}){
  const currentItem=state.items.find(item=>item.id===state.liveItemId),current=currentItem?.slides.find(slide=>slide.id===state.liveSlideId)??null;
  const upcoming = remoteUpcomingSlides(state, forecast,context);
- return{title:state.title,onAir:state.onAir,lightingColorsAllowed:currentItem?.sectionId!=='pre'&&currentItem?.sectionId!=='post',serviceTime:state.serviceTime,serviceTiming:serviceTimingFor(state,currentItem),serviceCountdownAtMs:prepareServiceCountdown({enabled:true,sectionId:'pre',eventKey:state.eventLink?.eventKey,date:state.date,serviceTime:state.serviceTime},events),annotationTakeId:annotationTakeId(state),current,upcoming,nextSourceHash:upcoming[0]?.sourceHash,next:upcoming[0]?.slide??null,notes:[currentItem?.notes,current?.notes].filter(Boolean).join('\n\n'),order:state.items.filter(item=>item.enabled&&!item.disabled).sort((a,b)=>a.order-b.order).map(item=>item.title),itemSlides:remoteItemSlides(state,currentItem)};
+ return{...remoteItemContext(state),title:state.title,onAir:state.onAir,lightingColorsAllowed:currentItem?.sectionId!=='pre'&&currentItem?.sectionId!=='post',serviceTime:state.serviceTime,serviceTiming:serviceTimingFor(state,currentItem),serviceCountdownAtMs:prepareServiceCountdown({enabled:true,sectionId:'pre',eventKey:state.eventLink?.eventKey,date:state.date,serviceTime:state.serviceTime},events),annotationTakeId:annotationTakeId(state),current,upcoming,nextSourceHash:upcoming[0]?.sourceHash,next:upcoming[0]?.slide??null,notes:[currentItem?.notes,current?.notes].filter(Boolean).join('\n\n'),order:state.items.filter(item=>item.enabled&&!item.disabled).sort((a,b)=>a.order-b.order).map(item=>item.title),itemSlides:remoteItemSlides(state,currentItem)};
 }
 
 /** All slides of the live element for the slide grid of the web control (loops run on their own and are left out). */
