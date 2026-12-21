@@ -290,7 +290,9 @@
     "v9956b_bc86a220ea22": "Update installieren und neu starten",
     "v9956b_7932e052267e": "Update wird geladen ({value1} %)",
     "v9956b_4f4dd3f6d56a": "Update {value1} herunterladen",
-    "v9956b_131bc033ddd5": "Englische Fassung aus Firebase"
+    "v9956b_131bc033ddd5": "Englische Fassung aus Firebase",
+    "v9957_a30fcb63a4fc": "Empfohlene Foliendauer: {value1} s",
+    "v9957_936378b371b9": "Übernehmen"
   },
   "native": {},
   "en": {
@@ -584,7 +586,9 @@
     "v9956b_bc86a220ea22": "Install update and restart",
     "v9956b_7932e052267e": "Downloading update ({value1} %)",
     "v9956b_4f4dd3f6d56a": "Download update {value1}",
-    "v9956b_131bc033ddd5": "English version from Firebase"
+    "v9956b_131bc033ddd5": "English version from Firebase",
+    "v9957_a30fcb63a4fc": "Recommended slide duration: {value1} s",
+    "v9957_936378b371b9": "Apply"
   },
   "documentation": {
     "helpTitle": "Lokale KI: Modelle, Gestaltung und Bilder",

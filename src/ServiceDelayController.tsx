@@ -5,7 +5,7 @@ import {useLiveOutputPreview} from './liveOutputPreview';
 import {getCommunityRuntimeSnapshot,subscribeCommunityRuntime} from './community/communityRuntime';
 import {AppClock} from './community/AppClock';
 import {localServiceTime,serviceDelayTimes,serviceEventEndAtMs} from './serviceDelayModel';
-import {serviceDelayMinutes,serviceDelayText,serviceEarlyMinutes,serviceStartsEarly,type ServiceDelaySnapshot} from '../shared/serviceDelay';
+import {formatDelayShort,serviceDelayMinutes,serviceDelayText,serviceEarlyMinutes,serviceStartsEarly,type ServiceDelaySnapshot} from '../shared/serviceDelay';
 import {updateEventDelayAt,updateEventEndAt} from './events';
 import {useI18n} from './i18n';
 import type {QuickScreenConfig} from './preferences';
@@ -99,9 +99,9 @@ export function ServiceDelayController({quick=null,canSync=false,showOperatorNot
  return showOperatorNotice?<OperatorServiceDelayNotice/>:null;
 }
 export function OperatorServiceDelayNotice(){
- const value=useServiceDelay(s=>s.operator),endSyncError=useServiceDelay(s=>s.endSyncError),forecast=useServiceDelay(s=>s.endForecast),{tx,locale}=useI18n();
+ const value=useServiceDelay(s=>s.operator),endSyncError=useServiceDelay(s=>s.endSyncError),forecast=useServiceDelay(s=>s.endForecast),{tx,locale,language}=useI18n();
  const clock=(at:number)=>new Date(at).toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit'});
  const end=forecast&&(forecast.extendedTo!==undefined||forecast.lateMinutes>=2)?<aside className="operator-service-delay operator-service-end" data-extended={forecast.extendedTo!==undefined} role="status" title={tx('Prognose aus den geschätzten Foliendauern bis zum Ende des Gottesdienstes')}><strong>{forecast.extendedTo!==undefined?tx('Ende verlängert bis {time}').replace('{time}',clock(forecast.extendedTo)):tx('Ende voraussichtlich {time}').replace('{time}',clock(forecast.forecastAtMs))+' · +'+forecast.lateMinutes+' '+tx('Min.')}</strong>{forecast.extendedTo===undefined&&forecast.lateMinutes>=5?<span>{tx('Die Veranstaltung wird verlängert, wenn das so bleibt.')}</span>:null}</aside>:null;
  if(!value)return endSyncError?<aside className="operator-service-delay" role="status"><span role="alert">{tx('Die Veranstaltung konnte nicht synchronisiert werden.\n\n{value1}',{value1:endSyncError})}</span></aside>:end;
- return <><aside className="operator-service-delay" data-early={value.early===true} role="status"><strong>{value.early?<>{tx('Gottesdienst beginnt früher')} · −{value.minutes} {tx('Min.')}</>:<>{tx('Gottesdienst verspätet')} · +{value.minutes} {tx('Min.')}</>}</strong><span>{value.reason}</span>{value.syncError&&<span role="alert">{tx('Die Veranstaltung konnte nicht synchronisiert werden.\n\n{value1}',{value1:value.syncError})}</span>}</aside>{end}</>;
+ return <><aside className="operator-service-delay" data-early={value.early===true} role="status"><strong>{value.early?<>{tx('Gottesdienst beginnt früher')} · −{value.minutes>=60?formatDelayShort(value.minutes,language==='en'?'en':'de'):<>{value.minutes} {tx('Min.')}</>}</>:<>{tx('Gottesdienst verspätet')} · +{value.minutes>=60?formatDelayShort(value.minutes,language==='en'?'en':'de'):<>{value.minutes} {tx('Min.')}</>}</>}</strong><span>{value.reason}</span>{value.syncError&&<span role="alert">{tx('Die Veranstaltung konnte nicht synchronisiert werden.\n\n{value1}',{value1:value.syncError})}</span>}</aside>{end}</>;
 }

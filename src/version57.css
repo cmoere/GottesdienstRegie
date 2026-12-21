@@ -101,3 +101,6 @@
 .menu-icon.update-quick-button:hover:not(:disabled){background:#c4e2ff;color:#073c6b}
 .menu-icon.update-quick-button[data-state="downloading"]{background:linear-gradient(90deg,#9fd0ff var(--update-progress,0%),#e3f1ff var(--update-progress,0%));opacity:1;cursor:progress}
 :root[data-theme="dark"] .menu-icon.update-quick-button{background:#173d61;color:#cfe8ff;border-color:#2f6aa0}
+.recommended-duration{display:flex;align-items:center;gap:.6em;margin:.25em 0 .5em;font-size:.86em;color:#0b4f8a}
+.recommended-duration button{padding:.15em .7em;font-size:.95em}
+html[data-theme="dark"] .recommended-duration{color:#9fd0ff}

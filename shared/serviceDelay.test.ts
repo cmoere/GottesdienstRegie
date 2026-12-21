@@ -14,3 +14,12 @@ it('announces an earlier start until it is reached and never calls it a delay',(
  expect(serviceDelayText(state,effective-60000)).toContain('früher');expect(serviceDelayText(state,effective-60000,'en')).toContain('earlier');
  expect(serviceDelayText(state,effective+1000)).toBeNull();expect(serviceDelayText(state,planned+60000)).toBeNull();
 });
+
+import {formatDelayShort,formatDelaySpoken,serviceDelayText as delayTextV57} from './serviceDelay';
+it('formats long delays in hours and says plainly that a long delay is later than planned',()=>{
+ expect(formatDelayShort(25)).toBe('25 Min.');expect(formatDelayShort(85)).toBe('1 Std. 25 Min.');expect(formatDelayShort(120)).toBe('2 Std.');expect(formatDelayShort(90,'en')).toBe('1 h 30 min');
+ expect(formatDelaySpoken(85)).toBe('eine Stunde und 25 Minuten');expect(formatDelaySpoken(180)).toBe('drei Stunden');expect(formatDelaySpoken(150,'en')).toBe('two hours and 30 minutes');
+ const planned=Date.UTC(2026,11,20,9,30);
+ expect(delayTextV57({revision:1,plannedAtMs:planned,effectiveAtMs:planned+10*60000,reason:''},planned-60000)).toContain('etwas später');
+ expect(delayTextV57({revision:1,plannedAtMs:planned,effectiveAtMs:planned+120*60000,reason:''},planned-60000)).toContain('später als geplant');
+});

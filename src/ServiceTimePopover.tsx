@@ -8,6 +8,7 @@ import {AppClock} from './community/AppClock';
 import {UiIcon} from './icons/UiIcon';
 import {DelayReasonPicker} from './DelayReasonPicker';
 import type {DelayReasonFields} from '../shared/delayReasons';
+import {formatDelayShort} from '../shared/serviceDelay';
 const Icon=({name}:{name:string})=><UiIcon name={name}/>;
 function minutesBetween(planned: string, current: string) {
   const [ph, pm] = planned.split(":").map(Number),
@@ -23,7 +24,7 @@ export function ServiceTimePopover({
   onCancel: () => void;
   onSave: (time: string) => void;
 }) {
-  const {tx}=useI18n();
+  const {tx,language}=useI18n();
   const changedDraft=useRef(false),dialog=useRef<HTMLDivElement>(null),[position,setPosition]=useState({left:16,top:16});
   useLayoutEffect(()=>{const node=dialog.current;if(!node)return;const anchor=node.parentElement?.closest('.section-label')??node.parentElement;
     const place=()=>{const rect=anchor?.getBoundingClientRect(),box=node.getBoundingClientRect(),left=Math.max(16,Math.min(rect?.left??16,window.innerWidth-box.width-16)),top=Math.max(16,Math.min((rect?.bottom??10)+6,window.innerHeight-box.height-16));setPosition(old=>old.left===left&&old.top===top?old:{left,top})};
@@ -124,7 +125,7 @@ export function ServiceTimePopover({
         <div className="service-delay-summary">
           <span>{delayMinutes < 0 ? tx("Früherer Beginn:") : tx("Verspätung:")}</span>
           <b data-early={delayMinutes < 0}>
-            {delayMinutes < 0 ? "−" + Math.abs(delayMinutes) : "+" + delayMinutes} {tx("Min.")}</b>
+            {delayMinutes < 0 ? "−" : "+"}{Math.abs(delayMinutes) >= 60 ? formatDelayShort(Math.abs(delayMinutes),language==='en'?'en':'de') : <>{Math.abs(delayMinutes)} {tx("Min.")}</>}</b>
           <span>{tx("Voraussichtliches Ende:")}</span>
           <b>
             {(() => {

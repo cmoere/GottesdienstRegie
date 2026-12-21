@@ -37,3 +37,6 @@ it('speaks the approximate shift rounded to five minutes, always with circa',()=
  expect(early.text).toContain('beginnt heute circa 10 Minuten früher');expect(early.englishText).toContain('about 10 minutes earlier');
  expect(buildDelayAnnouncement({plannedAtMs:planned,effectiveAtMs:planned,reason:''},planned+60000)!.text).toContain('um einige Minuten');
 });
+
+import {buildDelayAnnouncement as buildV57} from './DelayAnnouncement';
+it('speaks long delays in hours and minutes',()=>{const planned=Date.UTC(2026,11,20,9,30);const row=buildV57({plannedAtMs:planned,effectiveAtMs:planned+85*60000,reason:''},planned-60000)!;expect(row.text).toContain('circa eine Stunde und 25 Minuten');expect(row.englishText).toContain('about one hour and 25 minutes')});

@@ -16859,8 +16859,8 @@
       "reason": "Visitor-only public sermon display and date formatting. The explicitly approved visitor content stays canonical German, independent of the operator regional interface. Public titles/speakers/passages/series are never translated as operator copy."
     },
     "src/losung/LosungView.tsx": {
-      "sha256": "05940dcbac9bae43b79642de838ffda27bed56d213e067c1aedfefbc3b1bc7cd",
-      "reason": "Visitor-only Bible motto and teaching display. Canonical German heading/teaching label and API Bible content are intentionally independent of operator regional language; no operator controls. 2026-12-21 (0.99.55): references are written with full book names; no new text. 2026-12-21 (0.99.56): Bible references written out; existing visitor label unchanged."
+      "sha256": "0373d4baa0b1d3ca2447097f429c7cc9a8d0d600ce9d0642d29b3f8e46a0d402",
+      "reason": "Visitor-only Bible motto and teaching display. Canonical German heading/teaching label and API Bible content are intentionally independent of operator regional language; no operator controls. 2026-12-21 (0.99.55): references are written with full book names; no new text. 2026-12-21 (0.99.56): Bible references written out; existing visitor label unchanged. 2026-12-22 (0.99.57): source line „Die Bibel“ at the bottom of the watchword slide; visitor content in German like the Bible insertions (BibleQuickOverlay)."
     },
     "electron/externalLoop/losung.ts": {
       "sha256": "2b1db41c66fefb37633e0763ad801192dfde878e4f6093ec42757d4dd2137420",
@@ -17027,8 +17027,16 @@
       "reason": "2026-12-21 (0.99.56): web monitor page (visitor/helper devices with own DE/EN labels): theme button, fullscreen key, new drawing tools, announcement queue."
     },
     "electron/shazamLookup.ts": {
-      "sha256": "5cdd16ec39f207088cf018f52a788ebd6e0708cd74fc512c17dca6e0047b50c3",
-      "reason": "Normalisation form and query joining for the iTunes search used to find the Shazam song id; never shown."
+      "sha256": "b0f2cc510678b7ae3713667cfff4a94b93c84dfb2de06a00931cb3f5be3a7277",
+      "reason": "Normalisation form and query joining for the iTunes search used to find the Shazam song id; never shown. 2026-12-22 (0.99.57): Shazam URL slug built from the track name (normalisation form NFKD); never shown."
+    },
+    "src/announcements/DelayAnnouncement.ts": {
+      "sha256": "2d312627108dc92b79537fb18fdca5adbb300843df73f225103c06989adfd5be",
+      "reason": "2026-12-22 (0.99.57): spoken delay length in hours and minutes for visitors (German and English speech texts, like the rest of the announcement)."
+    },
+    "src/community/PostProgramRoomNoticeService.ts": {
+      "sha256": "86ff596c90d0714dd0ff9bfe73a4eae6e4d0c5cc3fac75734de5e1bab52354d5",
+      "reason": "2026-12-22 (0.99.57): actual delay length instead of a fixed +5 in the visitor room notice; German visitor content."
     }
   }
 }

@@ -1,5 +1,5 @@
 import type {ServiceDelaySnapshot} from '../../shared/serviceDelay';
-import {serviceDelayText,serviceStartsEarly} from '../../shared/serviceDelay';
+import {formatDelaySpoken,serviceDelayText,serviceStartsEarly} from '../../shared/serviceDelay';
 import type {SpokenAnnouncement} from './types';
 type Times=Omit<ServiceDelaySnapshot,'revision'>;
 export function buildDelayAnnouncement(times:Times|null,now:number):SpokenAnnouncement|null{
@@ -10,7 +10,7 @@ export function buildDelayAnnouncement(times:Times|null,now:number):SpokenAnnoun
  const reason=times.reason.trim(),early=serviceStartsEarly(times),spokenReason=sentence(reason),spokenReasonEn=sentence(times.reasonEn);
  // Approximate shift, rounded to five minutes and always spoken as "circa"; without a new start time it stays "einige Minuten".
  const shift=Math.abs(times.effectiveAtMs-times.plannedAtMs)/60000,rounded=shift<2.5?0:Math.max(5,Math.round(shift/5)*5);
- const amountDe=rounded?`circa ${rounded} Minuten`:'einige Minuten',amountEn=rounded?`about ${rounded} minutes`:'a few minutes';
+ const amountDe=rounded?`circa ${formatDelaySpoken(rounded)}`:'einige Minuten',amountEn=rounded?`about ${formatDelaySpoken(rounded,'en')}`:'a few minutes';
  // Spoken in the style of station announcements; the screen keeps the short notice from serviceDelayText.
  const german=early
   ?[`Sehr geehrte Gäste, bitte beachten Sie: Unser Gottesdienst beginnt heute ${amountDe} früher als geplant.`,spokenReason,'Bitte nehmen Sie rechtzeitig Ihre Plätze ein. Vielen Dank.']

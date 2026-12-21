@@ -3,6 +3,7 @@ import type { ServiceItem } from "./store";
 import {useEffect,useState} from 'react';
 import {getLatestPublicEvents} from './dynamicEventSlide';
 import {prepareEventOverview} from './eventOverviewPresentation';
+import {RecommendedDuration} from './RecommendedDuration';
 import { usePresentation } from "./store";
 import {
   EVENT_SLIDE_DESIGNS,
@@ -72,6 +73,7 @@ export function EventSlideDesigner({
           }
         />
       </label>
+      <RecommendedDuration seconds={minimum/1000} current={Math.round((item.plannedDuration||item.timing.slideDurationSeconds*1000||15000)/1000)} canEdit={canEdit} onApply={seconds=>state.updateItem(item.id,{plannedDuration:seconds*1000,autoAdvance:true,timing:{...item.timing,slideDurationSeconds:seconds,totalDurationSeconds:seconds,autoAdvance:true}})}/>
       <p className="field-hint">{tx('Bei Platzmangel scrollt die Liste automatisch. Mindestdauer aktuell: {seconds} Sekunden. Eine längere eingestellte Dauer bleibt erhalten.',{seconds:Math.ceil(minimum/1000)})}</p>
     </section>
   );

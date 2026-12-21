@@ -1,3 +1,4 @@
+import {formatDelayShort} from '../../shared/serviceDelay';
 import {roomNameOnly} from '../../shared/roomName';
 import {paginatePostEvents,eventTextWidth,wrapEventText,type PreparedPostRow} from '../eventPagination';
 import {prepareEventScrollPlan,type EventScrollPlan} from '../eventScroll';
@@ -10,7 +11,9 @@ export type PostProgramRoomNotice=
   |{type:'next-events';events:PostProgramEventRow[]}
   |{type:'leave-room';text:typeof LEAVE_ROOM_TEXT};
 export type PostProgramRoomNoticeSnapshot={sessionId:number;headerColor:'#608F9A'|'#699F3E';notice:PostProgramRoomNotice;page:number;pageCount:number;pages?:PreparedPostRow[][];scrollPlan?:EventScrollPlan;minDurationMs?:number;startedAtMs?:number;reducedMotionPages?:PreparedPostRow[][]};
-export function postEventTitle(event:PostProgramEventRow){return `${event.title}${event.status==='cancelled'?' · Fällt aus':event.status==='delayed'?' · Verspätung (+5 Min.)':event.status==='room-changed'?' · Raum geändert':''}`}
+/** Shift between planned and effective start, e.g. " (+1 Std. 30 Min.)"; empty when unknown. */
+function delayLabel(event:PostProgramEventRow){const shift=event.plannedStart?Math.round((Date.parse(event.start)-Date.parse(event.plannedStart))/60000):NaN;return Number.isFinite(shift)&&shift>0?` (+${formatDelayShort(shift)})`:''}
+export function postEventTitle(event:PostProgramEventRow){return `${event.title}${event.status==='cancelled'?' · Fällt aus':event.status==='delayed'?` · Verspätung${delayLabel(event)}`:event.status==='room-changed'?' · Raum geändert':''}`}
 export function preparePostEventPresentation(events:PostProgramEventRow[]){
  const widths=[411.36,355.2,710.88,336.96];
  const horizontalOverflow=Math.max(0,...events.flatMap(event=>[new Date(event.start).toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}),`${new Date(event.start).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}${event.end?`–${new Date(event.end).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}`:''}`,postEventTitle(event),event.room].map((text,index)=>eventTextWidth(text,46.08)-widths[index])));

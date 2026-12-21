@@ -18,5 +18,6 @@ export function LosungView({payload,durationSeconds,elapsed,staticPreview=false}
    <div className="losung-main"><blockquote>{expandBibleReferencesInText(entry.text)}</blockquote>{entry.reference&&<p className="losung-reference">{expandBibleReferencesInText(expandBibleReference(entry.reference))}</p>}{entry.translation&&<p className="losung-translation">{entry.translation}</p>}</div>
    {entry.teaching&&<div className="losung-teaching"><span>Lehrtext</span><blockquote>{expandBibleReferencesInText(entry.teaching.text)}</blockquote>{entry.teaching.reference&&<p className="losung-reference">{expandBibleReferencesInText(expandBibleReference(entry.teaching.reference))}</p>}{entry.teaching.translation&&<p className="losung-translation">{entry.teaching.translation}</p>}</div>}
   </div>
+  <footer className="losung-source">Die Bibel</footer>
  </section>;
 }
