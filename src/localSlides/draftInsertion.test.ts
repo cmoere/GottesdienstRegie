@@ -24,3 +24,14 @@ describe('reviewed AI draft insertion',()=>{
   expect(item.slides[0].title).toBe('');expect(insertDraftItem(item,state.presentationId,'service')).toBe(false);
  });
 });
+
+import {DRAFT_LAYOUTS} from './draftInsertion';
+it('offers nine fixed layouts, each with editable title and text',()=>{
+ expect(DRAFT_LAYOUTS).toHaveLength(9);
+ for(const layout of DRAFT_LAYOUTS){
+  const item=buildDraftItem('Thema',[{title:'Titel',body:'Text'}] as any,'service',layout);
+  const slide=item.slides[0];
+  expect(slide.elements.filter(element=>element.type==='text').map(element=>element.properties.text),layout).toEqual(expect.arrayContaining(['Titel','Text']));
+  expect(slide.background,layout).toMatch(/^#/);
+ }
+});

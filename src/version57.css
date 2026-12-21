@@ -40,3 +40,6 @@
   .radio-results article .radio-station-artwork {width:36px;height:36px}
   .radio-results article>button:last-child {grid-column:3;justify-self:start;min-height:36px}
 }
+/* 0.99.55: source line „Die Bibel“ at the very bottom of every Bible insertion; page count on the right. */
+.bible-page footer.bible-source{display:flex;justify-content:space-between;align-items:baseline;gap:1em;margin-top:auto}
+.bible-page footer.bible-source>span:first-child{letter-spacing:.04em}

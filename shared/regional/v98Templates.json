@@ -246,7 +246,17 @@
     "v9954_cdc63e495e0f": "Diese Meldung ist abgelaufen oder nicht mehr für den Saalscreen freigegeben. Die Folie wird übersprungen.",
     "v9954_df327bbf1774": "Diese Meldung wird fest angezeigt.",
     "v9954_f0ca2018a1c7": "Für die Meldungsfolie {value1} im Gottesdienst ist keine gültige Meldung ausgewählt. Sie wird übersprungen.",
-    "v9954_dbbc8316ac0d": "Zahlen und Fakten (Weltbank, täglich aktuell)"
+    "v9954_dbbc8316ac0d": "Zahlen und Fakten (Weltbank, täglich aktuell)",
+    "v9955_55e107f73c2d": "Unten auf der Folie stehen Titel, Text und Musik, Copyright, CCLI-Liednummer und eure CCLI-Lizenznummer. Die Angaben trägst du im Song unter „Metadaten“ ein; Songs ohne Haken „Unter CCLI-Lizenz“ bleiben ohne Angabe.",
+    "v9955_7312332a3bd4": "CCLI-Lizenznummer der Gemeinde",
+    "v9955_8674c497ca09": "Erster und letzter Folie eines Songs",
+    "v9955_f615993e2552": "Nur der ersten Folie",
+    "v9955_217e07bda789": "Allen Folien",
+    "v9955_9cf6d125dfc3": "Seitenleiste",
+    "v9955_53ac184d4046": "Mit Farbband",
+    "v9955_28a1d86d04c9": "Schlicht schwarz",
+    "v9955_bd4910208501": "Songs: CCLI-Modus",
+    "v9955_86e388daff82": "Liedangaben für die CCLI-Lizenz auf Songfolien einblenden"
   },
   "native": {},
   "en": {
@@ -496,7 +506,17 @@
     "v9954_cdc63e495e0f": "This announcement has expired or is no longer released for the hall screen. The slide is skipped.",
     "v9954_df327bbf1774": "This announcement is shown permanently.",
     "v9954_f0ca2018a1c7": "No valid announcement is selected for the announcement slide {value1} in the service. It is skipped.",
-    "v9954_dbbc8316ac0d": "Numbers and facts (World Bank, updated daily)"
+    "v9954_dbbc8316ac0d": "Numbers and facts (World Bank, updated daily)",
+    "v9955_55e107f73c2d": "At the bottom of the slide appear title, words and music, copyright, CCLI song number and your CCLI licence number. Enter the details in the song under “Metadata”; songs without the tick “Under CCLI licence” show no credit.",
+    "v9955_7312332a3bd4": "Congregation’s CCLI licence number",
+    "v9955_8674c497ca09": "First and last slide of a song",
+    "v9955_f615993e2552": "First slide only",
+    "v9955_217e07bda789": "All slides",
+    "v9955_9cf6d125dfc3": "Sidebar",
+    "v9955_53ac184d4046": "With colour band",
+    "v9955_28a1d86d04c9": "Plain black",
+    "v9955_bd4910208501": "Songs: CCLI mode",
+    "v9955_86e388daff82": "Show song credits for the CCLI licence on song slides"
   },
   "documentation": {
     "helpTitle": "Lokale KI: Modelle, Gestaltung und Bilder",

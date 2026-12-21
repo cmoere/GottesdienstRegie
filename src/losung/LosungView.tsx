@@ -1,6 +1,7 @@
 import {useLayoutEffect,useRef} from 'react';
 import {losungEntryAt,losungPayloadCurrent,type LosungPayload} from '../../shared/losung';
 import {UiIcon} from '../icons/UiIcon';
+import {expandBibleReference} from '../../shared/bibleBooks';
 import './styles.css';
 export function LosungView({payload,durationSeconds,elapsed,staticPreview=false}:{payload:LosungPayload;durationSeconds:number;elapsed:number;staticPreview?:boolean}){
  const content=useRef<HTMLDivElement>(null),entry=losungEntryAt(payload,durationSeconds,elapsed),valid=losungPayloadCurrent(payload,Date.now());
@@ -14,8 +15,8 @@ export function LosungView({payload,durationSeconds,elapsed,staticPreview=false}
  return <section className="losung-slide" aria-label={entry.title}>
   <header className="losung-heading"><span><UiIcon name="menu_book"/>{entry.title}</span>{payload.entries.length>1&&<small>{payload.entries.indexOf(entry)+1} / {payload.entries.length}</small>}</header>
   <div className="losung-content" ref={content}>
-   <div className="losung-main"><blockquote>{entry.text}</blockquote>{entry.reference&&<p className="losung-reference">{entry.reference}</p>}{entry.translation&&<p className="losung-translation">{entry.translation}</p>}</div>
-   {entry.teaching&&<div className="losung-teaching"><span>Lehrtext</span><blockquote>{entry.teaching.text}</blockquote>{entry.teaching.reference&&<p className="losung-reference">{entry.teaching.reference}</p>}{entry.teaching.translation&&<p className="losung-translation">{entry.teaching.translation}</p>}</div>}
+   <div className="losung-main"><blockquote>{entry.text}</blockquote>{entry.reference&&<p className="losung-reference">{expandBibleReference(entry.reference)}</p>}{entry.translation&&<p className="losung-translation">{entry.translation}</p>}</div>
+   {entry.teaching&&<div className="losung-teaching"><span>Lehrtext</span><blockquote>{entry.teaching.text}</blockquote>{entry.teaching.reference&&<p className="losung-reference">{expandBibleReference(entry.teaching.reference)}</p>}{entry.teaching.translation&&<p className="losung-translation">{entry.teaching.translation}</p>}</div>}
   </div>
  </section>;
 }

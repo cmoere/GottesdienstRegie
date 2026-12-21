@@ -12,10 +12,11 @@ describe('local AI draft review',()=>{
   window.desktop={localSlides:{status:vi.fn(async()=>({state:'ready',downloadedBytes:10,totalBytes:10,busy:false})),generate:vi.fn(async()=>[{title:'Danke sagen',body:'Wem möchtest du heute danken?'}]),cancel:vi.fn(async()=>true)}} as any;
  });
  afterEach(()=>{cleanup();delete window.desktop});
- it.each([false,true])('uses clarification only when requested by the draft flow (direct=%s)',async direct=>{
+ it.each([false])('asks clarifying questions before drafting; there is no direct-create button (direct=%s)',async direct=>{
   const ai=window.desktop!.localSlides!;
   ai.clarify=vi.fn(async()=>['Wann beginnt das Gemeindefest?']);
   render(<LocalSlideDraftDialog sectionId="service" close={()=>{}}/>);
+  expect(screen.queryByRole('button',{name:'Direkt erstellen'})).toBeNull();expect(screen.queryByRole('checkbox',{name:'Bilder lokal erzeugen'})).toBeNull();expect(screen.queryByText(/Modelle werden automatisch vorbereitet/)).toBeNull();
   fireEvent.change(screen.getByLabelText('Beschreibe die gewünschte Folie oder Präsentation'),{target:{value:'Einladung zum Gemeindefest'}});
   const start=screen.getByRole('button',{name:direct?'Direkt erstellen':'Folien erstellen'});
   await waitFor(()=>expect(start).toBeEnabled());
@@ -64,19 +65,18 @@ describe('local AI draft review',()=>{
   await waitFor(()=>expect(imageApi.generate).toHaveBeenCalledWith('A peaceful meadow'));await waitFor(()=>expect(screen.getByRole('button',{name:'In den Ablauf übernehmen'})).toBeEnabled());expect(imageApi.accept).not.toHaveBeenCalled();expect(usePresentation.getState().items).toHaveLength(before);
   fireEvent.click(screen.getByRole('button',{name:'In den Ablauf übernehmen'}));await waitFor(()=>expect(usePresentation.getState().items).toHaveLength(before+1));expect(usePresentation.getState().items.find(item=>item.title==='Hoffnung')?.slides[0].elements.some(element=>element.type==='image'&&element.properties.src==='gottesdienst-media://media/owned.png')).toBe(true);
  });
- it('optionally generates one image ON AIR and inserts it without taking the draft live',async()=>{
+ it('creates no images ON AIR and inserts the draft without taking it live',async()=>{
   const api={status:vi.fn(async()=>({state:'ready' as const,downloadedBytes:10,totalBytes:10,busy:false,progress:0})),generate:vi.fn(async()=>({id:'live-image',preview:'data:image/png;base64,preview'})),accept:vi.fn(async()=>['gottesdienst-media://media/live.png']),discard:vi.fn(async()=>{})};
   window.desktop!.localImages=api;
   usePresentation.setState({onAir:true,liveSlideId:'current'});
   render(<LocalSlideDraftDialog sectionId="service" close={()=>{}}/>);
   fireEvent.change(screen.getByLabelText('Thema'),{target:{value:'Hoffnung'}});
-  fireEvent.click(screen.getByRole('checkbox',{name:'Bilder lokal erzeugen'}));
   await waitFor(()=>expect(screen.getByRole('button',{name:'Folien erstellen'})).toBeEnabled());
   fireEvent.click(screen.getByRole('button',{name:'Folien erstellen'}));
   await waitFor(()=>expect(screen.getByRole('button',{name:'In den Ablauf übernehmen'})).toBeEnabled());
-  expect(api.generate).toHaveBeenCalledExactlyOnceWith(expect.stringContaining('Hoffnung'));
+  expect(api.generate).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole('button',{name:'In den Ablauf übernehmen'}));
-  await waitFor(()=>expect(usePresentation.getState().items.find(item=>item.title==='Hoffnung')?.slides[0].elements.some(element=>element.properties.src==='gottesdienst-media://media/live.png')).toBe(true));
+  await waitFor(()=>expect(usePresentation.getState().items.some(item=>item.title==='Hoffnung')).toBe(true));
   expect(usePresentation.getState().liveSlideId).toBe('current');
  });
  it('waits for both model packs when images are requested, without wasting an image download',async()=>{

@@ -716,7 +716,8 @@ export const SlideRenderer=memo(function SlideRenderer({
   slide = translatedSlide(slide, translationMode);
   const original=readPowerPointSurface((slide as Slide&{_powerPoint?:unknown})._powerPoint);
   if(original)return <div className={`slide-renderer ${mode} powerpoint-original-surface`} data-output-layout={slideOutputLayout(slide)} data-slide-id={slide.id} data-powerpoint-session={original.sessionId} data-powerpoint-generation={original.generation} style={{background:'#000',overflow:'hidden'}}/>;
-  const hasVisibleElements = slide.elements?.some((element) => element.visible);
+  // Overlay elements (e.g. the CCLI credit line) never replace the slide's own text.
+  const hasVisibleElements = slide.elements?.some((element) => element.visible&&element.properties.overlay!==true);
   const backgroundStyle: CSSProperties = {
     backgroundColor: slide.background,
     backgroundImage: slide.backgroundImage
@@ -750,10 +751,13 @@ export const SlideRenderer=memo(function SlideRenderer({
             <RenderElement key={element.id} element={element} mode={mode} startedAtMs={startedAtMs}/>
           ))
       ) : (
+        <>
         <div className="slide-renderer-fallback">
           <strong>{slide.title}</strong>
           <p>{fallbackText}</p>
         </div>
+        {slide.elements?.filter(element=>element.visible&&element.properties.overlay===true).map(element=><RenderElement key={element.id} element={element} mode={mode} startedAtMs={startedAtMs}/>)}
+        </>
       )}
     </div>
   );

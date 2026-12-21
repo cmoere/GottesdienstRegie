@@ -3357,7 +3357,17 @@
     "v9954_cdc63e495e0f": "Diese Meldung ist abgelaufen oder nicht mehr für den Saalscreen freigegeben. Die Folie wird übersprungen.",
     "v9954_df327bbf1774": "Diese Meldung wird fest angezeigt.",
     "v9954_f0ca2018a1c7": "Für die Meldungsfolie {value1} im Gottesdienst ist keine gültige Meldung ausgewählt. Sie wird übersprungen.",
-    "v9954_dbbc8316ac0d": "Zahlen und Fakten (Weltbank, täglich aktuell)"
+    "v9954_dbbc8316ac0d": "Zahlen und Fakten (Weltbank, täglich aktuell)",
+    "v9955_55e107f73c2d": "Unten auf der Folie stehen Titel, Text und Musik, Copyright, CCLI-Liednummer und eure CCLI-Lizenznummer. Die Angaben trägst du im Song unter „Metadaten“ ein; Songs ohne Haken „Unter CCLI-Lizenz“ bleiben ohne Angabe.",
+    "v9955_7312332a3bd4": "CCLI-Lizenznummer der Gemeinde",
+    "v9955_8674c497ca09": "Erster und letzter Folie eines Songs",
+    "v9955_f615993e2552": "Nur der ersten Folie",
+    "v9955_217e07bda789": "Allen Folien",
+    "v9955_9cf6d125dfc3": "Seitenleiste",
+    "v9955_53ac184d4046": "Mit Farbband",
+    "v9955_28a1d86d04c9": "Schlicht schwarz",
+    "v9955_bd4910208501": "Songs: CCLI-Modus",
+    "v9955_86e388daff82": "Liedangaben für die CCLI-Lizenz auf Songfolien einblenden"
   },
   "native": {
     "updateAvailableTitle": "Neie Version is do",

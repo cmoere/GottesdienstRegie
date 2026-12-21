@@ -1,3 +1,4 @@
+import {defaultCcliSettings} from './songCcli';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { defaultKeyboardShortcuts, type KeyboardShortcuts, type ShortcutAction } from './shortcuts';
@@ -66,6 +67,9 @@ export interface PreferencesState {
   quickScreens:QuickScreenConfig[];
   showServiceCountdown:boolean;
   weatherWarningsEnabled:boolean;
+  /** CCLI mode: song credits (title, authors, copyright, CCLI song and licence number) on song slides. */
+  ccli?:import('./songCcli').CcliSettings;
+  setCcli:(patch:Partial<import('./songCcli').CcliSettings>)=>void;
   setWeatherWarningsEnabled:(value:boolean)=>void;
   /** Adds a local English translation below official German warnings. */
   weatherWarningsEnglish?:boolean;
@@ -195,6 +199,7 @@ export const usePreferences=create<PreferencesState>()(persist(set=>({
   quickScreens:defaultQuickScreens,
   showServiceCountdown:false,
   weatherWarningsEnabled:true,
+  setCcli:patch=>set(state=>({ccli:{...defaultCcliSettings,...state.ccli,...patch}})),
   setWeatherWarningsEnabled:weatherWarningsEnabled=>set({weatherWarningsEnabled}),
   setWeatherWarningsEnglish:weatherWarningsEnglish=>set({weatherWarningsEnglish}),
   setShowServiceCountdown:showServiceCountdown=>set({showServiceCountdown}),

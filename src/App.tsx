@@ -162,7 +162,6 @@ import {EventService,type ChurchEvent as CommunityChurchEvent} from './community
 import {RoomService,type RawRoom} from './community/RoomService';
 import {setLatestPublicEvents} from './dynamicEventSlide';
 import {PostProgramRoomNoticeController,PostProgramRoomNoticeService,withPostProgramRoomNotice,type PostProgramRoomNoticeSnapshot,type PostProgramTestScenario} from './community/PostProgramRoomNoticeService';
-import {TestStartDialog} from './TestStartDialog';
 import {ProtectedSlideNotice} from './ProtectedSlideNotice';
 import {AnnouncementLiveController,isAnnouncementLoop} from './announcementLive';
 import {PostProgramRoomNoticeView} from './PostProgramRoomNotice';
@@ -213,6 +212,8 @@ import {useOutputAnnouncementActive} from './announcements/AnnouncementIndicator
 import {ServiceOnAirReminder} from './ServiceOnAirReminder';
 import {AnnouncementBannerSettings} from './AnnouncementBannerSettings';
 import {WeatherWarningSettings} from './weatherWarnings/WeatherWarningSettings';
+import {withCcliCredit} from './songCcli';
+import {CcliSettingsPanel} from './CcliSettingsPanel';
 import {AnnouncementSettings} from './announcements/AnnouncementSettings';
 import {HelpArticleView} from './help/HelpArticleView';
 import {helpScreenshot} from './help/helpAssets';
@@ -5798,6 +5799,7 @@ export function SettingsModal({
                 <>
                   <AnnouncementBannerSettings />
                   <WeatherWarningSettings />
+                  <CcliSettingsPanel />
                   <section className="settings-group"><h3>{tx("Hinweise offizieller Stellen")}</h3><p>{tx("Optionale, trackingfreie Hinweise offizieller Stellen für Vor- und Nachprogramm. Inhalte können nicht redaktionell verändert werden und sind standardmäßig deaktiviert.")}</p><label><input type="checkbox" checked={prefs.publicInterest.enabled} onChange={event=>prefs.setPublicInterest({enabled:event.target.checked})}/> {tx("Gemeinwohl-Hinweise aktivieren")}</label><label><input type="checkbox" checked={prefs.publicInterest.preLoop} onChange={event=>prefs.setPublicInterest({preLoop:event.target.checked})}/> {tx("Im Vorprogramm")}</label><label><input type="checkbox" checked={prefs.publicInterest.postLoop} onChange={event=>prefs.setPublicInterest({postLoop:event.target.checked})}/> {tx("Im Nachprogramm")}</label><label>{tx("Einblenddauer")} <input className="settings-number-input" type="number" min="8" max="30" value={prefs.publicInterest.durationSeconds} onChange={event=>prefs.setPublicInterest({durationSeconds:Number(event.target.value)})}/> {tx("Sekunden")}</label><label>{tx("Häufigkeit")}<select value={prefs.publicInterest.interval} onChange={event=>prefs.setPublicInterest({interval:Number(event.target.value) as 3|5|10})}><option value="3">{tx("Nach 3 Loop-Elementen")}</option><option value="5">{tx("Nach 5 Loop-Elementen")}</option><option value="10">{tx("Nach 10 Loop-Elementen")}</option></select></label><label><input type="checkbox" checked={prefs.publicInterest.showQr} onChange={event=>prefs.setPublicInterest({showQr:event.target.checked})}/> {tx("QR-Code zur offiziellen Quelle anzeigen")}</label></section>
                 </>
               ) : tab === "sermonRecording" ? (
@@ -7177,7 +7179,6 @@ export function AppShell({
   },[state.liveItemId]);
   const airBusy = useRef(false);
   const [airStarting, setAirStarting] = useState(false);
-  const [testStartOpen,setTestStartOpen]=useState(false);
   const [appMode,setAppMode]=useState<AppModeState>(NORMAL_APP_MODE);
   // Runtime-only: presentations and restarts never persist test mode.
   useEffect(()=>setAppMode(current=>current.onAir===state.onAir?current:setAppOnAir(current,state.onAir)),[state.onAir]);
@@ -7747,7 +7748,7 @@ export function AppShell({
       const output=item&&isAdvertising(item)?advertisingRuntime.take(item,base,state.liveTransitionRevision,AppClock.now().getTime()):isPostProgramSystemItem(item)?postProgramNoticeController.current.outputForTake(base,state.liveTransitionRevision):base;
       if(isPostProgramSystemItem(item))extendPostProgramProtection((output as import('./store').Slide&{postProgramRoomNotice?:{minDurationMs?:number}}).postProgramRoomNotice?.minDurationMs??60000);
       if(item?.sectionId!=='post')postProgramNoticeController.current.leavePostProgram();
-      if(output)void liveEngine.show(output);
+      if(output)void liveEngine.show(item?.type==='song'?withCcliCredit(item,output,usePreferences.getState().ccli):output);
     }
   }, [state.liveTransitionRevision,state.liveSlideId,state.liveItemId,state.onAir,liveOutputItem?.slides,liveOutputItem?.metadata,liveOutputItem?.transitionDefault,liveOutputItem?.updatedAt,state.transitionDefault,state.lyricScrolling,songTranslationMode]);
   useEffect(()=>{
@@ -9297,14 +9298,7 @@ export function AppShell({
       <div className="toolbar">
         <div className="operator-toolbar-notice"><OfflineNotice/><SystemMuteNotice/><OperatorServiceDelayNotice/><ServiceTimingAdvice/><SermonRecordingIndicator/></div>
         <EditorModeControl />
-        {testStartOpen&&<TestStartDialog onClose={()=>setTestStartOpen(false)} onStart={scenario=>{setTestStartOpen(false);void air(false,undefined,'test',scenario)}}/>}
         <div className="live-session-controls">
-        <button type="button" className={`test-session-button ${appMode.mode==='test' ? 'active' : ''}`}
-          disabled={airStarting || (!can('presentationLive')&&!(state.onAir&&appMode.mode==='test')) || !window.desktop || (state.onAir&&appMode.mode==='normal')}
-          title={t("operatorTestHint")}
-          onClick={()=>state.onAir?void air(false,undefined,'test'):setTestStartOpen(true)}>
-          {appMode.mode==='test'&&state.onAir ? t('operatorTestEnd') : t('operatorTestStart')}
-        </button>
         <button
           className={`onair ${state.onAir&&appMode.mode==='normal' ? "live" : ""}`}
           disabled={

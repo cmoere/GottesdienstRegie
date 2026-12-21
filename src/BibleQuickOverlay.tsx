@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import type { QuickScreenConfig } from './preferences';
 import {OSB_COLORS,OSB_SPEED_FACTOR} from './osb/settingsModel';
 import {normalizeBibleDisplayText} from './quickScreenUi';
+import {expandBibleReference} from '../shared/bibleBooks';
 
 const verseParts = (line: string) => {
   const match = line.match(/^(\d+)\s+(.*)$/);
@@ -17,15 +18,15 @@ export function BibleQuickOverlay({ quick, reducedMotion, staticPreview }: { qui
 
   const osb=quick.osb,style=osb?.style??'book',accent=OSB_COLORS[osb?.accentColor??'turquoise'],speed=OSB_SPEED_FACTOR[osb?.animationSpeed??'normal'];
   return <div className={`bible-book osb-style-${style} reference-${osb?.referencePosition??'top-left'}`} style={{'--osb-accent':accent,'--osb-speed':speed} as CSSProperties}>
-    <article className={`bible-page density-${density}${noAnimation ? ' no-animation' : ''}`} key={pageIndex} aria-label={`${quick.reference ?? quick.name}, ${quick.translation ?? ''}`}>
-      {osb?.showReference!==false&&<header><span>{quick.reference ?? quick.name}</span>{osb?.showTranslationName!==false&&<small>{quick.translation}</small>}</header>}
+    <article className={`bible-page density-${density}${noAnimation ? ' no-animation' : ''}`} key={pageIndex} aria-label={`${expandBibleReference(quick.reference ?? quick.name)}, ${quick.translation ?? ''}`}>
+      {osb?.showReference!==false&&<header><span>{expandBibleReference(quick.reference ?? quick.name)}</span>{osb?.showTranslationName!==false&&<small>{quick.translation}</small>}</header>}
       <main>{lines.map((line, index) => {
         const verse = verseParts(line);
         return <p key={`${index}-${line}`} style={{ '--verse-delay': `${0.22 + index * 0.13}s` } as CSSProperties}>
           {verse.number && <sup>{verse.number}</sup>}<span className="bible-verse-text">{verse.text}</span>
         </p>;
       })}</main>
-      {(quick.pages?.length ?? 0) > 1 && <footer>{pageIndex + 1} / {quick.pages!.length}</footer>}
+      <footer className="bible-source"><span>Die Bibel</span>{(quick.pages?.length ?? 0) > 1 && <span className="bible-page-count">{pageIndex + 1} / {quick.pages!.length}</span>}</footer>
     </article>
   </div>;
 }

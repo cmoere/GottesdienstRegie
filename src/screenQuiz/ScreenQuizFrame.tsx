@@ -17,12 +17,11 @@ export function ScreenQuizFrame({staticPreview=false,countdown,properties={},sta
  return <div className="screenquiz-original-frame screenquiz-native" data-quiz-phase={state.answer?'answer':'question'} data-static={staticPreview}>
   {q&&badge(q.id)?<div className="screenquiz-badge" key={"b"+badge(q.id)!.label}><UiIcon name={badge(q.id)!.icon}/><span>{badge(q.id)!.label}</span></div>:<img className="screenquiz-logo" src={logo} alt="Philippus Gemeinde"/>}
   {q?state.answer?<div className="screenquiz-answer-view" key={'a'+round}>
-   <span className="screenquiz-answer-kicker">Richtige Antwort</span>
    <h2><span className="screenquiz-letter">{String.fromCharCode(65+q.richtig)}</span><span className="screenquiz-answer-text">{q.antworten[q.richtig]}</span></h2>
    {q.erklärung&&<p>{q.erklärung}</p>}{q.url&&<span className="screenquiz-url">{quizLinkLabel(q.url)}</span>}
   </div>:<div className="screenquiz-question-view" key={'q'+round} data-highlight={state.highlight}>
    <h2>{q.frage}</h2>
-   <div className="screenquiz-answers">{q.antworten.map((text,index)=><div key={index} className="screenquiz-answer" data-correct={state.highlight&&index===q.richtig} data-wrong={state.highlight&&index!==q.richtig} style={{animationDelay:staticPreview?'0ms':`${450+index*160}ms`}}><span className="screenquiz-letter">{String.fromCharCode(65+index)}</span><span>{text}</span></div>)}</div>
+   <div className="screenquiz-answers" data-count={q.antworten.length}>{q.antworten.map((text,index)=><div key={index} className="screenquiz-answer" data-correct={state.highlight&&index===q.richtig} data-wrong={state.highlight&&index!==q.richtig} style={{animationDelay:staticPreview?'0ms':`${450+index*160}ms`}}><span className="screenquiz-letter">{String.fromCharCode(65+index)}</span><span>{text}</span></div>)}</div>
    <div className="screenquiz-progress"><i style={{transform:`scaleX(${state.progress})`}}/></div>
   </div>:<div className="screenquiz-empty">Screenquiz</div>}
   {countdown!==undefined&&<div className="screenquiz-host-countdown"><span>Beginn in</span><strong>{countdown}</strong></div>}

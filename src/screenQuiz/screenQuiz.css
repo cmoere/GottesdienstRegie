@@ -43,3 +43,7 @@
 .screenquiz-native .screenquiz-question-view{display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;height:100%;padding-block:12cqh 10cqh}
 .screenquiz-native .screenquiz-answer{font-size:4.4cqh;padding:3.4cqh 2.6cqw;gap:2cqw}
 .screenquiz-native .screenquiz-answer .screenquiz-letter{width:6.4cqh;height:6.4cqh;font-size:3.2cqh;flex:none}
+
+/* Up to three answers (A, B, C) stand below each other instead of side by side. */
+.screenquiz-native .screenquiz-answers[data-count="2"],.screenquiz-native .screenquiz-answers[data-count="3"]{grid-template-columns:minmax(0,1fr);width:min(88cqw,120cqh)}
+.screenquiz-native .screenquiz-answers[data-count="2"] .screenquiz-answer,.screenquiz-native .screenquiz-answers[data-count="3"] .screenquiz-answer{animation-name:sq-answer-in}

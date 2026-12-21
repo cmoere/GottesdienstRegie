@@ -2,7 +2,7 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import {useI18n} from '../i18n';
 import {usePresentation} from '../store';
 import {SlideRenderer} from '../SlideRenderer';
-import {buildDraftItem,estimateDraftSeconds,insertDraftItem,type DraftLayout} from './draftInsertion';
+import {buildDraftItem,estimateDraftSeconds,insertDraftItem,DRAFT_LAYOUTS,type DraftLayout} from './draftInsertion';
 import {formatDuration} from '../store';
 import type {SlideDraft} from '../../shared/localSlideDraft';
 import type {SlidePackStatus} from '../../electron/localSlides/SlideModelPack';
@@ -15,6 +15,7 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
  const [pack,setPack]=useState<SlidePackStatus|null>(null),[busy,setBusy]=useState(false),[drafts,setDrafts]=useState<SlideDraft[]>([]),[error,setError]=useState('');
  const [imagePack,setImagePack]=useState<SlidePackStatus|null>(null);
  const [elapsed,setElapsed]=useState(0);
+ const layoutLabels:Record<Exclude<DraftLayout,'ai'>,string>={light:tx('Hell'),dark:tx('Dunkel'),accent:tx('Mit Kopfbereich'),centered:tx('Zentriert'),sidebar:tx('Seitenleiste'),quote:tx('Zitat'),band:tx('Mit Farbband'),minimal:tx('Schlicht schwarz'),split:tx('Zweigeteilt')};
  const [questions,setQuestions]=useState<string[]>([]),[answers,setAnswers]=useState<string[]>([]);
  const [clarifying,setClarifying]=useState(false);
  const resetQuestions=()=>{setQuestions([]);setAnswers([])};
@@ -100,13 +101,11 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
    {onAir&&pack&&pack.state!=='ready'&&<p role="status">{tx('Das Textmodell für ON AIR muss vorher bei OFF AIR heruntergeladen werden.')}</p>}
    {onAir&&withImages&&imagePack?.state!=='ready'&&<p role="status">{tx('Das Bildmodell für ON AIR muss vorher bei OFF AIR heruntergeladen werden.')}</p>}
    {!api&&<p role="alert">{tx('Die lokale Folien-KI ist nur in der Desktop-Anwendung verfügbar.')}</p>}
-   <section className="local-slide-model"><p>{tx('Modelle werden automatisch vorbereitet. Status und Entfernen: Einstellungen → Präsentation → Lokale KI-Modelle.')}</p>{[pack,imagePack].map((model,index)=>model?.state==='downloading'&&<div key={index}><span>{index===0?tx('Text und Gestaltung'):tx('Bilder und Motive')}</span><progress max={model.totalBytes} value={model.downloadedBytes}/><span>{Math.floor(model.downloadedBytes/1000000)} / {Math.ceil(model.totalBytes/1000000)} MB</span></div>)}</section>
    <div className="local-slide-inputs">
     <label>{tx('Thema')}<input maxLength={400} value={topic} onChange={event=>{setTopic(event.target.value);resetQuestions()}} disabled={busy}/></label>
     <label>{t('localSlidesBrief')}<textarea maxLength={8000} value={notes} onChange={event=>{setNotes(event.target.value);resetQuestions()}} disabled={busy} rows={4}/></label>
     <label>{tx('Anzahl Folien')}<input type="number" min={1} max={8} value={count} onChange={event=>{setCount(Number(event.target.value));resetQuestions()}} disabled={busy}/></label>
-    <label>{tx('Layout')}<select disabled={busy} value={layout} onChange={event=>setLayout(event.target.value as DraftLayout)}><option value="ai">{onAir?tx('Standard'):tx('KI-Gestaltung')}</option><option value="light">{tx('Hell')}</option><option value="dark">{tx('Dunkel')}</option><option value="accent">{tx('Mit Kopfbereich')}</option></select></label>
-    <label><input type="checkbox" checked={withImages&&layout==='ai'} disabled={busy||!imageApi||layout!=='ai'} onChange={event=>setWithImages(event.target.checked)}/>{tx('Bilder lokal erzeugen')}</label>
+    <label>{tx('Layout')}<select disabled={busy} value={layout} onChange={event=>setLayout(event.target.value as DraftLayout)}><option value="ai">{onAir?tx('Standard'):tx('KI-Gestaltung')}</option>{DRAFT_LAYOUTS.map(value=><option key={value} value={value}>{layoutLabels[value]}</option>)}</select></label>
    </div>
    {questions.length>0&&<fieldset className="local-slide-inputs">
     <legend>{t('localSlidesQuestions')}</legend>
@@ -117,7 +116,6 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
    </fieldset>}
    <div className="local-slide-actions">
     <button disabled={generationUnavailable} onClick={()=>void generate(false)}>{clarifying?t('localSlidesCheckingBrief'):busy?tx('Folien werden lokal erstellt …'):tx('Folien erstellen')}</button>
-    {!busy&&api?.clarify&&<button disabled={generationUnavailable} onClick={()=>void generate(true)}>{t('localSlidesCreateDirectly')}</button>}
     {busy&&<><progress aria-label={clarifying?t('localSlidesCheckingBrief'):tx('Folien werden lokal erstellt …')}/><output>{elapsed} s</output><button onClick={()=>{generation.current++;setBusy(false);setCreatingImages(false);setClarifying(false);setImages({});void api?.cancel();void imageApi?.discard()}}>{tx('Erstellung abbrechen')}</button><p>{creatingImages?tx('Bilder werden lokal erstellt …'):tx('Die lokale Erstellung kann mehrere Minuten dauern. Du kannst sie jederzeit abbrechen.')}</p>{creatingImages&&<p>{tx('Ein Bild kann mehrere Minuten dauern.')}</p>}</>}
    </div>
    {error&&<p role="alert">{tx(error)}</p>}
