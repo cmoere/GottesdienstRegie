@@ -55,6 +55,9 @@ export interface PreferencesState {
   noiseSuppression:boolean;
   echoCancellation:boolean;
   playAudioInPreview:boolean;
+  /** Show the running announcement text in the web control (on unless switched off). */
+  remoteAnnouncementTicker?:boolean;
+  setRemoteAnnouncementTicker:(value:boolean)=>void;
   operatorSoundsEnabled:boolean;
   audioEqualizer:AudioEqualizerSettings;
   audioRouting:AudioRouting;
@@ -231,6 +234,7 @@ export const usePreferences=create<PreferencesState>()(persist(set=>({
   setNoiseSuppression:noiseSuppression=>set({noiseSuppression}),
   setEchoCancellation:echoCancellation=>set({echoCancellation}),
   setPlayAudioInPreview:playAudioInPreview=>set({playAudioInPreview}),
+  setRemoteAnnouncementTicker:remoteAnnouncementTicker=>set({remoteAnnouncementTicker}),
   setOperatorSoundsEnabled:operatorSoundsEnabled=>set({operatorSoundsEnabled}),
   setAudioEqualizer:patch=>set(state=>{const current=state.audioEqualizer??{mode:'standard' as AudioEqualizerMode,bands:[0,0,0,0,0,0,0,0,0,0]};return{audioEqualizer:{...current,...patch,bands:patch.bands??current.bands}}}),
   setAudioDefaultOutput:deviceId=>set(state=>({audioRouting:{...defaultAudioRouting,...state.audioRouting,defaultOutputDeviceId:deviceId}})),

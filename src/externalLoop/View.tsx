@@ -1,4 +1,5 @@
 import {LosungView} from '../losung/LosungView';
+import {sportLeagueInfo} from '../../shared/sportLeagues';
 import type {ExternalSettings,ExternalSnapshot} from '../../shared/externalLoop';
 import {useMemo,useState} from 'react';
 import {EventTitle} from '../EventTitle';
@@ -26,11 +27,11 @@ function Frame({snapshot,settings,elapsed,reduced,staticPreview=false}:{snapshot
  const title=(text:string,index:number)=>page?<div className="external-reduced-title">{page.filter(row=>row.index===index).map(row=>row.title).join('\n')}</div>:<EventTitle title={text} elapsed={elapsed} startsAfterMs={prepared.titleStartsAfterMs[index]} designWidth={prepared.titleWidth}/>;
  const logo=(team:{id:number;name:string;logoDataUrl?:string})=><ClubLogo key={team.id} name={team.name} src={payload.teams.find(entry=>entry.id===team.id)?.logoDataUrl??team.logoDataUrl}/>;
  return <div className="external-loop-frame external-football" data-revision={snapshot.revision} data-reduced={reduced}>
-  <header><h2>{payload.mode==='table'?'Fußball · Tabelle':payload.mode==='upcoming'?'Fußball · Kommende Spiele':'Fußball · Spieltag / Ergebnisse'}</h2>
+  <header><h2>{sportLeagueInfo(payload.league).name} · {payload.mode==='table'?'Tabelle':payload.mode==='upcoming'?'Kommende Spiele':'Spieltag / Ergebnisse'}</h2>
    <span>{payload.league==='bl1'?'1. Bundesliga':payload.league==='bl2'?'2. Bundesliga':'3. Liga'} · {payload.season}/{payload.season+1}</span>
   </header>
   <div className="external-loop-body" role={payload.mode==='table'?'table':undefined}>
-   {payload.kind==='football'&&payload.mode==='table'&&<div className="external-table-row external-table-heading" role="row">{['Platz','Verein','Sp.','Tore','Diff.','Punkte'].map(label=><span role="columnheader" key={label}>{label}</span>)}</div>}
+   {payload.kind==='football'&&payload.mode==='table'&&<div className="external-table-row external-table-heading" role="row">{['Platz','Mannschaft','Sp.','Tore','Diff.','Punkte'].map(label=><span role="columnheader" key={label}>{label}</span>)}</div>}
    <EventScrollViewport plan={prepared.plan} elapsed={elapsed} reduced={reduced}>
     {payload.mode==='table'?payload.table.map((row,index)=>visible(index)&&<div className="external-table-row" role="row" data-selected-club={settings.kind==='football'&&settings.teamId===row.team.id} key={row.team.id}>
      <span role="cell">{row.rank}</span><div role="cell" className="football-club-cell">{logo(row.team)}{title(row.team.name,index)}</div><span role="cell">{row.played}</span><span role="cell">{row.goalsFor}:{row.goalsAgainst}</span><span role="cell">{row.goalDifference}</span><span role="cell">{row.points}</span>

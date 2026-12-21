@@ -2,6 +2,7 @@ import {usePresentation,type ServiceItem} from '../store';
 import {useI18n} from '../i18n';
 import {donationValues,donationMethods,donationProviders,MAX_DONATION_METHODS,type DonationField,type DonationMethod} from './model';
 import {brandIcons} from '../socialNetworks/brandIcons';
+import {socialIconStyle} from '../socialNetworks/SocialPlatformIcon';
 import {publicSocialUrl} from '../socialNetworks/model';
 const publicDonationUrlValid=(value:string)=>Boolean(publicSocialUrl(value));
 import './styles.css';
@@ -27,6 +28,7 @@ export function DonationDesigner({item,canEdit}:{item:ServiceItem;canEdit:boolea
     {method.url.trim()&&!publicDonationUrlValid(method.url)&&<p role="alert">{tx('Bitte einen gültigen öffentlichen HTTPS-Link ohne Zugangsdaten eingeben.')}</p>}
     <button type="button" onClick={()=>saveMethods(methods.filter(row=>row.id!==method.id))}>{tx('Entfernen')}</button>
    </div>)}
+   <label>{tx('Symbolstil')}<select value={socialIconStyle(current.metadata.donationIconStyle)} onChange={event=>{if(!canEdit)return;const latest=usePresentation.getState().items.find(entry=>entry.id===item.id);if(latest)usePresentation.getState().updateItem(item.id,{metadata:{...latest.metadata,donationIconStyle:event.target.value}})}}><option value="auto">{tx('Automatisch (wie das Netzwerk)')}</option><option value="tile">{tx('Farbige Kachel')}</option><option value="transparent">{tx('Transparent (ohne Hintergrund)')}</option></select></label>
    <button type="button" disabled={methods.length>=MAX_DONATION_METHODS} onClick={()=>saveMethods([...methods,{id:crypto.randomUUID(),provider:'paypal',url:'',label:''}])}>{tx('Spendenmöglichkeit hinzufügen')}</button>
   </fieldset>
   <p>{tx('Leere Angaben werden auf der Folie nicht angezeigt.')}</p>

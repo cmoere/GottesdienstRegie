@@ -1,7 +1,7 @@
 import {createContext,useContext} from 'react';
 import type {WeatherWarningState} from '../../shared/weatherWarnings';
 import {useCurrentWeatherWarning} from './WeatherWarningBanner';
-import {WeatherWarningIcon} from './WeatherWarningIcon';
+import {DwdWarningIcon,dwdWarningColor} from './DwdWarningIcon';
 import './weatherWarningSlide.css';
 
 /** Current warning state of the output this slide is rendered in (set by OutputComposition). */
@@ -17,8 +17,8 @@ export function WeatherWarningSlide({preview=false}:{preview?:boolean}){
   <p className="weather-warning-slide-text">{preview?'Diese Folie erscheint nur bei ON AIR, wenn der Deutsche Wetterdienst für den Standort dieses PCs eine gültige Warnung meldet.':'Für diesen Standort liegt aktuell keine gültige Warnung vor.'}</p>
  </section>;
  const {item}=current;
- return <section className="weather-warning-slide" data-severity={item.severity} aria-label="Amtliche Wetterwarnung">
-  <header><span className="weather-warning-slide-icon"><WeatherWarningIcon warning={item}/></span><div><small>{severityLabel[item.severity]??'Wetterwarnung'} · {item.areaName}{current.total>1?` · ${current.index+1}/${current.total}`:''}</small><h2>{item.headline}</h2></div></header>
+ return <section className="weather-warning-slide" data-severity={item.severity} style={{borderTopColor:dwdWarningColor(item)}} aria-label="Amtliche Wetterwarnung">
+  <header><DwdWarningIcon className="weather-warning-slide-icon" warning={item}/><div><small>{severityLabel[item.severity]??'Wetterwarnung'} · {item.areaName}{current.total>1?` · ${current.index+1}/${current.total}`:''}</small><h2>{item.headline}</h2></div></header>
   <p className="weather-warning-slide-when">Gültig von {time(item.validFrom)} bis {time(item.validUntil)} Uhr</p>
   <p className="weather-warning-slide-text">{item.description}</p>
   {item.instruction&&<p className="weather-warning-slide-instruction">{item.instruction}</p>}

@@ -33,7 +33,7 @@ const titles: Record<LoopItemType, string> = {
   nextEvents: 'Nächste Termine',
   nowPlaying: 'Läuft gerade',
   news: 'Nachrichten',
-  football: 'Fußball',
+  football: 'Sport',
   transit: 'ÖPNV · Beckhausstraße',
   screenQuiz: 'Screenquiz',
   sermons: 'Predigten',

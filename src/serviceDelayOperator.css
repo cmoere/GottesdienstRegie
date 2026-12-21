@@ -24,3 +24,8 @@
 .offline-notice button:hover{background:rgba(255,255,255,.12)}
 .operator-service-delay[data-early=true]{background:rgba(96,143,154,.22);border-color:rgba(96,143,154,.6)}
 .operator-service-delay.operator-service-end{background:color-mix(in srgb,#608f9a 30%,transparent);border-color:#608f9a;color:inherit}.operator-service-delay.operator-service-end[data-extended=true]{background:color-mix(in srgb,#699f3e 26%,transparent);border-color:#699f3e}
+.system-volume-notice[data-level=hint]{background:rgba(96,143,154,.18);border-color:rgba(96,143,154,.6);color:#cfe3e8}
+.system-volume-notice[data-level=warning]{background:rgba(232,115,28,.22);border-color:rgba(232,115,28,.8);color:#ffd3b0;font-weight:700}
+.system-volume-notice[data-level=critical]{background:#c8102e;border-color:#ff5a5a;color:#fff;font-weight:800;animation:system-volume-pulse 1.2s ease-in-out infinite}
+@keyframes system-volume-pulse{50%{box-shadow:0 0 0 3px rgba(255,90,90,.45)}}
+@media (prefers-reduced-motion:reduce){.system-volume-notice[data-level=critical]{animation:none}}

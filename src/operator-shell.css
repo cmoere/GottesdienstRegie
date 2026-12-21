@@ -58,7 +58,7 @@
 
 /* Right panel in preview mode */
 .production-app .quick-screens-panel>h2,.production-app .live-slide-panel>h2,.production-app .preview-next-card>h2{font-size:11px!important;font-weight:600!important;letter-spacing:.06em!important;text-transform:uppercase;color:var(--operator-secondary)!important}
-.production-app .live-slide-panel p{font-size:12px!important}
+.production-app .live-slide-panel>p{font-size:12px!important}
 .production-app .quick-screens-panel>div>button>span{font-size:11.5px!important;line-height:1.25!important;color:var(--operator-text)!important}
 .production-app .quick-screens-panel .quick-screen-thumb{border-radius:8px!important;overflow:hidden}
 .production-app .quick-screen-shortcut{font-size:10px!important;min-width:20px;padding:1px 4px!important;border-radius:4px!important}

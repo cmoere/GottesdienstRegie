@@ -13,3 +13,4 @@
 /* Real logos: marks are drawn full size in their brand colour; only app-tile logos keep a tile. */
 .social-platform-icon[data-social-style=mark]>svg{width:100%!important;height:100%!important}
 .social-platform-icon[data-social-style=mark]{border-radius:0}
+.social-platform-icon[data-social-style=mark]{background:transparent}

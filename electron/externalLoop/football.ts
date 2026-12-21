@@ -2,9 +2,11 @@ import type {ExternalPayload,ExternalReply,ExternalRequest,ExternalSnapshot,Foot
 import type {NewsDependencies} from './news';
 import {createHash} from 'node:crypto';
 import {EXTERNAL_RESPONSE_LIMIT} from './http';
+import {validSportLeague} from '../../shared/sportLeagues';
 
 type FootballRequest=Extract<ExternalRequest,{kind:'football'}>;
 type FootballPayload=Extract<ExternalPayload,{kind:'football'}>;
+const sameLeague=(a:unknown,b:string)=>typeof a==='string'&&a.toLowerCase()===b.toLowerCase();
 const record=(value:unknown):value is Record<string,unknown>=>!!value&&typeof value==='object'&&!Array.isArray(value);
 const integer=(value:unknown,min=0):value is number=>typeof value==='number'&&Number.isSafeInteger(value)&&value>=min&&value<=1_000_000_000;
 function team(value:unknown,idKey='teamId'):FootballTeam|null{
@@ -12,7 +14,7 @@ function team(value:unknown,idKey='teamId'):FootballTeam|null{
  return{id:value[idKey],name:value.teamName.trim()};
 }
 function normalizeMatch(value:unknown,league:FootballLeague,season:number,now:number):FootballMatch|null{
- if(!record(value)||value.leagueShortcut!==league||value.leagueSeason!==season||!integer(value.matchID,1)||typeof value.matchIsFinished!=='boolean')return null;
+ if(!record(value)||!sameLeague(value.leagueShortcut,league)||value.leagueSeason!==season||!integer(value.matchID,1)||typeof value.matchIsFinished!=='boolean')return null;
  const home=team(value.team1),away=team(value.team2),utc=value.matchDateTimeUTC;
  if(!home||!away||typeof utc!=='string'||!/(?:Z|[+-]\d{2}:\d{2})$/i.test(utc)||!Number.isFinite(Date.parse(utc)))return null;
  const startsAt=new Date(utc).toISOString(),finished=value.matchIsFinished,hasStarted=Date.parse(startsAt)<=now;
@@ -50,7 +52,7 @@ export class FootballAdapter{
  private disposed=false;
  constructor(private readonly dependencies:NewsDependencies){this.now=dependencies.now??Date.now}
  load(request:FootballRequest):Promise<ExternalReply>{
-  if(this.disposed||!['bl1','bl2','bl3'].includes(request.league)||!['matchday','upcoming','table'].includes(request.mode))return Promise.resolve({snapshot:null,status:'unavailable'});
+  if(this.disposed||!validSportLeague(request.league)||!['matchday','upcoming','table'].includes(request.mode))return Promise.resolve({snapshot:null,status:'unavailable'});
   const key=`football:${request.league}:${request.mode}`,pending=this.pending.get(key);if(pending)return pending;
   const work=this.prepare(request,key).finally(()=>{this.pending.delete(key)});this.pending.set(key,work);return work;
  }
@@ -63,18 +65,18 @@ export class FootballAdapter{
   if(this.attempted.has(key)&&now-this.attempted.get(key)!<interval)return reply(cached,true);
   this.attempted.set(key,now);const controller=new AbortController();this.controllers.add(controller);
   try{
-   const current=await this.resource(`getmatchdata/${request.league}`,60000,controller.signal);
+   const current=await this.resource(`getmatchdata/${encodeURIComponent(request.league)}`,60000,controller.signal);
    const seasons=new Set<number>();
    for(const row of current){
-    if(!record(row)||row.leagueShortcut!==request.league||!integer(row.leagueSeason,1900)||row.leagueSeason>2500)throw Error('league-season-mismatch');
+    if(!record(row)||!sameLeague(row.leagueShortcut,request.league)||!integer(row.leagueSeason,1900)||row.leagueSeason>2500)throw Error('league-season-mismatch');
     seasons.add(row.leagueSeason);
    }
    if(seasons.size!==1)throw Error('unavailable-season');
    const season=[...seasons][0],teams=await this.loadTeams(request.league,season,controller.signal);
    let raw=current,table:FootballTableRow[]=[];
-   if(request.mode==='upcoming')raw=await this.resource(`getmatchdata/${request.league}/${season}`,60000,controller.signal);
-   if(request.mode==='table')table=normalizeTable(await this.resource(`getbltable/${request.league}/${season}`,300000,controller.signal));
-   if(raw.some(row=>record(row)&&(row.leagueShortcut!==request.league||row.leagueSeason!==season)))throw Error('league-season-mismatch');
+   if(request.mode==='upcoming')raw=await this.resource(`getmatchdata/${encodeURIComponent(request.league)}/${season}`,60000,controller.signal);
+   if(request.mode==='table')table=normalizeTable(await this.resource(`getbltable/${encodeURIComponent(request.league)}/${season}`,300000,controller.signal));
+   if(raw.some(row=>record(row)&&(!sameLeague(row.leagueShortcut,request.league)||row.leagueSeason!==season)))throw Error('league-season-mismatch');
    const seen=new Set<number>(),matches=request.mode==='table'?[]:raw.flatMap(row=>{
     const match=normalizeMatch(row,request.league,season,this.now());if(!match||seen.has(match.id))return[];seen.add(match.id);
     return request.mode==='upcoming'&&(match.status==='finished'||Date.parse(match.startsAt)<=this.now())?[]:[match];
@@ -89,7 +91,7 @@ export class FootballAdapter{
   const key=`football:${league}:${season}:teams`,cached=await this.dependencies.cache.read(key,21600000).catch(()=>null);
   if(this.disposed||signal.aborted)throw Error('cancelled');
   if(cached?.payload.kind==='football'&&cached.payload.league===league&&cached.payload.season===season&&this.now()-cached.fetchedAt<21600000)return cached.payload.teams;
-  const seen=new Set<number>(),rows=await this.resource(`getavailableteams/${league}/${season}`,21600000,signal);
+  const seen=new Set<number>(),rows=await this.resource(`getavailableteams/${encodeURIComponent(league)}/${season}`,21600000,signal);
   const selected=rows.flatMap(row=>{const value=team(row);if(!value||seen.has(value.id))return[];seen.add(value.id);return[{value,icon:record(row)&&typeof row.teamIconUrl==='string'?row.teamIconUrl:null}]});
   const teams=await Promise.all(selected.map(async({value,icon},index)=>{
    if(!icon||index>=64||this.disposed||signal.aborted)return value;

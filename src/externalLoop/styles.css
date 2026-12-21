@@ -168,3 +168,4 @@
 @keyframes wfx-leaf{from{transform:translate(-80px,var(--leaf-y,400px)) rotate(0)}25%{transform:translate(420px,calc(var(--leaf-y,400px) + 60px)) rotate(160deg)}50%{transform:translate(960px,calc(var(--leaf-y,400px) - 40px)) rotate(300deg)}75%{transform:translate(1450px,calc(var(--leaf-y,400px) + 80px)) rotate(480deg)}to{transform:translate(2000px,calc(var(--leaf-y,400px) + 20px)) rotate(640deg)}}
 @keyframes wfx-meteor{0%,88%{opacity:0;transform:translate(0,0)}90%{opacity:1}96%{opacity:0;transform:translate(-320px,130px)}100%{opacity:0;transform:translate(-320px,130px)}}
 @keyframes wfx-mote{0%,100%{transform:translate(0,0);opacity:.15}50%{transform:translate(30px,-40px);opacity:.75}}
+.external-source-name{font:700 1.6cqw/1 Inter,system-ui,sans-serif;letter-spacing:-.01em;color:inherit;white-space:nowrap}

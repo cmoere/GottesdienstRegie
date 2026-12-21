@@ -1,3 +1,4 @@
+import {usePreferences} from '../preferences';
 import {act,cleanup,fireEvent,render,screen,within} from '@testing-library/react';
 import {afterEach,describe,expect,it} from 'vitest';
 import {ExternalLoopDesigner} from './Designer';
@@ -17,27 +18,30 @@ function response(request:ExternalRequest):ExternalReply{
 async function fixture(type:'news'|'football',read:(request:ExternalRequest)=>Promise<ExternalReply>=async request=>response(request)){
  const doc=usePresentation.getState().newDocument('External'),item=createServiceItem(type,{id:'item',sectionId:'pre',title:type==='news'?'Nachrichten':'Fußball',metadata:{externalKind:type},body:''});
  item.slides[0].elements[0]={...item.slides[0].elements[0],type:'loop',properties:{loopType:type,externalKind:type}};
+ usePreferences.setState({language:'de',germanRegion:null});
  usePresentation.setState({items:[item],selectedItemId:item.id,selectedSlideId:item.slides[0].id});
  const controller=new ExternalLoopController(read,()=>1000);await controller.prepare(requestForExternalItem(item)!);
  function Editor(){const current=usePresentation(state=>state.items.find(entry=>entry.id==='item')!);return <ExternalLoopContext.Provider value={controller}><ExternalLoopDesigner item={current} canEdit/></ExternalLoopContext.Provider>}
  render(<Editor/>);return{controller,doc};
 }
 describe('real stored news and football configuration',()=>{
- it('offers WB only and persists an explicit disabled source without saving runtime data',async()=>{
+ it('offers one selectable source (no WDR) and persists an explicit disabled source without saving runtime data',async()=>{
   const {doc}=await fixture('news');
-  expect(screen.queryByRole('checkbox',{name:/WDR/})).toBeNull();
-  fireEvent.click(screen.getByRole('checkbox',{name:/Westfalen-Blatt/}));
+  const select=screen.getByRole('combobox',{name:'Quelle'});
+  expect(within(select).getAllByRole('option').map(option=>option.textContent)).toEqual(['Keine Quelle','Westfalen-Blatt · Bielefeld','tagesschau','ZDFheute','Deutschlandfunk']);
+  fireEvent.change(select,{target:{value:'tagesschau'}});expect(usePresentation.getState().items[0].metadata.newsSources).toBe('tagesschau');
+  fireEvent.change(screen.getByRole('combobox',{name:'Quelle'}),{target:{value:''}});
   expect(usePresentation.getState().items[0].metadata.newsSources).toBe('');
   const state=usePresentation.getState();act(()=>state.loadDocument({...doc,items:state.items,sections:state.sections}));
-  expect(screen.getByRole('checkbox',{name:/Westfalen-Blatt/})).not.toBeChecked();
+  expect(screen.getByRole('combobox',{name:'Quelle'})).toHaveValue('');
   expect(usePresentation.getState().items[0].slides[0].elements[0].properties.externalSnapshotJson).toBeUndefined();
  });
  it('shows only available club choices and clears the club on a league change',async()=>{
   await fixture('football');
-  const select=screen.getByRole('combobox',{name:'Verein'});
-  expect(within(select).getAllByRole('option').map(option=>option.textContent)).toEqual(['Alle Vereine','Verein A','Verein B']);
+  const select=screen.getByRole('combobox',{name:'Nur eine Mannschaft'});
+  expect(within(select).getAllByRole('option').map(option=>option.textContent)).toEqual(['Alle Mannschaften','Verein A','Verein B']);
   fireEvent.change(select,{target:{value:'2'}});expect(usePresentation.getState().items[0].metadata.footballTeamId).toBe(2);
-  fireEvent.change(screen.getByRole('combobox',{name:'Liga'}),{target:{value:'bl2'}});
+  fireEvent.change(screen.getByRole('combobox',{name:'Wettbewerb'}),{target:{value:'bl2'}});
   expect(usePresentation.getState().items[0].metadata).toMatchObject({footballLeague:'bl2',footballTeamId:0});
   fireEvent.click(screen.getByRole('button',{name:'Tabelle'}));expect(usePresentation.getState().items[0].metadata.footballMode).toBe('table');
  });

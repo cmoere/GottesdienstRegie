@@ -11,9 +11,14 @@ const tiles:Partial<Record<SocialPlatform,{background:string;color:string}>>={
  applemusic:{background:'linear-gradient(180deg,#FF5E7E,#FA233B)',color:'#fff'},
  twitch:{background:'#9146FF',color:'#fff'},
 };
-export function SocialPlatformIcon({platform,className=''}:{platform:SocialPlatform;className?:string}){
- if(platform==='website')return <span data-social-icon="website" className={`social-platform-icon ${className}`} style={{background:'#608f9a',color:'#fff'}}><UiIcon name="language"/></span>;
+/** auto: the network's usual look; tile: white mark on a brand-coloured tile; transparent: brand-coloured mark without background. */
+export type SocialIconStyle='auto'|'tile'|'transparent';
+export const socialIconStyle=(value:unknown):SocialIconStyle=>value==='tile'||value==='transparent'?value:'auto';
+export function SocialPlatformIcon({platform,className='',variant='auto'}:{platform:SocialPlatform;className?:string;variant?:SocialIconStyle}){
+ if(platform==='website')return <span data-social-icon="website" data-social-style={variant==='transparent'?'mark':'tile'} className={`social-platform-icon ${className}`} style={variant==='transparent'?{color:'#608f9a',background:'transparent'}:{background:'#608f9a',color:'#fff'}}><UiIcon name="language"/></span>;
  const icon=brandIcons[platform],tile=tiles[platform];
- const style:CSSProperties=tile?{background:tile.background,color:tile.color}:{color:icon.hex};
- return <span data-social-icon={platform} data-social-style={tile?'tile':'mark'} className={`social-platform-icon ${className}`} style={style}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" style={platform==='tiktok'?{filter:'drop-shadow(-1.2px -1.2px 0 #25F4EE) drop-shadow(1.2px 1.2px 0 #FE2C55)'}:undefined}><path d={icon.path}/></svg></span>;
+ const light=['#ffffff','#fffc00','#ffffff'].includes(icon.hex.toLowerCase());
+ const style:CSSProperties=variant==='transparent'?{color:light?'#000':icon.hex,background:'transparent'}:variant==='tile'?{background:tile?.background??icon.hex,color:tile?.color??(light?'#000':'#fff')}:tile?{background:tile.background,color:tile.color}:{color:icon.hex};
+ const shown=variant==='transparent'?'mark':variant==='tile'||tile?'tile':'mark';
+ return <span data-social-icon={platform} data-social-style={shown} className={`social-platform-icon ${className}`} style={style}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" style={platform==='tiktok'?{filter:'drop-shadow(-1.2px -1.2px 0 #25F4EE) drop-shadow(1.2px 1.2px 0 #FE2C55)'}:undefined}><path d={icon.path}/></svg></span>;
 }

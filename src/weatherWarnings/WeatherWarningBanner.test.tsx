@@ -11,8 +11,8 @@ afterEach(()=>{cleanup();vi.restoreAllMocks();vi.useRealTimers()});
 function View({value}:{value:WeatherWarningState|null}){const current=useCurrentWeatherWarning(value);return current?<WeatherWarningBanner current={current}/>:null}
 it('shows the matching 1/2 and 2/2 positions on the existing common cycle',()=>{
  render(<View value={state([make('a','STURM'),make('b','GEWITTER')])}/>);
- expect(screen.getByLabelText('Warnung 1 von 2')).toHaveTextContent('1/2');expect(screen.getByRole('img',{name:'Sturm und Wind'})).toBeVisible();
- now+=20000;act(()=>vi.advanceTimersByTime(250));expect(screen.getByLabelText('Warnung 2 von 2')).toHaveTextContent('2/2');expect(screen.getByRole('img',{name:'Gewitter'})).toBeVisible();
+ expect(screen.getByLabelText('Warnung 1 von 2')).toHaveTextContent('1/2');expect(screen.getByRole('img',{name:/^Wind und Sturm/})).toBeVisible();
+ now+=20000;act(()=>vi.advanceTimersByTime(250));expect(screen.getByLabelText('Warnung 2 von 2')).toHaveTextContent('2/2');expect(screen.getByRole('img',{name:/^Gewitter/})).toBeVisible();
  expect(screen.getByText('Unveränderter Originaltext.')).toBeVisible();expect(screen.getByText('Deutscher Wetterdienst')).toBeVisible();
 });
 it('removes expired warnings from selection and count instead of leaving an empty time slot',()=>{
@@ -20,8 +20,8 @@ it('removes expired warnings from selection and count instead of leaving an empt
  const hook=renderHook(()=>useCurrentWeatherWarning(value));expect(hook.result.current).toMatchObject({index:0,total:2});
  now+=6000;act(()=>vi.advanceTimersByTime(250));expect(hook.result.current).toMatchObject({item:{id:'b'},index:0,total:1});
 });
-it.each([['STURM','Sturm und Wind'],['GEWITTER mit STURMBÖEN','Gewitter'],['STARKREGEN','Regen'],['SCHNEEFALL','Schnee'],['GLÄTTE','Glätte und Frost'],['FROST','Glätte und Frost'],['HITZE','Hitze'],['NEBEL','Nebel'],['UNBEKANNT','Wetterwarnung'],['REISEHINWEIS','Wetterwarnung']])('renders an accessible local icon for %s',(event,label)=>{
- render(<View value={state([make('one',event)])}/>);expect(screen.getByRole('img',{name:label})).toHaveAttribute('data-icon');expect(screen.getByRole('img',{name:label}).querySelector('svg')).not.toBeNull();expect(screen.queryByLabelText(/Warnung 1 von/)).toBeNull();
+it.each([['STURM','wind','Wind und Sturm'],['GEWITTER mit STURMBÖEN','gewitter','Gewitter'],['STARKREGEN','regen','Regen'],['SCHNEEFALL','schnee','Schnee'],['GLÄTTE','glaette','Glätte'],['FROST','frost','Frost'],['HITZE','hitze','Hitze'],['NEBEL','nebel','Nebel'],['TAUWETTER','tauwetter','Tauwetter'],['UV-INDEX','uv','UV-Strahlung'],['UNBEKANNT','allgemein','Wetterwarnung'],['REISEHINWEIS','allgemein','Wetterwarnung']])('renders the DWD-style warning pictogram for %s',(event,kind,label)=>{
+ render(<View value={state([make('one',event)])}/>);const icon=screen.getByRole('img',{name:new RegExp('^'+label+' \\(Warnsymbol des Deutschen Wetterdienstes\\)$')});expect(icon).toHaveAttribute('data-kind',kind);expect(icon.tagName.toLowerCase()).toBe('svg');expect(screen.queryByLabelText(/Warnung 1 von/)).toBeNull();
 });
 it('selects identically for two renderers and hides unavailable, future and stale data',()=>{
  const value=state([make('future','STURM',{validFrom:new Date(start+50000).toISOString()}),make('valid','NEBEL')]);

@@ -8090,7 +8090,7 @@ export function AppShell({
       const timing=useSlideTiming.getState(),sermonSession=useSermonSession.getState().session,sermonEndsAt=sermonEndsAtMs(state,getCommunityRuntimeSnapshot().events,{history:timing.history,ai:timing.ai,sermonPreacher:sermonPreacherFor(state.date),sermonStartedAtMs:sermonSession.endedAtMs===undefined?sermonSession.startedAtMs:undefined},now);
       // Video, audio and running announcements are shown with their duration in the web control.
       const liveItem=state.items.find(entry=>entry.id===state.liveItemId),speech=useSpeechStatus.getState();
-      const media=speech.active?{kind:'announcement',durationSeconds:null,startedAtMs:speechStartedAt.current??=now,texts:speech.texts}:liveItem&&(liveItem.type==='video'||liveItem.type==='audio')?{kind:liveItem.type,durationSeconds:Number(liveItem.timing?.mediaDurationSeconds)||null,startedAtMs:state.liveTakenAtMs??now}:undefined;
+      const media=speech.active?{kind:'announcement',durationSeconds:null,startedAtMs:speechStartedAt.current??=now,texts:usePreferences.getState().remoteAnnouncementTicker===false?[]:speech.texts}:liveItem&&(liveItem.type==='video'||liveItem.type==='audio')?{kind:liveItem.type,durationSeconds:Number(liveItem.timing?.mediaDurationSeconds)||null,startedAtMs:state.liveTakenAtMs??now}:undefined;
       if(!speech.active)speechStartedAt.current=undefined;
       void(window.desktop as any)?.remote?.updateLive({...metadata,quickActive:Boolean(previewQuick),sermonEndsAtMs:sermonEndsAt??null,media});
     };

@@ -1,7 +1,8 @@
 import type {TransitPayload,TransitSettings} from './transit';
 import type {LosungPayload,LosungRequest,LosungSettings} from './losung';
-export type NewsSource='westfalen-blatt'|'wdr-owl';
-export type FootballLeague='bl1'|'bl2'|'bl3';
+export type NewsSource='westfalen-blatt'|'wdr-owl'|'tagesschau'|'zdfheute'|'deutschlandfunk';
+/** OpenLigaDB league shortcut (see shared/sportLeagues.ts); historically only the Bundesliga. */
+export type FootballLeague=string;
 export type FootballMode='matchday'|'upcoming'|'table';
 export type NewsEntry={id:string;title:string;source:NewsSource;publishedAt:string|null;url:string;description?:string;imageDataUrl?:string;imageCredit?:string};
 export type FootballTeam={id:number;name:string;logoDataUrl?:string};

@@ -1,5 +1,5 @@
 export const EXTERNAL_RESPONSE_LIMIT=2*1024*1024;
-const hosts=new Set(['www.westfalen-blatt.de','www1.wdr.de','api.openligadb.de','api.open-meteo.com','geocoding-api.open-meteo.com','maps.dwd.de','vrr-proxy.crbnm06.workers.dev','jahreslosung-pg.social-1a3.workers.dev','ipapi.co','ipwho.is','v6.db.transport.rest']);
+const hosts=new Set(['www.westfalen-blatt.de','www1.wdr.de','www.tagesschau.de','images.tagesschau.de','www.zdf.de','www.zdfheute.de','www.deutschlandfunk.de','bilder.deutschlandfunk.de','api.openligadb.de','api.open-meteo.com','geocoding-api.open-meteo.com','maps.dwd.de','vrr-proxy.crbnm06.workers.dev','jahreslosung-pg.social-1a3.workers.dev','ipapi.co','ipwho.is','v6.db.transport.rest']);
 function approved(value:string):URL{
  const url=new URL(value);
  if(url.protocol!=='https:'||!hosts.has(url.hostname)||url.username||url.password||url.port)throw Error('blocked-url');

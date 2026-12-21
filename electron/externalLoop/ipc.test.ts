@@ -11,7 +11,7 @@ describe('operator-only external loop IPC',()=>{
   const frame={},event={sender:{id:7,mainFrame:frame},senderFrame:frame};let reads=0;
   const service={read:async()=>{reads++;return{snapshot:null,status:'empty' as const}}};
   expect(await handleExternalLoopRead(event,{kind:'news',sources:['wdr-owl']},7,service)).toEqual({snapshot:null,status:'empty'});
-  for(const input of [null,{kind:'news',sources:['http://127.0.0.1']},{kind:'news',sources:['wdr-owl','wdr-owl']},{kind:'football',league:'bl8',mode:'table'},{kind:'news',sources:['wdr-owl'],url:'https://localhost'}])await handleExternalLoopRead(event,input,7,service);
+  for(const input of [null,{kind:'news',sources:['http://127.0.0.1']},{kind:'news',sources:['wdr-owl','wdr-owl']},{kind:'football',league:'../bl1',mode:'table'},{kind:'news',sources:['wdr-owl'],url:'https://localhost'}])await handleExternalLoopRead(event,input,7,service);
   await handleExternalLoopRead({...event,senderFrame:{}},{kind:'news',sources:['wdr-owl']},7,service);
   await handleExternalLoopRead({...event,sender:{id:8,mainFrame:frame}},{kind:'news',sources:['wdr-owl']},7,service);
   await handleExternalLoopRead(event,{kind:'news',sources:['wdr-owl']},null,service);

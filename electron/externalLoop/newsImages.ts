@@ -5,6 +5,9 @@ export type ImageSource=NewsSource|'football';
 const hosts:Record<ImageSource,string[]>={
  'westfalen-blatt':['asc-images.forward-publishing.io','www.westfalen-blatt.de'],
  'wdr-owl':['www1.wdr.de','www.wdr.de','images.wdr.de'],
+ tagesschau:['images.tagesschau.de','www.tagesschau.de'],
+ zdfheute:['www.zdf.de','www.zdfheute.de'],
+ deutschlandfunk:['bilder.deutschlandfunk.de','www.deutschlandfunk.de'],
  football:['upload.wikimedia.org','i.imgur.com','assets.dfb.de','www.openligadb.de','www.bundesliga.com'],
 };
 export function approvedImageUrl(source:ImageSource,value:string):string|null{

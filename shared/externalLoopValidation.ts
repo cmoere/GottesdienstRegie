@@ -12,7 +12,7 @@ export const validPreparedImage=(value:unknown):value is string=>typeof value===
 function validNews(value:unknown):boolean{
  if(!record(value)||!keys(value,['kind','entries'])||value.kind!=='news'||!Array.isArray(value.entries)||value.entries.length>200)return false;
  return value.entries.every(entry=>{
-  if(!record(entry)||!optionalKeys(entry,['id','title','source','publishedAt','url'],['description','imageDataUrl','imageCredit'])||!text(entry.id,4096)||!text(entry.title)||!['westfalen-blatt','wdr-owl'].includes(String(entry.source))||!text(entry.url,4096))return false;
+  if(!record(entry)||!optionalKeys(entry,['id','title','source','publishedAt','url'],['description','imageDataUrl','imageCredit'])||!text(entry.id,4096)||!text(entry.title)||!['westfalen-blatt','wdr-owl','tagesschau','zdfheute','deutschlandfunk'].includes(String(entry.source))||!text(entry.url,4096))return false;
   if(entry.description!==undefined&&(typeof entry.description!=='string'||entry.description.length>10000)||entry.imageCredit!==undefined&&(typeof entry.imageCredit!=='string'||entry.imageCredit.length>1000)||entry.imageDataUrl!==undefined&&!validPreparedImage(entry.imageDataUrl))return false;
   try{const url=new URL(entry.url);if(url.protocol!=='https:'||url.username||url.password)return false}catch{return false}
   return entry.publishedAt===null||date(entry.publishedAt);
@@ -20,7 +20,7 @@ function validNews(value:unknown):boolean{
 }
 function validTeam(value:unknown):boolean{return record(value)&&optionalKeys(value,['id','name'],['logoDataUrl'])&&integer(value.id,1)&&text(value.name)&&(value.logoDataUrl===undefined||validPreparedImage(value.logoDataUrl))}
 function validFootball(value:unknown,key:string):boolean{
- if(!record(value)||!keys(value,['kind','league','season','mode','teams','matches','table'])||value.kind!=='football'||!['bl1','bl2','bl3'].includes(String(value.league))||!key.startsWith(`football:${value.league}:`)||!integer(value.season,1900)||value.season>2500||!['matchday','upcoming','table'].includes(String(value.mode)))return false;
+ if(!record(value)||!keys(value,['kind','league','season','mode','teams','matches','table'])||value.kind!=='football'||typeof value.league!=='string'||!/^[A-Za-z0-9_-]{1,40}$/.test(value.league)||!key.startsWith(`football:${value.league}:`)||!integer(value.season,1900)||value.season>2500||!['matchday','upcoming','table'].includes(String(value.mode)))return false;
  if(!Array.isArray(value.teams)||!Array.isArray(value.matches)||!Array.isArray(value.table)||value.teams.length>1000||value.matches.length>1000||value.table.length>1000||!value.teams.every(validTeam))return false;
  return value.matches.every(match=>record(match)&&keys(match,['id','startsAt','home','away','status','score'])&&integer(match.id,1)&&date(match.startsAt)&&validTeam(match.home)&&validTeam(match.away)&&['scheduled','in-progress','finished'].includes(String(match.status))&&(match.score===null||(record(match.score)&&keys(match.score,['home','away'])&&integer(match.score.home)&&integer(match.score.away))))&&value.table.every(row=>record(row)&&keys(row,['rank','team','played','goalsFor','goalsAgainst','goalDifference','points'])&&integer(row.rank,1)&&validTeam(row.team)&&integer(row.played)&&integer(row.goalsFor)&&integer(row.goalsAgainst)&&integer(row.goalDifference,-1_000_000)&&integer(row.points,-1_000_000));
 }

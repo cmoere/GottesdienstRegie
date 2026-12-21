@@ -9,6 +9,9 @@ export type NewsDependencies={fetchText:(url:string,signal:AbortSignal)=>Promise
 export const NEWS_FEEDS:Record<NewsSource,string>={
  'westfalen-blatt':'https://www.westfalen-blatt.de/rss/feed?subcategory=/owl/bielefeld',
  'wdr-owl':'https://www1.wdr.de/nrw/ostwestfalen-lippe/uebersicht-westfalen-lippe-100.feed',
+ tagesschau:'https://www.tagesschau.de/index~rss2.xml',
+ zdfheute:'https://www.zdf.de/rss/zdf/nachrichten',
+ deutschlandfunk:'https://www.deutschlandfunk.de/nachrichten-100.rss',
 };
 const hash=(text:string)=>createHash('sha256').update(text).digest('hex');
 function articleUrl(value:string):string|null{

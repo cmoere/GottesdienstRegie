@@ -8,6 +8,7 @@ import {currentNewsSources,isCurrentNewsEntry} from '../../shared/newsSourcePoli
 
 import {transitSettings,visibleTransit,transitMinimumDuration} from '../../shared/transit';
 import {deviceLocation} from '../deviceLocation';
+import {validSportLeague} from '../../shared/sportLeagues';
 export const EXTERNAL_VIEWPORT_HEIGHT=760;
 export function isExternalLoop(item:Pick<ServiceItem,'type'>|null|undefined):boolean{return item?.type==='losung'||item?.type==='news'||item?.type==='football'||item?.type==='weather'||item?.type==='transit'}
 export function normalizeExternalSettings(metadata:Record<string,unknown>):ExternalSettings{
@@ -20,7 +21,7 @@ export function normalizeExternalSettings(metadata:Record<string,unknown>):Exter
   const lat=Number(device?.latitude??metadata.weatherLatitude??52.0302),lon=Number(device?.longitude??metadata.weatherLongitude??8.5325),name=String(device?.name??metadata.weatherName??'Bielefeld').trim();
   return{kind:'weather',name:name&&name.length<=160?name:'Bielefeld',latitude:Number.isFinite(lat)&&Math.abs(lat)<=90?Math.round(lat*10000)/10000:52.0302,longitude:Number.isFinite(lon)&&Math.abs(lon)<=180?Math.round(lon*10000)/10000:8.5325,durationSeconds:metadata.durationSeconds===undefined?Math.max(1,Math.min(86400,Number(metadata.weatherDurationMs)/1000||20)):durationSeconds};
  }
- if(metadata.externalKind==='football')return{kind:'football',league:['bl1','bl2','bl3'].includes(String(metadata.footballLeague))?metadata.footballLeague as 'bl1'|'bl2'|'bl3':'bl1',mode:['matchday','upcoming','table'].includes(String(metadata.footballMode))?metadata.footballMode as 'matchday'|'upcoming'|'table':'matchday',teamId:Number.isSafeInteger(Number(metadata.footballTeamId))&&Number(metadata.footballTeamId)>0?Number(metadata.footballTeamId):null,durationSeconds};
+ if(metadata.externalKind==='football')return{kind:'football',league:validSportLeague(metadata.footballLeague)?metadata.footballLeague:'bl1',mode:['matchday','upcoming','table'].includes(String(metadata.footballMode))?metadata.footballMode as 'matchday'|'upcoming'|'table':'matchday',teamId:Number.isSafeInteger(Number(metadata.footballTeamId))&&Number(metadata.footballTeamId)>0?Number(metadata.footballTeamId):null,durationSeconds};
  const raw=metadata.newsSources===undefined?['westfalen-blatt']:Array.isArray(metadata.newsSources)?metadata.newsSources:String(metadata.newsSources).split(','),sources=currentNewsSources(raw);
  const limit=Number(metadata.newsLimit??10);
  return{kind:'news',sources,limit:Number.isFinite(limit)?Math.max(1,Math.min(10,Math.floor(limit))):10,durationSeconds,newsRotation:metadata.newsRotation==='interval'?'interval':'per-take',newsIntervalSeconds:Math.max(1,Math.min(86400,Number(metadata.newsIntervalSeconds)||20))};

@@ -1,7 +1,7 @@
 .weather-warning-slide{position:absolute;inset:0;box-sizing:border-box;display:flex;flex-direction:column;gap:1.4cqw;padding:4.6cqw 5.7cqw;background:#fff;color:#000;container-type:size;font-family:Inter,"Segoe UI",system-ui,sans-serif;overflow:hidden;border-top:1.1cqw solid #d40000}
-.weather-warning-slide[data-severity=Minor]{border-top-color:#f2b33d}.weather-warning-slide[data-severity=Moderate]{border-top-color:#e8731c}.weather-warning-slide[data-severity=Extreme]{border-top-color:#8a0078}.weather-warning-slide[data-empty=true]{border-top-color:#608f9a}
+.weather-warning-slide{border-top-color:#e24944}.weather-warning-slide[data-empty=true]{border-top-color:#608f9a}
 .weather-warning-slide>header{display:flex;align-items:center;gap:2.2cqw}
-.weather-warning-slide-icon,.weather-warning-slide-mark{flex:none;display:grid;place-items:center;width:6.4cqw;height:6.4cqw;border-radius:50%;background:#d40000;color:#fff;font-size:4cqw;font-weight:800}
+.weather-warning-slide-icon{flex:none;width:7cqw;height:7cqw}.weather-warning-slide-mark{flex:none;display:grid;place-items:center;width:6.4cqw;height:6.4cqw;border-radius:50%;background:#d40000;color:#fff;font-size:4cqw;font-weight:800}
 .weather-warning-slide[data-empty=true] .weather-warning-slide-mark{background:#608f9a}
 .weather-warning-slide-icon .ui-icon{font-size:4cqw!important;width:auto;height:auto}.weather-warning-slide-icon .ui-icon svg{width:1em!important;height:1em!important}
 .weather-warning-slide small{display:block;font-size:1.45cqw;font-weight:500;color:#608f9a}
