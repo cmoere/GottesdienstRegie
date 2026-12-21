@@ -1,3 +1,99 @@
+# GottesdienstRegie 0.99.55
+
+Songfolien können die Liedangaben nach CCLI mit Lizenznummer zeigen. Bibelstellen werden überall ausgeschrieben, Bibeleinblendungen tragen unten „Die Bibel“. Folien mit KI erstellen bietet neun feste Layouts und einen schlankeren Dialog. Das Screenquiz zeigt kurze Antwortlisten untereinander, das Meldungsbanner kommt ohne Icon aus und der Testbetrieb wurde entfernt.
+
+## Neu
+
+### CCLI-Modus für Songs
+
+Unter Einstellungen → „Songs: CCLI-Modus“ lassen sich Liedangaben einschalten. Unten auf der Songfolie stehen dann Titel, Text und Musik, Copyright, CCLI-Liednummer und die CCLI-Lizenznummer der Gemeinde, wahlweise auf der ersten und letzten, nur der ersten oder allen Folien. Songs ohne Haken „Unter CCLI-Lizenz“ bleiben ohne Angabe.
+
+### Neue Layouts für Folien mit KI
+
+Neben der KI-Gestaltung gibt es jetzt neun feste Layouts: Hell, Dunkel, Mit Kopfbereich, Zentriert, Seitenleiste, Zitat, Mit Farbband, Schlicht schwarz und Zweigeteilt.
+
+## Verbessert
+
+### Bibelbücher ausgeschrieben
+
+Bibelstellen erscheinen überall mit vollem Buchnamen, auch in der Losung: „Offenbarung 3,20“ statt „Offb 3,20“. Ganz unten auf jeder Bibeleinblendung steht „Die Bibel“.
+
+### Schlankerer KI-Dialog
+
+Die Checkbox „Bilder lokal erzeugen“, der Hinweis zur Modellvorbereitung und der Knopf „Direkt erstellen“ sind entfallen. Bilder entstehen bei OFF AIR automatisch, während ON AIR keine.
+
+### Screenquiz und Meldungsbanner
+
+Beim Auflösen steht kein „Richtige Antwort“ mehr über der Antwort; zwei oder drei Antworten stehen untereinander. Das Meldungsbanner zeigt kein Achtung-Icon mehr.
+
+### Testbetrieb entfernt
+
+Der Testbetrieb und sein Startdialog wurden aus der Bedienleiste entfernt.
+
+## Bekannte Einschränkungen
+
+### Hinweise zum Live-Betrieb
+
+Der Monitorwechsel ist bei PowerPoint-Originalwiedergabe und aktiver Bildschirmfreigabe gesperrt. KI-Modelle werden bei OFF AIR vorbereitet. Bei knappem Arbeitsspeicher bleibt der Textentwurf verfügbar.
+
+### Originalgetreue PowerPoint-Wiedergabe
+
+Die originalgetreue Wiedergabe benötigt weiterhin Windows und installiertes Microsoft PowerPoint. Die neuen Vorbereitungs- und Diagnosefunktionen ersetzen diesen Wiedergabeweg nicht.
+
+### Bildrate im lokalen Netzwerk
+
+Die tatsächliche Bildrate hängt von Ausgabeleistung, Browser und Netzwerk ab. Die Prüfungen umfassen einen lokalen Browser-Bildstrom und die native Bildaufnahme; sie ersetzen keine Prüfung im jeweiligen Saalnetz.
+
+### Erreichbarkeit der Lichtoperator-Ansicht
+
+Solange der Lichtoperator aktiviert ist, kann jedes Gerät mit Zugriff auf den lokalen Regieserver seine ON-AIR-Inhalte über die feste Adresse sehen. Die Ansicht erlaubt keine Steuerbefehle. Lichtempfehlungen sind Vorschläge und ersetzen keine Prüfung am eingesetzten Scheinwerfer.
+
+### Lokales Netzwerk und Vertrauen des Zertifikats
+
+regie.local benötigt ein gemeinsames lokales Netzwerk, das mDNS zulässt. Die erfolgreiche Anmeldung ist keine Prüfung aller verbundenen Geräte. Beim ersten Öffnen kann es nötig sein, das erneuerte lokale Zertifikat anhand des angezeigten Fingerabdrucks zu bestätigen. Die Anwendung installiert kein Vertrauen automatisch. Ein zweites Gerät im tatsächlichen Saalnetz wurde hier nicht geprüft.
+
+### Räumliche Darstellung und lokale Farbpaletten
+
+Die räumlichen Objekte verwenden projizierte SVG-Geometrie mit Schattierung. Eigene Farben, Favoriten und zuletzt verwendete Einträge werden lokal am jeweiligen Regie-PC beziehungsweise Browser gespeichert. Die Verfügbarkeit der Pipette hängt vom Browser und Betriebssystem ab.
+
+### Feste Haltestelle und regionale Fachbegriffe
+
+Die ÖPNV-Anbindung ist auf Bielefeld, Beckhausstraße und die dort unterstützten Linien begrenzt. Eine freie Haltestellensuche ist nicht enthalten. Neue ÖPNV-Bedientexte verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Der vorhandene Worker und seine Verwaltungsoberfläche werden durch dieses Update nicht verändert.
+
+### Originalquiz und fachliche Schreibweisen
+
+Die unveränderte Quiz-Webseite benötigt eine Internetverbindung und wählt ihre Fragen je geöffnetem Fenster selbst zufällig. Getrennte Ausgaben können deshalb unterschiedliche Fragen zeigen. Neue Bedienbegriffe und Versionshinweise verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Radiotitel können nur angezeigt werden, wenn der Sender passende Metadaten bereitstellt.
+
+### Verfügbarkeit und Textqualität der Losungs-API
+
+Die Losungsfolie benötigt eine erreichbare PGB Losungs-API und gültige aktuelle Daten. Nicht verfügbare Endpunkte und veraltete Tageslosungen werden übersprungen. Einzelne Monatssprüche können bereits in der API einen Satzteil in der Bibelstellenzeile enthalten. Die Software übernimmt diese Quelldaten, ohne den Worker oder den Bibeltext stillschweigend zu verändern.
+
+### Lokale Freischaltung nach dem Update einrichten
+
+Auf diesem PC muss nach dem Update zunächst einmal eine vollständige Anmeldung mit erfolgreicher 2FA erfolgen. Alte gespeicherte Anmeldungen enthalten keinen ausreichenden Nachweis und werden nicht automatisch freigeschaltet. Die Freigabe benötigt einen geschützten Betriebssystemspeicher und gilt für das jeweilige OS-Benutzerprofil. Nicht lokal gespeicherte Cloud-Medien und Funktionen mit Cloudänderungen stehen im Notbetrieb nicht zur Verfügung.
+
+### Voraussetzungen für die Live-Speicherung
+
+Die automatische Speicherung benötigt eine verknüpfte, verfügbare Veranstaltung mit gültigen Zeiten, eine Berechtigung für ON AIR, eine Online-Verbindung und Schreibzugriff auf die vorhandenen Veranstaltungsfelder. Testbetrieb, lokaler Notbetrieb und OFF AIR schreiben keine automatischen Verspätungen in die Gemeindedaten. Die Firebase-Struktur und ihre Zugriffsregeln werden durch dieses Update nicht umgestellt.
+
+### Erster Download und Prüfung englischer Texte
+
+Für die erste automatische Übersetzung eines fehlenden englischen Texts wird das lokale Übersetzungsmodell einmalig aus dem Internet geladen. Vorlagen und bereits gespeicherte englische Texte benötigen dieses Modell nicht. Automatische Übersetzungen können redaktionelle Nacharbeit benötigen; eine eigene englische Fassung bleibt vorrangig. Die mitgelieferten Ansagenstimmen benötigen keine separate Installation.
+
+### Neue Funktionen und Regionalvarianten
+
+Die Absenkung anderer Programme wirkt nur unter Windows. Der ungefähre PC-Standort wird über die öffentliche Internetadresse ermittelt. Abfahrten anderer Haltestellen stammen aus dem öffentlichen Fahrplan der Deutschen Bahn und enthalten keine Verkehrsmeldungen. Neue Bedientexte verwenden in deutschen Regionalvarianten zunächst Standarddeutsch.
+
+### Neue Funktionen und Regionalvarianten
+
+Sportarten ohne freie Datenquelle wie Tennis sind nicht verfügbar. Für tagesschau, ZDFheute und Deutschlandfunk wird der Quellenname statt eines Logos angezeigt. Die neuen Hilfeabschnitte gibt es auf Deutsch und Englisch; deutsche Regionalvarianten zeigen sie zunächst auf Standarddeutsch, andere Sprachen noch nicht.
+
+### Neue Funktionen und Regionalvarianten
+
+Die Zahlenfragen brauchen beim ersten Laden eine Internetverbindung zur Weltbank und sind auf Deutsch. Neue Bedientexte verwenden in deutschen Regionalvarianten zunächst Standarddeutsch.
+
+---
+
 # GottesdienstRegie 0.99.54
 
 Das Screenquiz erzeugt seine Zahlenfragen täglich aus den freien Daten der Weltbank, statt Fragen im Programm mitzuliefern. Die Meldungsfolie zeigt das Gemeindelogo und lässt sich mit einer fest gewählten Meldung auch im Gottesdienst einsetzen. Die Wetterwarnungsfolie erscheint nur noch im Ablauf, wenn tatsächlich eine Warnung vorliegt.
