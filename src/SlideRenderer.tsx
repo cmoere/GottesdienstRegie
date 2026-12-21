@@ -1,4 +1,5 @@
 import {SocialNetworksView} from './socialNetworks/SocialNetworksView';
+import {WeatherWarningSlide} from './weatherWarnings/WeatherWarningSlide';
 import {DonationView} from './donation/DonationView';
 import {ChurchOverviewView} from './churchOverview/ChurchOverviewView';
 import {slideOutputLayout,outputLength} from './slideOutputLayout';
@@ -342,6 +343,7 @@ function RenderElement({
     const loopType = String(properties.loopType ?? "announcement");
     if(loopType==='losung'||loopType==='news'||loopType==='football'||loopType==='weather'||loopType==='transit')return <ExternalLoopElement properties={properties} style={style} mode={mode}/>;
     if(loopType==='socialNetworks')return <div className="slide-renderer-element" style={style}><SocialNetworksView properties={properties}/></div>;
+    if(loopType==='weatherWarning')return <div className="slide-renderer-element" style={style}><WeatherWarningSlide preview={mode==='thumbnail'||mode==='editor'}/></div>;
     if(loopType==='donation')return <div className="slide-renderer-element" style={style}><DonationView properties={properties}/></div>;
     if(loopType==='communionOverview'||loopType==='serviceOverview')return <div className="slide-renderer-element" style={style}><ChurchOverviewView kind={loopType==='communionOverview'?'communion':'services'} properties={properties}/></div>;
     if(loopType==='sermons')return <div className="slide-renderer-element" style={style}><SermonElement properties={properties} startedAtMs={startedAtMs} staticPreview={mode==='thumbnail'||mode==='editor'}/></div>;

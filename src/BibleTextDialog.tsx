@@ -12,6 +12,13 @@ import {
 } from "./bible/provider";
 import { numberSuggestions } from "./release55Model";
 
+/** Ökumenische Fassung des Vaterunsers (1970), wie sie in evangelischen und katholischen Gottesdiensten gebetet wird. */
+export const LORDS_PRAYER:BiblePassage={reference:"Vaterunser",translation:"Ökumenische Fassung",verses:[
+  "Vater unser im Himmel,","geheiligt werde dein Name.","Dein Reich komme.","Dein Wille geschehe,","wie im Himmel, so auf Erden.",
+  "Unser tägliches Brot gib uns heute.","Und vergib uns unsere Schuld,","wie auch wir vergeben unsern Schuldigern.",
+  "Und führe uns nicht in Versuchung,","sondern erlöse uns von dem Bösen.","Denn dein ist das Reich und die Kraft","und die Herrlichkeit in Ewigkeit.","Amen.",
+].map(text=>({number:0,text}))};
+
 export function BibleTextDialog({
   close,
   onShow,
@@ -254,6 +261,14 @@ export function BibleTextDialog({
             <small>
               {tx("Kapitel 1–")}{maxChapter}{tx("; Verse werden beim Laden geprüft.")}</small>
             <button
+              type="button"
+              className="bible-lords-prayer-button"
+              disabled={loading}
+              onClick={() => {setError("");setPassage(LORDS_PRAYER);}}
+            >
+              {tx("Vaterunser einblenden")}
+            </button>
+            <button
               className="primary bible-preview-button"
               disabled={loading}
               onClick={() => void preview()}
@@ -282,8 +297,8 @@ export function BibleTextDialog({
                 <h3>{passage.reference}</h3>
                 <div>
                   {passage.verses.map((verse) => (
-                    <p key={verse.number}>
-                      <sup>{verse.number}</sup>
+                    <p key={`${verse.number}-${verse.text}`}>
+                      {verse.number>0&&<sup>{verse.number}</sup>}
                       {verse.text}
                     </p>
                   ))}
@@ -311,7 +326,7 @@ export function BibleTextDialog({
                 onShow({
                   reference: passage.reference,
                   text: passage.verses
-                    .map((verse) => `${verse.number} ${verse.text}`)
+                    .map((verse) => verse.number>0?`${verse.number} ${verse.text}`:verse.text)
                     .join("\n"),
                   translation: passage.translation,
                 })

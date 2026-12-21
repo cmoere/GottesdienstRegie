@@ -6,18 +6,26 @@ export const TRANSIT_MAX_AGE_MS=120000;
 export const TRANSIT_LINES=['2','27','N8','N12','SEV'] as const;
 export const TRANSIT_DESIGNS=['classic','board','clear','split','tiles','focus','matrix'] as const;
 export type TransitDesign=typeof TRANSIT_DESIGNS[number];
-export type TransitDeparture={line:string;destination:string;platform:string;plannedAt:number;effectiveAt:number;delayMinutes:number;cancelled:boolean;status:string;via:string[]};
+export const TRANSIT_MODES=['bus','tram','subway','suburban','regional','train','ferry','taxi','cablecar','other'] as const;
+export type TransitMode=typeof TRANSIT_MODES[number];
+/** Any stop in Germany via the public DB timetable interface; the fixed Beckhausstraße worker stays the default. */
+export const TRANSIT_SEARCH_HOST='v6.db.transport.rest';
+export const TRANSIT_STOP_ID_PATTERN=/^[A-Za-z0-9:_-]{1,40}$/;
+export const transitKeyForStop=(stopId:string)=>stopId?`transit:db:${stopId}`:TRANSIT_KEY;
+export type TransitStop={id:string;name:string};
+export type TransitDeparture={line:string;mode:TransitMode;destination:string;platform:string;plannedAt:number;effectiveAt:number;delayMinutes:number;cancelled:boolean;status:string;via:string[]};
 export type TransitMessage={id:string;title:string;text:string;lines:string[]};
-export type TransitPayload={kind:'transit';stopId:typeof TRANSIT_STOP_ID;stopName:typeof TRANSIT_STOP_NAME;walkMinutes:6;messagesUpdatedAt:number;departures:TransitDeparture[];messages:TransitMessage[]};
-export type TransitSettings={kind:'transit';design:TransitDesign;limit:number;rows:number;lines:string[];showPlatform:boolean;showRealtime:boolean;showVia:boolean;showMessages:boolean;durationSeconds:number};
+export type TransitPayload={kind:'transit';stopId:string;stopName:string;walkMinutes:number;messagesUpdatedAt:number;departures:TransitDeparture[];messages:TransitMessage[]};
+export type TransitSettings={kind:'transit';stopId:string;stopName:string;walkMinutes:number;design:TransitDesign;limit:number;rows:number;lines:string[];showPlatform:boolean;showRealtime:boolean;showVia:boolean;showMessages:boolean;durationSeconds:number};
 const bounded=(value:unknown,min:number,max:number,fallback:number)=>{const n=Number(value);return Number.isFinite(n)?Math.max(min,Math.min(max,Math.floor(n))):fallback};
 export function transitSettings(input:Record<string,unknown>):TransitSettings{
- const source=input.transitLines===undefined?TRANSIT_LINES:Array.isArray(input.transitLines)?input.transitLines:String(input.transitLines).split(',');
- return{kind:'transit',design:TRANSIT_DESIGNS.includes(input.transitDesign as TransitDesign)?input.transitDesign as TransitDesign:'classic',limit:bounded(input.transitLimit,4,24,12),rows:bounded(input.transitRows,4,6,6),lines:TRANSIT_LINES.filter(line=>source.includes(line)),showPlatform:input.transitShowPlatform!==false,showRealtime:input.transitShowRealtime!==false,showVia:input.transitShowVia===true,showMessages:input.transitShowMessages!==false,durationSeconds:bounded(input.durationSeconds,1,86400,30)};
+ const stopId=typeof input.transitStopId==='string'&&TRANSIT_STOP_ID_PATTERN.test(input.transitStopId)?input.transitStopId:'',stopName=stopId?String(input.transitStopName??'').trim().slice(0,120)||'Haltestelle':TRANSIT_STOP_NAME;
+ const source=input.transitLines===undefined?(stopId?[]:TRANSIT_LINES):Array.isArray(input.transitLines)?input.transitLines.map(String):String(input.transitLines).split(',').map(line=>line.trim()).filter(Boolean);
+ return{kind:'transit',stopId,stopName,walkMinutes:stopId?bounded(input.transitWalkMinutes,0,60,5):6,design:TRANSIT_DESIGNS.includes(input.transitDesign as TransitDesign)?input.transitDesign as TransitDesign:'classic',limit:bounded(input.transitLimit,4,24,12),rows:bounded(input.transitRows,4,6,6),lines:stopId?[...new Set(source.map(line=>line.slice(0,20)))].slice(0,40):TRANSIT_LINES.filter(line=>source.includes(line)),showPlatform:input.transitShowPlatform!==false,showRealtime:input.transitShowRealtime!==false,showVia:input.transitShowVia===true,showMessages:input.transitShowMessages!==false,durationSeconds:bounded(input.durationSeconds,1,86400,30)};
 }
-export function transitSettingsMetadata(settings:TransitSettings):Record<string,string|number|boolean>{return{externalKind:'transit',transitDesign:settings.design,transitLimit:settings.limit,transitRows:settings.rows,transitLines:settings.lines.join(','),transitShowPlatform:settings.showPlatform,transitShowRealtime:settings.showRealtime,transitShowVia:settings.showVia,transitShowMessages:settings.showMessages,durationSeconds:settings.durationSeconds}}
+export function transitSettingsMetadata(settings:TransitSettings):Record<string,string|number|boolean>{return{externalKind:'transit',transitStopId:settings.stopId,transitStopName:settings.stopName,transitWalkMinutes:settings.walkMinutes,transitDesign:settings.design,transitLimit:settings.limit,transitRows:settings.rows,transitLines:settings.lines.join(','),transitShowPlatform:settings.showPlatform,transitShowRealtime:settings.showRealtime,transitShowVia:settings.showVia,transitShowMessages:settings.showMessages,durationSeconds:settings.durationSeconds}}
 export function visibleTransit(payload:TransitPayload,settings:TransitSettings,now?:number):TransitPayload{
- return{...payload,departures:payload.departures.filter(row=>settings.lines.includes(row.line)&&(now===undefined||(row.cancelled?row.plannedAt:row.effectiveAt)>now)).slice(0,settings.limit),messages:settings.showMessages?payload.messages.filter(message=>!message.lines.length||message.lines.some(line=>settings.lines.includes(line))):[]};
+ return{...payload,departures:payload.departures.filter(row=>(settings.lines.includes(row.line)||(Boolean(settings.stopId)&&!settings.lines.length))&&(now===undefined||(row.cancelled?row.plannedAt:row.effectiveAt)>now)).slice(0,settings.limit),messages:settings.showMessages?payload.messages.filter(message=>!message.lines.length||(Boolean(settings.stopId)&&!settings.lines.length)||message.lines.some(line=>settings.lines.includes(line))):[]};
 }
 export function transitPageSize(settings:TransitSettings){return settings.design==='focus'?2:settings.rows}
 export function transitMessageDuration(message:TransitMessage,settings:TransitSettings){
@@ -37,6 +45,27 @@ const exact=(value:Record<string,unknown>,keys:string[])=>Object.keys(value).len
 const text=(value:unknown,max:number)=>typeof value==='string'&&value.length<=max&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(value);
 const timestamp=(value:unknown)=>typeof value==='number'&&Number.isSafeInteger(value)&&value>0&&value<10000000000000;
 export function validTransitPayload(value:unknown,key:string):value is TransitPayload{
- if(key!==TRANSIT_KEY||!record(value)||!exact(value,['kind','stopId','stopName','walkMinutes','messagesUpdatedAt','departures','messages'])||value.kind!=='transit'||value.stopId!==TRANSIT_STOP_ID||value.stopName!==TRANSIT_STOP_NAME||value.walkMinutes!==6||typeof value.messagesUpdatedAt!=='number'||!Number.isSafeInteger(value.messagesUpdatedAt)||value.messagesUpdatedAt<0||value.messagesUpdatedAt>10000000000000||!Array.isArray(value.departures)||value.departures.length>24||!Array.isArray(value.messages)||value.messages.length>25)return false;
- return value.departures.every(row=>record(row)&&exact(row,['line','destination','platform','plannedAt','effectiveAt','delayMinutes','cancelled','status','via'])&&TRANSIT_LINES.includes(row.line as typeof TRANSIT_LINES[number])&&text(row.destination,2000)&&!!row.destination&&text(row.platform,300)&&timestamp(row.plannedAt)&&timestamp(row.effectiveAt)&&typeof row.delayMinutes==='number'&&Number.isFinite(row.delayMinutes)&&Math.abs(row.delayMinutes)<=1440&&typeof row.cancelled==='boolean'&&text(row.status,3000)&&Array.isArray(row.via)&&row.via.length<=40&&row.via.every(stop=>text(stop,1000)))&&value.messages.every(message=>record(message)&&exact(message,['id','title','text','lines'])&&text(message.id,128)&&!!message.id&&text(message.title,3000)&&text(message.text,12000)&&!!(message.title||message.text)&&Array.isArray(message.lines)&&message.lines.length<=5&&message.lines.every(line=>TRANSIT_LINES.includes(line as typeof TRANSIT_LINES[number])));
+ if(!record(value)||!exact(value,['kind','stopId','stopName','walkMinutes','messagesUpdatedAt','departures','messages'])||value.kind!=='transit'||typeof value.messagesUpdatedAt!=='number'||!Number.isSafeInteger(value.messagesUpdatedAt)||value.messagesUpdatedAt<0||value.messagesUpdatedAt>10000000000000||!Array.isArray(value.departures)||value.departures.length>24||!Array.isArray(value.messages)||value.messages.length>25)return false;
+ const fixed=key===TRANSIT_KEY;
+ if(fixed?(value.stopId!==TRANSIT_STOP_ID||value.stopName!==TRANSIT_STOP_NAME||value.walkMinutes!==6):(typeof value.stopId!=='string'||!TRANSIT_STOP_ID_PATTERN.test(value.stopId)||key!==transitKeyForStop(value.stopId)||!text(value.stopName,120)||!value.stopName||typeof value.walkMinutes!=='number'||!Number.isInteger(value.walkMinutes)||value.walkMinutes<0||value.walkMinutes>60))return false;
+ const lineOk=(line:unknown)=>fixed?TRANSIT_LINES.includes(line as typeof TRANSIT_LINES[number]):text(line,20)&&!!line;
+ return value.departures.every(row=>record(row)&&exact(row,['line','mode','destination','platform','plannedAt','effectiveAt','delayMinutes','cancelled','status','via'])&&lineOk(row.line)&&TRANSIT_MODES.includes(row.mode as TransitMode)&&text(row.destination,2000)&&!!row.destination&&text(row.platform,300)&&timestamp(row.plannedAt)&&timestamp(row.effectiveAt)&&typeof row.delayMinutes==='number'&&Number.isFinite(row.delayMinutes)&&Math.abs(row.delayMinutes)<=1440&&typeof row.cancelled==='boolean'&&text(row.status,3000)&&Array.isArray(row.via)&&row.via.length<=40&&row.via.every(stop=>text(stop,1000)))&&value.messages.every(message=>record(message)&&exact(message,['id','title','text','lines'])&&text(message.id,128)&&!!message.id&&text(message.title,3000)&&text(message.text,12000)&&!!(message.title||message.text)&&Array.isArray(message.lines)&&message.lines.length<=5&&message.lines.every(lineOk));
 }
+/** Vehicle type from a provider's product or mode name; the Bielefeld Stadtbahn lines 1–4 are trams/light rail. */
+export function transitModeFrom(value:unknown,line=''):TransitMode{
+ const text=String(value??'').toLowerCase();
+ if(/subway|u-?bahn|metro|underground/.test(text))return 'subway';
+ if(/tram|stadtbahn|strab|stra(ss|ß)enbahn|light/.test(text))return 'tram';
+ if(/suburban|s-?bahn/.test(text))return 'suburban';
+ if(/regional|^re$|^rb$/.test(text))return 'regional';
+ if(/national|ice|ic\b|train|zug|rail|bahn/.test(text))return 'train';
+ if(/ferry|f(ä|ae)hre|ship|boat|schiff/.test(text))return 'ferry';
+ if(/taxi|ast|on-?demand|anruf/.test(text))return 'taxi';
+ if(/cable|seilbahn|gondel/.test(text))return 'cablecar';
+ if(/bus|sev|ersatz/.test(text))return 'bus';
+ if(/^[1-4]$/.test(line.trim()))return 'tram';
+ if(/^(N|SEV)/i.test(line.trim())||/^\d{2,3}$/.test(line.trim()))return 'bus';
+ return 'other';
+}
+export const transitModeIcon:Record<TransitMode,string>={bus:'transit_bus',tram:'transit_tram',subway:'transit_subway',suburban:'transit_train',regional:'transit_train',train:'transit_train',ferry:'transit_ferry',taxi:'transit_taxi',cablecar:'transit_cablecar',other:'transit_bus'};
+export const transitModeLabel:Record<TransitMode,string>={bus:'Bus',tram:'Straßenbahn',subway:'U-Bahn',suburban:'S-Bahn',regional:'Regionalzug',train:'Zug',ferry:'Fähre',taxi:'Rufbus/Taxi',cablecar:'Seilbahn',other:'Verkehrsmittel'};

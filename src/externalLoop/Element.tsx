@@ -1,6 +1,7 @@
 import {useContext,useSyncExternalStore,type CSSProperties} from 'react';
 import {ExternalLoopContext} from './context';
 import {ExternalLoopView} from './View';
+import {deviceLocation,subscribeDeviceLocation} from '../deviceLocation';
 import {normalizeExternalSettings,externalRequestForSettings} from './model';
 import {externalRequestKey} from '../../shared/externalLoopRequest';
 import {readExternalSnapshot} from '../../shared/externalLoopValidation';
@@ -11,6 +12,7 @@ import type {ExternalSettings} from '../../shared/externalLoop';
 export function ExternalLoopElement({properties,style,mode}:{properties:Record<string,unknown>;style:CSSProperties;mode:string}){
  const controller=useContext(ExternalLoopContext);
  useSyncExternalStore(controller?.subscribe??(()=>()=>{}),controller?.getVersion??(()=>0));
+ useSyncExternalStore(subscribeDeviceLocation,deviceLocation);
  const live=mode==='live'||mode==='mirror';
  let settings=normalizeExternalSettings({...properties,externalKind:properties.loopType});
  if(live){try{

@@ -32,3 +32,9 @@ it('keeps the protected system item first when dropping before it',()=>{
  move(system.id,'b','service','after');
  expect(usePresentation.getState().history).toHaveLength(before);
 });
+it('places an item dropped after the automatic weather slide as the first own item of the pre loop',()=>{
+ usePresentation.setState({items:ensurePostProgramSystemSlide([item('p1','pre','infoCard'),item('p2','pre','infoCard'),item('x','pre','infoCard')])});
+ move('x','system-weather-warning-pre','pre','after');
+ const pre=usePresentation.getState().items.filter(i=>i.sectionId==='pre').sort((a,b)=>a.order-b.order).map(i=>i.id);
+ expect(pre).toEqual(['system-weather-warning-pre','x','p1','p2']);
+});

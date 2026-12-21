@@ -49,3 +49,22 @@ describe('Beckhausstraße public transit boundary',()=>{
   expect((await adapter.load()).snapshot?.payload).toMatchObject({messages:[{title:'Beckhausstraße: Aufzug außer Betrieb'},{title:'Bitte andere Zugänge nutzen'}]});
  });
 });
+
+import {parseDbDepartures,parseDbStops} from './transit';
+import {validTransitPayload,transitKeyForStop,transitModeFrom} from '../../shared/transit';
+it('reads departures of any German stop with vehicle types and keeps the result valid for its own key',()=>{
+ const now=Date.parse('2026-12-21T10:00:00Z');
+ const raw={realtimeDataUpdatedAt:now/1000,departures:[
+  {when:'2026-12-21T10:07:00Z',plannedWhen:'2026-12-21T10:05:00Z',direction:'Sennestadt',platform:'2',line:{name:'Bus 21',product:'bus'},cancelled:false,remarks:[{type:'warning',summary:'Umleitung'}]},
+  {when:null,plannedWhen:'2026-12-21T10:12:00Z',direction:'Hamm(Westf)',line:{name:'RE 6',product:'regional'},cancelled:true},
+  {when:'2026-12-21T10:09:00Z',plannedWhen:'2026-12-21T10:09:00Z',direction:'Senne',line:{name:'STR 1',product:'tram'}},
+  {when:'2026-12-21T09:50:00Z',plannedWhen:'2026-12-21T09:50:00Z',direction:'Alt',line:{name:'S 1',product:'suburban'}},
+ ]};
+ const {payload}=parseDbDepartures(raw,{stopId:'8000036',stopName:'Bielefeld Hbf',walkMinutes:3},now);
+ expect(payload.departures.map(row=>[row.line,row.mode,row.delayMinutes,row.cancelled])).toEqual([['21','bus',2,false],['1','tram',0,false],['RE 6','regional',0,true]]);
+ expect(payload.departures[0].status).toBe('Umleitung');
+ expect(validTransitPayload(payload,transitKeyForStop('8000036'))).toBe(true);
+ expect(validTransitPayload(payload,transitKeyForStop('8000037'))).toBe(false);
+ expect(parseDbStops([{type:'stop',id:'8000036',name:'Bielefeld Hbf'},{type:'location',id:'x',name:'Adresse'},{type:'station',id:'bad id!',name:'X'}])).toEqual([{id:'8000036',name:'Bielefeld Hbf'}]);
+ expect([transitModeFrom('subway','U1'),transitModeFrom('','2'),transitModeFrom('','N8'),transitModeFrom('ferry','F1')]).toEqual(['subway','tram','bus','ferry']);
+});

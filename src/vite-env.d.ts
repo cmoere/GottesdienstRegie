@@ -100,11 +100,14 @@ interface Window {
             onState:(callback:(state:import('../electron/PowerPointPlayback').PowerPointTake)=>void)=>()=>void;
             onFault:(callback:(code:string)=>void)=>()=>void;
         };
+        musicServices?:{open:(url:string)=>Promise<boolean>};
+        announcementsExternalDuck?:(percent:number|null)=>Promise<void>;
+        deviceLocation?:{read:()=>Promise<import('../shared/externalLoop').WeatherLocation|null>};
         weatherWarnings?:{read:(location:import('../shared/externalLoop').WeatherLocation)=>Promise<import('../shared/weatherWarnings').WeatherWarningReply>};
         sendServiceDelay?:(state:import('../shared/serviceDelay').ServiceDelaySnapshot|null)=>Promise<boolean>;
         sendWeatherWarnings?:(state:import('../shared/weatherWarnings').WeatherWarningState|null)=>Promise<boolean>;
         sendAnnotations?:(state:import('../shared/liveAnnotations').AnnotationState|null)=>Promise<boolean>;
-        externalLoop?: {read: (request: import('../shared/externalLoop').ExternalRequest) => Promise<import('../shared/externalLoop').ExternalReply>;searchLocations?:(query:string)=>Promise<import('../shared/externalLoop').WeatherLocation[]>};
+        externalLoop?: {read: (request: import('../shared/externalLoop').ExternalRequest) => Promise<import('../shared/externalLoop').ExternalReply>;searchTransitStops?:(query:string)=>Promise<import('../shared/transit').TransitStop[]>;searchLocations?:(query:string)=>Promise<import('../shared/externalLoop').WeatherLocation[]>};
         regionalSettings?: import('../shared/regional/selection').RegionalSettingsBridge;
         announcements?: import('./announcements/settings').AnnouncementSettingsBridge;
         outputDisplays?: {

@@ -11,5 +11,5 @@ it('saves a selected place only on explicit selection, and ignores an old result
  fireEvent.change(screen.getByRole('textbox',{name:'Ort suchen'}),{target:{value:'Berlin'}});fireEvent.click(screen.getByRole('button',{name:'Ort suchen'}));
  fireEvent.change(screen.getByRole('textbox',{name:'Ort suchen'}),{target:{value:'Hamburg'}});
  await act(async()=>finish([{name:'Berlin',latitude:52.52,longitude:13.4}]));expect(screen.queryByRole('button',{name:'Berlin'})).toBeNull();expect(saved).toBeNull();
- fireEvent.click(screen.getByRole('button',{name:'Ort suchen'}));await act(async()=>finish([{name:'Hamburg',latitude:53.55,longitude:10.0}]));fireEvent.click(screen.getByRole('button',{name:'Hamburg'}));expect(saved).toEqual({weatherName:'Hamburg',weatherLatitude:53.55,weatherLongitude:10});
+ fireEvent.click(screen.getByRole('button',{name:'Ort suchen'}));await act(async()=>finish([{name:'Hamburg',latitude:53.55,longitude:10.0}]));fireEvent.click(screen.getByRole('button',{name:'Hamburg'}));expect(saved).toEqual({weatherLocationMode:'manual',weatherName:'Hamburg',weatherLatitude:53.55,weatherLongitude:10});
 });

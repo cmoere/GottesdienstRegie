@@ -8,6 +8,7 @@ import {AiGenerationStatus} from './AiGenerationStatus';
 import {minimumGenerationDelay} from './release53Model';
 import {nextGenerationSeed} from './release54Model';
 import {SpotifyBrowser} from './spotify/SpotifyBrowser';
+import {MusicServiceLinks} from './spotify/MusicServiceLinks';
 import {CountdownPresetBrowser} from './CountdownPresetBrowser';
 import {AdvertisingBrowser} from './advertising/AdvertisingBrowser';
 import {generatorDimensions,videoMotionTransform,type GeneratorAspectRatio,type GeneratorMotion,type GeneratorQuality} from './generatorSettingsModel';
@@ -853,6 +854,7 @@ export function MediaBrowser() {
         </div>
       </header>
       {isAudio&&<SpotifyBrowser/>}
+      {isAudio&&<MusicServiceLinks/>}
       {!isAudio && (
         <nav className="media-tabs"><button onClick={()=>setAdvertisingOpen(true)}>{tx("Externe Werbung")}</button>
           <button onClick={()=>{setGeneratorOpen(false);setCountdownsOpen(true)}}>{tx("Countdowns")}</button>

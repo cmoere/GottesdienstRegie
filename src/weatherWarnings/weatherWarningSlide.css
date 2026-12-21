@@ -1,0 +1,15 @@
+.weather-warning-slide{position:absolute;inset:0;box-sizing:border-box;display:flex;flex-direction:column;gap:1.4cqw;padding:4.6cqw 5.7cqw;background:#fff;color:#000;container-type:size;font-family:Inter,"Segoe UI",system-ui,sans-serif;overflow:hidden;border-top:1.1cqw solid #d40000}
+.weather-warning-slide[data-severity=Minor]{border-top-color:#f2b33d}.weather-warning-slide[data-severity=Moderate]{border-top-color:#e8731c}.weather-warning-slide[data-severity=Extreme]{border-top-color:#8a0078}.weather-warning-slide[data-empty=true]{border-top-color:#608f9a}
+.weather-warning-slide>header{display:flex;align-items:center;gap:2.2cqw}
+.weather-warning-slide-icon,.weather-warning-slide-mark{flex:none;display:grid;place-items:center;width:6.4cqw;height:6.4cqw;border-radius:50%;background:#d40000;color:#fff;font-size:4cqw;font-weight:800}
+.weather-warning-slide[data-empty=true] .weather-warning-slide-mark{background:#608f9a}
+.weather-warning-slide-icon .ui-icon{font-size:4cqw!important;width:auto;height:auto}.weather-warning-slide-icon .ui-icon svg{width:1em!important;height:1em!important}
+.weather-warning-slide small{display:block;font-size:1.45cqw;font-weight:500;color:#608f9a}
+.weather-warning-slide h2{margin:.3cqw 0 0;font-size:3.6cqw;line-height:1.1;font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere}
+.weather-warning-slide p{margin:0;max-width:86cqw;overflow-wrap:anywhere}
+.weather-warning-slide-when{font-size:1.8cqw;font-weight:600;color:#333;padding-bottom:1cqw;border-bottom:1px solid #d9d9d9}
+.weather-warning-slide-text{font-size:2.1cqw;line-height:1.42;color:#111;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.weather-warning-slide-instruction{font-size:1.8cqw;line-height:1.4;color:#333;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.weather-warning-slide-english{font-size:1.6cqw;line-height:1.38;color:#555;border-top:1px solid #d9d9d9;padding-top:1cqw;display:grid;gap:.4cqw}
+.weather-warning-slide-english p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.weather-warning-slide>footer{margin-top:auto;font-size:1.25cqw;color:#8a8a8a}

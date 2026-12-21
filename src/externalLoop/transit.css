@@ -68,3 +68,7 @@
 .transit-dot-accessible{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre}
 .transit-design-swatch[data-design=matrix]{background:#080e10!important;border-color:#496b75!important}
 .transit-design-swatch[data-design=matrix] i{background:radial-gradient(circle,#ffb12c 38%,transparent 45%);background-size:4px 4px}
+.transit-line{gap:.3em}.transit-mode-icon{flex:none;font-size:.82em;line-height:0}.transit-mode-icon svg{width:1em!important;height:1em!important;stroke-width:2.2}
+[data-transit-design=matrix] .transit-mode-icon{display:none}
+.transit-stop-actions{display:flex;flex-wrap:wrap;gap:6px}.transit-stop-results{display:grid;gap:4px}.transit-stop-results button{text-align:left}
+.transit-line{white-space:nowrap}.transit-line[data-long=true]{font-size:.72em}

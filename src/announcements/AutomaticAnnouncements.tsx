@@ -81,7 +81,7 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
    translate:translateAnnouncement,extraLanguages:()=>settings.extraLanguages??[],baseLanguages:()=>{const spoken=spokenAnnouncementLanguages(settings);return {german:spoken.german,english:spoken.english}},
    extraFailed:()=>{if(!disposed)useSpeechStatus.setState({message:'Ansage in weiteren Sprachen nicht möglich. Internetverbindung beim ersten Laden prüfen.'})},
    synthesize:(text,language)=>bridge.synthesize!(text,language),cancelSynthesis:()=>{void bridge.cancel!().catch(()=>{})},
-   duck:percent=>backgroundAudioEngine.setAnnouncementDucking(percent),indicator,texts:texts=>{if(!disposed)useSpeechStatus.setState({texts})},
+   duck:percent=>{if(settings.duckExternalAudio!==false||percent===null)void window.desktop?.announcementsExternalDuck?.(percent).catch(()=>{});return backgroundAudioEngine.setAnnouncementDucking(percent)},indicator,texts:texts=>{if(!disposed)useSpeechStatus.setState({texts})},
    // Natural breath between two languages: a short silent clip through the same player (no extra timers).
    pause:async signal=>{if(!valid()||signal.aborted)return;const url=URL.createObjectURL(new Blob([silentWav(650)],{type:'audio/wav'}));try{await playAnnouncementAudio(url+'#pause',signal,()=>{},usePreferences.getState().audioRouting)}catch{/* a missing pause never stops the announcement */}finally{URL.revokeObjectURL(url)}},
    play:async(kind,data,signal,playing)=>{

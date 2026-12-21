@@ -1,3 +1,4 @@
+import {weatherWarningSlideAvailable} from './weatherWarnings/availability';
 import {visibleSocialLinks} from './socialNetworks/model';
 import type { BackgroundAudioState } from "./BackgroundAudioEngine";
 import type { ServiceItem } from "./store";
@@ -185,6 +186,7 @@ export function isLoopCandidateAvailable(
     item.enabled !== false &&
     item.disabled !== true &&
     (item.type!=="siteMap"||Boolean(item.metadata.siteMapImage)) &&
+    (item.metadata.automaticWeatherWarning!==true||weatherWarningSlideAvailable()) &&
     (item.type!=="socialNetworks"||visibleSocialLinks(item.metadata).length>0) &&
     !shouldSkipNowPlaying(item, state),
   );

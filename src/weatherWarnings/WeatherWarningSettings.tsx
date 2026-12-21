@@ -10,7 +10,7 @@ export function WeatherWarningSettings(){
  return <section className="settings-group">
   <h3>{tx("Wetterwarnungen")}</h3>
   <label><input type="checkbox" checked={enabled} onChange={()=>enabled?setConfirm(true):usePreferences.getState().setWeatherWarningsEnabled(true)}/> {" "}{tx("Amtliche DWD-Wetterwarnungen anzeigen")}</label>
-  <p>{tx("Warnungen für den eingestellten Wetterort erscheinen im Vorprogramm, Nachprogramm und Countdown. Im Gottesdienst bleiben sie ausgeblendet.")}</p>
+  <p>{tx("Bei ON AIR erscheint eine eigene Warnfolie für den Standort dieses PCs: als erste Folie im Vorprogramm und als zweite Folie im Nachprogramm. Ohne gültige Warnung wird die Folie übersprungen.")}</p>
   <label><input type="checkbox" checked={english} disabled={!enabled} onChange={event=>usePreferences.getState().setWeatherWarningsEnglish(event.target.checked)}/> {" "}{tx("Wetterwarnungen zusätzlich auf Englisch anzeigen")}</label>
   <p>{tx("Die englische Fassung wird lokal maschinell übersetzt und unter dem amtlichen deutschen Text angezeigt. Beim ersten Mal wird das Übersetzungsmodell einmalig geladen.")}</p>
   {confirm&&<div className="modal-backdrop" onClick={()=>setConfirm(false)}><section className="modal weather-warning-confirm" role="dialog" aria-modal="true" aria-labelledby="weather-warning-confirm-title" onClick={event=>event.stopPropagation()} onKeyDown={event=>{if(event.key==='Escape')setConfirm(false)}}>

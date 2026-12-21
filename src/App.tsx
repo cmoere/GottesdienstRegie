@@ -104,7 +104,7 @@ import {
 } from "./store";
 import { SlideRenderer } from "./SlideRenderer";
 import { canPlaceItem, isLoopItemType, isLoopSection, loopDurationMs, WEATHER_SCREEN_URL, type LoopItemType } from "./loopDomain";
-import {isPostProgramSystemItem} from './postProgramSystemSlide';
+import {isPostProgramSystemItem,isSystemLoopItem,isWeatherWarningSystemItem} from './postProgramSystemSlide';
 import {postProgramCandidates,unavailablePostProgramTarget} from './postProgramNavigation';
 import { consumeInsertionGuard, createLoopItem } from "./loopItemFactory";
 import { EventLinkStatus } from "./EventLinkStatus";
@@ -1191,7 +1191,7 @@ function SortableItem({
     transform,
     transition,
     isDragging,
-  } = useSortable({ id: item.id, disabled: !canEdit || isPostProgramSystemItem(item) });
+  } = useSortable({ id: item.id, disabled: !canEdit || isSystemLoopItem(item) });
   const icon: Record<ItemType, string> = {
     song: "music_note",
     bible: "menu_book",
@@ -1294,10 +1294,10 @@ function SortableItem({
       onKeyDown={(event) => {
         if (event.key === "Enter") onSelect(event);
       }}
-      onContextMenu={event=>{if(isPostProgramSystemItem(item)){event.preventDefault();return}onContext(event)}}
+      onContextMenu={event=>{if(isSystemLoopItem(item)){event.preventDefault();return}onContext(event)}}
     >
       <span className="drag" {...attributes} {...listeners}>
-        <Icon name={isPostProgramSystemItem(item)?'lock':'drag_indicator'} />
+        <Icon name={isSystemLoopItem(item)?'lock':'drag_indicator'} />
       </span>
       <span className="service-thumb">
         {item.slides[0] && <LazyThumbnail slide={item.slides[0]} />}
@@ -2284,6 +2284,7 @@ export function OrderOfService({
     selected = state.selectedItemId,
     live = state.liveItemId,
     audioTimeline = useMemo(() => deriveAudioTimeline(state.sections, items), [state.sections, items]);
+  const weatherWarningsOn = usePreferences((value) => value.weatherWarningsEnabled !== false);
   const theme = usePreferences((value) => value.theme),
     storedServiceShortcuts = usePreferences((value) => value.keyboardShortcuts),
     serviceShortcuts = useMemo(
@@ -2641,7 +2642,7 @@ export function OrderOfService({
           >
             {state.sections.map((section) => {
               const sectionItems = items
-                  .filter((item) => item.sectionId === section.id)
+                  .filter((item) => item.sectionId === section.id && (weatherWarningsOn || !isWeatherWarningSystemItem(item)))
                   .sort((a, b) => a.order - b.order),
                 duration = sectionItems.reduce(
                   (sum, item) => sum + itemDurationSeconds(item),
@@ -2736,7 +2737,7 @@ export function OrderOfService({
                   {!isCollapsed &&
                     sectionItems.map((item) => (
                       <div className="service-drop-row" key={item.id}>
-                      <ServiceDropTarget row sectionId={section.id} anchorId={item.id} position="before" disabled={!canEdit||!draggingId||draggingId===item.id||isPostProgramSystemItem(item)||!canInsertItem(items.find(entry=>entry.id===draggingId)!,section)}/>
+                      <ServiceDropTarget row sectionId={section.id} anchorId={item.id} position="before" disabled={!canEdit||!draggingId||draggingId===item.id||isSystemLoopItem(item)||!canInsertItem(items.find(entry=>entry.id===draggingId)!,section)}/>
                       <ServiceDropTarget row sectionId={section.id} anchorId={item.id} position="after" disabled={!canEdit||!draggingId||draggingId===item.id||!canInsertItem(items.find(entry=>entry.id===draggingId)!,section)}/>
                       <SortableItem
                         key={item.id}
@@ -9324,7 +9325,7 @@ export function AppShell({
       {state.mode === "edit" && (
         <>
           <OutputTabs />
-          {state.items.find(item=>item.id===state.selectedItemId)?.metadata.importMode!=='original'&&!isPostProgramSystemItem(state.items.find(item=>item.id===state.selectedItemId))&&<FormatToolbar openBackgroundMedia={() => openMedia("background")} />}
+          {state.items.find(item=>item.id===state.selectedItemId)?.metadata.importMode!=='original'&&!isSystemLoopItem(state.items.find(item=>item.id===state.selectedItemId))&&<FormatToolbar openBackgroundMedia={() => openMedia("background")} />}
         </>
       )}
       {target==='web'&&<WebWorkspaceStatus saveState={state.saveState}/>}

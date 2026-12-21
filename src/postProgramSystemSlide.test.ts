@@ -32,7 +32,8 @@ it('adds exactly one protected first post item to new and legacy presentations',
  expect(system()).toBeDefined();
  const doc=presentationDocument(usePresentation.getState());
  usePresentation.getState().loadDocument({...doc,items:[]});
- expect(usePresentation.getState().items.filter(i=>i.sectionId==='post')).toHaveLength(1);
+ expect(usePresentation.getState().items.filter(i=>i.sectionId==='post').map(i=>i.id)).toEqual(['system-post-program-room-notice','system-weather-warning-post']);
+ expect(usePresentation.getState().items.filter(i=>i.sectionId==='pre').map(i=>i.id)).toEqual(['system-weather-warning-pre']);
  usePresentation.getState().addItem('infoCard',{title:'Danach',section:'',sectionId:'post',body:'Danke'});
  expect(usePresentation.getState().items.filter(i=>i.sectionId==='post')[0]).toEqual(system());
 });
@@ -54,4 +55,14 @@ it('keeps the system slide reachable when an imported document omits the post se
  const doc=presentationDocument(usePresentation.getState());
  usePresentation.getState().loadDocument({...doc,sections:[{id:'service',title:'Gottesdienst',order:0}],items:[]});
  expect(usePresentation.getState().sections.some(s=>s.id==='post')).toBe(true);
+});
+
+it('keeps the automatic weather warning first in the pre loop and second in the post loop',()=>{
+ const doc=presentationDocument(usePresentation.getState());
+ usePresentation.getState().loadDocument({...doc,items:[]});
+ usePresentation.getState().addItem('infoCard',{title:'Vorher',section:'',sectionId:'pre',body:'x'});
+ usePresentation.getState().addItem('infoCard',{title:'Danach',section:'',sectionId:'post',body:'y'});
+ const sorted=(section:string)=>usePresentation.getState().items.filter(i=>i.sectionId===section).sort((a,b)=>a.order-b.order).map(i=>i.id);
+ expect(sorted('pre')[0]).toBe('system-weather-warning-pre');
+ expect(sorted('post').slice(0,2)).toEqual(['system-post-program-room-notice','system-weather-warning-post']);
 });

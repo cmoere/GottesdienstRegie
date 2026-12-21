@@ -68,7 +68,7 @@ import {RadioMetadataService} from './RadioMetadataService';
 import {RadioArtworkService} from './RadioArtworkService';
 import {RadioMetadataCoordinator} from './RadioMetadataCoordinator';
 import {screenTestReport} from '../src/screenTestReport';
-import{WeatherWarningAdapter}from'./weatherWarnings/adapter';import{readWeatherWarningState}from'../shared/weatherWarnings';import{readExternalRequest}from'../shared/externalLoopRequest';
+import{WeatherWarningAdapter}from'./weatherWarnings/adapter';import{DeviceLocationService}from'./deviceLocation';import{normalizeMusicServiceUrl}from'../shared/musicServices';import{ExternalAudioDucking}from'./announcements/ExternalAudioDucking';import{readWeatherWarningState}from'../shared/weatherWarnings';import{readExternalRequest}from'../shared/externalLoopRequest';
 import {createRegionalSettingsAccess} from './regionalSettings';
 import {createNativeRegionalText} from './nativeRegionalText';
 import {DeviceSettingsRepository} from './DeviceSettingsRepository';
@@ -76,7 +76,7 @@ import {mergeOutputDisplayProfile,resolveOutputDisplayProfile} from './outputDis
 import type {OutputDisplayWriteOptions} from '../src/outputDisplayProfileTypes';
 import {createCommunityRealtimeAdapter,FirebaseGemeindeService} from './FirebaseGemeindeService';
 import {ExternalLoopService} from './externalLoop/service';
-import {handleExternalLoopRead,handleWeatherLocationSearch} from './externalLoop/ipc';
+import {handleExternalLoopRead,handleWeatherLocationSearch,handleTransitStopSearch} from './externalLoop/ipc';
 import {CommunitySnapshotCache} from './CommunitySnapshotCache';
 import {SermonCatalog} from '../shared/SermonCatalog';
 import {createSermonSource} from './SermonSource';
@@ -332,12 +332,15 @@ app.whenReady().then(async() => {
   const communityStops=new Map<number,Array<()=>void>>();
   const externalLoopService=new ExternalLoopService({cacheDirectory:path.join(app.getPath('userData'),'cache','external-loop')});
   const weatherWarningAdapter=new WeatherWarningAdapter();app.once('will-quit',()=>weatherWarningAdapter.dispose());
+  const deviceLocation=new DeviceLocationService();
+  ipcMain.handle('device-location:read',()=>deviceLocation.read().catch(()=>null));
   ipcMain.handle('weather-warnings:read',async(event,value:unknown)=>{
     const unavailable={status:'unavailable',fetchedAt:0,warnings:[]},request=readExternalRequest(value&&typeof value==='object'?{...value,kind:'weather'}:null);
     if(!controlWindow||controlWindow.isDestroyed()||event.sender.id!==controlWindow.webContents.id||event.senderFrame!==event.sender.mainFrame||request?.kind!=='weather')return unavailable;
     return weatherWarningAdapter.load({name:request.name,latitude:request.latitude,longitude:request.longitude});
   });
   ipcMain.handle('external-loop:read',(event,value:unknown)=>handleExternalLoopRead(event,value,controlWindow&&!controlWindow.isDestroyed()?controlWindow.webContents.id:null,externalLoopService));
+  ipcMain.handle('external-loop:transit-stops',(event,value:unknown)=>handleTransitStopSearch(event,value,controlWindow&&!controlWindow.isDestroyed()?controlWindow.webContents.id:null,externalLoopService));
   ipcMain.handle('external-loop:weather-locations',(event,value:unknown)=>handleWeatherLocationSearch(event,value,controlWindow&&!controlWindow.isDestroyed()?controlWindow.webContents.id:null,externalLoopService));
   app.once('will-quit',()=>externalLoopService.dispose());
   ipcMain.handle('community:delay-reasons',()=>fetchDelayReasons());
@@ -394,6 +397,8 @@ app.whenReady().then(async() => {
   ipcMain.handle('announcements:cancel',event=>{speechAccess.cancel(event);speechIndicator.set(false)});
   ipcMain.handle('announcements:indicator-set',(event,value:unknown)=>{speechAccess.authorize(event);speechIndicator.set(value)});
   ipcMain.handle('announcements:indicator-get',()=>speechIndicator.snapshot());
+  const externalDucking=new ExternalAudioDucking();externalDucking.prepare();app.on('will-quit',()=>externalDucking.dispose());
+  ipcMain.handle('announcements:external-duck',async(event,value:unknown)=>{speechAccess.authorize(event);await externalDucking.set(typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=100?value:null)});
   const regionalSettings=createRegionalSettingsAccess<import('electron').IpcMainInvokeEvent>(deviceSettings,event=>Boolean(controlWindow&&!controlWindow.isDestroyed()&&!controlWindow.webContents.isDestroyed()&&event.sender.id===controlWindow.webContents.id&&event.senderFrame===controlWindow.webContents.mainFrame));
   ipcMain.handle('regional:selection-read',event=>regionalSettings.read(event));
   ipcMain.handle('regional:selection-set',async(event,value:unknown)=>{const selection=await regionalSettings.write(event,value);await nativeRegionalText.select(selection);return selection});
@@ -672,6 +677,7 @@ app.whenReady().then(async() => {
   ipcMain.handle('spotify:status',()=>spotifyAuth!.status());
   ipcMain.handle('spotify:connect',()=>spotifyAuth!.connect());
   ipcMain.handle('spotify:disconnect',()=>spotifyAuth!.disconnect());
+  ipcMain.handle('music-services:open',async(_event,url:unknown)=>{const normalized=normalizeMusicServiceUrl(url);await shell.openExternal(normalized.url);return true});
   ipcMain.handle('spotify:resolve',(_event,url:string)=>spotifyOEmbed.resolve(url));
   ipcMain.handle('spotify:open',async(_event,url:string)=>{const normalized=normalizeSpotifyTrackUrl(url);await shell.openExternal(normalized.url);return true});
   ipcMain.handle('spotify:search',async(_event,query:string,offset=0)=>{const token=await spotifyAuth!.accessToken(),url=new URL('https://api.spotify.com/v1/search');url.search=new URLSearchParams({q:String(query??'').trim(),type:'track',limit:'20',offset:String(Math.max(0,Math.floor(offset)))}).toString();const response=await fetch(url,{headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(12000)});if(response.status===429)throw new Error(`SPOTIFY_RATE_LIMIT_${response.headers.get('retry-after')??'1'}`);if(!response.ok)throw new Error(`SPOTIFY_SEARCH_FAILED_${response.status}`);const data=await response.json() as any,tracks=data.tracks??{};return{items:(tracks.items??[]).map((track:any)=>({provider:'spotify',id:String(track.id),title:String(track.name),artists:(track.artists??[]).map((artist:any)=>String(artist.name)),album:String(track.album?.name??''),durationMs:Number(track.duration_ms??0),imageUrl:String(track.album?.images?.[0]?.url??''),externalUrl:String(track.external_urls?.spotify??`https://open.spotify.com/track/${track.id}`),uri:String(track.uri??`spotify:track:${track.id}`)})),nextOffset:tracks.next?Number(offset)+20:undefined,total:Number(tracks.total??0)}});

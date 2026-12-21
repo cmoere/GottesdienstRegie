@@ -1,3 +1,4 @@
+import {WeatherWarningSlide} from './weatherWarnings/WeatherWarningSlide';
 import {act,cleanup,render,screen} from '@testing-library/react';
 import {afterEach,expect,it,vi} from 'vitest';
 import {OutputComposition} from './OutputComposition';
@@ -23,11 +24,12 @@ it('shows a small speaker above content only during an active announcement witho
  view.rerender(<OutputComposition banner={null} announcementActive={false}><video data-testid="kept"/></OutputComposition>);
  expect(screen.queryByRole('img',{name:'Durchsage läuft'})).toBeNull();expect(screen.getByTestId('kept')).toBe(video);
 });
-it('reserves independent warning space without remounting content or hiding the test overlay',()=>{
+it('shows warnings only as their own loop slide, never as an overlay above other content',()=>{
  const now=Date.now(),warning:any={revision:1,cycleStartedAtMs:now,fetchedAt:now,items:[{id:'dwd',event:'Wind',headline:'Amtliche Warnung',description:'Originaltext',validFrom:new Date(now-1000).toISOString(),validUntil:new Date(now+60000).toISOString(),severity:'Minor',areaName:'Bielefeld',source:'DWD'}]};
- const view=render(<OutputComposition banner={null} testOverlay={<span>TESTBETRIEB</span>}><video data-testid="preserved"/></OutputComposition>),video=screen.getByTestId('preserved');
- view.rerender(<OutputComposition banner={null} weatherWarnings={warning} testOverlay={<span>TESTBETRIEB</span>}><video data-testid="preserved"/></OutputComposition>);
- expect(view.container.querySelector('.output-composition')).toHaveAttribute('data-weather-warning','true');expect(screen.getByTestId('preserved')).toBe(video);expect(screen.getByText('Deutscher Wetterdienst')).toBeVisible();expect(screen.getByText('TESTBETRIEB').closest('.output-weather-layer')).toBeNull();
+ const view=render(<OutputComposition banner={null} weatherWarnings={warning} testOverlay={<span>TESTBETRIEB</span>}><video data-testid="preserved"/></OutputComposition>);
+ expect(view.container.querySelector('.output-weather-layer')).toBeNull();expect(view.container.querySelector('.output-composition')).not.toHaveAttribute('data-weather-warning');
+ view.rerender(<OutputComposition banner={null} weatherWarnings={warning}><WeatherWarningSlide/></OutputComposition>);
+ expect(screen.getByText('Amtliche Warnung')).toBeVisible();expect(screen.getByText('Originaltext')).toBeVisible();expect(screen.getByText('Quelle: Deutscher Wetterdienst')).toBeVisible();
 });
 it('keeps content mounted as banner state changes and puts the watermark outside its scaled layer',()=>{
   const state={revision:1,position:'bottom' as const,items:[{id:'x',text:'Meldung',priority:'normal' as const}],cycleStartedAtMs:1000,reserved:true};

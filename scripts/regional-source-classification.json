@@ -16331,6 +16331,162 @@
       "context": "property:szlig",
       "text": "ß",
       "reason": "HTML entity decoding table for speech text normalization; never displayed."
+    },
+    "source.4295554f00f651affa98.1": {
+      "source": "src/BibleTextDialog.tsx",
+      "context": "property:reference",
+      "text": "Vaterunser",
+      "reason": "2026-12-21: Liturgical prayer text (ecumenical Lord’s Prayer) shown like Bible text on MAIN; worship content is never regionalised or rewritten."
+    },
+    "source.c01a2aaef7ec17bd25e1.1": {
+      "source": "src/BibleTextDialog.tsx",
+      "context": "property:translation",
+      "text": "Ökumenische Fassung",
+      "reason": "2026-12-21: Liturgical prayer text (ecumenical Lord’s Prayer) shown like Bible text on MAIN; worship content is never regionalised or rewritten."
+    },
+    "source.5141f8e57a3516b96509.1": {
+      "source": "src/BibleTextDialog.tsx",
+      "context": "ArrayLiteralExpression",
+      "text": "Vater unser im Himmel,",
+      "reason": "2026-12-21: Liturgical prayer text (ecumenical Lord’s Prayer) shown like Bible text on MAIN; worship content is never regionalised or rewritten."
+    },
+    "source.3174cbbc6dd2c16f2faf.1": {
+      "source": "src/BibleTextDialog.tsx",
+      "context": "ArrayLiteralExpression",
+      "text": "geheiligt werde dein Name.",
+      "reason": "2026-12-21: Liturgical prayer text (ecumenical Lord’s Prayer) shown like Bible text on MAIN; worship content is never regionalised or rewritten."
+    },
+    "source.37764629951671394ace.1": {
+      "source": "src/BibleTextDialog.tsx",
+      "context": "ArrayLiteralExpression",
+      "text": "Dein Reich komme.",
+      "reason": "2026-12-21: Liturgical prayer text (ecumenical Lord’s Prayer) shown like Bible text on MAIN; worship content is never regionalised or rewritten."
+    },
+    "source.31caa20760a6a48b0c1e.1": {
+      "source": "src/BibleTextDialog.tsx",
+      "context": "ArrayLiteralExpression",
+      "text": "Dein Wille geschehe,",
+      "reason": "2026-12-21: Liturgical prayer text (ecumenical Lord’s Prayer) shown like Bible text on MAIN; worship content is never regionalised or rewritten."
+    },
+    "source.a759ed09cacd9e593989.1": {
+      "source": "src/BibleTextDialog.tsx",
+      "context": "ArrayLiteralExpression",
+      "text": "wie im Himmel, so auf Erden.",
+      "reason": "2026-12-21: Liturgical prayer text (ecumenical Lord’s Prayer) shown like Bible text on MAIN; worship content is never regionalised or rewritten."
+    },
+    "source.d8904d371ec480630b7e.1": {
+      "source": "src/BibleTextDialog.tsx",
+      "context": "ArrayLiteralExpression",
+      "text": "Unser tägliches Brot gib uns heute.",
+      "reason": "2026-12-21: Liturgical prayer text (ecumenical Lord’s Prayer) shown like Bible text on MAIN; worship content is never regionalised or rewritten."
+    },
+    "source.5e729c809aa1f65101ef.1": {
+      "source": "src/BibleTextDialog.tsx",
+      "context": "ArrayLiteralExpression",
+      "text": "Und vergib uns unsere Schuld,",
+      "reason": "2026-12-21: Liturgical prayer text (ecumenical Lord’s Prayer) shown like Bible text on MAIN; worship content is never regionalised or rewritten."
+    },
+    "source.6a4eb5cdd7d5ee81ff84.1": {
+      "source": "src/BibleTextDialog.tsx",
+      "context": "ArrayLiteralExpression",
+      "text": "wie auch wir vergeben unsern Schuldigern.",
+      "reason": "2026-12-21: Liturgical prayer text (ecumenical Lord’s Prayer) shown like Bible text on MAIN; worship content is never regionalised or rewritten."
+    },
+    "source.9e357817d958c76e1963.1": {
+      "source": "src/BibleTextDialog.tsx",
+      "context": "ArrayLiteralExpression",
+      "text": "Und führe uns nicht in Versuchung,",
+      "reason": "2026-12-21: Liturgical prayer text (ecumenical Lord’s Prayer) shown like Bible text on MAIN; worship content is never regionalised or rewritten."
+    },
+    "source.3a936a25d7f7d19f5e2c.1": {
+      "source": "src/BibleTextDialog.tsx",
+      "context": "ArrayLiteralExpression",
+      "text": "sondern erlöse uns von dem Bösen.",
+      "reason": "2026-12-21: Liturgical prayer text (ecumenical Lord’s Prayer) shown like Bible text on MAIN; worship content is never regionalised or rewritten."
+    },
+    "source.f914f7928883453fb6db.1": {
+      "source": "src/BibleTextDialog.tsx",
+      "context": "ArrayLiteralExpression",
+      "text": "Denn dein ist das Reich und die Kraft",
+      "reason": "2026-12-21: Liturgical prayer text (ecumenical Lord’s Prayer) shown like Bible text on MAIN; worship content is never regionalised or rewritten."
+    },
+    "source.f0b66103f8904f6cc474.1": {
+      "source": "src/BibleTextDialog.tsx",
+      "context": "ArrayLiteralExpression",
+      "text": "und die Herrlichkeit in Ewigkeit.",
+      "reason": "2026-12-21: Liturgical prayer text (ecumenical Lord’s Prayer) shown like Bible text on MAIN; worship content is never regionalised or rewritten."
+    },
+    "source.7e409975c01c4568197f.1": {
+      "source": "src/BibleTextDialog.tsx",
+      "context": "ConditionalExpression",
+      "text": "{expression1} {expression2}",
+      "reason": "2026-12-21: Liturgical prayer text (ecumenical Lord’s Prayer) shown like Bible text on MAIN; worship content is never regionalised or rewritten."
+    },
+    "source.6fd571534d04972c2812.1": {
+      "source": "src/announcements/settings.ts",
+      "context": "CallExpression",
+      "text": "Ungültige Einstellung für die Absenkung anderer Programme.",
+      "reason": "2026-12-21: Reviewed canonical status/error source: displayed via tx at render and resolved to its registered v98 template resource."
+    },
+    "source.fee9e301cff8b19c6563.1": {
+      "source": "src/externalLoop/TransitDesigner.tsx",
+      "context": "CallExpression",
+      "text": "Haltestellen werden gesucht …",
+      "reason": "2026-12-21: Reviewed canonical status/error source: displayed via tx at render and resolved to its registered v98 template resource."
+    },
+    "source.83752faa3f8a233ba133.1": {
+      "source": "src/externalLoop/TransitDesigner.tsx",
+      "context": "ConditionalExpression",
+      "text": "Haltestelle auswählen:",
+      "reason": "2026-12-21: Reviewed canonical status/error source: displayed via tx at render and resolved to its registered v98 template resource."
+    },
+    "source.64b53b6e42836399145a.1": {
+      "source": "src/externalLoop/TransitDesigner.tsx",
+      "context": "ConditionalExpression",
+      "text": "Keine passende Haltestelle gefunden.",
+      "reason": "2026-12-21: Reviewed canonical status/error source: displayed via tx at render and resolved to its registered v98 template resource."
+    },
+    "source.d26a5cec8889cf56f0b6.1": {
+      "source": "src/externalLoop/TransitDesigner.tsx",
+      "context": "CallExpression",
+      "text": "Haltestellensuche derzeit nicht verfügbar.",
+      "reason": "2026-12-21: Reviewed canonical status/error source: displayed via tx at render and resolved to its registered v98 template resource."
+    },
+    "source.fff15ad2a9fe02e60311.1": {
+      "source": "src/externalLoop/TransitDesigner.tsx",
+      "context": "BinaryExpression",
+      "text": "Enter",
+      "reason": "Keyboard key identifier compared with KeyboardEvent.key; never displayed."
+    },
+    "source.d18b2fda50dfacb2fb36.1": {
+      "source": "src/externalLoop/TransitDesigner.tsx",
+      "context": "CallExpression",
+      "text": "Haltestelle übernommen.",
+      "reason": "2026-12-21: Reviewed canonical status/error source: displayed via tx at render and resolved to its registered v98 template resource."
+    },
+    "source.aa9e80100cc4fe38de20.1": {
+      "source": "src/spotify/MusicServiceLinks.tsx",
+      "context": "CallExpression",
+      "text": "Der Link konnte nicht geöffnet werden.",
+      "reason": "2026-12-21: Reviewed canonical status/error source: displayed via tx at render and resolved to its registered v98 template resource."
+    },
+    "source.a929ba1b1074a42340af.1": {
+      "source": "src/spotify/MusicServiceLinks.tsx",
+      "context": "jsx-attribute:placeholder",
+      "text": "https://…",
+      "reason": "URL placeholder shown as a technical example; identical in all languages."
+    },
+    "source.9672c5b8e18c162cab42.1": {
+      "source": "src/spotify/MusicServiceLinks.tsx",
+      "context": "BinaryExpression",
+      "text": "Enter",
+      "reason": "Keyboard key identifier compared with KeyboardEvent.key; never displayed."
+    },
+    "source.616ebe388ba7e360d438.1": {
+      "source": "src/spotify/MusicServiceLinks.tsx",
+      "context": "CallExpression",
+      "text": "Bitte einen Link von Spotify, Apple Music, SoundCloud, Deezer, YouTube Music, Tidal, Amazon Music oder Bandcamp einfügen.",
+      "reason": "2026-12-21: Reviewed canonical status/error source: displayed via tx at render and resolved to its registered v98 template resource."
     }
   },
   "reviewedTechnicalFiles": {
@@ -16503,8 +16659,8 @@
       "reason": "Reviewed entire module: visitor announcement scroll composition, supplied public content and geometry only. No settings or other operator controls in this module. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/SlideRenderer.tsx": {
-      "sha256": "9f62a5175079f28e8af2418f2ec040cf7a2ad9d372063c8e5d25e1fec8a09134",
-      "reason": "Reviewed 0.99.26 additions: typed visitor loop dispatch for sermons and PGB mottos only. Existing visitor content, geometry and media tokens retain their canonical presentation purpose; no operator controls were added here. Reviewed 2026-12-06 diff: only the local SocialNetworksView import and loop dispatch were added; no renderer-owned literal or geometry changed. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. Reviewed 2026-12-07 diff: only the text-runs import, a textDecoration style value and the ImportedTextContent wrapper that renders imported PowerPoint text runs; no operator-visible text was added. Reviewed 2026-12-07 diff: entrance-animation style (withEntrance, keyframe names), cssDropShadow conversion, ImageElement with crop/shape/outline and the vector-image hook; CSS tokens and identifiers only, no operator-visible text. 2026-12-08: Event table design now pages six rows per page instead of scrolling; only paging wiring changed, no new operator text. 2026-12-08b: Notice objects get a coloured text background, donation slide rendering added; no new operator text (visitor slide content and technical CSS only). 2026-12-08c: Song cover falls back to the symbol when the image cannot be loaded; no new text. 2026-12-08d: Default slide font is Inter; no new text. 2026-12-09: dispatch for the communion and service overview visitor slides only."
+      "sha256": "a10f2a9f338aa7f5861e61e40f516071906c84ee7bab19c798d9bfb070359286",
+      "reason": "Reviewed 0.99.26 additions: typed visitor loop dispatch for sermons and PGB mottos only. Existing visitor content, geometry and media tokens retain their canonical presentation purpose; no operator controls were added here. Reviewed 2026-12-06 diff: only the local SocialNetworksView import and loop dispatch were added; no renderer-owned literal or geometry changed. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. Reviewed 2026-12-07 diff: only the text-runs import, a textDecoration style value and the ImportedTextContent wrapper that renders imported PowerPoint text runs; no operator-visible text was added. Reviewed 2026-12-07 diff: entrance-animation style (withEntrance, keyframe names), cssDropShadow conversion, ImageElement with crop/shape/outline and the vector-image hook; CSS tokens and identifiers only, no operator-visible text. 2026-12-08: Event table design now pages six rows per page instead of scrolling; only paging wiring changed, no new operator text. 2026-12-08b: Notice objects get a coloured text background, donation slide rendering added; no new operator text (visitor slide content and technical CSS only). 2026-12-08c: Song cover falls back to the symbol when the image cannot be loaded; no new text. 2026-12-08d: Default slide font is Inter; no new text. 2026-12-09: dispatch for the communion and service overview visitor slides only. 2026-12-21: typed dispatch of the automatic weather warning slide."
     },
     "src/languageCatalog.ts": {
       "sha256": "f01c17273e48b2e62eabca71cd1a3f7b5c7d7fe69cc0c8a042f5df36006e7a31",
@@ -16571,8 +16727,8 @@
       "reason": "Reviewed canonical color parsing, CSS/SVG paint expressions, scoped gradient IDs, alpha and projected-solid shading. Contains geometry/style values only; no operator prose. Actual color/library controls are separately localized. 2026-12-07: Stroke rendering for line icons (preserveAspectRatio value is technical)."
     },
     "src/externalLoop/TransitView.tsx": {
-      "sha256": "dc8ffbe5f555813813dfe10a5beb46b5df24326efe7734a10a5311bf0ca57b23",
-      "reason": "Public visitor-facing transit slide for the fixed Bielefeld stop, not operator copy. Route and stop names, displayed notices and source times must remain canonical across regional operator interfaces. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. Reviewed 2026-11-29: original quiz duration defaults and visitor matrix rendering; operator labels remain registered."
+      "sha256": "bc6603a53cf4c40acfffb748bc026d4346cb3efa200e1964c36e8fcef9c8a72e",
+      "reason": "Public visitor-facing transit slide for the fixed Bielefeld stop, not operator copy. Route and stop names, displayed notices and source times must remain canonical across regional operator interfaces. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. Reviewed 2026-11-29: original quiz duration defaults and visitor matrix rendering; operator labels remain registered. 2026-12-21: any German stop and vehicle type icons; stop names, lines and destinations remain provider content and fixed German visitor labels like the other public slides."
     },
     "src/screenQuiz/ScreenQuizFrame.tsx": {
       "sha256": "59e583e23619dc5ac92d7d48819c909ea285e879b5f5a477909005d2ec603327",
@@ -16607,16 +16763,16 @@
       "reason": "2026-12-07: Decorative SVG flag geometry and colours beside announcement language checkboxes; aria-hidden, no text."
     },
     "src/socialNetworks/brandIcons.ts": {
-      "sha256": "96ab483b0f52b6be11877912c64671386d1f1967cdb316cd7360a60b3cd88bee",
-      "reason": "2026-12-08: Generated brand icon data from simple-icons (CC0): official network names (Instagram, YouTube, …) and SVG path geometry. Brand names are proper names and must not be translated or rewritten in dialect; path data is geometry."
+      "sha256": "afc878ac7805e3fff2a0fab9ec5d3e3721d07ede09dad0722376670c37686b51",
+      "reason": "2026-12-08: Generated brand icon data from simple-icons (CC0): official network names (Instagram, YouTube, …) and SVG path geometry. Brand names are proper names and must not be translated or rewritten in dialect; path data is geometry. 2026-12-21: further networks and payment providers from simple-icons (same CC0 data, brand names unchanged)."
     },
     "src/donation/DonationView.tsx": {
-      "sha256": "44ab44c786c975a88805634b119e12b61ccbd0c6384d30c28c0f83066fca5ea8",
-      "reason": "2026-12-08: Donation slide for the congregation screen (pre/post loop): fixed German visitor labels (Spenden, Empfänger, IBAN, BIC, Bank, Verwendungszweck, QR-Code) like the other public slides; not operator UI. 2026-12-21: plain white house style without the duplicate kicker."
+      "sha256": "e71ba46c4f45952edc1d485bb1c56dd709db01c12aa28ccecdda9a95ce89e3a0",
+      "reason": "2026-12-08: Donation slide for the congregation screen (pre/post loop): fixed German visitor labels (Spenden, Empfänger, IBAN, BIC, Bank, Verwendungszweck, QR-Code) like the other public slides; not operator UI. 2026-12-21: plain white house style without the duplicate kicker. 2026-12-21: further ways to give with provider names (brand names) and QR captions; fixed German visitor labels."
     },
     "src/donation/model.ts": {
-      "sha256": "3f2e13ddcd62d677f0bfe67d436e2aa203f1f4a79e012f94bfc9537b2dac660a",
-      "reason": "2026-12-08: Default, editable visitor content of the donation slide (heading, text, purpose, QR caption) and the protected layer name; congregation content independent of operator region. 2026-12-21: simpler default heading and text."
+      "sha256": "8bbd8efc8658087ba853dc41299449a19fb4e2bfb63c1337d2e40e013d70bbe5",
+      "reason": "2026-12-08: Default, editable visitor content of the donation slide (heading, text, purpose, QR caption) and the protected layer name; congregation content independent of operator region. 2026-12-21: simpler default heading and text. 2026-12-21: further ways to give stored with the slide; payment provider identifiers are technical."
     },
     "src/objectStickers.ts": {
       "sha256": "db815157ce826a42b197d90f59015ce181f1a3beb40820b4706f55eb4b78e385",
@@ -16677,6 +16833,26 @@
     "src/churchOverview/item.ts": {
       "sha256": "1b89cb47f4aa6fa7f83f52d1a21c4ee7231c3db99c4f3584af2051e151b15b59",
       "reason": "2026-12-09: Protected layer names of the communion and service overview slides (visitor content, German by design)."
+    },
+    "src/weatherWarnings/WeatherWarningSlide.tsx": {
+      "sha256": "abbeee50d7aceab0de37added0853571c5c50587e4bf469a5b886d387520f286",
+      "reason": "2026-12-21: Visitor-facing official DWD warning slide in the pre/post loop. Fixed German visitor labels (Wetterwarnung, Unwetterwarnung, Gültig, Quelle) like the other public slides; DWD headlines and texts are official source content and are never rewritten."
+    },
+    "src/postProgramSystemSlide.ts": {
+      "sha256": "49d1ea0aac02221be602717715f71f8ee0f559592f4bdd8874d49b3bbb2520e2",
+      "reason": "2026-12-21: Canonical system loop items (room notice and automatic DWD weather warning slide): fixed German item and layer names for the congregation screen; not operator copy."
+    },
+    "electron/announcements/ExternalAudioDucking.ts": {
+      "sha256": "26ff70c78fe812f45d8614a721d6d9fc53ff6ae8b2c727ac8cc71b7dd1369b1d",
+      "reason": "2026-12-21: PowerShell/C# helper script, process names and command words for the Windows audio session API; never displayed."
+    },
+    "electron/deviceLocation.ts": {
+      "sha256": "e41ff150fe23ab2cdf758e043a1d57806d65e55594e1fde24635951a51706b64",
+      "reason": "2026-12-21: Approximate PC location; the fallback place name is visitor weather content like the city names from the location services."
+    },
+    "electron/externalLoop/service.ts": {
+      "sha256": "f7cd15788445344fd9aa8810d6e78bbae5d832987eb13295bc35fbafb4688c74",
+      "reason": "2026-12-21: Fallback stop name for visitor transit content when a stored stop has no name."
     }
   }
 }

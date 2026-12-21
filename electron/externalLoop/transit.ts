@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import type {ExternalReply,ExternalSnapshot} from '../../shared/externalLoop';
-import {TRANSIT_KEY,TRANSIT_LINES,TRANSIT_MAX_AGE_MS,TRANSIT_STOP_ID,TRANSIT_STOP_NAME,type TransitPayload,type TransitMessage} from '../../shared/transit';
+import {TRANSIT_KEY,TRANSIT_LINES,TRANSIT_MAX_AGE_MS,TRANSIT_STOP_ID,TRANSIT_STOP_NAME,TRANSIT_SEARCH_HOST,TRANSIT_STOP_ID_PATTERN,transitKeyForStop,transitModeFrom,type TransitPayload,type TransitMessage,type TransitStop} from '../../shared/transit';
 import {readExternalSnapshot} from '../../shared/externalLoopValidation';
 import type {NewsDependencies} from './news';
 
@@ -30,7 +30,7 @@ export function parseTransitPayload(raw:unknown,now:number,previous:TransitPaylo
   if(!TRANSIT_LINES.includes(line as typeof TRANSIT_LINES[number])||!destination||plannedAt===null)continue;
   const effectiveAt=epoch(row.effectiveDepartureEpoch)??forecast(plannedAt,row.planned??row.departure,row.real),cancelled=row.isCancelled===true;
   if((cancelled?plannedAt:effectiveAt)<=now||effectiveAt>now+2*86400000||Math.abs(effectiveAt-plannedAt)>86400000)continue;
-  departures.push({line,destination,platform:plain(row.platform,300),plannedAt,effectiveAt,delayMinutes:Math.round((effectiveAt-plannedAt)/60000),cancelled,status:plain(row.status,3000),via:Array.isArray(row.viaStops)?row.viaStops.slice(0,40).map(stop=>plain(stop,1000)).filter(Boolean):[]});
+  departures.push({line,mode:transitModeFrom(row.mode??row.product??row.productName,line),destination,platform:plain(row.platform,300),plannedAt,effectiveAt,delayMinutes:Math.round((effectiveAt-plannedAt)/60000),cancelled,status:plain(row.status,3000),via:Array.isArray(row.viaStops)?row.viaStops.slice(0,40).map(stop=>plain(stop,1000)).filter(Boolean):[]});
  }
  departures.sort((a,b)=>(a.cancelled?a.plannedAt:a.effectiveAt)-(b.cancelled?b.plannedAt:b.effectiveAt));
  let messages:TransitMessage[]=[];
@@ -78,4 +78,62 @@ export class TransitAdapter{
   }catch{this.lastFailed=true;return this.disposed?empty:fallback()}finally{this.controller=null}
  }
  dispose(){this.disposed=true;this.controller?.abort()}
+}
+
+const DB_BASE='https://'+TRANSIT_SEARCH_HOST;
+/** Departures for any German stop from the public DB timetable interface (transport.rest). No messages: those come
+ *  only from the curated Beckhausstraße worker. */
+export function parseDbDepartures(raw:unknown,stop:{stopId:string;stopName:string;walkMinutes:number},now:number):{payload:TransitPayload;fetchedAt:number}{
+ const list=record(raw)&&Array.isArray(raw.departures)?raw.departures:Array.isArray(raw)?raw:null;
+ if(!list||list.length>500)throw Error('invalid-transit');
+ const departures:TransitPayload['departures']=[];
+ for(const row of list){
+  if(!record(row))continue;
+  const line=record(row.line)?row.line:{},name=(plain(line.name,20)||plain(line.fahrtNr,20)).replace(/^(STR|Str|Tram|Bus|BUS)\s+/,''),destination=plain(row.direction,2000)||plain(record(row.destination)?row.destination.name:'',2000);
+  const plannedAt=Date.parse(String(row.plannedWhen??row.when??'')),when=Date.parse(String(row.when??row.plannedWhen??'')),cancelled=row.cancelled===true;
+  if(!name||!destination||!Number.isFinite(plannedAt))continue;
+  const effectiveAt=Number.isFinite(when)?when:plannedAt;
+  if((cancelled?plannedAt:effectiveAt)<=now||effectiveAt>now+2*86400000||Math.abs(effectiveAt-plannedAt)>86400000)continue;
+  const remarks=Array.isArray(row.remarks)?row.remarks.filter(record).filter(remark=>remark.type==='warning'||remark.type==='status').map(remark=>plain(remark.summary??remark.text,300)).filter(Boolean).slice(0,2):[];
+  departures.push({line:name,mode:transitModeFrom(line.product??line.mode??line.productName,name),destination,platform:plain(row.platform??row.plannedPlatform,300),plannedAt,effectiveAt,delayMinutes:Math.round((effectiveAt-plannedAt)/60000),cancelled,status:remarks.join(' · ').slice(0,3000),via:[]});
+ }
+ departures.sort((a,b)=>(a.cancelled?a.plannedAt:a.effectiveAt)-(b.cancelled?b.plannedAt:b.effectiveAt));
+ const updated=record(raw)&&typeof raw.realtimeDataUpdatedAt==='number'?raw.realtimeDataUpdatedAt*1000:now,fetchedAt=Math.min(now,Number.isFinite(updated)&&updated>now-TRANSIT_MAX_AGE_MS?updated:now);
+ return{payload:{kind:'transit',stopId:stop.stopId,stopName:stop.stopName.slice(0,120),walkMinutes:stop.walkMinutes,messagesUpdatedAt:fetchedAt,departures:departures.slice(0,24),messages:[]},fetchedAt};
+}
+export function parseDbStops(raw:unknown):TransitStop[]{
+ if(!Array.isArray(raw))return [];
+ const seen=new Set<string>();
+ return raw.flatMap(row=>{if(!record(row)||(row.type!=='stop'&&row.type!=='station'))return [];const id=String(row.id??''),name=plain(row.name,120);if(!TRANSIT_STOP_ID_PATTERN.test(id)||!name||seen.has(id))return [];seen.add(id);return [{id,name}]}).slice(0,10);
+}
+export class DbTransitAdapter{
+ private pending=new Map<string,Promise<ExternalReply>>();private attempted=new Map<string,{at:number;failed:boolean}>();private disposed=false;private controllers=new Set<AbortController>();
+ constructor(private readonly dependencies:NewsDependencies){}
+ private now(){return this.dependencies.now?.()??Date.now()}
+ load(stop:{stopId:string;stopName:string;walkMinutes:number}):Promise<ExternalReply>{
+  const key=transitKeyForStop(stop.stopId),running=this.pending.get(key);if(running)return running;
+  const work=this.prepare(stop,key).finally(()=>this.pending.delete(key));this.pending.set(key,work);return work;
+ }
+ private async prepare(stop:{stopId:string;stopName:string;walkMinutes:number},key:string):Promise<ExternalReply>{
+  const empty:ExternalReply={snapshot:null,status:'unavailable'};if(this.disposed)return empty;
+  const cached=await this.dependencies.cache.read(key,TRANSIT_MAX_AGE_MS).catch(()=>null);if(this.disposed)return empty;
+  const fallback=():ExternalReply=>cached&&this.now()-cached.fetchedAt<=TRANSIT_MAX_AGE_MS?{snapshot:{...cached,stale:true},status:'stale'}:empty;
+  const last=this.attempted.get(key);
+  if(last&&this.now()-last.at<30000)return last.failed?fallback():cached?{snapshot:cached,status:cached.stale?'stale':'ready'}:empty;
+  this.attempted.set(key,{at:this.now(),failed:false});const controller=new AbortController();this.controllers.add(controller);
+  try{
+   const query=new URLSearchParams({duration:'120',results:'40',remarks:'true',language:'de'});
+   const raw=JSON.parse(await this.dependencies.fetchText(`${DB_BASE}/stops/${encodeURIComponent(stop.stopId)}/departures?${query}`,controller.signal));
+   const parsed=parseDbDepartures(raw,stop,this.now());
+   const snapshot:ExternalSnapshot={version:1,key,revision:createHash('sha256').update(JSON.stringify(parsed.payload)).digest('hex'),fetchedAt:parsed.fetchedAt,stale:false,payload:parsed.payload};
+   if(!readExternalSnapshot(snapshot,key,this.now()))throw Error('invalid-transit');
+   if(this.disposed||controller.signal.aborted)return empty;
+   await this.dependencies.cache.write(snapshot).catch(()=>{});return{snapshot,status:'ready'};
+  }catch{this.attempted.set(key,{at:this.now(),failed:true});return this.disposed?empty:fallback()}finally{this.controllers.delete(controller)}
+ }
+ async search(query:string):Promise<TransitStop[]>{
+  const params=new URLSearchParams({query:query.trim().slice(0,100),results:'10',stops:'true',addresses:'false',poi:'false',fuzzy:'true',language:'de'});
+  return parseDbStops(JSON.parse(await this.dependencies.fetchText(`${DB_BASE}/locations?${params}`,AbortSignal.timeout(10000))));
+ }
+ dispose(){this.disposed=true;for(const controller of this.controllers)controller.abort()}
 }

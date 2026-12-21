@@ -1,3 +1,3 @@
 import {useI18n} from "../i18n";
 export function SpotifySettings(){
- const {tx}=useI18n();return <section className="settings-group spotify-settings"><h4>SPOTIFY</h4><p>{tx("Spotify-Titel werden im Audiobrowser über ihren Link hinzugefügt und anschließend manuell in Spotify geöffnet.")}</p></section>}
+ const {tx}=useI18n();return <section className="settings-group spotify-settings"><h4>{tx("Musikdienste")}</h4><p>{tx("Spotify-Titel werden im Audiobrowser über ihren Link hinzugefügt und anschließend manuell in Spotify geöffnet.")}</p><p>{tx("Im Audiobrowser lassen sich außerdem Titel und Playlists von Apple Music, SoundCloud, Deezer, YouTube Music, Tidal, Amazon Music und Bandcamp verknüpfen. Sie werden in der App des jeweiligen Anbieters geöffnet; Durchsagen senken diese Programme unter Windows automatisch ab.")}</p></section>}

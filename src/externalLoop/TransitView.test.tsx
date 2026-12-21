@@ -13,7 +13,7 @@ const savedLanguage=usePreferences.getState().language,savedRegion=usePreference
 beforeEach(()=>usePreferences.setState({language:'de',germanRegion:null}));
 afterEach(()=>{cleanup();vi.useRealTimers();usePreferences.setState({language:savedLanguage,germanRegion:savedRegion})});
 const now=Date.parse('2026-11-27T10:00:00Z');
-const payload:TransitPayload={kind:'transit',stopId:TRANSIT_STOP_ID,stopName:TRANSIT_STOP_NAME,walkMinutes:6,messagesUpdatedAt:now,departures:Array.from({length:12},(_,i)=>({line:i===0?'27':'2',destination:'Ziel '+(i+1),platform:'Gleis 2',plannedAt:now+(i+1)*60000,effectiveAt:now+(i+6)*60000,delayMinutes:5,cancelled:i===0,status:'',via:['Schillerstraße']})),messages:[{id:'m',title:'Umleitung',text:'Bitte die Ersatzhaltestelle nutzen.',lines:['2']}]};
+const payload:TransitPayload={kind:'transit',stopId:TRANSIT_STOP_ID,stopName:TRANSIT_STOP_NAME,walkMinutes:6,messagesUpdatedAt:now,departures:Array.from({length:12},(_,i)=>({line:i===0?'27':'2',mode:i===0?'bus' as const:'tram' as const,destination:'Ziel '+(i+1),platform:'Gleis 2',plannedAt:now+(i+1)*60000,effectiveAt:now+(i+6)*60000,delayMinutes:5,cancelled:i===0,status:'',via:['Schillerstraße']})),messages:[{id:'m',title:'Umleitung',text:'Bitte die Ersatzhaltestelle nutzen.',lines:['2']}]};
 const snapshot:ExternalSnapshot={version:1,key:'transit:beckhausstrasse',revision:'r',stale:false,fetchedAt:now,payload};
 describe('native transit loop',()=>{
  it.each(TRANSIT_DESIGNS)('renders %s with station, matching messages and distinguishable planned/forecast times',design=>{
@@ -31,8 +31,8 @@ describe('native transit loop',()=>{
  });
  it('provides seven designs including a dot-matrix board, restrictions and individual switches',()=>{
   const onChange=vi.fn();render(<TransitDesigner settings={transitSettings({})} canEdit onChange={onChange}/>);
-  expect(screen.getByText(/Beschränkt auf/)).toHaveTextContent(TRANSIT_STOP_NAME);
-  expect(screen.getAllByRole('button')).toHaveLength(7);
+  expect(screen.getByText(/Haltestelle:/)).toHaveTextContent(TRANSIT_STOP_NAME);expect(screen.getByRole('button',{name:'Haltestelle suchen'})).toBeDisabled();
+  expect(screen.getAllByRole('button')).toHaveLength(8);
   fireEvent.click(screen.getByRole('button',{name:'LED-Punktmatrix'}));expect(onChange).toHaveBeenCalledWith({transitDesign:'matrix'});
   fireEvent.click(screen.getByRole('button',{name:'Dunkle Abfahrtstafel'}));expect(onChange).toHaveBeenCalledWith({transitDesign:'board'});
   fireEvent.click(screen.getByLabelText('Verkehrsmeldungen anzeigen'));expect(onChange).toHaveBeenCalledWith({transitShowMessages:false});

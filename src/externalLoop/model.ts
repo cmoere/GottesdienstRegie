@@ -7,6 +7,7 @@ import {prepareNewsPresentation} from './newsPresentation';
 import {currentNewsSources,isCurrentNewsEntry} from '../../shared/newsSourcePolicy';
 
 import {transitSettings,visibleTransit,transitMinimumDuration} from '../../shared/transit';
+import {deviceLocation} from '../deviceLocation';
 export const EXTERNAL_VIEWPORT_HEIGHT=760;
 export function isExternalLoop(item:Pick<ServiceItem,'type'>|null|undefined):boolean{return item?.type==='losung'||item?.type==='news'||item?.type==='football'||item?.type==='weather'||item?.type==='transit'}
 export function normalizeExternalSettings(metadata:Record<string,unknown>):ExternalSettings{
@@ -14,7 +15,9 @@ export function normalizeExternalSettings(metadata:Record<string,unknown>):Exter
  if(metadata.externalKind==='transit')return transitSettings(metadata);
  const seconds=Number(metadata.durationSeconds??15),durationSeconds=Number.isFinite(seconds)?Math.min(86400,Math.max(1,seconds)):15;
  if(metadata.externalKind==='weather'){
-  const lat=Number(metadata.weatherLatitude??52.0302),lon=Number(metadata.weatherLongitude??8.5325),name=String(metadata.weatherName??'Bielefeld').trim();
+  // The PC location is the default; a place chosen in the weather element (mode "manual") overrides it.
+  const device=metadata.weatherLocationMode!=='manual'?deviceLocation():null;
+  const lat=Number(device?.latitude??metadata.weatherLatitude??52.0302),lon=Number(device?.longitude??metadata.weatherLongitude??8.5325),name=String(device?.name??metadata.weatherName??'Bielefeld').trim();
   return{kind:'weather',name:name&&name.length<=160?name:'Bielefeld',latitude:Number.isFinite(lat)&&Math.abs(lat)<=90?Math.round(lat*10000)/10000:52.0302,longitude:Number.isFinite(lon)&&Math.abs(lon)<=180?Math.round(lon*10000)/10000:8.5325,durationSeconds:metadata.durationSeconds===undefined?Math.max(1,Math.min(86400,Number(metadata.weatherDurationMs)/1000||20)):durationSeconds};
  }
  if(metadata.externalKind==='football')return{kind:'football',league:['bl1','bl2','bl3'].includes(String(metadata.footballLeague))?metadata.footballLeague as 'bl1'|'bl2'|'bl3':'bl1',mode:['matchday','upcoming','table'].includes(String(metadata.footballMode))?metadata.footballMode as 'matchday'|'upcoming'|'table':'matchday',teamId:Number.isSafeInteger(Number(metadata.footballTeamId))&&Number(metadata.footballTeamId)>0?Number(metadata.footballTeamId):null,durationSeconds};
@@ -27,7 +30,7 @@ export function requestForExternalItem(item:Pick<ServiceItem,'type'|'metadata'>)
  if(!isExternalLoop(item))return null;const settings=externalSettingsForItem(item);
  return externalRequestForSettings(settings);
 }
-export function externalRequestForSettings(settings:ExternalSettings):ExternalRequest{return settings.kind==='losung'?{kind:'losung',mode:settings.mode,year:settings.year,excludeTag:settings.excludeTag}:settings.kind==='transit'?{kind:'transit'}:settings.kind==='weather'?{kind:'weather',name:settings.name,latitude:settings.latitude,longitude:settings.longitude}:settings.kind==='news'?{kind:'news',sources:settings.sources}:{kind:'football',league:settings.league,mode:settings.mode}}
+export function externalRequestForSettings(settings:ExternalSettings):ExternalRequest{return settings.kind==='losung'?{kind:'losung',mode:settings.mode,year:settings.year,excludeTag:settings.excludeTag}:settings.kind==='transit'?(settings.stopId?{kind:'transit',stopId:settings.stopId,stopName:settings.stopName,walkMinutes:settings.walkMinutes}:{kind:'transit'}):settings.kind==='weather'?{kind:'weather',name:settings.name,latitude:settings.latitude,longitude:settings.longitude}:settings.kind==='news'?{kind:'news',sources:settings.sources}:{kind:'football',league:settings.league,mode:settings.mode}}
 export function visibleExternalPayload(snapshot:ExternalSnapshot,settings:ExternalSettings):ExternalPayload{
  const payload=structuredClone(snapshot.payload);
  if(payload.kind==='transit'&&settings.kind==='transit')return visibleTransit(payload,settings);
@@ -36,7 +39,7 @@ export function visibleExternalPayload(snapshot:ExternalSnapshot,settings:Extern
  return payload;
 }
 export function externalHasContent(snapshot:ExternalSnapshot,settings:ExternalSettings):boolean{
- const payload=visibleExternalPayload(snapshot,settings);return payload.kind==='losung'?payload.entries.length>0:payload.kind==='transit'?settings.kind==='transit'&&settings.lines.length>0:payload.kind==='weather'?payload.days.length===3:payload.kind==='news'?payload.entries.length>0:payload.mode==='table'?payload.table.length>0:payload.matches.length>0;
+ const payload=visibleExternalPayload(snapshot,settings);return payload.kind==='losung'?payload.entries.length>0:payload.kind==='transit'?settings.kind==='transit'&&(settings.lines.length>0||Boolean(settings.stopId)):payload.kind==='weather'?payload.days.length===3:payload.kind==='news'?payload.entries.length>0:payload.mode==='table'?payload.table.length>0:payload.matches.length>0;
 }
 export function prepareExternalPresentation(snapshot:ExternalSnapshot,settings:ExternalSettings){
  const payload=visibleExternalPayload(snapshot,settings),table=payload.kind==='football'&&payload.mode==='table';

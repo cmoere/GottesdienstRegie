@@ -11,3 +11,7 @@ export async function handleWeatherLocationSearch(event:ReadEvent,value:unknown,
  if(operatorId===null||event.sender.id!==operatorId||!event.senderFrame||event.senderFrame!==event.sender.mainFrame||typeof value!=='string'||value.trim().length<2||value.length>100)return[];
  try{return await service.searchWeatherLocations(value)}catch{return[]}
 }
+export async function handleTransitStopSearch(event:ReadEvent,value:unknown,operatorId:number|null,service:{searchTransitStops(query:string):Promise<import('../../shared/transit').TransitStop[]>}){
+ if(operatorId===null||event.sender.id!==operatorId||!event.senderFrame||event.senderFrame!==event.sender.mainFrame||typeof value!=='string'||value.trim().length<2||value.length>100)return[];
+ try{return await service.searchTransitStops(value)}catch{return[]}
+}

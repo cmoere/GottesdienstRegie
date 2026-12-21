@@ -11,3 +11,14 @@
 .donation-qr img{width:24cqw;height:24cqw;object-fit:contain}
 .donation-qr figcaption{font-size:1.7cqw;font-weight:600;color:#333}
 .donation-designer{display:grid;gap:10px}.donation-designer label{display:grid;gap:4px}.donation-designer input,.donation-designer textarea{width:100%;box-sizing:border-box}
+.donation-side{flex:none;display:flex;flex-direction:column;align-items:center;gap:2cqw;max-height:100%}
+.donation-methods{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,auto);gap:1.6cqw 2.2cqw;justify-content:center}
+.donation-side[data-methods="1"] .donation-methods{grid-template-columns:auto}
+.donation-method{display:grid;justify-items:center;gap:.6cqw}
+.donation-method img{width:15cqw;height:15cqw;object-fit:contain}
+.donation-method[data-compact=true] img{width:9.5cqw;height:9.5cqw}
+.donation-method>span{display:flex;align-items:center;gap:.6cqw;font-size:1.45cqw;font-weight:600;color:#222}
+.donation-method .social-platform-icon{width:1.9cqw;height:1.9cqw;font-size:1.9cqw;border-radius:.4cqw;display:inline-grid;place-items:center}
+.donation-method .social-platform-icon svg{width:80%;height:80%}
+.donation-view:has(.donation-methods) .donation-qr img{width:16cqw;height:16cqw}
+.donation-methods-editor{display:grid;gap:8px}.donation-method-row{display:grid;gap:6px;padding:8px 0;border-top:1px solid var(--border)}
