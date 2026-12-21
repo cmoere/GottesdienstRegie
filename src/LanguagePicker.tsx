@@ -34,7 +34,7 @@ export function LanguagePicker({ value, onChange, source = 'en', disabled = fals
         const ready = isTranslationPackInstalled(source, language.code), capability = translationPackCapability(source, language.code), busy = progress[language.code];
         return <button type="button" key={language.code} onClick={() => void choose(language.code)}>
           <FlagIcon languageCode={language.code} decorative />
-          <span><b>{language.name}</b><small>{language.nativeName}{!capability.supported && source !== language.code ? " "+tx("· Kein lokales Modell verfügbar") : ''}</small></span>
+          <span><b>{language.name}</b><small>{language.nativeName}{!capability.supported && source !== language.code ? " "+tx("· Kein Modell verfügbar") : ''}</small></span>
           <span>{busy ? (busy.totalBytes ? `${busy.percent}%` : <UiIcon name="progress_activity" className="rotating" aria-label={tx("Wird geladen")} />) : ready ? <UiIcon name="check_circle" aria-label={tx("BEREIT")} /> : capability.supported ? <UiIcon name="cloud_download" aria-label={tx("Herunterladen")} /> : <UiIcon name="cloud_off" aria-label={tx("Nur gespeicherten Text verwenden")} />}</span>
         </button>;
       })}</div>

@@ -22,7 +22,7 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
  useEffect(()=>{if(!busy){setElapsed(0);return}const started=Date.now(),timer=setInterval(()=>setElapsed(Math.floor((Date.now()-started)/1000)),1000);return()=>clearInterval(timer)},[busy]);
  useEffect(()=>{
   let active=true,polling=false;const previous=document.activeElement as HTMLElement|null;
-  const refresh=async()=>{if(!api||polling)return;polling=true;try{const [status,pictures]=await Promise.all([api.status(),imageApi?.status().catch(()=>null)]);if(active){setPack(status);setImagePack(pictures??null)}}catch{if(active)setError('Das lokale Modell ist derzeit nicht verfügbar.')}finally{polling=false}};
+  const refresh=async()=>{if(!api||polling)return;polling=true;try{const [status,pictures]=await Promise.all([api.status(),imageApi?.status().catch(()=>null)]);if(active){setPack(status);setImagePack(pictures??null)}}catch{if(active)setError('Die Folien-KI ist derzeit nicht verfügbar.')}finally{polling=false}};
   void refresh();const timer=setInterval(()=>void refresh(),1000);dialog.current?.querySelector<HTMLInputElement>('input')?.focus();
   return()=>{active=false;clearInterval(timer);generation.current++;void api?.cancel().catch(()=>{});void imageApi?.discard().catch(()=>{});previous?.focus()};
  },[api,imageApi]);
@@ -83,7 +83,7 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
    if(entries.length&&imageApi){const urls=await imageApi.accept(entries.map(([,image])=>image.id));accepted=buildDraftItem(draftTopic,drafts,sectionId,layout,Object.fromEntries(entries.map(([index],order)=>[index,urls[order]])))}
    if(generation.current!==revision)return;
    if(!insertDraftItem(accepted,presentationId.current,sectionId,anchorId.current)){setError('Die Präsentation oder der Betriebszustand wurde geändert. Bitte den Entwurf erneut öffnen.');return}close();
-  }catch{if(generation.current===revision)setError('Das lokale Modell ist derzeit nicht verfügbar.')}finally{if(generation.current===revision)setBusy(false)}
+  }catch{if(generation.current===revision)setError('Die Folien-KI ist derzeit nicht verfügbar.')}finally{if(generation.current===revision)setBusy(false)}
  };
  const generationUnavailable=busy||!api||pack?.state!=='ready'||Boolean(withImages&&layout==='ai'&&imageApi&&imagePack?.state!=='ready')||!draftTopic||!Number.isInteger(count)||count<1||count>8;
  const update=(index:number,key:'title'|'body',value:string)=>setDrafts(current=>current.map((draft,i)=>i===index?{...draft,[key]:value}:draft));
@@ -96,11 +96,8 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
    }
   }}>
    <header><h2 id="local-slide-title">{tx('Folien mit KI erstellen')}</h2><button type="button" onClick={close}>{tx('Schließen')}</button></header>
-   <p>{tx('Thema und Stichpunkte bleiben auf diesem Rechner. Das Modell wird einmalig heruntergeladen und arbeitet danach offline.')}</p>
-   {onAir&&<p role="status">{tx('ON AIR wird bei Bedarf ein Bild für die erste Folie erzeugt.')}</p>}
    {onAir&&pack&&pack.state!=='ready'&&<p role="status">{tx('Das Textmodell für ON AIR muss vorher bei OFF AIR heruntergeladen werden.')}</p>}
-   {onAir&&withImages&&imagePack?.state!=='ready'&&<p role="status">{tx('Das Bildmodell für ON AIR muss vorher bei OFF AIR heruntergeladen werden.')}</p>}
-   {!api&&<p role="alert">{tx('Die lokale Folien-KI ist nur in der Desktop-Anwendung verfügbar.')}</p>}
+   {!api&&<p role="alert">{tx('Die Folien-KI ist nur in der Desktop-Anwendung verfügbar.')}</p>}
    <div className="local-slide-inputs">
     <label>{tx('Thema')}<input maxLength={400} value={topic} onChange={event=>{setTopic(event.target.value);resetQuestions()}} disabled={busy}/></label>
     <label>{t('localSlidesBrief')}<textarea maxLength={8000} value={notes} onChange={event=>{setNotes(event.target.value);resetQuestions()}} disabled={busy} rows={4}/></label>
@@ -115,8 +112,8 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
     }}/></label>)}
    </fieldset>}
    <div className="local-slide-actions">
-    <button disabled={generationUnavailable} onClick={()=>void generate(false)}>{clarifying?t('localSlidesCheckingBrief'):busy?tx('Folien werden lokal erstellt …'):tx('Folien erstellen')}</button>
-    {busy&&<><progress aria-label={clarifying?t('localSlidesCheckingBrief'):tx('Folien werden lokal erstellt …')}/><output>{elapsed} s</output><button onClick={()=>{generation.current++;setBusy(false);setCreatingImages(false);setClarifying(false);setImages({});void api?.cancel();void imageApi?.discard()}}>{tx('Erstellung abbrechen')}</button><p>{creatingImages?tx('Bilder werden lokal erstellt …'):tx('Die lokale Erstellung kann mehrere Minuten dauern. Du kannst sie jederzeit abbrechen.')}</p>{creatingImages&&<p>{tx('Ein Bild kann mehrere Minuten dauern.')}</p>}</>}
+    <button disabled={generationUnavailable} onClick={()=>void generate(false)}>{clarifying?t('localSlidesCheckingBrief'):busy?tx('Folien werden erstellt …'):tx('Folien erstellen')}</button>
+    {busy&&<><progress aria-label={clarifying?t('localSlidesCheckingBrief'):tx('Folien werden erstellt …')}/><output>{elapsed} s</output><button onClick={()=>{generation.current++;setBusy(false);setCreatingImages(false);setClarifying(false);setImages({});void api?.cancel();void imageApi?.discard()}}>{tx('Erstellung abbrechen')}</button><p>{creatingImages?tx('Bilder werden erstellt …'):tx('Die Erstellung kann einige Minuten dauern. Du kannst sie jederzeit abbrechen.')}</p>{creatingImages&&<p>{tx('Ein Bild kann mehrere Minuten dauern.')}</p>}</>}
    </div>
    {error&&<p role="alert">{tx(error)}</p>}
    {item&&<><p>{tx('KI-Entwurf: Bitte Inhalt, Bibelstellen und Formulierungen vor der Übernahme prüfen. Alle Folien bleiben bearbeitbar.')}</p>

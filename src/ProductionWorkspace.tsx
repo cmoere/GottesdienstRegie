@@ -23,6 +23,7 @@ import {
   type CSSProperties,
 } from "react";
 import QRCode from "qrcode";
+import {MOTION_BACKGROUNDS,type MotionBackgroundId} from "./motionBackgrounds";
 import {isAdvertising} from './advertising/model';
 import {AdvertisingDesigner} from './advertising/AdvertisingDesigner';
 import { lyricPacket } from "./lyricScrolling";
@@ -354,6 +355,7 @@ export function SongEditor({
   canEdit: boolean;
 }) {
   const {tx}=useI18n();
+  const songMotionLabels:Record<MotionBackgroundId,string>={aurora:tx("Polarlicht"),dawn:tx("Morgenrot"),waves:tx("Wellen"),light:tx("Lichtstrahlen"),bokeh:tx("Lichtpunkte"),stars:tx("Sternenhimmel"),meadow:tx("Grün und Ruhe"),mono:tx("Schlicht dunkel")};
   const state = usePresentation();
   const [tab, setTab] = useState<
     "content" | "order" | "design" | "chords" | "stage" | "stream" | "metadata"
@@ -966,6 +968,10 @@ export function SongEditor({
               }
             />
           </label>
+          <label>{tx("Bewegter Hintergrund")}<select disabled={!canEdit} value={String(structure.sections[0]?.slides[0]?.motionBackground??"")} onChange={(event)=>commitSong({...structure,sections:structure.sections.map((section)=>({...section,slides:section.slides.map((slide)=>({...slide,motionBackground:event.target.value||undefined,...(event.target.value?{backgroundImage:undefined}:{})}))}))})}>
+            <option value="">{tx("Keiner")}</option>
+            {MOTION_BACKGROUNDS.map(entry=><option key={entry.id} value={entry.id}>{songMotionLabels[entry.id]}</option>)}
+          </select></label>
           <small>{tx("Diese Designänderungen gelten nur für dieses Song-ServiceItem und verändern die Songbibliothek nicht.")}</small>
         </section>
       )}
@@ -1401,6 +1407,8 @@ function ContentEditor({
   canEdit: boolean;
 }) {
   const {tx}=useI18n();
+  // Last text selection in an inline text editor, for turning a word into a fill-in blank.
+  const clozeSelection=useRef<{id:string;start:number;end:number}|null>(null);
   const state = usePresentation();
   const primaryText = slide.elements.find((element) => element.type === "text"),
     fadeActive = primaryText?.properties.animation === "fade-in",
@@ -1890,7 +1898,9 @@ function ContentEditor({
                               },
                             })
                           }
+                          onSelect={(event)=>{clozeSelection.current={id:element.id,start:event.currentTarget.selectionStart,end:event.currentTarget.selectionEnd}}}
                         />
+                        <button type="button" className="cloze-button" title={tx("Markiertes Wort wird zur Lücke, die beim Weiterschalten aufgedeckt wird")} disabled={!canEdit} onClick={()=>{const selection=clozeSelection.current,text=String(element.properties.text??"");if(!selection||selection.id!==element.id||selection.end<=selection.start)return;const word=text.slice(selection.start,selection.end);if(!word.trim()||word.includes("[[")||word.includes("\n"))return;state.updateElement(element.id,{properties:{...element.properties,text:text.slice(0,selection.start)+"[["+word+"]]"+text.slice(selection.end)}})}}><Icon name="format_strikethrough" /> {tx("Lücke")}</button>
                       </label>
                     )}
                 </article>
@@ -1898,6 +1908,11 @@ function ContentEditor({
             </div>
           </section>
         )}
+        <fieldset className="item-lower-third" disabled={!canEdit}>
+          <legend>{tx("Bauchbinde im Livestream")}</legend>
+          <label>{tx("Name oder Titel")}<input maxLength={120} value={String(item.metadata.lowerThirdTitle??"")} placeholder={tx("z. B. Pastorin Anna Beispiel")} onChange={(event)=>state.updateItem(item.id,{metadata:{...item.metadata,lowerThirdTitle:event.target.value}})}/></label>
+          <label>{tx("Zusatz")}<input maxLength={120} value={String(item.metadata.lowerThirdSubtitle??"")} placeholder={tx("z. B. Predigt")} onChange={(event)=>state.updateItem(item.id,{metadata:{...item.metadata,lowerThirdSubtitle:event.target.value}})}/></label>
+        </fieldset>
         <div className="item-playback">
           <label>
             <input
@@ -4449,6 +4464,7 @@ function BackgroundMenu({
   browse: () => void;
 }) {
   const {tx}=useI18n();
+  const motionLabels:Record<MotionBackgroundId,string>={aurora:tx("Polarlicht"),dawn:tx("Morgenrot"),waves:tx("Wellen"),light:tx("Lichtstrahlen"),bokeh:tx("Lichtpunkte"),stars:tx("Sternenhimmel"),meadow:tx("Grün und Ruhe"),mono:tx("Schlicht dunkel")};
   const state = usePresentation(),
     { slide } = selected(state),
     [assets, setAssets] = useState<MediaAsset[]>([]);
@@ -4473,6 +4489,12 @@ function BackgroundMenu({
         <Icon name="photo_library" />{tx("Medien durchsuchen")}</button>
       <button onClick={() => void importImage()}>
         <Icon name="upload" />{tx("IMPORTIEREN …")}</button>
+      <h4>{tx("Bewegter Hintergrund")}</h4>
+      <div className="motion-background-choices">
+        <button className={!slide.motionBackground?"active":""} onClick={()=>update({motionBackground:undefined})}>{tx("Keiner")}</button>
+        {MOTION_BACKGROUNDS.map(entry=><button key={entry.id} className={slide.motionBackground===entry.id?"active":""} onClick={()=>update({motionBackground:entry.id,backgroundImage:undefined})}>{motionLabels[entry.id]}</button>)}
+      </div>
+      {slide.motionBackground&&<button onClick={()=>{const item=state.items.find(entry=>entry.id===slide.itemId);if(item)state.updateItem(item.id,{slides:item.slides.map(entry=>({...entry,motionBackground:slide.motionBackground,backgroundImage:undefined}))})}}><Icon name="select_all" />{tx("Für alle Folien des Elements übernehmen")}</button>}
       <h4>{tx("Bild")}</h4>
       <div className="background-recents">
         {assets.length ? (

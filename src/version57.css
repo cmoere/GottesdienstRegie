@@ -43,3 +43,61 @@
 /* 0.99.55: source line „Die Bibel“ at the very bottom of every Bible insertion; page count on the right. */
 .bible-page footer.bible-source{display:flex;justify-content:space-between;align-items:baseline;gap:1em;margin-top:auto}
 .bible-page footer.bible-source>span:first-child{letter-spacing:.04em}
+/* 0.99.56: fill-in blanks (Lückentext) – hidden words keep their width as an underline and appear one by one. */
+.cloze-blank{display:inline-block;min-width:3ch;border-bottom:.08em solid currentColor;line-height:1.05;padding-inline:.08em}
+.cloze-blank:not(.revealed) .cloze-word{color:transparent}
+.cloze-blank.revealed{border-bottom-style:solid;border-bottom-color:color-mix(in srgb,currentColor 55%,transparent)}
+.cloze-blank.revealed:not([data-preview]) .cloze-word{display:inline-block;animation:cloze-reveal .55s cubic-bezier(.2,.9,.25,1.15) both}
+.cloze-blank[data-preview]{border-bottom-style:dashed}
+@keyframes cloze-reveal{from{opacity:0;transform:translateY(.25em) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cloze-blank .cloze-word{animation:none!important}}
+.follow-along-qr{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.follow-along-qr img{background:#fff;border-radius:8px;padding:6px}
+/* 0.99.56: moving backgrounds (CSS only). Thumbnails and editor previews stand still. */
+.motion-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.motion-bg>span{position:absolute;inset:-25%;will-change:transform,opacity}
+.motion-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.05) 0,rgba(0,0,0,.35) 100%)}
+.motion-bg[data-still] span{animation:none!important}
+@media (prefers-reduced-motion:reduce){.motion-bg span{animation:none!important}}
+.motion-bg-aurora{background:#07161d}
+.motion-bg-aurora .motion-bg-a{background:radial-gradient(40% 35% at 30% 40%,rgba(64,190,170,.55),transparent 70%);animation:mb-drift 26s ease-in-out infinite alternate}
+.motion-bg-aurora .motion-bg-b{background:radial-gradient(35% 30% at 70% 55%,rgba(96,143,220,.5),transparent 70%);animation:mb-drift 34s ease-in-out infinite alternate-reverse}
+.motion-bg-aurora .motion-bg-c{background:radial-gradient(30% 25% at 50% 75%,rgba(150,110,210,.35),transparent 70%);animation:mb-drift 40s ease-in-out infinite alternate}
+.motion-bg-dawn{background:#2a1420}
+.motion-bg-dawn .motion-bg-a{background:radial-gradient(45% 40% at 40% 70%,rgba(255,150,90,.6),transparent 70%);animation:mb-drift 30s ease-in-out infinite alternate}
+.motion-bg-dawn .motion-bg-b{background:radial-gradient(40% 35% at 70% 35%,rgba(220,80,120,.45),transparent 70%);animation:mb-drift 38s ease-in-out infinite alternate-reverse}
+.motion-bg-dawn .motion-bg-c{background:linear-gradient(180deg,transparent 40%,rgba(255,200,120,.18))}
+.motion-bg-waves{background:#0b2233}
+.motion-bg-waves .motion-bg-a,.motion-bg-waves .motion-bg-b{inset:-10% -50%;background:repeating-radial-gradient(ellipse at 50% 120%,rgba(120,200,230,.12) 0 2px,transparent 3px 60px);animation:mb-wave 24s linear infinite}
+.motion-bg-waves .motion-bg-b{opacity:.6;animation-duration:36s;animation-direction:reverse}
+.motion-bg-waves .motion-bg-c{background:radial-gradient(60% 50% at 50% 100%,rgba(60,160,200,.35),transparent 70%)}
+.motion-bg-light{background:#151515}
+.motion-bg-light .motion-bg-a{background:conic-gradient(from 200deg at 50% -10%,transparent 0 8deg,rgba(255,240,200,.16) 10deg 16deg,transparent 18deg 30deg,rgba(255,240,200,.12) 32deg 36deg,transparent 38deg 60deg,rgba(255,240,200,.14) 62deg 70deg,transparent 72deg);transform-origin:50% 0;animation:mb-sway 18s ease-in-out infinite alternate}
+.motion-bg-light .motion-bg-b{background:radial-gradient(50% 40% at 50% 0,rgba(255,230,180,.28),transparent 70%)}
+.motion-bg-bokeh{background:#10141c}
+.motion-bg-bokeh .motion-bg-a,.motion-bg-bokeh .motion-bg-b{background-image:radial-gradient(circle,rgba(255,220,150,.35) 0 1.2%,transparent 1.6%),radial-gradient(circle,rgba(130,200,255,.28) 0 1.8%,transparent 2.3%),radial-gradient(circle,rgba(255,255,255,.22) 0 .9%,transparent 1.3%);background-size:26% 31%,37% 43%,19% 23%;background-position:10% 20%,60% 70%,40% 40%;filter:blur(2px);animation:mb-float 45s linear infinite}
+.motion-bg-bokeh .motion-bg-b{opacity:.7;filter:blur(5px);animation-duration:70s;animation-direction:reverse}
+.motion-bg-stars{background:radial-gradient(ellipse at 50% 120%,#1b2a4a,#05070d 70%)}
+.motion-bg-stars .motion-bg-a,.motion-bg-stars .motion-bg-b{background-image:radial-gradient(circle,#fff 0 .12%,transparent .2%),radial-gradient(circle,rgba(255,255,255,.7) 0 .1%,transparent .18%);background-size:13% 17%,21% 29%;animation:mb-twinkle 6s ease-in-out infinite alternate}
+.motion-bg-stars .motion-bg-b{background-position:7% 9%,15% 3%;animation-delay:-3s}
+.motion-bg-meadow{background:#0f2018}
+.motion-bg-meadow .motion-bg-a{background:radial-gradient(45% 40% at 35% 60%,rgba(105,159,62,.5),transparent 70%);animation:mb-drift 32s ease-in-out infinite alternate}
+.motion-bg-meadow .motion-bg-b{background:radial-gradient(40% 35% at 70% 40%,rgba(96,143,154,.45),transparent 70%);animation:mb-drift 41s ease-in-out infinite alternate-reverse}
+.motion-bg-mono{background:#101214}
+.motion-bg-mono .motion-bg-a{background:radial-gradient(50% 45% at 50% 50%,rgba(255,255,255,.08),transparent 70%);animation:mb-drift 40s ease-in-out infinite alternate}
+@keyframes mb-drift{from{transform:translate(-6%,-4%) scale(1)}to{transform:translate(6%,5%) scale(1.12)}}
+@keyframes mb-wave{from{transform:translateX(0)}to{transform:translateX(25%)}}
+@keyframes mb-sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes mb-float{from{transform:translateY(0)}to{transform:translateY(-31%)}}
+@keyframes mb-twinkle{from{opacity:.45}to{opacity:1}}
+.motion-background-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:6px}.motion-background-choices button.active{outline:2px solid var(--accent,#608f9a)}
+.item-lower-third{display:grid;gap:6px;margin:10px 0;border:1px solid rgba(127,127,127,.3);border-radius:8px;padding:8px 10px}
+.cloze-button{margin-top:4px}
+.now-playing-shazam{position:absolute;right:3%;bottom:6%;display:flex;flex-direction:column;align-items:center;gap:.4cqw;z-index:3}
+.now-playing-shazam img{width:9cqw;height:9cqw;background:#fff;border-radius:.8cqw;padding:.4cqw}
+.now-playing-shazam span{font:700 1.1cqw Inter,system-ui,sans-serif;letter-spacing:.04em;opacity:.9}
+
+/* 0.99.56: update button beside Preflight help */
+.menu-icon.update-quick-button{background:#d8ecff;color:#0b4f8a;border:1px solid #9cc9f2;position:relative;overflow:hidden}
+.menu-icon.update-quick-button:hover:not(:disabled){background:#c4e2ff;color:#073c6b}
+.menu-icon.update-quick-button[data-state="downloading"]{background:linear-gradient(90deg,#9fd0ff var(--update-progress,0%),#e3f1ff var(--update-progress,0%));opacity:1;cursor:progress}
+:root[data-theme="dark"] .menu-icon.update-quick-button{background:#173d61;color:#cfe8ff;border-color:#2f6aa0}

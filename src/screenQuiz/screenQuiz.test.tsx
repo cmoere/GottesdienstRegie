@@ -69,3 +69,11 @@ it('offers congregation questions and runtime statistics questions as selectable
  expect(srcCatalog).not.toMatch(/Questions\.json/);
  setStatisticsQuizQuestions([]);
 });
+
+import {quizPhase as phaseV56} from '../../shared/screenQuiz';
+it('holds the last answer instead of starting a new question shortly before the slide changes',()=>{
+ const deck=[{id:'a',frage:'A?',antworten:['1','2'],richtig:0,erklärung:'',url:''},{id:'b',frage:'B?',antworten:['1','2'],richtig:1,erklärung:'',url:''}];
+ expect(phaseV56(deck,30500,31000)).toMatchObject({round:0,answer:true});expect(phaseV56(deck,30500,31000).question.id).toBe('a');
+ expect(phaseV56(deck,30500,60000).question.id).toBe('b');
+ expect(phaseV56(deck,30500).question.id).toBe('b');
+});

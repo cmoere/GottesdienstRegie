@@ -1,4 +1,6 @@
 import {normalizeQuizQuestions,type QuizQuestion} from '../shared/screenQuiz';
+import {FollowAlongServer} from './FollowAlongServer';
+import {ShazamLookup} from './shazamLookup';
 import {StatisticsQuizService} from './statisticsQuiz';
 import {OnAirReminderDialog} from './OnAirReminderDialog';
 import {readServiceDelaySnapshot} from '../shared/serviceDelay';
@@ -325,6 +327,12 @@ app.whenReady().then(async() => {
   ipcMain.handle('community:quiz-read',()=>{if(quizRead)return quizRead;if(quizAt&&Date.now()-quizAt<25000)return quizCache;quizRead=fetch('https://philippusgemeindebie-default-rtdb.europe-west1.firebasedatabase.app/quizQuestions.json',{signal:AbortSignal.timeout(6000),cache:'no-store'}).then(async response=>{if(!response.ok)throw Error('QUIZ_READ_FAILED');const raw=await response.json();quizCache=normalizeQuizQuestions(raw);quizAt=Date.now();return quizCache}).finally(()=>{quizRead=undefined});return quizRead});
   const statisticsQuiz=new StatisticsQuizService(path.join(app.getPath('userData'),'statistics-quiz.json'));
   ipcMain.handle('community:statistics-quiz',()=>statisticsQuiz.read().catch(()=>[]));
+  const followAlong=new FollowAlongServer();app.on('will-quit',()=>{void followAlong.stop()});
+  const fromControlWindow=(event:import('electron').IpcMainInvokeEvent)=>Boolean(controlWindow&&!controlWindow.isDestroyed()&&event.sender.id===controlWindow.webContents.id&&event.senderFrame===event.sender.mainFrame);
+  ipcMain.handle('follow-along:set-enabled',async(event,enabled:unknown)=>{if(!fromControlWindow(event))return followAlong.status();try{return await followAlong.setEnabled(enabled===true)}catch{return{...followAlong.status(),error:'port-busy'}}});
+  ipcMain.handle('follow-along:status',()=>followAlong.status());
+  const shazam=new ShazamLookup();ipcMain.handle('now-playing:shazam',(_event,title:unknown,artist:unknown)=>shazam.find(title,artist));
+  ipcMain.handle('follow-along:update',(event,snapshot:unknown)=>{if(fromControlWindow(event))followAlong.update(snapshot);return true});
   // Lord's Supper series rules (read only), for the communion and service overview slides.
   let communionRulesCache:Record<string,unknown>|null=null,communionRulesAt=0,communionRulesRead:Promise<Record<string,unknown>|null>|undefined;
   ipcMain.handle('community:communion-rules',()=>{if(communionRulesRead)return communionRulesRead;if(communionRulesAt&&Date.now()-communionRulesAt<60000)return communionRulesCache;communionRulesRead=fetch('https://philippusgemeindebie-default-rtdb.europe-west1.firebasedatabase.app/abendmahlSerienregeln.json',{signal:AbortSignal.timeout(8000),cache:'no-store'}).then(async response=>{if(!response.ok)throw Error('COMMUNION_RULES_READ_FAILED');const raw=await response.json();communionRulesCache=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw as Record<string,unknown>:{};communionRulesAt=Date.now();return communionRulesCache}).catch(()=>communionRulesCache).finally(()=>{communionRulesRead=undefined});return communionRulesRead});

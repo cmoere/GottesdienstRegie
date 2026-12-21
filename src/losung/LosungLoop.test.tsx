@@ -48,3 +48,10 @@ it('refreshes at Berlin midnight and cleans up both refresh timers',async()=>{
  const stop=startExternalLoopDemand(controller,[a]);await vi.advanceTimersByTimeAsync(0);expect(reader).toHaveBeenCalledTimes(1);await vi.advanceTimersByTimeAsync(1000);expect(reader).toHaveBeenCalledTimes(2);
  stop();controller.dispose();expect(vi.getTimerCount()).toBe(0);
 });
+
+import {losungEntryAt as entryAtV56} from '../../shared/losung';
+it('keeps the last Losung entry at the end of the take instead of jumping back to the first',()=>{
+ const make=(type:string,title:string)=>({type,title,text:'Text',reference:'Ps 1,1',translation:'',period:'',validUntil:Date.now()+86400000,teaching:null}) as any;
+ const payload={kind:'losung',entries:[make('tag','Tageslosung'),make('monat','Monatsspruch')]} as any;
+ expect(entryAtV56(payload,20,10_000_000).title).toBe('Monatsspruch');
+});

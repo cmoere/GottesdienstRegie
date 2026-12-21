@@ -108,7 +108,7 @@ export function AnnouncementSettings({bridge, rows}: {bridge?: AnnouncementSetti
   return <section className="settings-group announcement-preparation-settings" aria-labelledby="announcement-preparation-title">
     <h3 id="announcement-preparation-title">{t('speechSettingsHeading')}</h3>
     <p>{t('speechSettingsHelp')}</p>
-    <p role="note">{german?tx("Die deutsche Stimme und ihre Laufzeit sind im Update enthalten. Keine zusätzliche Installation, kein Konto und keine Windows-Stimme erforderlich. Die neuen lokalen KI-Stimmen arbeiten offline mit kurzen Satzpausen und ruhigem Sprechtempo. Die erste automatische Durchsage erfolgt nach dem gespeicherten Intervall, nur während ON AIR im Vor- oder Nachprogramm."):'The German voice and its runtime are included in the update. No extra installation, account or Windows voice is needed. The new local neural voices work offline with short sentence pauses and a calm speaking pace. Automatic announcements start after the saved interval, only ON AIR in pre/post programs.'}</p>
+    <p role="note">{german?tx("Die deutsche Stimme ist im Update enthalten. Keine zusätzliche Installation, kein Konto und keine Windows-Stimme erforderlich. Die Stimmen sprechen mit kurzen Satzpausen und ruhigem Tempo. Die erste automatische Durchsage erfolgt nach dem gespeicherten Intervall, nur während ON AIR im Vor- oder Nachprogramm."):'The German voice and its runtime are included in the update. No extra installation, account or Windows voice is needed. The new local neural voices work offline with short sentence pauses and a calm speaking pace. Automatic announcements start after the saved interval, only ON AIR in pre/post programs.'}</p>
     <p role="status">{(engine.name?tx(engine.name):null)||(german?tx("Mitgelieferte Stimme wird geprüft."):'Checking the included voice.')}</p>
     {status&&<p role="alert">{tx(status)}</p>}
     {!native && <p>{t('speechSettingsDesktopOnly')}</p>}
@@ -122,7 +122,7 @@ export function AnnouncementSettings({bridge, rows}: {bridge?: AnnouncementSetti
     <fieldset className="announcement-extra-languages">
       <legend>{tx('Ansagesprachen')}</legend>
       <SharedSettingsNote state={shared}/>
-      <p>{tx('Jede aktivierte Sprache wird nacheinander angesagt, zuerst Deutsch, dann Englisch, dann die weiteren. Deutsch lässt sich nur abschalten, wenn mindestens eine andere Sprache an ist. Übersetzung und Stimme laufen lokal; beim ersten Aktivieren werden Stimme und Übersetzungsmodell einmalig geladen. Maschinelle Übersetzungen bitte mit der Tonprobe prüfen.')}</p>
+      <p>{tx('Jede aktivierte Sprache wird nacheinander angesagt, zuerst Deutsch, dann Englisch, dann die weiteren. Deutsch lässt sich nur abschalten, wenn mindestens eine andere Sprache an ist. Maschinelle Übersetzungen bitte mit der Tonprobe prüfen.')}</p>
       <div className="announcement-language-grid">
         {(()=>{const english=saved.englishEnabled!==false,others=english||(saved.extraLanguages?.length??0)>0,german=saved.germanEnabled!==false||!others;
           return <>

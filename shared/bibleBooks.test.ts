@@ -12,3 +12,10 @@ it('writes Bible book names out in full',()=>{
  expect(expandBibleReference('Jona 2,3')).toBe('Jona 2,3');
  expect(expandBibleReference('Vaterunser')).toBe('Vaterunser');
 });
+import {expandBibleReferencesInText} from './bibleBooks';
+it('writes abbreviated references inside text out in full',()=>{
+ expect(expandBibleReferencesInText('Siehe, ich mache alles neu! (Offb 21,5)')).toBe('Siehe, ich mache alles neu! (Offenbarung 21,5)');
+ expect(expandBibleReferencesInText('Jahreslosung Offb. 21,5 und 1.Joh 4,16')).toBe('Jahreslosung Offenbarung 21,5 und 1. Johannes 4,16');
+ expect(expandBibleReferencesInText('Am 5. Mai um 10,30 Uhr')).toBe('Am 5. Mai um 10,30 Uhr');
+ expect(expandBibleReferencesInText('Ps 23,1')).toBe('Psalm 23,1');
+});

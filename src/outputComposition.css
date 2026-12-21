@@ -104,3 +104,10 @@
 .weather-warning-english{margin-top:.6em;padding-top:.5em;border-top:1px solid rgba(255,255,255,.35);opacity:.92}.weather-warning-english strong{display:block}
 .announcement-banner{position:relative}
 .announcement-banner[data-reduced-motion=true] .banner-static{padding-inline:1.5cqw}
+/* 0.99.56: lower third (Bauchbinde) on LIVESTREAM. */
+.lower-third{position:absolute;z-index:40;left:5cqw;bottom:6.5cqw;max-width:62cqw;pointer-events:none}
+.lower-third-bar{display:flex;flex-direction:column;gap:.35cqw;padding:1.1cqw 2cqw 1.2cqw 1.7cqw;background:rgba(14,22,28,.86);color:#fff;border-left:.45cqw solid #608f9a;border-radius:.3cqw;box-shadow:0 .6cqw 2cqw rgba(0,0,0,.35);font-family:Inter,system-ui,sans-serif;animation:lower-third-in .7s cubic-bezier(.2,.9,.25,1) both}
+.lower-third-bar strong{font-size:2.3cqw;font-weight:700;line-height:1.15}
+.lower-third-bar span{font-size:1.45cqw;font-weight:500;opacity:.85}
+@keyframes lower-third-in{from{opacity:0;transform:translateX(-3cqw)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.lower-third-bar{animation:none}}

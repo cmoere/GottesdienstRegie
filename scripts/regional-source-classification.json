@@ -16529,6 +16529,84 @@
       "context": "CallExpression",
       "text": "Für die Meldungsfolie {value1} im Gottesdienst ist keine gültige Meldung ausgewählt. Sie wird übersprungen.",
       "reason": "2026-10-29: Explicit copy(source, values) callback resolves an authored operator resource. App passes current useI18n().tx through LiveEngine.preflight/startLiveSession and the pure preflight/status helper; default sourceCopy preserves legacy German callers. Source and placeholders are pack-validated; output data/guard decisions are unchanged. 2026-12-21 (0.99.54): fixed announcement slide in the service; German source is also a v98 template."
+    },
+    "source.319170f0331646bc8307.1": {
+      "source": "src/followAlong.tsx",
+      "context": "property:source",
+      "text": "Die Bibel",
+      "reason": "2026-12-21 (0.99.56): source line for Bible texts on visitor outputs (lower third, read-along page); fixed German like the Bible text."
+    },
+    "source.dd480c2283a6f23626f5.1": {
+      "source": "src/localSlides/LocalSlideDraftDialog.tsx",
+      "context": "CallExpression",
+      "text": "Die Folien-KI ist derzeit nicht verfügbar.",
+      "reason": "Reviewed deferred error copy: stored as source text, rendered exclusively through tx(error), mapping exactly to ui.v97AiUnavailable in all31 packs. Source is also inventoried through that regional resource key. 2026-12-21 (0.99.56): wording without \"lokal\"; the v97 template carries the same text."
+    },
+    "source.dd480c2283a6f23626f5.2": {
+      "source": "src/localSlides/LocalSlideDraftDialog.tsx",
+      "context": "CallExpression",
+      "text": "Die Folien-KI ist derzeit nicht verfügbar.",
+      "reason": "Reviewed deferred error copy: stored as source text, rendered exclusively through tx(error), mapping exactly to ui.v97AiUnavailable in all31 packs. Source is also inventoried through that regional resource key. 2026-12-21 (0.99.56): wording without \"lokal\"; the v97 template carries the same text."
+    },
+    "source.10623137c08ebbf26d1c.1": {
+      "source": "src/lowerThird.tsx",
+      "context": "property:subtitle",
+      "text": "Die Bibel",
+      "reason": "2026-12-21 (0.99.56): source line for Bible texts on visitor outputs (lower third, read-along page); fixed German like the Bible text."
+    },
+    "source.2a5a3735e58eea0f0834.1": {
+      "source": "src/preferences.ts",
+      "context": "property:text",
+      "text": "Bitte verlassen Sie jetzt das Gebäude\nRuhig zum nächsten Notausgang gehen – den grünen Schildern folgen\nAufzüge nicht benutzen\nKindern und Menschen mit Einschränkungen helfen\nTreffpunkt: Sammelstelle vor dem Gebäude\nDen Anweisungen der Ordner folgen",
+      "reason": "2026-12-07: Default texts of the fire and lockdown alarm quick screens are editable visitor output content (German with English alternate by design); quick screen names are canonical saved names localized for operators via operatorQuickScreenName. 2026-12-21 (0.99.56): new evacuation and threat wording; former defaults kept only to upgrade unchanged saved texts."
+    },
+    "source.1ef83a0c02e72d74f5b7.1": {
+      "source": "src/preferences.ts",
+      "context": "property:technicalIssueEnglishText",
+      "text": "Please leave the building now\nWalk calmly to the nearest emergency exit – follow the green signs\nDo not use the lifts\nHelp children and people with disabilities\nMeet at the assembly point outside\nFollow the stewards’ instructions",
+      "reason": "2026-12-07: Default texts of the fire and lockdown alarm quick screens are editable visitor output content (German with English alternate by design); quick screen names are canonical saved names localized for operators via operatorQuickScreenName. 2026-12-21 (0.99.56): new evacuation and threat wording; former defaults kept only to upgrade unchanged saved texts."
+    },
+    "source.9acb9ae203090bf6c9fd.1": {
+      "source": "src/preferences.ts",
+      "context": "property:text",
+      "text": "Bleiben Sie im Raum. Die Polizei ist alarmiert.\nTüren schließen, abschließen und verbarrikadieren\nVon Türen und Fenstern fernhalten, flach auf den Boden legen\nRuhig sein, Licht und Ton von Geräten aus, Handys lautlos\nDen Raum erst verlassen, wenn die Polizei es sagt",
+      "reason": "2026-12-07: Default texts of the fire and lockdown alarm quick screens are editable visitor output content (German with English alternate by design); quick screen names are canonical saved names localized for operators via operatorQuickScreenName. 2026-12-21 (0.99.56): new evacuation and threat wording; former defaults kept only to upgrade unchanged saved texts."
+    },
+    "source.b0f3ef4efa1f1665d608.1": {
+      "source": "src/preferences.ts",
+      "context": "property:technicalIssueEnglishText",
+      "text": "Stay in the room. The police have been alerted.\nClose, lock and barricade the doors\nKeep away from doors and windows, lie flat on the floor\nStay quiet, switch off lights and sound of devices, silence phones\nOnly leave when the police tell you to",
+      "reason": "2026-12-07: Default texts of the fire and lockdown alarm quick screens are editable visitor output content (German with English alternate by design); quick screen names are canonical saved names localized for operators via operatorQuickScreenName. 2026-12-21 (0.99.56): new evacuation and threat wording; former defaults kept only to upgrade unchanged saved texts."
+    },
+    "source.44fe6b1d893c9104aa40.1": {
+      "source": "src/preferences.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "FEUERALARM\nBitte verlassen Sie das Gebäude ruhig über die gekennzeichneten Notausgänge. Folgen Sie den Anweisungen der Ordner.",
+      "reason": "2026-12-07: Default texts of the fire and lockdown alarm quick screens are editable visitor output content (German with English alternate by design); quick screen names are canonical saved names localized for operators via operatorQuickScreenName. 2026-12-21 (0.99.56): new evacuation and threat wording; former defaults kept only to upgrade unchanged saved texts."
+    },
+    "source.31416bd8d8ef54e14192.1": {
+      "source": "src/preferences.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "FIRE ALARM\nPlease leave the building calmly through the marked emergency exits. Follow the stewards’ instructions.",
+      "reason": "2026-12-07: Default texts of the fire and lockdown alarm quick screens are editable visitor output content (German with English alternate by design); quick screen names are canonical saved names localized for operators via operatorQuickScreenName. 2026-12-21 (0.99.56): new evacuation and threat wording; former defaults kept only to upgrade unchanged saved texts."
+    },
+    "source.759962568aee091be13a.1": {
+      "source": "src/preferences.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "AMOKALARM\nRuhe bewahren. Türen schließen und verriegeln, von Türen und Fenstern fernhalten, in Deckung gehen. Handys lautlos. Den Raum erst auf Anweisung der Polizei verlassen.",
+      "reason": "2026-12-07: Default texts of the fire and lockdown alarm quick screens are editable visitor output content (German with English alternate by design); quick screen names are canonical saved names localized for operators via operatorQuickScreenName. 2026-12-21 (0.99.56): new evacuation and threat wording; former defaults kept only to upgrade unchanged saved texts."
+    },
+    "source.e700e88051ebf5a24d37.1": {
+      "source": "src/preferences.ts",
+      "context": "ArrayLiteralExpression",
+      "text": "LOCKDOWN ALERT\nStay calm. Close and lock the doors, keep away from doors and windows, take cover. Silence your phones. Only leave when the police tell you to.",
+      "reason": "2026-12-07: Default texts of the fire and lockdown alarm quick screens are editable visitor output content (German with English alternate by design); quick screen names are canonical saved names localized for operators via operatorQuickScreenName. 2026-12-21 (0.99.56): new evacuation and threat wording; former defaults kept only to upgrade unchanged saved texts."
+    },
+    "source.b9c2b8d30bc5394a3fc0.1": {
+      "source": "src/NowPlayingDesigner.tsx",
+      "context": "ArrayLiteralExpression",
+      "text": "QR-Code zu Shazam anzeigen (nur wenn Shazam den Song kennt)",
+      "reason": "2026-12-21 (0.99.56): Same property-toggle table rendered through tx(label); German/English template v9956b."
     }
   },
   "reviewedTechnicalFiles": {
@@ -16701,8 +16779,8 @@
       "reason": "Reviewed entire module: visitor announcement scroll composition, supplied public content and geometry only. No settings or other operator controls in this module. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/SlideRenderer.tsx": {
-      "sha256": "bc5e865474056da47871129f3df882c079dcef942aab0b4fcb04b7f7c33b4683",
-      "reason": "Reviewed 0.99.26 additions: typed visitor loop dispatch for sermons and PGB mottos only. Existing visitor content, geometry and media tokens retain their canonical presentation purpose; no operator controls were added here. Reviewed 2026-12-06 diff: only the local SocialNetworksView import and loop dispatch were added; no renderer-owned literal or geometry changed. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. Reviewed 2026-12-07 diff: only the text-runs import, a textDecoration style value and the ImportedTextContent wrapper that renders imported PowerPoint text runs; no operator-visible text was added. Reviewed 2026-12-07 diff: entrance-animation style (withEntrance, keyframe names), cssDropShadow conversion, ImageElement with crop/shape/outline and the vector-image hook; CSS tokens and identifiers only, no operator-visible text. 2026-12-08: Event table design now pages six rows per page instead of scrolling; only paging wiring changed, no new operator text. 2026-12-08b: Notice objects get a coloured text background, donation slide rendering added; no new operator text (visitor slide content and technical CSS only). 2026-12-08c: Song cover falls back to the symbol when the image cannot be loaded; no new text. 2026-12-08d: Default slide font is Inter; no new text. 2026-12-09: dispatch for the communion and service overview visitor slides only. 2026-12-21: typed dispatch of the automatic weather warning slide. 2026-12-21 (0.99.55): overlay elements (CCLI credit) render beside the body fallback; no new text."
+      "sha256": "1e154ba2b3d697b92c6872626d7c5f91f530a27ed2c4f419c34be1ae846814fd",
+      "reason": "Reviewed 0.99.26 additions: typed visitor loop dispatch for sermons and PGB mottos only. Existing visitor content, geometry and media tokens retain their canonical presentation purpose; no operator controls were added here. Reviewed 2026-12-06 diff: only the local SocialNetworksView import and loop dispatch were added; no renderer-owned literal or geometry changed. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. Reviewed 2026-12-07 diff: only the text-runs import, a textDecoration style value and the ImportedTextContent wrapper that renders imported PowerPoint text runs; no operator-visible text was added. Reviewed 2026-12-07 diff: entrance-animation style (withEntrance, keyframe names), cssDropShadow conversion, ImageElement with crop/shape/outline and the vector-image hook; CSS tokens and identifiers only, no operator-visible text. 2026-12-08: Event table design now pages six rows per page instead of scrolling; only paging wiring changed, no new operator text. 2026-12-08b: Notice objects get a coloured text background, donation slide rendering added; no new operator text (visitor slide content and technical CSS only). 2026-12-08c: Song cover falls back to the symbol when the image cannot be loaded; no new text. 2026-12-08d: Default slide font is Inter; no new text. 2026-12-09: dispatch for the communion and service overview visitor slides only. 2026-12-21: typed dispatch of the automatic weather warning slide. 2026-12-21 (0.99.55): overlay elements (CCLI credit) render beside the body fallback; no new text. 2026-12-21 (0.99.56): fill-in blanks and moving backgrounds; no new text. 2026-12-21 (0.99.56): Shazam QR on now-playing, event pages held at the end of a take; no new text."
     },
     "src/languageCatalog.ts": {
       "sha256": "f01c17273e48b2e62eabca71cd1a3f7b5c7d7fe69cc0c8a042f5df36006e7a31",
@@ -16773,16 +16851,16 @@
       "reason": "Public visitor-facing transit slide for the fixed Bielefeld stop, not operator copy. Route and stop names, displayed notices and source times must remain canonical across regional operator interfaces. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. Reviewed 2026-11-29: original quiz duration defaults and visitor matrix rendering; operator labels remain registered. 2026-12-21: any German stop and vehicle type icons; stop names, lines and destinations remain provider content and fixed German visitor labels like the other public slides."
     },
     "src/screenQuiz/ScreenQuizFrame.tsx": {
-      "sha256": "26f82e0e20db7ecf2cb3d62ff270e9cc5ab1226f7fd0cda131aeb65dc485c989",
-      "reason": "Isolated public visitor-content renderer for the unchanged original Screenquiz page and public countdown chip. iframe sandbox tokens and document/thumbnail descriptions are transport metadata; quiz content and public output copy stay canonical across regional operator interfaces. 2026-12-21: selectable question set, answer cards, countdown and „Richtige Antwort“ label (fixed German visitor label like the other public slides). 2026-12-21: visitor quiz slide with fixed German labels (Richtige Antwort, Allgemeinwissen, Zahlen & Fakten, Bibel & Kirche) like the German question content; not operator copy. 2026-12-21: no seconds counter; progress bar runs as before; quicker answer reveal. 2026-12-21 (0.99.54): numbers & facts badge names the World Bank as data source (visitor content, fixed German like the questions). 2026-12-21 (0.99.55): reveal label removed; answer count attribute only."
+      "sha256": "c49b3b8a9b0b3c5726e255595a0795058cabcdc2c81b7e9088f4098896e17e04",
+      "reason": "Isolated public visitor-content renderer for the unchanged original Screenquiz page and public countdown chip. iframe sandbox tokens and document/thumbnail descriptions are transport metadata; quiz content and public output copy stay canonical across regional operator interfaces. 2026-12-21: selectable question set, answer cards, countdown and „Richtige Antwort“ label (fixed German visitor label like the other public slides). 2026-12-21: visitor quiz slide with fixed German labels (Richtige Antwort, Allgemeinwissen, Zahlen & Fakten, Bibel & Kirche) like the German question content; not operator copy. 2026-12-21: no seconds counter; progress bar runs as before; quicker answer reveal. 2026-12-21 (0.99.54): numbers & facts badge names the World Bank as data source (visitor content, fixed German like the questions). 2026-12-21 (0.99.55): reveal label removed; answer count attribute only. 2026-12-21 (0.99.56): quiz holds the last answer at the end of a take; no new text."
     },
     "src/sermons/SermonView.tsx": {
       "sha256": "7fc8d9c8afa08739501347e679b236e46621e7a5acb6e0064b918a55abe0ef7f",
       "reason": "Visitor-only public sermon display and date formatting. The explicitly approved visitor content stays canonical German, independent of the operator regional interface. Public titles/speakers/passages/series are never translated as operator copy."
     },
     "src/losung/LosungView.tsx": {
-      "sha256": "db255fd98241b80c6c429897e1f5fcb3910771d1ee531b98acb9a69ac1bc9867",
-      "reason": "Visitor-only Bible motto and teaching display. Canonical German heading/teaching label and API Bible content are intentionally independent of operator regional language; no operator controls. 2026-12-21 (0.99.55): references are written with full book names; no new text."
+      "sha256": "05940dcbac9bae43b79642de838ffda27bed56d213e067c1aedfefbc3b1bc7cd",
+      "reason": "Visitor-only Bible motto and teaching display. Canonical German heading/teaching label and API Bible content are intentionally independent of operator regional language; no operator controls. 2026-12-21 (0.99.55): references are written with full book names; no new text. 2026-12-21 (0.99.56): Bible references written out; existing visitor label unchanged."
     },
     "electron/externalLoop/losung.ts": {
       "sha256": "2b1db41c66fefb37633e0763ad801192dfde878e4f6093ec42757d4dd2137420",
@@ -16905,8 +16983,8 @@
       "reason": "2026-12-21: Vector pictograms in the style of the official DWD warning icons: SVG geometry, DWD colour values and accessible German labels of the official warning types (visitor content like the DWD texts); never operator copy."
     },
     "src/screenQuiz/catalog.ts": {
-      "sha256": "41533b64d06618342a386406d3a040906534d55b9217ed613aa2424625b97a51",
-      "reason": "Question deck selection for the screen quiz. Only technical log tags (console error codes); questions come from community data or are generated at runtime from World Bank open data."
+      "sha256": "564a70af7ae769677ca7b0ecd6cdc4f65a9e0788e78dfce5dcac30cd0e425eee",
+      "reason": "Question deck selection for the screen quiz. Only technical log tags (console error codes); questions come from community data or are generated at runtime from World Bank open data. 2026-12-21 (0.99.56): take duration stored with the quiz take; ids only."
     },
     "src/localSlides/draftInsertion.ts": {
       "sha256": "69ec85064b61dd8baebbd90e817947efeaabb98d99d07549d2d72fd628d14a85",
@@ -16915,6 +16993,42 @@
     "src/songCcli.ts": {
       "sha256": "eee89360847db972927ca8981f69468e6c4adda6a663c5d0ce121ba0b82a2522",
       "reason": "CCLI credit line on song slides (visitor content, fixed German credit format with the CCLI terms \"CCLI-Liednummer\"/\"CCLI-Lizenz\"); element name, font and CSS shadow are technical."
+    },
+    "src/AlarmQuickScreen.tsx": {
+      "sha256": "5ac80c3adeb2e1afe5b5db26bd89a8f4e926f329166f77fdf971566a9101e725",
+      "reason": "2026-12-21 (0.99.56): emergency screens for visitors with fixed German/English wording that alternates every 8 s (like the alarm defaults); SVG path data of the pictograms is technical."
+    },
+    "src/motionBackgrounds.tsx": {
+      "sha256": "bbb820ecf4a32f1f9beb153dd03c53d926ef886d37d8caf4e15dcc51c9ca98b0",
+      "reason": "Ids and German reference labels of CSS moving backgrounds; the editor shows its own translated labels."
+    },
+    "electron/FollowAlongServer.ts": {
+      "sha256": "3fd18e9dbb2a4ea195e3d862c62778b98ea29ea588987b3a691f0c64c6dd7b2b",
+      "reason": "HTTP methods, headers and a plain 404 body of the read-only visitor page server; never shown in the operator interface."
+    },
+    "electron/followAlongPage.ts": {
+      "sha256": "1e2144d1f55541b80f9263ac7f55d5612e7f665df37407f06b3368f5d9013b5c",
+      "reason": "Visitor page for reading along on phones (visitor content in German, like the slides it shows)."
+    },
+    "src/LiveAnnotations.tsx": {
+      "sha256": "7aad52736e5c7f778d219b6b07f33c69819d78c0ea87d46ffceea6f2cd1ee048",
+      "reason": "2026-12-21 (0.99.56): SVG path data for highlighter, underline, check, cross and star drawing tools; no visible text."
+    },
+    "src/ShazamQr.tsx": {
+      "sha256": "7dff26a5971bba5e5e7686b9c96fadf4a31cb6ab1b9b807de1065a0b8e2483df",
+      "reason": "2026-12-21 (0.99.56): brand name Shazam beside the QR code on the music slide; product name, not translated."
+    },
+    "src/announcements/AnnouncementRun.ts": {
+      "sha256": "fe0ca33abea0a43afcf1ea88a467748f6d8e52099601cf74ab7c716887fc4582",
+      "reason": "2026-12-21 (0.99.56): internal error code for a missing English source; never shown as text."
+    },
+    "electron/RemotePage.ts": {
+      "sha256": "f08234ca8218fbd7e9816d8c8fc64ea824aa3e5b7f7d0fd46eec8f04652f87c4",
+      "reason": "2026-12-21 (0.99.56): web monitor page (visitor/helper devices with own DE/EN labels): theme button, fullscreen key, new drawing tools, announcement queue."
+    },
+    "electron/shazamLookup.ts": {
+      "sha256": "5cdd16ec39f207088cf018f52a788ebd6e0708cd74fc512c17dca6e0047b50c3",
+      "reason": "Normalisation form and query joining for the iTunes search used to find the Shazam song id; never shown."
     }
   }
 }

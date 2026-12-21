@@ -24,6 +24,15 @@ export function NextPreviewOutput() {
     if (document.querySelectorAll('.powerpoint-static-preview img').length >= originalCount) break;
     await new Promise(resolve => setTimeout(resolve, 30));
    }
+   // Videos would otherwise stay empty (only the slide colour): load their first picture before the capture.
+   await Promise.all([...document.querySelectorAll('video')].map(video => new Promise<void>(resolve => {
+    const done = () => resolve();
+    video.preload = 'auto';video.muted = true;
+    if (video.readyState >= 2) {done();return}
+    const timer = setTimeout(done, 2500);
+    video.addEventListener('loadeddata', () => {clearTimeout(timer);try {video.currentTime = Math.min(0.5, (video.duration || 1) / 2);} catch {/* ignore */}video.addEventListener('seeked', done, {once: true});setTimeout(done, 600);}, {once: true});
+    video.load();
+   })));
    await Promise.all([...document.images].map(async image => {
     image.loading = 'eager';
     await image.decode().catch(() => {});

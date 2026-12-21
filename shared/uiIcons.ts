@@ -65,6 +65,8 @@ import {
   Snowflake,
   Wind,
   Sun,
+  Moon,
+  MonitorUp,
   CloudAlert,
   CloudCheck,
   CloudDownload,
@@ -408,6 +410,9 @@ export const uiIcons: Record<string, IconNode> = {
   screen_share: ScreenShare,
   screen_share_off: ScreenShareOff,
   eraser: Eraser,
+  light_mode: Sun,
+  dark_mode: Moon,
+  monitor_up: MonitorUp,
 };
 
 export const uiIconAttributes = {

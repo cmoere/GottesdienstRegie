@@ -16,4 +16,6 @@ export function normalizeQuizQuestions(raw:unknown):QuizQuestion[]{
  const url=quizLink(v.url??v.URL??v.link??v.Link??v.quelle??v.Quelle??v.source);
  return[{id:String(v.id??id).slice(0,100),frage,antworten,richtig,erklärung:String(v.erklärung??v.erklaerung??'').slice(0,2000),url}];}).slice(0,100);
 }
-export function quizPhase(questions:QuizQuestion[],elapsedMs:number){const elapsed=Math.max(0,Number.isFinite(elapsedMs)?elapsedMs:0),phase=elapsed%30000;return{question:questions[Math.floor(elapsed/30000)%questions.length],elapsed:phase,answer:phase>=17000,highlight:phase>=13500,progress:Math.min(1,phase/17000)}};
+/** totalMs: length of the take. A remainder of a few seconds after the last full question would show the next
+ *  question for a moment just before the slide changes; the last answer is held instead. */
+export function quizPhase(questions:QuizQuestion[],elapsedMs:number,totalMs?:number){const raw=Math.max(0,Number.isFinite(elapsedMs)?elapsedMs:0),full=totalMs&&totalMs>=30000?Math.floor(totalMs/30000)*30000:0,elapsed=full&&totalMs!-full<8000?Math.min(raw,full-1):raw,phase=elapsed%30000;return{round:Math.floor(elapsed/30000),question:questions[Math.floor(elapsed/30000)%questions.length],elapsed:phase,answer:phase>=17000,highlight:phase>=13500,progress:Math.min(1,phase/17000)}};

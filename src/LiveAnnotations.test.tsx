@@ -10,3 +10,11 @@ it('clears marks at take changes and refuses a delayed command from the old take
  act(()=>receive(payload));expect(useLiveAnnotations.getState().state?.strokes).toHaveLength(1);
  act(()=>usePresentation.setState({liveSlideId:'two',liveTakenAtMs:2}));expect(useLiveAnnotations.getState().state).toBeNull();act(()=>receive(payload));expect(useLiveAnnotations.getState().state).toBeNull();expect(send).toHaveBeenLastCalledWith(null);
 });
+
+import {readAnnotationStroke as readStrokeV56} from '../shared/liveAnnotations';
+it('accepts the new preacher tools: highlighter freehand, check, cross, star and underline as two points',()=>{
+ const base={id:'a1',color:'#ff3b30',width:.004};
+ expect(readStrokeV56({...base,tool:'highlighter',points:[{x:.1,y:.1},{x:.2,y:.2},{x:.3,y:.2}]})).toBeTruthy();
+ for(const tool of ['check','cross','star','underline'])expect(readStrokeV56({...base,tool,points:[{x:.1,y:.1},{x:.2,y:.2}]}),tool).toBeTruthy();
+ expect(readStrokeV56({...base,tool:'check',points:[{x:.1,y:.1},{x:.2,y:.2},{x:.3,y:.3}]})).toBeUndefined();
+});

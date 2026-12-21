@@ -1,6 +1,6 @@
 import type {AnnouncementPlacement, AnnouncementPriority, AnnouncementCategory} from '../loopData';
 import {announcementRuns,announcementRunsText} from '../announcementRichText';
-import {selectSpeechText,speechPlainText} from '../announcements/textSelection';
+import {selectEnglishSpeechText,selectSpeechText,speechPlainText} from '../announcements/textSelection';
 import type {SpokenAnnouncement} from '../announcements/types';
 
 export type RawAnnouncement={messageId:string;[key:string]:unknown};
@@ -30,8 +30,9 @@ export class AnnouncementService {
       if('reason'in selected)return [];
       const priority=typeof raw.priority==='string'&&priorities.has(raw.priority)
         ?raw.priority as AnnouncementPriority:'normal';
-      return [{id:raw.messageId,title:speechPlainText(raw.titel),text:selected.text,
-        revision:JSON.stringify([raw.messageId,selected.text]),priority}];
+      const englishText=selectEnglishSpeechText(raw);
+      return [{id:raw.messageId,title:speechPlainText(raw.titel),text:selected.text,...(englishText?{englishText}:{}),
+        revision:JSON.stringify([raw.messageId,selected.text,englishText??'']),priority}];
     }).sort((a,b)=>rank[a.priority]-rank[b.priority]||(a.id<b.id?-1:a.id>b.id?1:0));
   }
   /** Manual special announcements: every public, current message that is released for any announcement target
@@ -47,7 +48,8 @@ export class AnnouncementService {
       const text='text'in selected?selected.text:[title.replace(/[:：.]\s*$/u,''),body].filter(Boolean).join('. ');
       if(!text||[...text].length>10_000)return [];
       const priority=typeof raw.priority==='string'&&priorities.has(raw.priority)?raw.priority as AnnouncementPriority:'normal';
-      return [{id:raw.messageId,title,text,revision:JSON.stringify([raw.messageId,text]),priority}];
+      const englishText=selectEnglishSpeechText(raw);
+      return [{id:raw.messageId,title,text,...(englishText?{englishText}:{}),revision:JSON.stringify([raw.messageId,text,englishText??'']),priority}];
     });
     return [...regular,...extra].sort((a,b)=>rank[a.priority]-rank[b.priority]||(a.id<b.id?-1:a.id>b.id?1:0));
   }

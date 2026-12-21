@@ -47,8 +47,8 @@ export function SpecialAnnouncementsPanel({value,rows,onSave,disabled,canPlay=tr
     {row&&<button type="button" disabled={disabled||busy||manual} onClick={()=>void store(true)}>{tx('Sonderansage löschen')}</button>}
    </div>
   </>}
-  <p>{tx('Jede Ansage wird zuerst auf Deutsch und danach auf Englisch abgespielt. Fehlende englische Texte werden lokal übersetzt.')}</p>
-  {row&&<div className="special-announcement-preview"><p lang="de"><strong>Deutsch</strong><br/>{row.text}</p><p lang="en"><strong>English</strong><br/>{row.englishText||tx('Der englische Text wird vor der Wiedergabe lokal vorbereitet.')}</p></div>}
+  <p>{tx('Jede Ansage wird zuerst auf Deutsch und danach auf Englisch abgespielt. Fehlende englische Texte werden automatisch übersetzt.')}</p>
+  {row&&<div className="special-announcement-preview"><p lang="de"><strong>Deutsch</strong><br/>{row.text}</p>{row.englishText&&<p lang="en"><strong>English</strong>{kind==='message'&&<small className="special-announcement-source"> · {tx('Englische Fassung aus Firebase')}</small>}<br/>{row.englishText}</p>}</div>}
   {dirty&&<p role="note">{tx('Bitte Änderungen vor dem Abspielen speichern.')}</p>}
   <div className="announcement-test-actions">
    <button type="button" disabled={disabled||busy||!canPlay||!row||Boolean(dirty)||manual||speaking||testing} onClick={()=>void play()}>{tx('Sonderansage abspielen')}</button>

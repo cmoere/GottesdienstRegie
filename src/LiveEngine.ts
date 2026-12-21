@@ -116,7 +116,7 @@ export class LiveEngine{
       const liveSection:BannerContext['liveSection']=type==='preLoop'||type==='preProgram'?'pre':type==='postLoop'?'post':type==='warmup'?'warmup':type==='service'?'service':'other';
       take={countdownStartedAtMs:(item?arrivalCountdownClock(state,item,slide,Date.now())?.startedAtMs:undefined)??(state.liveSlideId===slide.id?state.liveTakenAtMs??presentAtMs:presentAtMs),serviceCountdownAtMs:prepareServiceCountdown({enabled:usePreferences.getState().showServiceCountdown,sectionId:item?.sectionId??'',eventKey:state.eventLink?.eventKey,date:state.date,serviceTime:state.serviceTime},getCommunityRuntimeSnapshot().events),bannerContext:{liveSection,countdownActive:item?.type==='countdown'||item?.type==='loopCountdown'}};
       if(info)take.sectionInfo={...info,title:info.showTitle?(slide.title.trim()||item?.title||""):""};
-      if(rendered.elements.some(e=>e.properties.loopType==='screenQuiz'||e.properties.screenQuiz===true))take.quiz=quizTakeProperties(take.countdownStartedAtMs,quizSource(item?.type==='screenQuiz'?item.metadata.screenQuizSource:undefined));
+      if(rendered.elements.some(e=>e.properties.loopType==='screenQuiz'||e.properties.screenQuiz===true))take.quiz=quizTakeProperties(take.countdownStartedAtMs,quizSource(item?.type==='screenQuiz'?item.metadata.screenQuizSource:undefined),Number(slide.timing?.durationSeconds)>0?Number(slide.timing!.durationSeconds)*1000:undefined);
       this.takeMetadata.set(slide.id,take);
     }
     const prepared=take.quiz?{...rendered,elements:rendered.elements.map(e=>e.properties.loopType==='screenQuiz'||e.properties.screenQuiz===true?{...e,properties:{...e.properties,...take!.quiz}}:e)}:rendered;

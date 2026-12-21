@@ -64,5 +64,6 @@ export function losungEntryDuration(entry:LosungEntry):number{return Math.max(10
 export function losungMinimumDuration(payload:LosungPayload,seconds:number):number{return Math.max(seconds*1000,payload.entries.reduce((sum,entry)=>sum+losungEntryDuration(entry),0))}
 export function losungEntryAt(payload:LosungPayload,seconds:number,elapsed:number):LosungEntry{
  const duration=losungMinimumDuration(payload,seconds),extra=(duration-payload.entries.reduce((sum,e)=>sum+losungEntryDuration(e),0))/payload.entries.length;
- let time=Math.max(0,elapsed)%duration;for(const entry of payload.entries){time-=losungEntryDuration(entry)+extra;if(time<0)return entry}return payload.entries[payload.entries.length-1];
+ // After the last entry the slide holds it until the take changes (no jump back to the first entry).
+ let time=Math.min(Math.max(0,elapsed),duration-1);for(const entry of payload.entries){time-=losungEntryDuration(entry)+extra;if(time<0)return entry}return payload.entries[payload.entries.length-1];
 }

@@ -12,8 +12,8 @@ export function ScreenQuizFrame({staticPreview=false,countdown,properties={},sta
  const catalog=useSyncExternalStore(subscribeQuizQuestions,getQuizQuestions),statistics=useSyncExternalStore(subscribeQuizQuestions,getStatisticsQuizQuestions),[fallback]=useState(()=>AppClock.now().getTime()),[now,setNow]=useState(()=>AppClock.now().getTime());
  const start=Number(properties.screenQuizStartedAtMs??startedAtMs??fallback),deck=useMemo(()=>properties.screenQuizQuestionsJson!==undefined?readQuizTake(properties):quizDeck(quizSource(properties.screenQuizSource),catalog),[properties.screenQuizQuestionsJson,properties.screenQuizSource,catalog,statistics]);
  useEffect(()=>{if(staticPreview)return;setNow(AppClock.now().getTime());const timer=setInterval(()=>setNow(AppClock.now().getTime()),100);return()=>clearInterval(timer)},[staticPreview,start]);
- const state=quizPhase(deck,staticPreview?0:Math.max(0,now-start)),q=state.question;
- const round=q?`${q.id}-${Math.floor((staticPreview?0:Math.max(0,now-start))/30000)}`:'empty';
+ const total=Number(properties.screenQuizDurationMs),state=quizPhase(deck,staticPreview?0:Math.max(0,now-start),Number.isFinite(total)&&total>0?total:undefined),q=state.question;
+ const round=q?`${q.id}-${state.round}`:'empty';
  return <div className="screenquiz-original-frame screenquiz-native" data-quiz-phase={state.answer?'answer':'question'} data-static={staticPreview}>
   {q&&badge(q.id)?<div className="screenquiz-badge" key={"b"+badge(q.id)!.label}><UiIcon name={badge(q.id)!.icon}/><span>{badge(q.id)!.label}</span></div>:<img className="screenquiz-logo" src={logo} alt="Philippus Gemeinde"/>}
   {q?state.answer?<div className="screenquiz-answer-view" key={'a'+round}>

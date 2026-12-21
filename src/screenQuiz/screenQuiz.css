@@ -47,3 +47,5 @@
 /* Up to three answers (A, B, C) stand below each other instead of side by side. */
 .screenquiz-native .screenquiz-answers[data-count="2"],.screenquiz-native .screenquiz-answers[data-count="3"]{grid-template-columns:minmax(0,1fr);width:min(88cqw,120cqh)}
 .screenquiz-native .screenquiz-answers[data-count="2"] .screenquiz-answer,.screenquiz-native .screenquiz-answers[data-count="3"] .screenquiz-answer{animation-name:sq-answer-in}
+/* Up to three answers are centred on the slide. */
+.screenquiz-native .screenquiz-answers[data-count="2"],.screenquiz-native .screenquiz-answers[data-count="3"]{margin-inline:auto;justify-self:center;align-self:center}

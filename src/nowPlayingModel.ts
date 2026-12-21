@@ -42,6 +42,8 @@ export interface NowPlayingPresentationSettings {
   roundArtwork: boolean;
   showAlbum: boolean;
   showTitle: boolean;
+  /** QR code to the song on Shazam (only shown when Shazam knows the song). */
+  showShazam: boolean;
   showArtist: boolean;
   skipWhenIdle: boolean;
   textCase: NowPlayingTextCase;
@@ -59,6 +61,7 @@ const defaults: NowPlayingPresentationSettings = {
   roundArtwork: false,
   showAlbum: true,
   showTitle: true,
+  showShazam: false,
   showArtist: true,
   skipWhenIdle: true,
   textCase: "normal",
@@ -115,6 +118,7 @@ export function normalizeNowPlayingSettings(
     roundArtwork: value.roundArtwork === true,
     showAlbum: value.showAlbum !== false,
     showTitle: value.showTitle !== false,
+    showShazam: value.showShazam === true,
     showArtist: value.showArtist !== false,
     skipWhenIdle: value.skipWhenIdle !== false,
     textCase,

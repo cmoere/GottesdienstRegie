@@ -17,3 +17,10 @@ export function expandBibleReference(reference:string){
   const full=BOOKS[`${number??''}${abbr.toLowerCase()}`];return full?`${lead}${full}${/\s$/.test(whole)?'':' '}`.replace(/\s+$/,' '):whole;
  }).replace(/ {2,}/g,' ');
 }
+/** Expands abbreviated references inside running text, e.g. "… (Offb 21,5)" → "… (Offenbarung 21,5)".
+ *  Only a known abbreviation directly followed by chapter and verse is touched. */
+export function expandBibleReferencesInText(text:string){
+ return text.replace(/(^|[\s(„"'\[;,–-])([1-3])?\s?\.?\s?([A-Za-zÄÖÜäöüß]{2,6})\.?\s+(\d{1,3}[,:]\s?\d)/g,(whole,lead:string,number:string|undefined,abbr:string,rest:string)=>{
+  const full=BOOKS[`${number??''}${abbr.toLowerCase()}`];return full?`${lead}${full} ${rest}`:whole;
+ });
+}

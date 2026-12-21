@@ -34,3 +34,6 @@ it('offers more networks with their own brand symbols and recognises pasted link
  const view=render(<SocialNetworksView properties={{socialLinks:JSON.stringify([{platform:'instagram',url:'https://instagram.com/g'}])}}/>);
  expect(view.container.querySelector('[data-social-icon="instagram"] svg path')?.getAttribute('d')?.length).toBeGreaterThan(100);
 });
+
+import {detectSocialPlatform as detectLinktree} from './model';
+it('recognises Linktree links',()=>{expect(detectLinktree('https://linktr.ee/philippusgemeinde')).toBe('linktree');expect(detectLinktree('https://www.linktree.com/x')).toBe('linktree')});

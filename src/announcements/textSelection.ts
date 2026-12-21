@@ -13,6 +13,20 @@ export function speechPlainText(value:unknown):string {
     .replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim();
 }
 
+/** English announcement text maintained in the congregation data (Firebase), if any. Accepts the usual field names
+ *  of the administration (flat "…En" fields or nested language maps). Machine translation is used only without it. */
+const englishFields=['textDurchsageSaalscreenEn','textDurchsageManualEn','textDurchsageEn','durchsageTextEn','textDurchsageEnglish','textEn','textEnglish','englishText'];
+export function selectEnglishSpeechText(raw:RawAnnouncement):string|undefined{
+  for(const field of englishFields){const text=speechPlainText(raw[field]);if(text&&[...text].length<=10_000)return text}
+  for(const field of ['translations','textDurchsageTranslations','durchsageTranslations','textDurchsage']){
+    const map=raw[field];if(!map||typeof map!=='object'||Array.isArray(map))continue;
+    const value=(map as Record<string,unknown>).en??(map as Record<string,unknown>).english;
+    const text=typeof value==='string'?speechPlainText(value):value&&typeof value==='object'?speechPlainText((value as Record<string,unknown>).saalscreen??(value as Record<string,unknown>).text):'';
+    if(text&&[...text].length<=10_000)return text;
+  }
+  return undefined;
+}
+
 /** Modes come from admin-meldungen.js; the writer already materializes the text. */
 export function selectSpeechText(raw:RawAnnouncement):SpeechSelection {
   const nested=raw.durchsageTextMode;

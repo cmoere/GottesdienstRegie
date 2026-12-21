@@ -17,8 +17,18 @@ export interface QuickScreenConfig{id:string;type:QuickScreenType;name:string;en
 const screenTestQuickScreen:QuickScreenConfig={id:'screen-test',type:'screenTest',name:'Bildschirmtest',enabled:true,targets:['main'],testPattern:'bars',order:8};
 const technicalIssueQuickScreen:QuickScreenConfig={id:'technical-issue',type:'custom',name:'Technische Störung',text:'Technische Störung\nWir bitten um etwas Geduld.',enabled:true,targets:['main'],background:'#000000',order:7};
 /** Emergency screens for MAIN; texts stay editable in the quick screen settings. */
-export const fireAlarmQuickScreen:QuickScreenConfig={id:'fire-alarm',type:'fireAlarm',name:'Feueralarm',text:'FEUERALARM\nBitte verlassen Sie das Gebäude ruhig über die gekennzeichneten Notausgänge. Folgen Sie den Anweisungen der Ordner.',technicalIssueEnglishText:'FIRE ALARM\nPlease leave the building calmly through the marked emergency exits. Follow the stewards’ instructions.',enabled:true,targets:['main'],background:'#c8102e',order:9};
-export const amokAlarmQuickScreen:QuickScreenConfig={id:'amok-alarm',type:'amokAlarm',name:'Amokalarm',text:'AMOKALARM\nRuhe bewahren. Türen schließen und verriegeln, von Türen und Fenstern fernhalten, in Deckung gehen. Handys lautlos. Den Raum erst auf Anweisung der Polizei verlassen.',technicalIssueEnglishText:'LOCKDOWN ALERT\nStay calm. Close and lock the doors, keep away from doors and windows, take cover. Silence your phones. Only leave when the police tell you to.',enabled:true,targets:['main'],background:'#0b1f4d',order:10};
+/** Evacuation screen as in venues: escape-route green with the emergency-exit pictogram, short steps.
+ *  First line: headline; each further line: one step. */
+export const fireAlarmQuickScreen:QuickScreenConfig={id:'fire-alarm',type:'fireAlarm',name:'Feueralarm',text:'Bitte verlassen Sie jetzt das Gebäude\nRuhig zum nächsten Notausgang gehen – den grünen Schildern folgen\nAufzüge nicht benutzen\nKindern und Menschen mit Einschränkungen helfen\nTreffpunkt: Sammelstelle vor dem Gebäude\nDen Anweisungen der Ordner folgen',technicalIssueEnglishText:'Please leave the building now\nWalk calmly to the nearest emergency exit – follow the green signs\nDo not use the lifts\nHelp children and people with disabilities\nMeet at the assembly point outside\nFollow the stewards’ instructions',enabled:true,targets:['main'],background:'#00804a',order:9};
+/** Threat situation as police guidance recommends: plain words, no code word, dark and calm screen. */
+export const amokAlarmQuickScreen:QuickScreenConfig={id:'amok-alarm',type:'amokAlarm',name:'Amokalarm',text:'Bleiben Sie im Raum. Die Polizei ist alarmiert.\nTüren schließen, abschließen und verbarrikadieren\nVon Türen und Fenstern fernhalten, flach auf den Boden legen\nRuhig sein, Licht und Ton von Geräten aus, Handys lautlos\nDen Raum erst verlassen, wenn die Polizei es sagt',technicalIssueEnglishText:'Stay in the room. The police have been alerted.\nClose, lock and barricade the doors\nKeep away from doors and windows, lie flat on the floor\nStay quiet, switch off lights and sound of devices, silence phones\nOnly leave when the police tell you to',enabled:true,targets:['main'],background:'#111214',order:10};
+const previousAlarmTexts:Record<string,string[]>={'fire-alarm':['FEUERALARM\nBitte verlassen Sie das Gebäude ruhig über die gekennzeichneten Notausgänge. Folgen Sie den Anweisungen der Ordner.','FIRE ALARM\nPlease leave the building calmly through the marked emergency exits. Follow the stewards’ instructions.','#c8102e'],'amok-alarm':['AMOKALARM\nRuhe bewahren. Türen schließen und verriegeln, von Türen und Fenstern fernhalten, in Deckung gehen. Handys lautlos. Den Raum erst auf Anweisung der Polizei verlassen.','LOCKDOWN ALERT\nStay calm. Close and lock the doors, keep away from doors and windows, take cover. Silence your phones. Only leave when the police tell you to.','#0b1f4d']};
+/** Saved alarm screens that still carry the former default texts get the new ones; own texts stay untouched. */
+function upgradeAlarmTexts(quick:unknown):unknown{
+ if(!quick||typeof quick!=='object')return quick;const value=quick as QuickScreenConfig,previous=previousAlarmTexts[value.id];if(!previous)return quick;
+ const current=value.id==='fire-alarm'?fireAlarmQuickScreen:amokAlarmQuickScreen;
+ return{...value,...(value.text===previous[0]?{text:current.text}:{}),...(value.technicalIssueEnglishText===previous[1]?{technicalIssueEnglishText:current.technicalIssueEnglishText}:{}),...(value.background===previous[2]?{background:current.background}:{})};
+}
 const defaultQuickScreens:QuickScreenConfig[]=[
   {id:'logo',type:'logo',name:'Logo',enabled:true,targets:['main'],background:'#000000',order:0},
   {id:'black',type:'black',name:'Schwarz',enabled:true,targets:['main'],order:1},
@@ -69,6 +79,11 @@ export interface PreferencesState {
   weatherWarningsEnabled:boolean;
   /** CCLI mode: song credits (title, authors, copyright, CCLI song and licence number) on song slides. */
   ccli?:import('./songCcli').CcliSettings;
+  /** Visitors read along on their phones in the church Wi-Fi (off by default). */
+  followAlongEnabled?:boolean;
+  lowerThirds?:import('./lowerThird').LowerThirdSettings;
+  setLowerThirds:(value:import('./lowerThird').LowerThirdSettings)=>void;
+  setFollowAlongEnabled:(value:boolean)=>void;
   setCcli:(patch:Partial<import('./songCcli').CcliSettings>)=>void;
   setWeatherWarningsEnabled:(value:boolean)=>void;
   /** Adds a local English translation below official German warnings. */
@@ -159,8 +174,8 @@ export function migratePreferencesForV84(persisted:unknown){
   const previous=persisted&&typeof persisted==='object'&&!Array.isArray(persisted)
     ? persisted as Record<string,unknown> : {};
   const quickScreens=Array.isArray(previous.quickScreens)?previous.quickScreens:undefined;
-  const normalized=quickScreens?[...quickScreens]:undefined;
-  if(normalized)for(const item of [technicalIssueQuickScreen,screenTestQuickScreen,fireAlarmQuickScreen,amokAlarmQuickScreen])if(!normalized.some(quick=>quick?.id===item.id))normalized.push({...item,order:normalized.length});
+  const normalized=quickScreens?quickScreens.map(upgradeAlarmTexts) as typeof quickScreens:undefined;
+  if(normalized)for(const item of [technicalIssueQuickScreen,screenTestQuickScreen,fireAlarmQuickScreen,amokAlarmQuickScreen])if(!normalized.some(quick=>(quick as QuickScreenConfig|null)?.id===item.id))normalized.push({...item,order:normalized.length});
   // Slides now use Inter: the former default font Cera Pro becomes Inter.
   return {...previous,germanRegion:normalizeReleasedGermanRegion(previous.germanRegion),...(normalized?{quickScreens:normalized}:{}),...(previous.defaultFont==='Cera Pro'?{defaultFont:'Inter'}:{})};
 }
@@ -199,6 +214,8 @@ export const usePreferences=create<PreferencesState>()(persist(set=>({
   quickScreens:defaultQuickScreens,
   showServiceCountdown:false,
   weatherWarningsEnabled:true,
+  setFollowAlongEnabled:followAlongEnabled=>set({followAlongEnabled}),
+  setLowerThirds:lowerThirds=>set({lowerThirds}),
   setCcli:patch=>set(state=>({ccli:{...defaultCcliSettings,...state.ccli,...patch}})),
   setWeatherWarningsEnabled:weatherWarningsEnabled=>set({weatherWarningsEnabled}),
   setWeatherWarningsEnglish:weatherWarningsEnglish=>set({weatherWarningsEnglish}),

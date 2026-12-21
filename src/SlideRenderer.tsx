@@ -1,3 +1,6 @@
+import {renderClozeText} from './cloze';
+import {MotionBackground} from './motionBackgrounds';
+import {ShazamQr} from './ShazamQr';
 import {SocialNetworksView} from './socialNetworks/SocialNetworksView';
 import {WeatherWarningSlide} from './weatherWarnings/WeatherWarningSlide';
 import {DonationView} from './donation/DonationView';
@@ -583,7 +586,7 @@ function EventLoopElement({
     pageDurationMs=prepared.pageDurationMs??EVENT_TABLE_PAGE_MS,
     eventPage=Math.floor(elapsed/pageDurationMs),
     pages=settings.design==='table'?Array.from({length:Math.max(1,Math.ceil(allItems.length/EVENT_TABLE_ROWS_PER_PAGE))},(_,index)=>allItems.slice(index*EVENT_TABLE_ROWS_PER_PAGE,(index+1)*EVENT_TABLE_ROWS_PER_PAGE)):reducedMotion?paginateReducedMotionEvents(allItems,prepared.titleWidth):[],
-    items=settings.design==='table'||reducedMotion?(pages[eventPage%pages.length]??[]):allItems;
+    items=settings.design==='table'||reducedMotion?(pages[Math.min(eventPage,pages.length-1)]??[]):allItems;
   return (
     <div
       data-reduced-motion={reducedMotion}
@@ -595,7 +598,7 @@ function EventLoopElement({
       }}
     >
       {settings.design==="table"?(properties.eventHeaderVisible!==false&&<EventOverviewHeader/>):<small>NÄCHSTE VERANSTALTUNGEN</small>}
-      {settings.design==='table'?<EventOverviewTable key={eventPage%Math.max(1,pages.length)} items={items} elapsed={elapsed%pageDurationMs} reduced={reducedMotion}/>:<EventScrollViewport plan={prepared.plan} elapsed={elapsed} reduced={reducedMotion}><div className="event-loop-list">
+      {settings.design==='table'?<EventOverviewTable key={Math.min(eventPage,Math.max(0,pages.length-1))} items={items} elapsed={eventPage>=pages.length?pageDurationMs-1:elapsed%pageDurationMs} reduced={reducedMotion}/>:<EventScrollViewport plan={prepared.plan} elapsed={elapsed} reduced={reducedMotion}><div className="event-loop-list">
         {items.map((event, index) => (
           <article key={`${event.title}:${event.details}:${index}`}>
             <b>{String("eventNumber" in event?event.eventNumber:index + 1).padStart(2, "0")}</b>
@@ -607,7 +610,7 @@ function EventLoopElement({
         ))}
       </div></EventScrollViewport>}
       {!items.length && <strong>Keine kommenden Veranstaltungen</strong>}
-      {settings.design==="table"&&<EventOverviewFooter page={pages.length?eventPage%pages.length+1:1} total={pages.length} seconds={Math.ceil((pageDurationMs-elapsed%pageDurationMs)/1000)}/>}
+      {settings.design==="table"&&<EventOverviewFooter page={pages.length?Math.min(eventPage,pages.length-1)+1:1} total={pages.length} seconds={Math.ceil((pageDurationMs-elapsed%pageDurationMs)/1000)}/>}
     </div>
   );
 }
@@ -687,6 +690,7 @@ function NowPlayingLoopElement({
         )}
         {settings.showAlbum && live.album && <em>{caseText(live.album)}</em>}
       </div>
+      {settings.showShazam && live.active && live.title && <ShazamQr title={live.title} artist={live.artist}/>}
       <i className="now-playing-bars">
         {levels.slice(0, 4).map((level, index) => (
           <b key={index} style={{ height: `${Math.max(12, level * 100)}%` }} />
@@ -743,6 +747,7 @@ export const SlideRenderer=memo(function SlideRenderer({
           transform: `rotate(${slide.backgroundRotation ?? 0}deg) scale(${slide.backgroundBlur ? 1.06 : 1})`,
         }}
       />
+      {slide.motionBackground&&!slide.backgroundImage&&<MotionBackground id={slide.motionBackground} still={mode==='thumbnail'||mode==='editor'}/>}
       {hasVisibleElements ? (
         slide.elements
           .slice()
@@ -754,7 +759,7 @@ export const SlideRenderer=memo(function SlideRenderer({
         <>
         <div className="slide-renderer-fallback">
           <strong>{slide.title}</strong>
-          <p>{fallbackText}</p>
+          <p>{renderClozeText(fallbackText,slide.clozeRevealed)}</p>
         </div>
         {slide.elements?.filter(element=>element.visible&&element.properties.overlay===true).map(element=><RenderElement key={element.id} element={element} mode={mode} startedAtMs={startedAtMs}/>)}
         </>
@@ -766,7 +771,7 @@ export const SlideRenderer=memo(function SlideRenderer({
 /** Plain element text, or the formatted parts of an imported PowerPoint text while the text is unchanged. */
 function ImportedTextContent({properties}:{properties:SlideElement["properties"]}){
   const text=String(properties.text ?? ""),runs=useMemo(()=>readTextRuns(properties.textRuns,text),[properties.textRuns,text]);
-  return runs?<TextRunsContent runs={runs}/>:<>{text}</>;
+  return runs?<TextRunsContent runs={runs}/>:<>{renderClozeText(text,typeof properties.clozeRevealed==='number'?properties.clozeRevealed:undefined)}</>;
 }
 
 const ENTRANCE_EFFECTS=new Set(['fade','fly-left','fly-right','fly-top','fly-bottom','float-up','zoom','wipe-left','wipe-right','wipe-top','wipe-bottom','split']);

@@ -10,6 +10,7 @@ import {operatorSectionTitle} from '../shared/operatorTypography';
 import {BackgroundAudioController} from './BackgroundAudioController';
 import {LiveViewResetSettings} from './LiveViewResetSettings';
 import {UiIcon} from './icons/UiIcon';
+import { UpdateQuickButton } from "./UpdateQuickButton";
 import {NextPreviewOutput} from './NextPreviewOutput';
 import {EditorModeControl} from './EditorModeControl';
 import {SectionInfoSettings} from './SectionInfoSettings';
@@ -213,7 +214,11 @@ import {ServiceOnAirReminder} from './ServiceOnAirReminder';
 import {AnnouncementBannerSettings} from './AnnouncementBannerSettings';
 import {WeatherWarningSettings} from './weatherWarnings/WeatherWarningSettings';
 import {withCcliCredit} from './songCcli';
+import {withClozeReveal} from './cloze';
+import {expandBibleReference,expandBibleReferencesInText} from '../shared/bibleBooks';
+import {LowerThirdOverlay,LowerThirdSettingsPanel,lowerThirdFor} from './lowerThird';
 import {CcliSettingsPanel} from './CcliSettingsPanel';
+import {FollowAlongController,FollowAlongSettings} from './followAlong';
 import {AnnouncementSettings} from './announcements/AnnouncementSettings';
 import {HelpArticleView} from './help/HelpArticleView';
 import {helpScreenshot} from './help/helpAssets';
@@ -1784,7 +1789,7 @@ export function AddPopover({
       url = prompt(tx("URL für QR-Code"), "https://") ?? "";
       if (!url) return;
     } else if (type === "bibleVerse") {
-      body = prompt(tx("Bibelvers"), "Johannes 3,16") ?? "";
+      body = expandBibleReferencesInText(expandBibleReference(prompt(tx("Bibelvers"), "Johannes 3,16") ?? ""));
       if (!body) return;
     }
     if (!consumeInsertionGuard(`${loopSectionId}:${type}`)) return;
@@ -5800,6 +5805,8 @@ export function SettingsModal({
                   <AnnouncementBannerSettings />
                   <WeatherWarningSettings />
                   <CcliSettingsPanel />
+                  <FollowAlongSettings />
+                  <LowerThirdSettingsPanel />
                   <section className="settings-group"><h3>{tx("Hinweise offizieller Stellen")}</h3><p>{tx("Optionale, trackingfreie Hinweise offizieller Stellen für Vor- und Nachprogramm. Inhalte können nicht redaktionell verändert werden und sind standardmäßig deaktiviert.")}</p><label><input type="checkbox" checked={prefs.publicInterest.enabled} onChange={event=>prefs.setPublicInterest({enabled:event.target.checked})}/> {tx("Gemeinwohl-Hinweise aktivieren")}</label><label><input type="checkbox" checked={prefs.publicInterest.preLoop} onChange={event=>prefs.setPublicInterest({preLoop:event.target.checked})}/> {tx("Im Vorprogramm")}</label><label><input type="checkbox" checked={prefs.publicInterest.postLoop} onChange={event=>prefs.setPublicInterest({postLoop:event.target.checked})}/> {tx("Im Nachprogramm")}</label><label>{tx("Einblenddauer")} <input className="settings-number-input" type="number" min="8" max="30" value={prefs.publicInterest.durationSeconds} onChange={event=>prefs.setPublicInterest({durationSeconds:Number(event.target.value)})}/> {tx("Sekunden")}</label><label>{tx("Häufigkeit")}<select value={prefs.publicInterest.interval} onChange={event=>prefs.setPublicInterest({interval:Number(event.target.value) as 3|5|10})}><option value="3">{tx("Nach 3 Loop-Elementen")}</option><option value="5">{tx("Nach 5 Loop-Elementen")}</option><option value="10">{tx("Nach 10 Loop-Elementen")}</option></select></label><label><input type="checkbox" checked={prefs.publicInterest.showQr} onChange={event=>prefs.setPublicInterest({showQr:event.target.checked})}/> {tx("QR-Code zur offiziellen Quelle anzeigen")}</label></section>
                 </>
               ) : tab === "sermonRecording" ? (
@@ -7748,9 +7755,9 @@ export function AppShell({
       const output=item&&isAdvertising(item)?advertisingRuntime.take(item,base,state.liveTransitionRevision,AppClock.now().getTime()):isPostProgramSystemItem(item)?postProgramNoticeController.current.outputForTake(base,state.liveTransitionRevision):base;
       if(isPostProgramSystemItem(item))extendPostProgramProtection((output as import('./store').Slide&{postProgramRoomNotice?:{minDurationMs?:number}}).postProgramRoomNotice?.minDurationMs??60000);
       if(item?.sectionId!=='post')postProgramNoticeController.current.leavePostProgram();
-      if(output)void liveEngine.show(item?.type==='song'?withCcliCredit(item,output,usePreferences.getState().ccli):output);
+      if(output){const current=usePresentation.getState(),revealed=withClozeReveal(output,current.liveRevealStep??0),credited=item?.type==='song'?withCcliCredit(item,revealed,usePreferences.getState().ccli):revealed,lowerThird=item?lowerThirdFor(item,liveSlide,usePreferences.getState().lowerThirds,current.liveTakenAtMs??Date.now()):undefined;void liveEngine.show(lowerThird?{...credited,_lowerThird:lowerThird} as typeof credited:credited)}
     }
-  }, [state.liveTransitionRevision,state.liveSlideId,state.liveItemId,state.onAir,liveOutputItem?.slides,liveOutputItem?.metadata,liveOutputItem?.transitionDefault,liveOutputItem?.updatedAt,state.transitionDefault,state.lyricScrolling,songTranslationMode]);
+  }, [state.liveTransitionRevision,state.liveRevealStep,state.liveSlideId,state.liveItemId,state.onAir,liveOutputItem?.slides,liveOutputItem?.metadata,liveOutputItem?.transitionDefault,liveOutputItem?.updatedAt,state.transitionDefault,state.lyricScrolling,songTranslationMode]);
   useEffect(()=>{
     const reconcile=()=>{
       const current=usePresentation.getState(),item=current.items.find(entry=>entry.id===current.liveItemId);
@@ -9125,6 +9132,7 @@ export function AppShell({
       <TimingReportDialog/>
       <MidiController/>
       <SharedSettingsBridge/>
+      <FollowAlongController/>
       <SermonRecorder canSync={can('presentationLive')&&!session.localEmergency&&appMode.mode==='normal'}/>
       <SlideTimingRecorder quick={previewQuick} canSync={can('presentationLive')&&!session.localEmergency&&appMode.mode==='normal'}/>
       <ScreenSharingController/><LiveAnnotationsController quickActive={Boolean(previewQuick)}/><AdvertisingController/>
@@ -9224,6 +9232,7 @@ export function AppShell({
         >
           ?
         </button>
+        <UpdateQuickButton />
         <div className={`sync-control ${syncProgress.state}`}>
           <button
             className="menu-icon"
@@ -9535,6 +9544,7 @@ function Output() {
       className={`output ${quick?.type === "noText" ? "quick-no-text" : ""}`}
     >
       <OutputComposition serviceDelay={role==='main'&&outputAppMode.onAir?outputServiceDelay:null} hideServiceDelay={Boolean(quick&&quick.type!=='countdown')} sectionInfo={role==="main"&&(!quick||quick.type==="countdown")?(slide as import("./liveOutputPreview").LiveOutputSlide|null)?.sectionInfo:undefined} annotations={quick?null:outputAnnotations} announcementActive={announcementActive} weatherWarnings={role==='main'&&(!quick||quick.type==='countdown')?outputWeatherWarnings:null} hideCountdown={Boolean(quick)} serviceCountdownAtMs={role==='main'?(slide as import('./liveOutputPreview').LiveOutputSlide|null)?._serviceCountdownAtMs:undefined} banner={role==='main'&&quick?.type!=='screenTest'?outputBanner:null} testOverlay={<TestModeWatermark role={role} visible={outputAppMode.mode==='test'}/> }>
+      {role==='livestream'&&<LowerThirdOverlay value={(slide as (Slide&{_lowerThird?:import('./lowerThird').LowerThird})|null)?._lowerThird}/>}
       {slide && role==='stage' && songOutput ? <div className="stage-song-shell"><header className="stage-song-header"><span>STAGE</span><strong>{slide.title}</strong></header><section className="stage-song-current"><small>JETZT</small>{songOutput.showChords && songOutput.stageRows?.length ? <div className="stage-song-rows">{songOutput.stageRows.map((row,index)=><div className="stage-song-row" key={`${index}-${row.lyrics}`}><span className="stage-song-chords">{row.chords}</span><span>{row.lyrics}</span></div>)}</div> : <div className="stage-song-lyrics">{slide.body}</div>}</section>{songOutput.currentNext && <section className="stage-song-next"><small>ALS NÄCHSTES</small><div>{songOutput.next || '—'}</div></section>}</div> : renderedSlide && (
         lyricScroll && role==='main' ? <LyricScrollRenderer packet={lyricScroll} live/> : <TransitionStage
           slide={renderedSlide}

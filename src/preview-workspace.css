@@ -90,12 +90,24 @@
 @media(prefers-reduced-motion:reduce){.amen-v2 *,.amen-v2{animation:none!important}.amen-v2-word>span{color:#fff}}
 /* Fire alarm (red) and lockdown alarm (dark blue with yellow) quick screens. */
 .quick-overlay.alarm{display:grid!important;place-items:center!important;background:var(--quick-bg)!important;overflow:hidden;container-type:inline-size}
-.alarm-quick-screen{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqw;width:100%;height:100%;padding:5cqw 8cqw;text-align:center;font-family:Inter,"Segoe UI",system-ui,sans-serif;border:1.4cqw solid transparent}
-.alarm-quick-icon svg{width:11cqw;height:11cqw}
-.alarm-quick-screen h1{margin:0;font-size:9cqw;line-height:1;font-weight:900;letter-spacing:.03em}
-.alarm-quick-screen p{margin:0;max-width:78cqw;font-size:3.3cqw;line-height:1.3;font-weight:650;white-space:pre-line}
-.alarm-fire{color:#fff;background:#c8102e}
-.alarm-amok{color:#ffd400;background:#0b1f4d;border-color:#ffd400}.alarm-amok p{color:#fff}
+.alarm-quick-screen{box-sizing:border-box;position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4.5cqw;width:100%;height:100%;padding:5cqw 6cqw 7cqw;text-align:left;font-family:Inter,"Segoe UI",system-ui,sans-serif}
+.alarm-sign{display:grid;place-items:center}
+.alarm-fire .alarm-sign{width:30cqw;aspect-ratio:3/2;background:#fff;color:#00804a;border-radius:1.2cqw;padding:2cqw;box-sizing:border-box}
+.alarm-fire .alarm-sign svg{width:100%;height:100%}
+.alarm-amok .alarm-sign{width:15cqw;aspect-ratio:1;color:#f2b632}
+.alarm-amok .alarm-sign svg{width:100%;height:100%}
+.alarm-copy{display:flex;flex-direction:column;gap:1.6cqw;min-width:0}
+.alarm-kicker{font-size:1.9cqw;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.alarm-quick-screen h1{margin:0;font-size:5.4cqw;line-height:1.05;font-weight:900;letter-spacing:-.01em}
+.alarm-quick-screen ol{margin:.6cqw 0 0;padding:0;list-style:none;display:grid;gap:1cqw}
+.alarm-quick-screen li{display:grid;grid-template-columns:3.2cqw 1fr;gap:1.2cqw;align-items:baseline;font-size:2.55cqw;line-height:1.25;font-weight:650}
+.alarm-quick-screen li>span{display:inline-grid;place-items:center;width:3.2cqw;height:3.2cqw;border-radius:50%;font-size:1.7cqw;font-weight:800;transform:translateY(.25cqw)}
+.alarm-quick-screen footer{position:absolute;left:6cqw;right:6cqw;bottom:2.4cqw;font-size:1.7cqw;font-weight:700;letter-spacing:.06em;opacity:.85}
+.alarm-fire{color:#fff;background:#00804a}
+.alarm-fire li>span{background:#fff;color:#00804a}
+.alarm-amok{color:#f4f4f4;background:#111214}
+.alarm-amok .alarm-kicker{color:#f2b632}
+.alarm-amok li>span{background:#f2b632;color:#111214}
 /* Emergency screens stay completely still: no pulsing, blinking or entrance motion. */
 .alarm-quick-screen,.alarm-quick-screen *{animation:none!important;transition:none!important}
 .quick-overlay.alarm,.quick-overlay.alarm *{animation:none!important;transition:none!important}

@@ -203,6 +203,7 @@ export function NowPlayingDesigner({
             ["showArtist", "Interpret anzeigen"],
             ["showAlbum", "Album anzeigen"],
             ["skipWhenIdle", "Folie überspringen, wenn gerade nichts läuft"],
+            ["showShazam", "QR-Code zu Shazam anzeigen (nur wenn Shazam den Song kennt)"],
           ] as const
         ).map(([key, label]) => (
           <label className="setting-check" key={key}>
