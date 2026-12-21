@@ -34,7 +34,8 @@ const sections = {
 assert.equal(canInsertItemType('weather', sections.pre), true);
 assert.equal(canInsertItemType('weather', sections.post), true);
 assert.equal(canInsertItemType('weather', sections.service), false);
-assert.equal(canInsertItemType('announcement', sections.service), false);
+// 0.99.54: a Meldung may be placed in the service as one fixed, non-rotating announcement.
+assert.equal(canInsertItemType('announcement', sections.service), true);
 assert.equal(canInsertItemType('content', sections.service), true);
 assert.equal(canInsertItemType('content', sections.pre), true);
 assert.equal(allowedItemTypes(sections.service).includes('weather'), false);

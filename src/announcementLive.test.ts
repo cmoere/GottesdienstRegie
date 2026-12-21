@@ -115,3 +115,31 @@ it('does not show the same record on adjacent announcement elements when another
  const first=c.outputForTake(item,item.slides[0],1,now)!.title;expect(c.outputForTake(other,other.slides[0],2,now)!.title).not.toBe(first);
  c.setRecords([raw]);expect(c.outputForTake(item,item.slides[0],3,now)!.title).toBe(raw.titel);expect(c.outputForTake(other,other.slides[0],4,now)!.title).toBe(raw.titel);
 });
+
+it('shows one fixed selected message inside the service and never rotates there, while loops keep rotating',()=>{
+ const c=new AnnouncementLiveController();
+ // Message 'b' is not released for the pre loop but is a public hall-screen message: allowed as fixed service slide.
+ c.setRecords([raw,{...raw,messageId:'b',titel:'Gottesdienst-Hinweis',gottesdienstRegie:{loopTargets:{preLoop:false,postLoop:false}}}]);
+ const fixed=createServiceItem('announcement',{sectionId:'service',itemCategory:'loop',metadata:{announcementMessageId:'b'}});
+ expect([1,2,3].map(rev=>c.outputForTake(fixed,fixed.slides[0],rev,now)!.title)).toEqual(['Gottesdienst-Hinweis','Gottesdienst-Hinweis','Gottesdienst-Hinweis']);
+ const unselected=createServiceItem('announcement',{sectionId:'service',itemCategory:'loop'});
+ expect(c.hasEligible(unselected,now)).toBe(false);expect(c.outputForTake(unselected,unselected.slides[0],4,now)).toBeNull();
+ expect(c.outputForTake(item,item.slides[0],5,now)!.title).toBe(raw.titel);
+});
+
+it('shows the church logo in the top right of every announcement design',()=>{
+ const c=new AnnouncementLiveController();c.setRecords([raw]);
+ for(const design of ['classic','light','accent','split','green','silver','frame','footer']){
+  const designed=createServiceItem('announcement',{sectionId:'pre',itemCategory:'loop',metadata:{announcementDesign:design}});
+  const logo=c.outputForTake(designed,designed.slides[0],1,now)!.elements.find(element=>element.name==='Gemeindelogo');
+  expect(logo,design).toBeTruthy();expect(logo!.x+logo!.width).toBeGreaterThan(1800);expect(logo!.y).toBeLessThan(100);
+ }
+});
+
+import {canInsertItemType} from './itemPlacementPolicy';
+it('allows the announcement slide, and only it among loop elements, inside the service',()=>{
+ const service={id:'service',title:'GOTTESDIENST',order:2,type:'service',autoLoop:false,supportsLoopItems:false} as any;
+ expect(canInsertItemType('announcement',service)).toBe(true);
+ expect(canInsertItemType('birthday',service)).toBe(false);expect(canInsertItemType('weather',service)).toBe(false);
+ expect(announcementPlacement('pre')).toBe('preLoop');
+});

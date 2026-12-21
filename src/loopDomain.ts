@@ -79,6 +79,8 @@ export function canPlaceItem(item: LoopItemLike | null | undefined, targetSectio
   if (!item || !targetSection) return false;
   if(item.type==='socialNetworks'||item.type==='donation'||item.type==='communionOverview'||item.type==='serviceOverview'||item.type==='screenQuiz'||item.type==='sermons'||item.type==='losung')return loopSectionIds.has(targetSection.id)||targetSection.type==='preLoop'||targetSection.type==='postLoop';
   if(item.type==="siteMap")return loopSectionIds.has(targetSection.id);
+  // A fixed single announcement may also run inside the service; pre/post loops keep rotating.
+  if(item.type==='announcement'&&targetSection.id==='service')return true;
   if (!isLoopOnlyItem(item)) return true;
   return sectionSupportsLoopItems(targetSection);
 }

@@ -3,7 +3,7 @@ import {RoomService} from './RoomService';
 
 export type CommunityPreflightEvent={id?:string;eventKey?:string;veranstaltungsort?:unknown;locationType?:unknown;hybrid_vorort_typ?:unknown;raum?:unknown;ort?:unknown;ersatzortType?:unknown;ersatzort?:unknown};
 export type CommunityPreflightSnapshot={mode:'online'|'offline-cache'|'empty'|'error';updatedAt?:number;events:CommunityPreflightEvent[];rooms:unknown;announcements:Array<{id?:string;messageId?:string}>;loaded?:{events:boolean;rooms:boolean;announcements:boolean};postProgramPrepared?:boolean};
-export type CommunityLoopItem={id:string;type:string;target?:string};
+export type CommunityLoopItem={id:string;type:string;target?:string;messageId?:string};
 export interface CommunityPreflightResult{ready:boolean;warnings:string[];eventCount:number;roomCount:number;announcementCount:number;linkedEventResolved:boolean;currentRoomResolved:boolean;postProgramPrepared:boolean}
 
 const text=(value:unknown)=>typeof value==='string'?value.trim():'';
@@ -25,6 +25,11 @@ export function communityPreflight(snapshot:CommunityPreflightSnapshot,linkedEve
   const postProgramPrepared=snapshot.postProgramPrepared===true;
   if(!postProgramPrepared)warnings.push(copy("Die Nachprogramm-Raumanzeige ist noch nicht vorbereitet."));
   for(const item of loopItems){
+    if(item.type==='announcement'&&item.target==='service'){
+      const id=item.messageId??'';
+      if(!id||!snapshot.announcements.some(row=>row.messageId===id||row.id===id))warnings.push(copy("Für die Meldungsfolie {value1} im Gottesdienst ist keine gültige Meldung ausgewählt. Sie wird übersprungen.",{value1:String(item.id)}));
+      continue;
+    }
     const empty=item.type==='announcement'?snapshot.announcements.length===0:item.type==='event'?snapshot.events.length===0:false;
     if(empty)warnings.push(copy("Das optionale Loop-Element {value1} hat keine gültigen Inhalte und wird übersprungen.",{value1:String(item.id)}));
   }

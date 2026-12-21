@@ -27,7 +27,7 @@ it('provides a QR-size control and persists it per announcement element',()=>{
  expect(usePresentation.getState().items[0].metadata.announcementQrSize).toBe(360);
 });
 it('prepares a fixed sized QR and enough automatic time to read the entire scroll',()=>{
- const item=createServiceItem('announcement',{itemCategory:'loop',metadata:{announcementQrSize:360,announcementReadingSeconds:1}}),controller=new AnnouncementLiveController();
+ const item=createServiceItem('announcement',{sectionId:'pre',itemCategory:'loop',metadata:{announcementQrSize:360,announcementReadingSeconds:1}}),controller=new AnnouncementLiveController();
  controller.setRecords([{messageId:'long',titel:'Hinweis',textMeldung:'Vollständiger Meldungstext. '.repeat(200),status:'public',messageScreen:true,qrCode:true}]);
  const slide=controller.outputForTake(item,item.slides[0],1,new Date())!;
  expect(slide.elements.find(element=>element.type==='qr')?.width).toBe(360);

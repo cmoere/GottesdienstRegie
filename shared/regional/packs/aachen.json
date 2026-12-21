@@ -3348,7 +3348,16 @@
     "v9953_51b644c0b14d": "Screenquiz ist eine eigenständige Folie. MAIN und Vorschau zeigen dieselbe Runde.",
     "v9953_e06730e88c1b": "Gemeindefragen (aus den Gemeindedaten)",
     "v9953_603e7230bace": "Allgemeinwissen (Zahlen, Natur, Erdkunde, Geschichte)",
-    "v9953_db57e6f6c93b": "Bibel und Kirche"
+    "v9953_db57e6f6c93b": "Bibel und Kirche",
+    "v9954_6aeab39314e5": "Feste Meldung im Gottesdienst",
+    "v9954_0fe0f5a5be0a": "Angezeigte Meldung",
+    "v9954_df68be5260a8": "Bitte eine Meldung auswählen",
+    "v9954_82aac2086cc7": "Nicht mehr verfügbar",
+    "v9954_762fa5e7bda9": "Im Gottesdienst wechselt die Folie nicht durch: Wähle genau eine Meldung aus. Im Vor- und Nachprogramm laufen die Meldungen weiter nacheinander.",
+    "v9954_cdc63e495e0f": "Diese Meldung ist abgelaufen oder nicht mehr für den Saalscreen freigegeben. Die Folie wird übersprungen.",
+    "v9954_df327bbf1774": "Diese Meldung wird fest angezeigt.",
+    "v9954_f0ca2018a1c7": "Für die Meldungsfolie {value1} im Gottesdienst ist keine gültige Meldung ausgewählt. Sie wird übersprungen.",
+    "v9954_dbbc8316ac0d": "Zahlen und Fakten (Weltbank, täglich aktuell)"
   },
   "native": {
     "updateAvailableTitle": "En neue Version es do",

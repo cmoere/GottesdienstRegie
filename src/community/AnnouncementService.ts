@@ -93,6 +93,12 @@ export class AnnouncementService {
     });
   }
 
+  /** Messages that may be shown as one fixed announcement slide inside the service: every public, current
+   *  hall-screen message, independent of the pre/post loop targets. */
+  getForService(records:RawAnnouncement[],now=new Date()):PublicAnnouncement[]{
+    return records.filter(raw=>this.isPublicAndCurrent(raw,now)&&truthy(raw.messageScreen)&&Boolean(clean(raw.titel)||clean(raw.textMeldung)||clean(raw.beschreibung))).map(raw=>this.toPublic(raw)).sort((a,b)=>a.title.localeCompare(b.title,'de'));
+  }
+
   isEligible(raw:RawAnnouncement,now:Date,placement:AnnouncementPlacement):boolean{
     if(!this.isPublicAndCurrent(raw,now)||!truthy(raw.messageScreen))return false;
     const config=raw.gottesdienstRegie as {enabled?:unknown;loopTargets?:Record<string,unknown>}|undefined;

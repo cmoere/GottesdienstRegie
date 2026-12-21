@@ -1,21 +1,25 @@
 import {normalizeQuizQuestions,type QuizQuestion} from '../../shared/screenQuiz';
-import generalRaw from './generalQuestions.json';
-import faithRaw from './faithQuestions.json';
-/** Question set of a quiz slide: the congregation's own questions (community data), general knowledge in the style of
- *  screen-quiz services, Bible and church questions, or everything mixed. */
-export type QuizSource='gemeinde'|'allgemein'|'glaube'|'gemischt';
-export const quizSources:readonly QuizSource[]=['gemeinde','allgemein','glaube','gemischt'];
-export const quizSource=(value:unknown):QuizSource=>value==='allgemein'||value==='glaube'||value==='gemischt'?value:'gemeinde';
-const generalQuestions=normalizeQuizQuestions(generalRaw),faithQuestions=normalizeQuizQuestions(faithRaw);
-export const getGeneralQuizQuestions=()=>generalQuestions;
-export const getFaithQuizQuestions=()=>faithQuestions;
-const interleave=(...lists:QuizQuestion[][])=>{const mixed:QuizQuestion[]=[],length=Math.max(0,...lists.map(list=>list.length));for(let i=0;i<length;i++)for(const list of lists)if(list[i])mixed.push(list[i]);return mixed.slice(0,100)};
+/** Question set of a quiz slide: the congregation's own questions (community data), numbers & facts generated at
+ *  runtime from free World Bank open data (no questions are bundled in the source), or both mixed. */
+export type QuizSource='gemeinde'|'statistik'|'gemischt';
+export const quizSources:readonly QuizSource[]=['gemeinde','statistik','gemischt'];
+// Legacy values from 0.99.53 ('allgemein', 'glaube') map onto the remaining sources.
+export const quizSource=(value:unknown):QuizSource=>value==='statistik'||value==='allgemein'?'statistik':value==='gemischt'?'gemischt':'gemeinde';
+let statistics:QuizQuestion[]=[],statisticsInflight:Promise<void>|undefined,statisticsAt=0;
+export const getStatisticsQuizQuestions=()=>statistics;
+export function refreshStatisticsQuestions(force=false):Promise<void>{
+ if(statisticsInflight)return statisticsInflight;if(!force&&statistics.length&&Date.now()-statisticsAt<3600000)return Promise.resolve();
+ const api=window.desktop?.community?.statisticsQuiz;if(!api)return Promise.resolve();
+ statisticsInflight=api().then(raw=>{statistics=normalizeQuizQuestions(raw);statisticsAt=Date.now();listeners.forEach(fn=>fn())}).catch(error=>console.error('SCREEN_QUIZ_STATISTICS',error)).finally(()=>{statisticsInflight=undefined});return statisticsInflight;
+}
+/** Test hook: replace the runtime statistics questions. */
+export const setStatisticsQuizQuestions=(list:QuizQuestion[])=>{statistics=list;listeners.forEach(fn=>fn())};
+const interleave=(...lists:QuizQuestion[][])=>{const mixed:QuizQuestion[]=[],length=Math.max(0,...lists.map(list=>list.length));for(let i=0;i<length;i++)for(const list of lists)if(list[i])mixed.push(list[i]);return mixed};
 export function quizDeck(source:QuizSource,congregation:QuizQuestion[]=questions):QuizQuestion[]{
- if(source==='allgemein')return generalQuestions;
- if(source==='glaube')return faithQuestions;
- if(source==='gemischt')return interleave(congregation,generalQuestions,faithQuestions);
- // Without community questions (offline, none entered yet) the slide shows general questions instead of staying empty.
- return congregation.length?congregation:generalQuestions;
+ if(source==='statistik')return statistics;
+ if(source==='gemischt')return interleave(congregation,statistics);
+ // Without community questions (offline, none entered yet) the slide shows numbers & facts instead of staying empty.
+ return congregation.length?congregation:statistics;
 }
 let questions:QuizQuestion[]=[],loaded=false,inflight:Promise<void>|undefined,lastAt=0;
 const listeners=new Set<()=>void>();

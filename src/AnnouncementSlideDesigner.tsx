@@ -2,6 +2,31 @@ import {usePresentation,type ServiceItem} from './store';
 import {ANNOUNCEMENT_DESIGNS,announcementDesign} from './announcementDesign';
 import {ANNOUNCEMENT_CATEGORIES,announcementSettings} from './announcementSettings';
 import {useI18n} from './i18n';
+import {useEffect,useState} from 'react';
+import {AnnouncementService} from './community/AnnouncementService';
+import {getCommunityAnnouncementRecords,subscribeCommunityRuntime} from './community/communityRuntime';
+import {announcementPlainText,fixedAnnouncementId,isFixedAnnouncement} from './announcementLive';
+import {AppClock} from './community/AppClock';
+
+const service=new AnnouncementService();
+/** Messages that can be pinned to a Meldung slide inside the service. */
+function useServiceAnnouncements(){
+ const read=()=>service.getForService(getCommunityAnnouncementRecords(),AppClock.now());
+ const [rows,setRows]=useState(read);
+ useEffect(()=>subscribeCommunityRuntime(()=>setRows(read())),[]);
+ return rows;
+}
+function FixedAnnouncementPicker({item,canEdit,update}:{item:ServiceItem;canEdit:boolean;update:(patch:Record<string,string|number|boolean>)=>void}){
+ const {tx}=useI18n(),rows=useServiceAnnouncements(),selected=fixedAnnouncementId(item),missing=Boolean(selected)&&!rows.some(row=>row.id===selected);
+ return <fieldset className="announcement-loop-settings announcement-fixed" disabled={!canEdit}><legend>{tx('Feste Meldung im Gottesdienst')}</legend>
+  <label>{tx('Angezeigte Meldung')}<select value={selected} onChange={event=>update({announcementMessageId:event.target.value})} aria-invalid={!selected||missing}>
+   <option value="">{tx('Bitte eine Meldung auswählen')}</option>
+   {missing&&<option value={selected}>{tx('Nicht mehr verfügbar')}</option>}
+   {rows.map(row=><option key={row.id} value={row.id}>{announcementPlainText(row.title)||row.id}</option>)}
+  </select></label>
+  <small>{!selected?tx('Im Gottesdienst wechselt die Folie nicht durch: Wähle genau eine Meldung aus. Im Vor- und Nachprogramm laufen die Meldungen weiter nacheinander.'):missing?tx('Diese Meldung ist abgelaufen oder nicht mehr für den Saalscreen freigegeben. Die Folie wird übersprungen.'):tx('Diese Meldung wird fest angezeigt.')}</small>
+ </fieldset>;
+}
 
 const designKeys={classic:'announcementDesignClassic',light:'announcementDesignLight',accent:'announcementDesignAccent',split:'announcementDesignSplit',green:'announcementDesignGreen',silver:'announcementDesignSilver',frame:'announcementDesignFrame',footer:'announcementDesignFooter'} as const;
 const categoryKeys={general:'announcementCategoryGeneral',event:'announcementCategoryEvent',traffic:'announcementCategoryTraffic',service:'announcementCategoryService',community:'announcementCategoryCommunity',info:'announcementCategoryInfo',technical:'announcementCategoryTechnical',internal:'announcementCategoryInternal'} as const;
@@ -14,6 +39,7 @@ export function AnnouncementSlideDesigner({item,canEdit}:{item:ServiceItem;canEd
   state.updateItem(item.id,{metadata:{...current.metadata,...patch},slides:current.slides.map(slide=>({...slide,elements:slide.elements.map(element=>element.type==='loop'?{...element,properties:{...element.properties,...patch}}:element)}))});
  }
  return <section className="announcement-slide-designer"><h4>{t('announcementDesignHeading')}</h4><div className="announcement-design-cards">{ANNOUNCEMENT_DESIGNS.map(design=><button type="button" key={design} disabled={!canEdit} aria-pressed={selected===design} onClick={()=>update({announcementDesign:design})}><span className={`announcement-design-preview announcement-design-${design}`}><strong>Meldung</strong><i/><i/><i/>{settings.qrEnabled&&<b/>}</span><small>{t(designKeys[design])}</small></button>)}</div>
+  {isFixedAnnouncement(current)&&<FixedAnnouncementPicker item={current} canEdit={canEdit} update={update}/>}
   <fieldset className="announcement-loop-settings" disabled={!canEdit}><legend>{t('announcementLoopHeading')}</legend>
    <label className="announcement-setting-check"><input type="checkbox" checked={settings.qrEnabled} onChange={event=>update({announcementQrEnabled:event.target.checked})}/>{t('announcementQrEnabled')}</label>
    <small>{t('announcementQrHelp')}</small>

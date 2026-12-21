@@ -24,7 +24,8 @@ describe('native screen quiz',()=>{
  });
  it('renders natively and retains the countdown overlay without remote code',()=>{const {container,rerender}=render(<ScreenQuizFrame/>);expect(container.querySelector('iframe,script')).toBeNull();rerender(<ScreenQuizFrame countdown="01:23"/>);expect(screen.getByText('01:23')).toBeInTheDocument()});
  it('uses a static thumbnail without running Firebase/quiz scripts in every card',()=>{
-  const {container}=render(<ScreenQuizFrame staticPreview/>);expect(container.querySelector('iframe,script')).toBeNull();expect(container.querySelector('.screenquiz-native')).toHaveAttribute('data-static','true');expect(screen.getByText('Welcher Planet ist der Sonne am nächsten?')).toBeInTheDocument();
+  setStatisticsQuizQuestions([{id:'zahlen-wb-test',frage:'Welches dieser Länder hat die meisten Einwohner?',antworten:['Polen','Deutschland'],richtig:1,erklärung:'',url:''}]);
+  const {container}=render(<ScreenQuizFrame staticPreview/>);expect(container.querySelector('iframe,script')).toBeNull();expect(container.querySelector('.screenquiz-native')).toHaveAttribute('data-static','true');expect(screen.getByText('Welches dieser Länder hat die meisten Einwohner?')).toBeInTheDocument();expect(screen.getByText('Zahlen & Fakten · Weltbank')).toBeInTheDocument();setStatisticsQuizQuestions([]);
  });
  it('stores duration without making original source or question text editable',()=>{
   usePreferences.setState({language:'de',germanRegion:null});const item=createServiceItem('screenQuiz',{sectionId:'pre',title:'Screenquiz',plannedDuration:60000});
@@ -50,13 +51,21 @@ it('shows links from the database also without protocol, under other field names
  expect(normalizeQuizQuestions([{frage:'F',antworten:['a','b'],richtig:0,link:'pg-bielefeld.de/quiz'}])[0].url).toBe('https://pg-bielefeld.de/quiz');
 });
 
-import {quizDeck,quizSource,quizTakeProperties,readQuizTake} from './catalog';
-it('offers congregation and general questions as selectable sets',()=>{
+import {quizDeck,quizSource,quizTakeProperties,readQuizTake,setStatisticsQuizQuestions} from './catalog';
+import {buildStatisticsQuestions} from '../../shared/statisticsQuiz';
+import srcCatalog from './catalog.ts?raw';
+it('offers congregation questions and runtime statistics questions as selectable sets',()=>{
  const own=[{id:'g1',frage:'Wann ist Gemeindefest?',antworten:['Mai','Juni'],richtig:1}] as any;
- expect(quizSource('allgemein')).toBe('allgemein');expect(quizSource('x')).toBe('gemeinde');
+ const rows=(values:Record<string,number>)=>Object.entries(values).map(([country,value])=>({country,year:2023,value}));
+ const data={'SP.POP.TOTL':rows({DEU:83e6,FRA:68e6,ITA:59e6,ESP:48e6,POL:37e6}),'SP.DYN.LE00.IN':rows({DEU:81,FRA:82,ITA:83,ESP:83.5,POL:78})};
+ const stats=buildStatisticsQuestions(data,7);expect(stats.length).toBeGreaterThan(3);setStatisticsQuizQuestions(stats);
+ expect(quizSource('allgemein')).toBe('statistik');expect(quizSource('glaube')).toBe('gemeinde');expect(quizSource('x')).toBe('gemeinde');
  expect(quizDeck('gemeinde',own).map(q=>q.id)).toEqual(['g1']);
- expect(quizDeck('gemeinde',[])[0].id).toBe('allgemein-1');
- expect(quizDeck('allgemein',own).length).toBeGreaterThanOrEqual(70);
- expect(quizDeck('gemischt',own).slice(0,3).map(q=>q.id)).toEqual(['g1','allgemein-1','glaube-1']);
- const take=readQuizTake(quizTakeProperties(5000,'allgemein'));expect(take.every(q=>/^(allgemein|zahlen)-/.test(q.id))).toBe(true);
+ expect(quizDeck('gemeinde',[])[0].id).toMatch(/^zahlen-wb-/);
+ expect(quizDeck('statistik',own)).toEqual(stats);
+ expect(quizDeck('gemischt',own).slice(0,2).map(q=>q.id)).toEqual(['g1',stats[0].id]);
+ const take=readQuizTake(quizTakeProperties(5000,'statistik'));expect(take.every(q=>/^zahlen-wb-/.test(q.id))).toBe(true);
+ // No questions are bundled in the source: the catalog imports no JSON question files.
+ expect(srcCatalog).not.toMatch(/Questions\.json/);
+ setStatisticsQuizQuestions([]);
 });

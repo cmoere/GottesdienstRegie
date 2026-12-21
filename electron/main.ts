@@ -1,4 +1,5 @@
 import {normalizeQuizQuestions,type QuizQuestion} from '../shared/screenQuiz';
+import {StatisticsQuizService} from './statisticsQuiz';
 import {OnAirReminderDialog} from './OnAirReminderDialog';
 import {readServiceDelaySnapshot} from '../shared/serviceDelay';
 import {fetchDelayReasons} from './DelayReasons';
@@ -322,6 +323,8 @@ app.whenReady().then(async() => {
   sermonCatalog.subscribe(snapshot=>{for(const window of BrowserWindow.getAllWindows())sendToLiveWindow(window,'community:sermons',snapshot)});
   let quizCache:QuizQuestion[]=[],quizAt=0,quizRead:Promise<QuizQuestion[]>|undefined;
   ipcMain.handle('community:quiz-read',()=>{if(quizRead)return quizRead;if(quizAt&&Date.now()-quizAt<25000)return quizCache;quizRead=fetch('https://philippusgemeindebie-default-rtdb.europe-west1.firebasedatabase.app/quizQuestions.json',{signal:AbortSignal.timeout(6000),cache:'no-store'}).then(async response=>{if(!response.ok)throw Error('QUIZ_READ_FAILED');const raw=await response.json();quizCache=normalizeQuizQuestions(raw);quizAt=Date.now();return quizCache}).finally(()=>{quizRead=undefined});return quizRead});
+  const statisticsQuiz=new StatisticsQuizService(path.join(app.getPath('userData'),'statistics-quiz.json'));
+  ipcMain.handle('community:statistics-quiz',()=>statisticsQuiz.read().catch(()=>[]));
   // Lord's Supper series rules (read only), for the communion and service overview slides.
   let communionRulesCache:Record<string,unknown>|null=null,communionRulesAt=0,communionRulesRead:Promise<Record<string,unknown>|null>|undefined;
   ipcMain.handle('community:communion-rules',()=>{if(communionRulesRead)return communionRulesRead;if(communionRulesAt&&Date.now()-communionRulesAt<60000)return communionRulesCache;communionRulesRead=fetch('https://philippusgemeindebie-default-rtdb.europe-west1.firebasedatabase.app/abendmahlSerienregeln.json',{signal:AbortSignal.timeout(8000),cache:'no-store'}).then(async response=>{if(!response.ok)throw Error('COMMUNION_RULES_READ_FAILED');const raw=await response.json();communionRulesCache=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw as Record<string,unknown>:{};communionRulesAt=Date.now();return communionRulesCache}).catch(()=>communionRulesCache).finally(()=>{communionRulesRead=undefined});return communionRulesRead});

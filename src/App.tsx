@@ -1,4 +1,4 @@
-import {refreshQuizQuestions} from './screenQuiz/catalog';
+import {refreshQuizQuestions,refreshStatisticsQuestions} from './screenQuiz/catalog';
 import {skipEmptySocialTake} from './socialNetworks/navigation';
 import {countdownDurationSeconds,arrivalCountdownClock,runServiceSchedule,serviceStartAtMs} from './serviceSchedule';
 import {ServiceDelayController,OperatorServiceDelayNotice} from './ServiceDelayController';
@@ -62,6 +62,7 @@ import {
   useRef,
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
+  useSyncExternalStore,
 } from "react";
 import { DndContext, closestCenter, PointerSensor, KeyboardSensor, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 import {ResizableServiceSidebar} from './ResizableServiceSidebar';
@@ -105,6 +106,7 @@ import {
 import { SlideRenderer } from "./SlideRenderer";
 import { canPlaceItem, isLoopItemType, isLoopSection, loopDurationMs, WEATHER_SCREEN_URL, type LoopItemType } from "./loopDomain";
 import {isPostProgramSystemItem,isSystemLoopItem,isWeatherWarningSystemItem} from './postProgramSystemSlide';
+import {subscribeWeatherWarningPresent,weatherWarningPresent} from './weatherWarnings/availability';
 import {postProgramCandidates,unavailablePostProgramTarget} from './postProgramNavigation';
 import { consumeInsertionGuard, createLoopItem } from "./loopItemFactory";
 import { EventLinkStatus } from "./EventLinkStatus";
@@ -1771,7 +1773,9 @@ export function AddPopover({
   function addLoopElement(option: (typeof loopOptions)[number]) {
     if (!isLoopItemType(String(option.type))) return;
     const type = option.type as LoopItemType;
-    const loopSectionId=loopAvailable&&(!['siteMap','screenQuiz','sermons','losung','socialNetworks','donation','communionOverview','serviceOverview'].includes(type)||canPlaceItem({id:'',type,itemCategory:'loop'},state.sections.find(section=>section.id===sectionId)))?sectionId:(state.sections.find(section=>section.id==='pre')?.id??state.sections.find(section=>section.id==='post')?.id);
+    // A Meldung added in the service shows one fixed message there (no rotation); loops are unaffected.
+    const fixedAnnouncement=type==='announcement'&&sectionId==='service';
+    const loopSectionId=fixedAnnouncement?sectionId:loopAvailable&&(!['siteMap','screenQuiz','sermons','losung','socialNetworks','donation','communionOverview','serviceOverview'].includes(type)||canPlaceItem({id:'',type,itemCategory:'loop'},state.sections.find(section=>section.id===sectionId)))?sectionId:(state.sections.find(section=>section.id==='pre')?.id??state.sections.find(section=>section.id==='post')?.id);
     if(!loopSectionId)return;
     let body = "";
     let url = "";
@@ -1785,13 +1789,14 @@ export function AddPopover({
     if (!consumeInsertionGuard(`${loopSectionId}:${type}`)) return;
     // Adding from a dedicated pre-/post-program button is an explicit request
     // to enable loop content for that section, even when it was empty before.
-    if (!isLoopSection(state.sections.find(section=>section.id===loopSectionId))) {
+    if (!fixedAnnouncement&&!isLoopSection(state.sections.find(section=>section.id===loopSectionId))) {
       usePresentation.getState().updateSection(loopSectionId, {
         supportsLoopItems: true,
         ...(loopSectionId === "pre" ? { autoLoop: true } : {}),
       });
     }
     const draft = createLoopItem(type, loopSectionId, Date.now(), { body, url });
+    if(fixedAnnouncement)draft.metadata.announcementMessageId='';
     state.addItem(type, { title: type==="siteMap"?option.title:draft.title, section: "", sectionId:loopSectionId, body: draft.body, metadata: draft.metadata });
     if(type==="siteMap"||type==="socialNetworks"||type==="donation"||type==="communionOverview"||type==="serviceOverview"){close();return}
     const current = usePresentation.getState();
@@ -2284,7 +2289,8 @@ export function OrderOfService({
     selected = state.selectedItemId,
     live = state.liveItemId,
     audioTimeline = useMemo(() => deriveAudioTimeline(state.sections, items), [state.sections, items]);
-  const weatherWarningsOn = usePreferences((value) => value.weatherWarningsEnabled !== false);
+  // The automatic warning slide only appears in the run list while a valid DWD warning exists.
+  const weatherWarningsOn = useSyncExternalStore(subscribeWeatherWarningPresent,weatherWarningPresent);
   const theme = usePreferences((value) => value.theme),
     storedServiceShortcuts = usePreferences((value) => value.keyboardShortcuts),
     serviceShortcuts = useMemo(
@@ -9852,4 +9858,4 @@ export function App() {
   );
 }
 
-function QuizCatalogController(){const needed=usePresentation(s=>s.items.some(i=>i.type==='screenQuiz'||i.metadata.screenQuiz===true)),quick=usePreferences(s=>s.quickScreens.some(q=>q.screenQuiz===true));useEffect(()=>{if(!needed&&!quick)return;void refreshQuizQuestions();const timer=setInterval(()=>{void refreshQuizQuestions()},25000);return()=>clearInterval(timer)},[needed,quick]);return null}
+function QuizCatalogController(){const needed=usePresentation(s=>s.items.some(i=>i.type==='screenQuiz'||i.metadata.screenQuiz===true)),quick=usePreferences(s=>s.quickScreens.some(q=>q.screenQuiz===true));useEffect(()=>{if(!needed&&!quick)return;void refreshQuizQuestions();void refreshStatisticsQuestions();const timer=setInterval(()=>{void refreshQuizQuestions();void refreshStatisticsQuestions()},25000);return()=>clearInterval(timer)},[needed,quick]);return null}

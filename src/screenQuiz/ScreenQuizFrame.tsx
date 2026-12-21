@@ -1,16 +1,16 @@
 import {useEffect,useMemo,useState,useSyncExternalStore} from 'react';
 import {quizLinkLabel,quizPhase} from '../../shared/screenQuiz';
 import {AppClock} from '../community/AppClock';
-import {getQuizQuestions,quizDeck,quizSource,readQuizTake,subscribeQuizQuestions} from './catalog';
+import {getQuizQuestions,getStatisticsQuizQuestions,quizDeck,quizSource,readQuizTake,subscribeQuizQuestions} from './catalog';
 import logo from '../assets/logo-community.png';
 import {UiIcon} from '../icons/UiIcon';
-/** Congregation questions show the church logo; general, statistics and Bible questions show a matching badge. */
-const badge=(id:string)=>id.startsWith('zahlen-')?{icon:'bar_chart',label:'Zahlen & Fakten'}:id.startsWith('allgemein-')?{icon:'lightbulb',label:'Allgemeinwissen'}:id.startsWith('glaube-')?{icon:'menu_book',label:'Bibel & Kirche'}:null;
+/** Congregation questions show the church logo; numbers & facts from World Bank open data show a source badge. */
+const badge=(id:string)=>id.startsWith('zahlen-wb-')?{icon:'bar_chart',label:'Zahlen & Fakten · Weltbank'}:null;
 import './screenQuiz.css';
 /** Native slide. The database supplies plain question data, never a remote website. */
 export function ScreenQuizFrame({staticPreview=false,countdown,properties={},startedAtMs}:{staticPreview?:boolean;countdown?:string;properties?:Record<string,unknown>;startedAtMs?:number}){
- const catalog=useSyncExternalStore(subscribeQuizQuestions,getQuizQuestions),[fallback]=useState(()=>AppClock.now().getTime()),[now,setNow]=useState(()=>AppClock.now().getTime());
- const start=Number(properties.screenQuizStartedAtMs??startedAtMs??fallback),deck=useMemo(()=>properties.screenQuizQuestionsJson!==undefined?readQuizTake(properties):quizDeck(quizSource(properties.screenQuizSource),catalog),[properties.screenQuizQuestionsJson,properties.screenQuizSource,catalog]);
+ const catalog=useSyncExternalStore(subscribeQuizQuestions,getQuizQuestions),statistics=useSyncExternalStore(subscribeQuizQuestions,getStatisticsQuizQuestions),[fallback]=useState(()=>AppClock.now().getTime()),[now,setNow]=useState(()=>AppClock.now().getTime());
+ const start=Number(properties.screenQuizStartedAtMs??startedAtMs??fallback),deck=useMemo(()=>properties.screenQuizQuestionsJson!==undefined?readQuizTake(properties):quizDeck(quizSource(properties.screenQuizSource),catalog),[properties.screenQuizQuestionsJson,properties.screenQuizSource,catalog,statistics]);
  useEffect(()=>{if(staticPreview)return;setNow(AppClock.now().getTime());const timer=setInterval(()=>setNow(AppClock.now().getTime()),100);return()=>clearInterval(timer)},[staticPreview,start]);
  const state=quizPhase(deck,staticPreview?0:Math.max(0,now-start)),q=state.question;
  const round=q?`${q.id}-${Math.floor((staticPreview?0:Math.max(0,now-start))/30000)}`:'empty';

@@ -91,7 +91,7 @@ interface Window {
     desktop?: {
         systemAudio?:{state:()=>Promise<import('../electron/systemAudio/SystemVolumeMonitor').SystemVolumeState>;onState:(callback:(state:import('../electron/systemAudio/SystemVolumeMonitor').SystemVolumeState)=>void)=>()=>void};
         serviceReminder?:{show:(copy:import('../electron/OnAirReminderDialog').OnAirReminderCopy)=>Promise<import('../electron/OnAirReminderDialog').OnAirReminderAction>;close:()=>Promise<boolean>};
-        community?:{quiz?:()=>Promise<import('../shared/screenQuiz').QuizQuestion[]>;sermonPreacher?:(date:string)=>Promise<string|null>;delayReasons?:()=>Promise<import('../shared/delayReasons').DelayCatalog>;sermons?:()=>Promise<import('../shared/sermons').SermonSnapshot>;onSermons?:(callback:(snapshot:import('../shared/sermons').SermonSnapshot)=>void)=>()=>void};
+        community?:{quiz?:()=>Promise<import('../shared/screenQuiz').QuizQuestion[]>;statisticsQuiz?:()=>Promise<import('../shared/screenQuiz').QuizQuestion[]>;sermonPreacher?:(date:string)=>Promise<string|null>;delayReasons?:()=>Promise<import('../shared/delayReasons').DelayCatalog>;sermons?:()=>Promise<import('../shared/sermons').SermonSnapshot>;onSermons?:(callback:(snapshot:import('../shared/sermons').SermonSnapshot)=>void)=>()=>void};
         powerPoint?:{
             thumbnail:(sourceHash:string,slideId:number)=>Promise<string|null>;
             take:(sourceHash:string,slideId:number)=>Promise<import('../electron/PowerPointPlayback').PowerPointTake>;
