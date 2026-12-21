@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "complete": true,
-  "sourceFingerprint": "9d453b21ac313abf3a50e70b7283f623989f3a9b8609693e895763333e2ba472",
-  "note": "Release 0.99.49: lighting operator reports the current and next service element for PGB Light; complete 31-region resource audit.",
+  "sourceFingerprint": "36fc8d5ad9288d10ba8b611a24df2ddcfe897b94a5c133407f56a6f90374043f",
+  "note": "Release 0.99.50: announcement and display improvements (speech text cleanup, special announcements from released messages, searchable delay reasons, plain loop slides, banner speed and attention icon); complete 31-region resource audit.",
   "preserveLiteral": [
     "TESTBETRIEB",
     "GottesdienstRegie",
@@ -54,7 +54,7 @@
       "key": "source.7b2dba08d38fd58ae13d.1",
       "text": "Gemeindemeldungen",
       "source": "src/AnnouncementBanner.tsx",
-      "line": 10,
+      "line": 11,
       "context": "jsx-attribute:aria-label",
       "status": "excluded",
       "exclusionReason": "2026-10-30: Reviewed actual global visitor/output overlay: this is public banner/annotation accessibility or MAIN service-countdown text. No operator controls are rendered here; output content is intentionally independent of regional operator UI.",
@@ -12444,7 +12444,7 @@
       "key": "source.69a491583770aa868720.1",
       "text": "Audio konnte nicht fortgesetzt werden.",
       "source": "src/BackgroundAudioEngine.ts",
-      "line": 386,
+      "line": 387,
       "context": "BinaryExpression",
       "status": "excluded",
       "exclusionReason": "2026-10-30: Canonical audio error is displayed through App tx(audio.error), with explicit diagnostic templates for the quoted title cases. Captured track name remains literal, unknown messages remain verbatim; no audio engine/routing behavior changes.",
@@ -12454,7 +12454,7 @@
       "key": "source.ca829e5509a3501c4a95.1",
       "text": "Bitte einen Musikpegel von 0 bis 100 Prozent wählen.",
       "source": "src/BackgroundAudioEngine.ts",
-      "line": 432,
+      "line": 433,
       "context": "NewExpression",
       "status": "excluded",
       "exclusionReason": "2026-10-30: Internal numeric ducking guard; callers validate the0–100 percent range and automatic/probe failures are represented by their separately localized operator captions. Does not render a user label.",
@@ -14395,10 +14395,30 @@
       "technicalReviewHash": "d1f2996e0154840ac173a6fd7ad3eb2e5344b466d0dedd5c3d5d207e2d441a9a"
     },
     {
+      "key": "source.a5f02cfd623d26780836.1",
+      "text": "Enter",
+      "source": "src/DelayReasonPicker.tsx",
+      "line": 33,
+      "context": "BinaryExpression",
+      "status": "excluded",
+      "exclusionReason": "Keyboard key identifier compared with KeyboardEvent.key; never displayed.",
+      "technicalReviewHash": "df3e1f5a6958db3b5d2c78575155a8266d515b3504a8f62bf59b569bea6d4b5e"
+    },
+    {
+      "key": "source.fa3758c23ed89bcf6ae8.1",
+      "text": "Escape",
+      "source": "src/DelayReasonPicker.tsx",
+      "line": 34,
+      "context": "BinaryExpression",
+      "status": "excluded",
+      "exclusionReason": "Keyboard key identifier compared with KeyboardEvent.key; never displayed.",
+      "technicalReviewHash": "92e979a95963b92abe74e8c454ae653e9db81d5b84c03ac6383657b29c35fb15"
+    },
+    {
       "key": "source.ebb2ed2027215214a6a5.1",
       "text": "(DE)",
       "source": "src/DelayReasonPicker.tsx",
-      "line": 21,
+      "line": 43,
       "context": "jsx-text:label",
       "status": "excluded",
       "exclusionReason": "Reviewed ISO language labels DE/EN identify which source language is saved in the external bilingual event schema; surrounding controls use explicit localized resources.",
@@ -14408,7 +14428,7 @@
       "key": "source.c135d533183f3c875bb3.1",
       "text": "(EN)",
       "source": "src/DelayReasonPicker.tsx",
-      "line": 22,
+      "line": 44,
       "context": "jsx-text:label",
       "status": "excluded",
       "exclusionReason": "Reviewed ISO language labels DE/EN identify which source language is saved in the external bilingual event schema; surrounding controls use explicit localized resources.",
@@ -14418,7 +14438,7 @@
       "key": "source.3529652179755b158166.1",
       "text": "Vorschau",
       "source": "src/DelayReasonPicker.tsx",
-      "line": 24,
+      "line": 46,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_69337f6de91475ad",
@@ -14429,7 +14449,7 @@
       "key": "source.97d5f26dffa1a0783744.1",
       "text": "Offline",
       "source": "src/DelayReasonPicker.tsx",
-      "line": 25,
+      "line": 47,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.webOffline",
@@ -14523,8 +14543,8 @@
       "line": 39,
       "context": "jsx-attribute:aria-label",
       "status": "excluded",
-      "exclusionReason": "Reviewed entire module: visitor event-table headings, supplied public event content and title scrolling only; no operator controls. Presentation output remains independent of regional operator selection. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. 2026-12-08b: Cancelled titles alternate with \"Fällt aus\" every 0.9 s; visitor output in German like the existing badge.",
-      "technicalReviewHash": "a81cb5f4107ea7b406acf60d0972ffd5147f1fe74b7e46fad7b4bbaf18f7988b"
+      "exclusionReason": "Reviewed entire module: visitor event-table headings, supplied public event content and title scrolling only; no operator controls. Presentation output remains independent of regional operator selection. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. 2026-12-08b: Cancelled titles alternate with \"Fällt aus\" every 0.9 s; visitor output in German like the existing badge. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge.",
+      "technicalReviewHash": "f5c66e6105ac33fb7e6545e17044e84a0b7028bc92e22c715421b50af814c31a"
     },
     {
       "key": "source.1d46e2dc5f727d8f9058.1",
@@ -14533,8 +14553,8 @@
       "line": 40,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed entire module: visitor event-table headings, supplied public event content and title scrolling only; no operator controls. Presentation output remains independent of regional operator selection. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. 2026-12-08b: Cancelled titles alternate with \"Fällt aus\" every 0.9 s; visitor output in German like the existing badge.",
-      "technicalReviewHash": "a81cb5f4107ea7b406acf60d0972ffd5147f1fe74b7e46fad7b4bbaf18f7988b"
+      "exclusionReason": "Reviewed entire module: visitor event-table headings, supplied public event content and title scrolling only; no operator controls. Presentation output remains independent of regional operator selection. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. 2026-12-08b: Cancelled titles alternate with \"Fällt aus\" every 0.9 s; visitor output in German like the existing badge. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge.",
+      "technicalReviewHash": "f5c66e6105ac33fb7e6545e17044e84a0b7028bc92e22c715421b50af814c31a"
     },
     {
       "key": "source.1fa1efbb1a0317722d95.1",
@@ -14543,8 +14563,8 @@
       "line": 40,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed entire module: visitor event-table headings, supplied public event content and title scrolling only; no operator controls. Presentation output remains independent of regional operator selection. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. 2026-12-08b: Cancelled titles alternate with \"Fällt aus\" every 0.9 s; visitor output in German like the existing badge.",
-      "technicalReviewHash": "a81cb5f4107ea7b406acf60d0972ffd5147f1fe74b7e46fad7b4bbaf18f7988b"
+      "exclusionReason": "Reviewed entire module: visitor event-table headings, supplied public event content and title scrolling only; no operator controls. Presentation output remains independent of regional operator selection. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. 2026-12-08b: Cancelled titles alternate with \"Fällt aus\" every 0.9 s; visitor output in German like the existing badge. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge.",
+      "technicalReviewHash": "f5c66e6105ac33fb7e6545e17044e84a0b7028bc92e22c715421b50af814c31a"
     },
     {
       "key": "source.ee0b9d5506c9c2f0d349.1",
@@ -14553,28 +14573,18 @@
       "line": 40,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed entire module: visitor event-table headings, supplied public event content and title scrolling only; no operator controls. Presentation output remains independent of regional operator selection. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. 2026-12-08b: Cancelled titles alternate with \"Fällt aus\" every 0.9 s; visitor output in German like the existing badge.",
-      "technicalReviewHash": "a81cb5f4107ea7b406acf60d0972ffd5147f1fe74b7e46fad7b4bbaf18f7988b"
+      "exclusionReason": "Reviewed entire module: visitor event-table headings, supplied public event content and title scrolling only; no operator controls. Presentation output remains independent of regional operator selection. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. 2026-12-08b: Cancelled titles alternate with \"Fällt aus\" every 0.9 s; visitor output in German like the existing badge. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge.",
+      "technicalReviewHash": "f5c66e6105ac33fb7e6545e17044e84a0b7028bc92e22c715421b50af814c31a"
     },
     {
-      "key": "source.9c0f204ee23ee139843a.1",
-      "text": "Fällt aus",
+      "key": "source.60e10125b60fb68b359a.1",
+      "text": "Entfällt",
       "source": "src/EventOverviewTable.tsx",
       "line": 45,
       "context": "jsx-text:span",
       "status": "excluded",
-      "exclusionReason": "Reviewed entire module: visitor event-table headings, supplied public event content and title scrolling only; no operator controls. Presentation output remains independent of regional operator selection. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. 2026-12-08b: Cancelled titles alternate with \"Fällt aus\" every 0.9 s; visitor output in German like the existing badge.",
-      "technicalReviewHash": "a81cb5f4107ea7b406acf60d0972ffd5147f1fe74b7e46fad7b4bbaf18f7988b"
-    },
-    {
-      "key": "source.9c0f204ee23ee139843a.2",
-      "text": "Fällt aus",
-      "source": "src/EventOverviewTable.tsx",
-      "line": 45,
-      "context": "jsx-text:span",
-      "status": "excluded",
-      "exclusionReason": "Reviewed entire module: visitor event-table headings, supplied public event content and title scrolling only; no operator controls. Presentation output remains independent of regional operator selection. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. 2026-12-08b: Cancelled titles alternate with \"Fällt aus\" every 0.9 s; visitor output in German like the existing badge.",
-      "technicalReviewHash": "a81cb5f4107ea7b406acf60d0972ffd5147f1fe74b7e46fad7b4bbaf18f7988b"
+      "exclusionReason": "Reviewed entire module: visitor event-table headings, supplied public event content and title scrolling only; no operator controls. Presentation output remains independent of regional operator selection. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. 2026-12-08b: Cancelled titles alternate with \"Fällt aus\" every 0.9 s; visitor output in German like the existing badge. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge.",
+      "technicalReviewHash": "f5c66e6105ac33fb7e6545e17044e84a0b7028bc92e22c715421b50af814c31a"
     },
     {
       "key": "source.69039072beaf753383cc.1",
@@ -14583,8 +14593,8 @@
       "line": 45,
       "context": "jsx-text:span",
       "status": "excluded",
-      "exclusionReason": "Reviewed entire module: visitor event-table headings, supplied public event content and title scrolling only; no operator controls. Presentation output remains independent of regional operator selection. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. 2026-12-08b: Cancelled titles alternate with \"Fällt aus\" every 0.9 s; visitor output in German like the existing badge.",
-      "technicalReviewHash": "a81cb5f4107ea7b406acf60d0972ffd5147f1fe74b7e46fad7b4bbaf18f7988b"
+      "exclusionReason": "Reviewed entire module: visitor event-table headings, supplied public event content and title scrolling only; no operator controls. Presentation output remains independent of regional operator selection. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. 2026-12-08b: Cancelled titles alternate with \"Fällt aus\" every 0.9 s; visitor output in German like the existing badge. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge.",
+      "technicalReviewHash": "f5c66e6105ac33fb7e6545e17044e84a0b7028bc92e22c715421b50af814c31a"
     },
     {
       "key": "source.d43e209789aafdfab52d.1",
@@ -20769,8 +20779,8 @@
       "line": 18,
       "context": "jsx-text:time",
       "status": "excluded",
-      "exclusionReason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output.",
-      "technicalReviewHash": "e717e670088b60a4fe7921decb17665d9f1f8f62e56875e7af152a9722722894"
+      "exclusionReason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge.",
+      "technicalReviewHash": "f7d9c839b1c25ce2a2d7fa7311b1b613797f6fca43e0fbe46ad72cf9d1361d98"
     },
     {
       "key": "source.24c80cb2f83eab0c59a4.1",
@@ -20779,8 +20789,8 @@
       "line": 29,
       "context": "jsx-attribute:aria-label",
       "status": "excluded",
-      "exclusionReason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output.",
-      "technicalReviewHash": "e717e670088b60a4fe7921decb17665d9f1f8f62e56875e7af152a9722722894"
+      "exclusionReason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge.",
+      "technicalReviewHash": "f7d9c839b1c25ce2a2d7fa7311b1b613797f6fca43e0fbe46ad72cf9d1361d98"
     },
     {
       "key": "source.c2765ab4d04d2f17b6b8.1",
@@ -20789,8 +20799,8 @@
       "line": 30,
       "context": "jsx-text:span",
       "status": "excluded",
-      "exclusionReason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output.",
-      "technicalReviewHash": "e717e670088b60a4fe7921decb17665d9f1f8f62e56875e7af152a9722722894"
+      "exclusionReason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge.",
+      "technicalReviewHash": "f7d9c839b1c25ce2a2d7fa7311b1b613797f6fca43e0fbe46ad72cf9d1361d98"
     },
     {
       "key": "source.c6b3749d1bd49fc20cbf.1",
@@ -20799,8 +20809,8 @@
       "line": 31,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output.",
-      "technicalReviewHash": "e717e670088b60a4fe7921decb17665d9f1f8f62e56875e7af152a9722722894"
+      "exclusionReason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge.",
+      "technicalReviewHash": "f7d9c839b1c25ce2a2d7fa7311b1b613797f6fca43e0fbe46ad72cf9d1361d98"
     },
     {
       "key": "source.24c8a80ff403aff8590f.1",
@@ -20809,8 +20819,8 @@
       "line": 31,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output.",
-      "technicalReviewHash": "e717e670088b60a4fe7921decb17665d9f1f8f62e56875e7af152a9722722894"
+      "exclusionReason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge.",
+      "technicalReviewHash": "f7d9c839b1c25ce2a2d7fa7311b1b613797f6fca43e0fbe46ad72cf9d1361d98"
     },
     {
       "key": "source.94d6019a74780c3feaff.1",
@@ -20819,8 +20829,8 @@
       "line": 31,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output.",
-      "technicalReviewHash": "e717e670088b60a4fe7921decb17665d9f1f8f62e56875e7af152a9722722894"
+      "exclusionReason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge.",
+      "technicalReviewHash": "f7d9c839b1c25ce2a2d7fa7311b1b613797f6fca43e0fbe46ad72cf9d1361d98"
     },
     {
       "key": "source.b05aed5ea5a7394d33d5.1",
@@ -20829,28 +20839,18 @@
       "line": 31,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output.",
-      "technicalReviewHash": "e717e670088b60a4fe7921decb17665d9f1f8f62e56875e7af152a9722722894"
+      "exclusionReason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge.",
+      "technicalReviewHash": "f7d9c839b1c25ce2a2d7fa7311b1b613797f6fca43e0fbe46ad72cf9d1361d98"
     },
     {
-      "key": "source.9db670209304814b322e.1",
-      "text": "Fällt aus",
-      "source": "src/PostProgramRoomNotice.tsx",
-      "line": 31,
-      "context": "jsx-text:i",
-      "status": "excluded",
-      "exclusionReason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output.",
-      "technicalReviewHash": "e717e670088b60a4fe7921decb17665d9f1f8f62e56875e7af152a9722722894"
-    },
-    {
-      "key": "source.81e62d5f92e77a4038bc.1",
-      "text": "Fällt aus",
+      "key": "source.abefb82fccae2d1692ec.1",
+      "text": "Entfällt",
       "source": "src/PostProgramRoomNotice.tsx",
       "line": 31,
       "context": "jsx-text:span",
       "status": "excluded",
-      "exclusionReason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output.",
-      "technicalReviewHash": "e717e670088b60a4fe7921decb17665d9f1f8f62e56875e7af152a9722722894"
+      "exclusionReason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge.",
+      "technicalReviewHash": "f7d9c839b1c25ce2a2d7fa7311b1b613797f6fca43e0fbe46ad72cf9d1361d98"
     },
     {
       "key": "source.383129a92ccbea1ce2a6.1",
@@ -20859,8 +20859,8 @@
       "line": 31,
       "context": "jsx-text:span",
       "status": "excluded",
-      "exclusionReason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output.",
-      "technicalReviewHash": "e717e670088b60a4fe7921decb17665d9f1f8f62e56875e7af152a9722722894"
+      "exclusionReason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge.",
+      "technicalReviewHash": "f7d9c839b1c25ce2a2d7fa7311b1b613797f6fca43e0fbe46ad72cf9d1361d98"
     },
     {
       "key": "source.72cf489b46a3564d235d.1",
@@ -20869,8 +20869,8 @@
       "line": 31,
       "context": "jsx-text:span",
       "status": "excluded",
-      "exclusionReason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output.",
-      "technicalReviewHash": "e717e670088b60a4fe7921decb17665d9f1f8f62e56875e7af152a9722722894"
+      "exclusionReason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge.",
+      "technicalReviewHash": "f7d9c839b1c25ce2a2d7fa7311b1b613797f6fca43e0fbe46ad72cf9d1361d98"
     },
     {
       "key": "source.d9f1eea618734f7ea8ca.1",
@@ -20879,8 +20879,8 @@
       "line": 31,
       "context": "jsx-text:span",
       "status": "excluded",
-      "exclusionReason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output.",
-      "technicalReviewHash": "e717e670088b60a4fe7921decb17665d9f1f8f62e56875e7af152a9722722894"
+      "exclusionReason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge.",
+      "technicalReviewHash": "f7d9c839b1c25ce2a2d7fa7311b1b613797f6fca43e0fbe46ad72cf9d1361d98"
     },
     {
       "key": "source.5c43bbd3eb6ee0af638c.1",
@@ -34179,7 +34179,7 @@
       "key": "source.493ad16a290a6ceae981.1",
       "text": "English announcement preparation failed",
       "source": "src/announcements/AnnouncementRun.ts",
-      "line": 5,
+      "line": 6,
       "context": "CallExpression",
       "status": "excluded",
       "exclusionReason": "Internal translation/cancellation/native IPC validation diagnostic, converted to separate registered operator guidance before display. No raw technical exception is read aloud.",
@@ -34189,7 +34189,7 @@
       "key": "source.1ffe6215bd0ddfaf6af0.1",
       "text": "Die englische Fassung konnte nicht vorbereitet werden. Bitte einen englischen Text ergänzen oder die Internetverbindung für den ersten Modelldownload prüfen.",
       "source": "src/announcements/AnnouncementRun.ts",
-      "line": 6,
+      "line": 7,
       "context": "VariableDeclaration",
       "status": "excluded",
       "exclusionReason": "Operator copy routed through tx in announcement settings/dialogs or speech status errors, with explicit DE/EN resources and standard German technical terminology across all31 packs.",
@@ -34199,7 +34199,7 @@
       "key": "source.56df6ad4bcf3207636b3.1",
       "text": "Tonprobe fehlgeschlagen.",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 104,
+      "line": 106,
       "context": "ConditionalExpression",
       "status": "excluded",
       "exclusionReason": "2026-10-30: Canonical probe/status caption is resolved by AnnouncementSettings tx(status)/tx(testError). Native exception is replaced with this authored message before returning to UI; regression confirms raw worker path is not exposed and synthesis failure does not change audio attenuation.",
@@ -34209,7 +34209,7 @@
       "key": "source.6d30eab85b812e4ad225.1",
       "text": "Die deutsche Stimme und ihre Laufzeit sind im Update enthalten. Keine zusätzliche Installation, kein Konto und keine Windows-Stimme erforderlich. Die neuen lokalen KI-Stimmen arbeiten offline mit kurzen Satzpausen und ruhigem Sprechtempo. Die erste automatische Durchsage erfolgt nach dem gespeicherten Intervall, nur während ON AIR im Vor- oder Nachprogramm.",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 109,
+      "line": 111,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_a9a052b30420b729",
@@ -34220,7 +34220,7 @@
       "key": "source.1352715e938ca9e3a946.1",
       "text": "The German voice and its runtime are included in the update. No extra installation, account or Windows voice is needed. The new local neural voices work offline with short sentence pauses and a calm speaking pace. Automatic announcements start after the saved interval, only ON AIR in pre/post programs.",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 109,
+      "line": 111,
       "context": "ConditionalExpression",
       "status": "excluded",
       "exclusionReason": "Reviewed 2026-10-29 against its concrete AST usage: Existing English copy in the explicitly non-German branch of the audited german language switch. German regional copy is independently bound on the true branch; this English text is preserved.",
@@ -34230,7 +34230,7 @@
       "key": "source.f4bf9de40132eb10d7a0.1",
       "text": "Mitgelieferte Stimme wird geprüft.",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 110,
+      "line": 112,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_281555095394059e",
@@ -34241,7 +34241,7 @@
       "key": "source.0c0bc4cb4b074a5786df.1",
       "text": "Checking the included voice.",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 110,
+      "line": 112,
       "context": "ConditionalExpression",
       "status": "excluded",
       "exclusionReason": "Reviewed 2026-10-29 against its concrete AST usage: Existing English copy in the explicitly non-German branch of the audited german language switch. German regional copy is independently bound on the true branch; this English text is preserved.",
@@ -34251,7 +34251,7 @@
       "key": "source.8d7a1014ebda7a34a7c2.1",
       "text": "Ansagenstimme",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 113,
+      "line": 115,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_5efd40933d4605a9",
@@ -34262,7 +34262,7 @@
       "key": "source.5999c89137c8b13ab3d1.1",
       "text": "Announcement voice",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 113,
+      "line": 115,
       "context": "ConditionalExpression",
       "status": "excluded",
       "exclusionReason": "Reviewed 2026-10-29 against its concrete AST usage: Existing English copy in the explicitly non-German branch of the audited german language switch. German regional copy is independently bound on the true branch; this English text is preserved.",
@@ -34272,7 +34272,7 @@
       "key": "source.1c520a8adec4fa6518a1.1",
       "text": "Deutsch",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 113,
+      "line": 115,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_801cfe0fa1182664",
@@ -34283,7 +34283,7 @@
       "key": "source.4238601b2c76183c4288.1",
       "text": "German",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 113,
+      "line": 115,
       "context": "ConditionalExpression",
       "status": "excluded",
       "exclusionReason": "Reviewed 2026-10-29 against its concrete AST usage: Existing English copy in the explicitly non-German branch of the audited german language switch. German regional copy is independently bound on the true branch; this English text is preserved.",
@@ -34293,7 +34293,7 @@
       "key": "source.a707c5adb9c3d843a85e.1",
       "text": "Die gespeicherte Stimme gilt auf diesem Regie-PC für alle Präsentationen und alle angemeldeten Benutzer. Alle fünf Stimmen sind enthalten. Nach dem Speichern verwendet auch die Tonprobe diese Auswahl.",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 114,
+      "line": 116,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_adf6634860986d85",
@@ -34304,7 +34304,7 @@
       "key": "source.2db1f04e65e3439553eb.1",
       "text": "The saved voice applies to every presentation and signed-in operator on this control computer. All five voices are included. Save before testing the new selection.",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 114,
+      "line": 116,
       "context": "ConditionalExpression",
       "status": "excluded",
       "exclusionReason": "Reviewed 2026-10-29 against its concrete AST usage: Existing English copy in the explicitly non-German branch of the audited german language switch. German regional copy is independently bound on the true branch; this English text is preserved.",
@@ -34314,7 +34314,7 @@
       "key": "source.d327a2ece5fe6d61bd9b.1",
       "text": "Verspätung der verknüpften Veranstaltung automatisch ansagen",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 118,
+      "line": 120,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.specialAnnouncementsV1_9d107cf0859c",
@@ -34325,7 +34325,7 @@
       "key": "source.c0cd6b218433b1fa7e09.1",
       "text": "Bei aktivierten automatischen Ansagen wird eine Verspätung vor Gottesdienstbeginn alle drei Minuten angesagt, auch im Testbetrieb. Eine geänderte Anfangszeit oder ein geänderter Grund löst eine neue Ansage aus. Ohne verknüpfte Veranstaltung und nach Beginn des Gottesdienstes bleibt sie aus.",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 119,
+      "line": 121,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.delayRepeatV1_61391c8fb535",
@@ -34336,7 +34336,7 @@
       "key": "source.01bcbdd4dc1a28f173f7.1",
       "text": "Ansagesprachen",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 121,
+      "line": 123,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_5d63beabce9207ce",
@@ -34347,7 +34347,7 @@
       "key": "source.15b2fa017a2789859eec.1",
       "text": "Jede aktivierte Sprache wird nacheinander angesagt, zuerst Deutsch, dann Englisch, dann die weiteren. Deutsch lässt sich nur abschalten, wenn mindestens eine andere Sprache an ist. Übersetzung und Stimme laufen lokal; beim ersten Aktivieren werden Stimme und Übersetzungsmodell einmalig geladen. Maschinelle Übersetzungen bitte mit der Tonprobe prüfen.",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 123,
+      "line": 125,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_f33d3c10b9dacdff",
@@ -34358,7 +34358,7 @@
       "key": "source.d09f837a3126df33d1c1.1",
       "text": "Erst eine andere Sprache aktivieren, dann lässt sich Deutsch abschalten.",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 127,
+      "line": 129,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_291f260ad94e8418",
@@ -34369,7 +34369,7 @@
       "key": "source.1c520a8adec4fa6518a1.2",
       "text": "Deutsch",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 127,
+      "line": 129,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_801cfe0fa1182664",
@@ -34380,7 +34380,7 @@
       "key": "source.4691f8a3f4c17009df56.1",
       "text": "Deutsch",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 127,
+      "line": 129,
       "context": "jsx-text:span",
       "status": "excluded",
       "exclusionReason": "2026-12-09: Registered DE/EN and 31-region operator copy in operatorSourceTemplates; rendered through tx.",
@@ -34390,7 +34390,7 @@
       "key": "source.58b4d206bbd02ebd2f19.1",
       "text": "Immer an, solange keine andere Sprache aktiv ist",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 127,
+      "line": 129,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_b1fe7e717c8914da",
@@ -34401,7 +34401,7 @@
       "key": "source.77f130d53c76a4d68b8a.1",
       "text": "Englisch",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 128,
+      "line": 130,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.languageEnglish",
@@ -34412,7 +34412,7 @@
       "key": "source.3b02157d0addf3543531.1",
       "text": "English",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 128,
+      "line": 130,
       "context": "jsx-text:span",
       "status": "excluded",
       "exclusionReason": "2026-12-09: Native name of the English language next to the localized label; identical in every variant.",
@@ -34422,7 +34422,7 @@
       "key": "source.92b2754f713c01d061ce.1",
       "text": "Bitte nehmen Sie Platz.",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 133,
+      "line": 135,
       "context": "ConditionalExpression",
       "status": "excluded",
       "exclusionReason": "2026-12-08: Never shown: sample sentence sent to the translation model when an extra announcement language is ticked, so the model and voice are downloaded before the first real announcement. Source language input, not operator UI.",
@@ -34432,7 +34432,7 @@
       "key": "source.30b26882cd0df979e250.1",
       "text": "Please take your seats.",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 133,
+      "line": 135,
       "context": "ConditionalExpression",
       "status": "excluded",
       "exclusionReason": "2026-12-08: Never shown: English sample sentence used to prefetch translation for extra announcement languages that translate from English. Source language input, not operator UI.",
@@ -34442,7 +34442,7 @@
       "key": "source.542f6d5b7fe69ef1d4cd.1",
       "text": "Stimme wird geladen …",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 133,
+      "line": 135,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_7109e59b426f3abe",
@@ -34453,7 +34453,7 @@
       "key": "source.6437276b3d32d913a32d.1",
       "text": "Bereit",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 133,
+      "line": 135,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_8d4d4830b4da5aa0",
@@ -34464,7 +34464,7 @@
       "key": "source.19a4b60a833fceec862a.1",
       "text": "Stimme konnte nicht geladen werden. Internetverbindung prüfen.",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 133,
+      "line": 135,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_29df6203fb8d5fda",
@@ -34475,7 +34475,7 @@
       "key": "source.f5494c904940fe3bce02.1",
       "text": "Ansagen testen",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 145,
+      "line": 147,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_22e4e6f2fd3431bc",
@@ -34486,7 +34486,7 @@
       "key": "source.606c949614b35b8e4a8b.1",
       "text": "Test announcements",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 145,
+      "line": 147,
       "context": "ConditionalExpression",
       "status": "excluded",
       "exclusionReason": "Reviewed 2026-10-29 against its concrete AST usage: Existing English copy in the explicitly non-German branch of the audited german language switch. German regional copy is independently bound on the true branch; this English text is preserved.",
@@ -34496,7 +34496,7 @@
       "key": "source.ed49cf7788f6cef1ef73.1",
       "text": "Tonprobe mit Gong und anschließendem Text über den eingestellten Background-Audio-Ausgang, auch OFF AIR. Laufende Hintergrundmusik wird dabei abgesenkt. Automatische Ansagen werden dadurch nicht eingeschaltet.",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 146,
+      "line": 148,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_35141f6886b106b6",
@@ -34507,7 +34507,7 @@
       "key": "source.1b3dd82024f569578719.1",
       "text": "Play the gong and selected text through Background Audio, including OFF AIR. Background music is attenuated; automatic announcements stay unchanged.",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 146,
+      "line": 148,
       "context": "ConditionalExpression",
       "status": "excluded",
       "exclusionReason": "Reviewed 2026-10-29 against its concrete AST usage: Existing English copy in the explicitly non-German branch of the audited german language switch. German regional copy is independently bound on the true branch; this English text is preserved.",
@@ -34517,7 +34517,7 @@
       "key": "source.e96c9ac3a7a4bd33eb67.1",
       "text": "Testtext",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 147,
+      "line": 149,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_25679f2edadb95d0",
@@ -34528,7 +34528,7 @@
       "key": "source.8236276102543dc1e6e3.1",
       "text": "Test text",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 147,
+      "line": 149,
       "context": "ConditionalExpression",
       "status": "excluded",
       "exclusionReason": "Reviewed 2026-10-29 against its concrete AST usage: Existing English copy in the explicitly non-German branch of the audited german language switch. German regional copy is independently bound on the true branch; this English text is preserved.",
@@ -34538,7 +34538,7 @@
       "key": "source.05f8866f81082e797a50.1",
       "text": "Allgemeine Testdurchsage",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 148,
+      "line": 150,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_36364e549810a457",
@@ -34549,7 +34549,7 @@
       "key": "source.088cb600691e36cd296b.1",
       "text": "General test announcement",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 148,
+      "line": 150,
       "context": "ConditionalExpression",
       "status": "excluded",
       "exclusionReason": "Reviewed 2026-10-29 against its concrete AST usage: Existing English copy in the explicitly non-German branch of the audited german language switch. German regional copy is independently bound on the true branch; this English text is preserved.",
@@ -34559,7 +34559,7 @@
       "key": "source.750e7ea0787c0cc25da9.1",
       "text": "Tonprobe starten",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 152,
+      "line": 154,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_ed0e74aaaeeb9c96",
@@ -34570,7 +34570,7 @@
       "key": "source.47fff1fa6463a463f4a7.1",
       "text": "Start audio test",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 152,
+      "line": 154,
       "context": "ConditionalExpression",
       "status": "excluded",
       "exclusionReason": "Reviewed 2026-10-29 against its concrete AST usage: Existing English copy in the explicitly non-German branch of the audited german language switch. German regional copy is independently bound on the true branch; this English text is preserved.",
@@ -34580,7 +34580,7 @@
       "key": "source.703593ef12026f40845d.1",
       "text": "Tonprobe stoppen",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 153,
+      "line": 155,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_1792289924aa34c5",
@@ -34591,7 +34591,7 @@
       "key": "source.66054f62bac327b7fffb.1",
       "text": "Stop audio test",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 153,
+      "line": 155,
       "context": "ConditionalExpression",
       "status": "excluded",
       "exclusionReason": "Reviewed 2026-10-29 against its concrete AST usage: Existing English copy in the explicitly non-German branch of the audited german language switch. German regional copy is independently bound on the true branch; this English text is preserved.",
@@ -34601,7 +34601,7 @@
       "key": "source.f71d07b4eb2412d9eb40.1",
       "text": "Tonprobe läuft …",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 154,
+      "line": 156,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_014eeaeaee681b1d",
@@ -34612,7 +34612,7 @@
       "key": "source.76add4cedc82bcdf7947.1",
       "text": "Audio test playing …",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 154,
+      "line": 156,
       "context": "ConditionalExpression",
       "status": "excluded",
       "exclusionReason": "Reviewed 2026-10-29 against its concrete AST usage: Existing English copy in the explicitly non-German branch of the audited german language switch. German regional copy is independently bound on the true branch; this English text is preserved.",
@@ -34622,7 +34622,7 @@
       "key": "source.6ac052078095d1225bc3.1",
       "text": "Tonprobe wird vorbereitet …",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 154,
+      "line": 156,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_99324cf04b566dbd",
@@ -34633,7 +34633,7 @@
       "key": "source.46918f5d2257a5c995a7.1",
       "text": "Preparing audio test …",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 154,
+      "line": 156,
       "context": "ConditionalExpression",
       "status": "excluded",
       "exclusionReason": "Reviewed 2026-10-29 against its concrete AST usage: Existing English copy in the explicitly non-German branch of the audited german language switch. German regional copy is independently bound on the true branch; this English text is preserved.",
@@ -34643,7 +34643,7 @@
       "key": "source.fb4bcf0731d80a1b9edf.1",
       "text": "Typische eindeutige Schreibfehler werden nur im Vorlesetext berichtigt. Gespeicherte Meldungen und Namen bleiben erhalten.",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 159,
+      "line": 161,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.v96SpeechCorrections",
@@ -34654,7 +34654,7 @@
       "key": "source.fdde6d9b4643d4dcc9c9.1",
       "text": "Durchsage",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 161,
+      "line": 163,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_333d6172878bc6e6",
@@ -34665,7 +34665,7 @@
       "key": "source.a508b82fecb36934de86.1",
       "text": "Gilt für alle Regie-PCs · zuletzt abgeglichen {value1} Uhr",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 169,
+      "line": 171,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_2e2224729d213d52",
@@ -34676,7 +34676,7 @@
       "key": "source.5cfe6280b3b5cf3f7220.1",
       "text": "Gilt für alle Regie-PCs · wird gespeichert …",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 169,
+      "line": 171,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_19f703ffcf842af8",
@@ -34687,7 +34687,7 @@
       "key": "source.58ed21b82873437dddd8.1",
       "text": "Gilt für alle Regie-PCs · gerade keine Verbindung, der letzte Stand gilt",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 169,
+      "line": 171,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_f7e157b867afbd1a",
@@ -34698,7 +34698,7 @@
       "key": "source.f244dd3d67c40c78bec5.1",
       "text": "Für alle Regie-PCs: Auf diesem PC fehlt die GitHub-Anmeldung (Git).",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 169,
+      "line": 171,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_927b92ab46b4a542",
@@ -34709,7 +34709,7 @@
       "key": "source.d10c6efaa7f659c1c5b2.1",
       "text": "Für alle Regie-PCs: Kein Zugriff auf {value1}.",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 169,
+      "line": 171,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_26e71ee9d66fa077",
@@ -34720,7 +34720,7 @@
       "key": "source.450a9f2b78389acbdd99.1",
       "text": "Für alle Regie-PCs: Abgleich gerade nicht möglich.",
       "source": "src/announcements/AnnouncementSettings.tsx",
-      "line": 169,
+      "line": 171,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_934fb5c4c67bad80",
@@ -36270,6 +36270,76 @@
       "status": "excluded",
       "exclusionReason": "2026-10-29: Reviewed selectSpeechText caller in AnnouncementService: reason discriminates an ineligible record and the caller discards it. No operator/MAIN renderer displays this validation reason; normal status/preflight captions are separate resources.",
       "technicalReviewHash": "e9e91265e28afc36e9e8270d1147d6247ccbf558dc6be6e6e47ab89394aa3467"
+    },
+    {
+      "key": "source.1ca27a33ed08394ba991.1",
+      "text": "ä",
+      "source": "src/announcements/textSelection.ts",
+      "line": 35,
+      "context": "property:auml",
+      "status": "excluded",
+      "exclusionReason": "HTML entity decoding table for speech text normalization; never displayed.",
+      "technicalReviewHash": "108c0cbaa094967749c51f20b4b524990eff227bf2193d3b8442d9a744519aad"
+    },
+    {
+      "key": "source.680041a6714781a7b973.1",
+      "text": "ö",
+      "source": "src/announcements/textSelection.ts",
+      "line": 35,
+      "context": "property:ouml",
+      "status": "excluded",
+      "exclusionReason": "HTML entity decoding table for speech text normalization; never displayed.",
+      "technicalReviewHash": "717169d9a0d3b78f6164325b9e26153bafc354528c1159e6011e9ca7563c0efa"
+    },
+    {
+      "key": "source.10a94892ea360b7ee23f.1",
+      "text": "ü",
+      "source": "src/announcements/textSelection.ts",
+      "line": 35,
+      "context": "property:uuml",
+      "status": "excluded",
+      "exclusionReason": "HTML entity decoding table for speech text normalization; never displayed.",
+      "technicalReviewHash": "b4d19c208262a0dd1a09ef610a14a4fc5d259e25946987db67b58579345b15e9"
+    },
+    {
+      "key": "source.a3c0da9557f514b2584e.1",
+      "text": "Ä",
+      "source": "src/announcements/textSelection.ts",
+      "line": 35,
+      "context": "property:Auml",
+      "status": "excluded",
+      "exclusionReason": "HTML entity decoding table for speech text normalization; never displayed.",
+      "technicalReviewHash": "f4f43fc9bdceb944e7b2223a06a03a41a0fbeac6c82cd4d14cf239ced23f48fb"
+    },
+    {
+      "key": "source.425c551c86631c246017.1",
+      "text": "Ö",
+      "source": "src/announcements/textSelection.ts",
+      "line": 35,
+      "context": "property:Ouml",
+      "status": "excluded",
+      "exclusionReason": "HTML entity decoding table for speech text normalization; never displayed.",
+      "technicalReviewHash": "ee25dd93bd161028826525e90c64c3846699961cd38f6b615acedfac42296056"
+    },
+    {
+      "key": "source.1ab0b1844e8517c52735.1",
+      "text": "Ü",
+      "source": "src/announcements/textSelection.ts",
+      "line": 35,
+      "context": "property:Uuml",
+      "status": "excluded",
+      "exclusionReason": "HTML entity decoding table for speech text normalization; never displayed.",
+      "technicalReviewHash": "136c198ca2d5358e191e84600d95b974ebdb259f1ea855036cda38c9fc4851b0"
+    },
+    {
+      "key": "source.ffc852c694b231352269.1",
+      "text": "ß",
+      "source": "src/announcements/textSelection.ts",
+      "line": 35,
+      "context": "property:szlig",
+      "status": "excluded",
+      "exclusionReason": "HTML entity decoding table for speech text normalization; never displayed.",
+      "technicalReviewHash": "4458e4746bb92f7a118928f6c4c707d509e2afd6f6fd6995cbcdbfa3936992c5"
     },
     {
       "key": "source.050d7ce53a4d31b8bfd4.1",
@@ -38757,8 +38827,8 @@
       "line": 11,
       "context": "ConditionalExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides.",
-      "technicalReviewHash": "e46784f34f3323ca926486d61ce935b0486e97c8c64430ab8c8e7fd71bbf75b9"
+      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides. 2026-12-21: neutral \"Die nächsten … Tage\" label and \"Entfällt\" for cancelled services.",
+      "technicalReviewHash": "80d95d96ebc3474d21f6b443318173bef262152b577c1ee9dba7df5fe4a4ffa8"
     },
     {
       "key": "source.8a82a4bc6e0d0292190b.1",
@@ -38767,28 +38837,18 @@
       "line": 11,
       "context": "ConditionalExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides.",
-      "technicalReviewHash": "e46784f34f3323ca926486d61ce935b0486e97c8c64430ab8c8e7fd71bbf75b9"
+      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides. 2026-12-21: neutral \"Die nächsten … Tage\" label and \"Entfällt\" for cancelled services.",
+      "technicalReviewHash": "80d95d96ebc3474d21f6b443318173bef262152b577c1ee9dba7df5fe4a4ffa8"
     },
     {
-      "key": "source.1f2cdf1e5aea7d9e31ac.1",
-      "text": "Nächste Abendmahlstermine",
+      "key": "source.4c1a41bc2b41ef74ff48.1",
+      "text": "Die nächsten {expression1} Tage",
       "source": "src/churchOverview/ChurchOverviewView.tsx",
       "line": 12,
-      "context": "ConditionalExpression",
+      "context": "VariableDeclaration",
       "status": "excluded",
-      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides.",
-      "technicalReviewHash": "e46784f34f3323ca926486d61ce935b0486e97c8c64430ab8c8e7fd71bbf75b9"
-    },
-    {
-      "key": "source.31cc287d8c7226037649.1",
-      "text": "Nächste Gottesdienste",
-      "source": "src/churchOverview/ChurchOverviewView.tsx",
-      "line": 12,
-      "context": "ConditionalExpression",
-      "status": "excluded",
-      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides.",
-      "technicalReviewHash": "e46784f34f3323ca926486d61ce935b0486e97c8c64430ab8c8e7fd71bbf75b9"
+      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides. 2026-12-21: neutral \"Die nächsten … Tage\" label and \"Entfällt\" for cancelled services.",
+      "technicalReviewHash": "80d95d96ebc3474d21f6b443318173bef262152b577c1ee9dba7df5fe4a4ffa8"
     },
     {
       "key": "source.47ac5843d88fb651c3d6.1",
@@ -38797,8 +38857,8 @@
       "line": 15,
       "context": "ConditionalExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides.",
-      "technicalReviewHash": "e46784f34f3323ca926486d61ce935b0486e97c8c64430ab8c8e7fd71bbf75b9"
+      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides. 2026-12-21: neutral \"Die nächsten … Tage\" label and \"Entfällt\" for cancelled services.",
+      "technicalReviewHash": "80d95d96ebc3474d21f6b443318173bef262152b577c1ee9dba7df5fe4a4ffa8"
     },
     {
       "key": "source.8b5e6dfb521b18372dbe.1",
@@ -38807,8 +38867,8 @@
       "line": 15,
       "context": "ConditionalExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides.",
-      "technicalReviewHash": "e46784f34f3323ca926486d61ce935b0486e97c8c64430ab8c8e7fd71bbf75b9"
+      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides. 2026-12-21: neutral \"Die nächsten … Tage\" label and \"Entfällt\" for cancelled services.",
+      "technicalReviewHash": "80d95d96ebc3474d21f6b443318173bef262152b577c1ee9dba7df5fe4a4ffa8"
     },
     {
       "key": "source.ab4cdcb8e663f04103ae.1",
@@ -38817,8 +38877,8 @@
       "line": 24,
       "context": "jsx-text:small",
       "status": "excluded",
-      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides.",
-      "technicalReviewHash": "e46784f34f3323ca926486d61ce935b0486e97c8c64430ab8c8e7fd71bbf75b9"
+      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides. 2026-12-21: neutral \"Die nächsten … Tage\" label and \"Entfällt\" for cancelled services.",
+      "technicalReviewHash": "80d95d96ebc3474d21f6b443318173bef262152b577c1ee9dba7df5fe4a4ffa8"
     },
     {
       "key": "source.d000bf8f845326e73bca.1",
@@ -38827,8 +38887,8 @@
       "line": 26,
       "context": "ConditionalExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides.",
-      "technicalReviewHash": "e46784f34f3323ca926486d61ce935b0486e97c8c64430ab8c8e7fd71bbf75b9"
+      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides. 2026-12-21: neutral \"Die nächsten … Tage\" label and \"Entfällt\" for cancelled services.",
+      "technicalReviewHash": "80d95d96ebc3474d21f6b443318173bef262152b577c1ee9dba7df5fe4a4ffa8"
     },
     {
       "key": "source.4b6f76ee5e4203b0b988.2",
@@ -38837,18 +38897,18 @@
       "line": 26,
       "context": "ConditionalExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides.",
-      "technicalReviewHash": "e46784f34f3323ca926486d61ce935b0486e97c8c64430ab8c8e7fd71bbf75b9"
+      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides. 2026-12-21: neutral \"Die nächsten … Tage\" label and \"Entfällt\" for cancelled services.",
+      "technicalReviewHash": "80d95d96ebc3474d21f6b443318173bef262152b577c1ee9dba7df5fe4a4ffa8"
     },
     {
-      "key": "source.2ef9e0aef853455af95b.1",
-      "text": "Fällt aus",
+      "key": "source.a8af9dd84d8ed241b6ce.1",
+      "text": "Entfällt",
       "source": "src/churchOverview/ChurchOverviewView.tsx",
       "line": 28,
       "context": "jsx-text:i",
       "status": "excluded",
-      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides.",
-      "technicalReviewHash": "e46784f34f3323ca926486d61ce935b0486e97c8c64430ab8c8e7fd71bbf75b9"
+      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides. 2026-12-21: neutral \"Die nächsten … Tage\" label and \"Entfällt\" for cancelled services.",
+      "technicalReviewHash": "80d95d96ebc3474d21f6b443318173bef262152b577c1ee9dba7df5fe4a4ffa8"
     },
     {
       "key": "source.3441b1553b54b9f35eed.1",
@@ -38857,8 +38917,8 @@
       "line": 29,
       "context": "jsx-text:i",
       "status": "excluded",
-      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides.",
-      "technicalReviewHash": "e46784f34f3323ca926486d61ce935b0486e97c8c64430ab8c8e7fd71bbf75b9"
+      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides. 2026-12-21: neutral \"Die nächsten … Tage\" label and \"Entfällt\" for cancelled services.",
+      "technicalReviewHash": "80d95d96ebc3474d21f6b443318173bef262152b577c1ee9dba7df5fe4a4ffa8"
     },
     {
       "key": "source.1039ad133b47b8d66070.1",
@@ -38867,8 +38927,8 @@
       "line": 30,
       "context": "ConditionalExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides.",
-      "technicalReviewHash": "e46784f34f3323ca926486d61ce935b0486e97c8c64430ab8c8e7fd71bbf75b9"
+      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides. 2026-12-21: neutral \"Die nächsten … Tage\" label and \"Entfällt\" for cancelled services.",
+      "technicalReviewHash": "80d95d96ebc3474d21f6b443318173bef262152b577c1ee9dba7df5fe4a4ffa8"
     },
     {
       "key": "source.79fd601458f3f211215b.1",
@@ -38877,8 +38937,8 @@
       "line": 30,
       "context": "ConditionalExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides.",
-      "technicalReviewHash": "e46784f34f3323ca926486d61ce935b0486e97c8c64430ab8c8e7fd71bbf75b9"
+      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides. 2026-12-21: neutral \"Die nächsten … Tage\" label and \"Entfällt\" for cancelled services.",
+      "technicalReviewHash": "80d95d96ebc3474d21f6b443318173bef262152b577c1ee9dba7df5fe4a4ffa8"
     },
     {
       "key": "source.43cefc696a2fa54babd4.1",
@@ -38887,8 +38947,8 @@
       "line": 30,
       "context": "BinaryExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides.",
-      "technicalReviewHash": "e46784f34f3323ca926486d61ce935b0486e97c8c64430ab8c8e7fd71bbf75b9"
+      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides. 2026-12-21: neutral \"Die nächsten … Tage\" label and \"Entfällt\" for cancelled services.",
+      "technicalReviewHash": "80d95d96ebc3474d21f6b443318173bef262152b577c1ee9dba7df5fe4a4ffa8"
     },
     {
       "key": "source.e89f9afefac13d141650.1",
@@ -38897,8 +38957,8 @@
       "line": 31,
       "context": "jsx-text:i",
       "status": "excluded",
-      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides.",
-      "technicalReviewHash": "e46784f34f3323ca926486d61ce935b0486e97c8c64430ab8c8e7fd71bbf75b9"
+      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides. 2026-12-21: neutral \"Die nächsten … Tage\" label and \"Entfällt\" for cancelled services.",
+      "technicalReviewHash": "80d95d96ebc3474d21f6b443318173bef262152b577c1ee9dba7df5fe4a4ffa8"
     },
     {
       "key": "source.0209313cb3244c79a155.1",
@@ -38907,8 +38967,8 @@
       "line": 31,
       "context": "BinaryExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides.",
-      "technicalReviewHash": "e46784f34f3323ca926486d61ce935b0486e97c8c64430ab8c8e7fd71bbf75b9"
+      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides. 2026-12-21: neutral \"Die nächsten … Tage\" label and \"Entfällt\" for cancelled services.",
+      "technicalReviewHash": "80d95d96ebc3474d21f6b443318173bef262152b577c1ee9dba7df5fe4a4ffa8"
     },
     {
       "key": "source.afc201489491d648d051.1",
@@ -38917,8 +38977,8 @@
       "line": 32,
       "context": "jsx-text:i",
       "status": "excluded",
-      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides.",
-      "technicalReviewHash": "e46784f34f3323ca926486d61ce935b0486e97c8c64430ab8c8e7fd71bbf75b9"
+      "exclusionReason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides. 2026-12-21: neutral \"Die nächsten … Tage\" label and \"Entfällt\" for cancelled services.",
+      "technicalReviewHash": "80d95d96ebc3474d21f6b443318173bef262152b577c1ee9dba7df5fe4a4ffa8"
     },
     {
       "key": "source.29c1f2b76c69dabc162a.1",
@@ -39909,8 +39969,8 @@
       "line": 8,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-08: Donation slide for the congregation screen (pre/post loop): fixed German visitor labels (Spenden, Empfänger, IBAN, BIC, Bank, Verwendungszweck, QR-Code) like the other public slides; not operator UI.",
-      "technicalReviewHash": "42b57691bd4bd81b431b4b94bdc81bbe7ff5e68ef8443fc6d617f86e497436a1"
+      "exclusionReason": "2026-12-08: Donation slide for the congregation screen (pre/post loop): fixed German visitor labels (Spenden, Empfänger, IBAN, BIC, Bank, Verwendungszweck, QR-Code) like the other public slides; not operator UI. 2026-12-21: plain white house style without the duplicate kicker.",
+      "technicalReviewHash": "44ab44c786c975a88805634b119e12b61ccbd0c6384d30c28c0f83066fca5ea8"
     },
     {
       "key": "source.ab4aeb3dbe871e39ab9e.1",
@@ -39919,8 +39979,8 @@
       "line": 8,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-08: Donation slide for the congregation screen (pre/post loop): fixed German visitor labels (Spenden, Empfänger, IBAN, BIC, Bank, Verwendungszweck, QR-Code) like the other public slides; not operator UI.",
-      "technicalReviewHash": "42b57691bd4bd81b431b4b94bdc81bbe7ff5e68ef8443fc6d617f86e497436a1"
+      "exclusionReason": "2026-12-08: Donation slide for the congregation screen (pre/post loop): fixed German visitor labels (Spenden, Empfänger, IBAN, BIC, Bank, Verwendungszweck, QR-Code) like the other public slides; not operator UI. 2026-12-21: plain white house style without the duplicate kicker.",
+      "technicalReviewHash": "44ab44c786c975a88805634b119e12b61ccbd0c6384d30c28c0f83066fca5ea8"
     },
     {
       "key": "source.27efa91718e5a229c908.1",
@@ -39929,8 +39989,8 @@
       "line": 8,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-08: Donation slide for the congregation screen (pre/post loop): fixed German visitor labels (Spenden, Empfänger, IBAN, BIC, Bank, Verwendungszweck, QR-Code) like the other public slides; not operator UI.",
-      "technicalReviewHash": "42b57691bd4bd81b431b4b94bdc81bbe7ff5e68ef8443fc6d617f86e497436a1"
+      "exclusionReason": "2026-12-08: Donation slide for the congregation screen (pre/post loop): fixed German visitor labels (Spenden, Empfänger, IBAN, BIC, Bank, Verwendungszweck, QR-Code) like the other public slides; not operator UI. 2026-12-21: plain white house style without the duplicate kicker.",
+      "technicalReviewHash": "44ab44c786c975a88805634b119e12b61ccbd0c6384d30c28c0f83066fca5ea8"
     },
     {
       "key": "source.51cdd2cd7143ebed61a2.1",
@@ -39939,8 +39999,8 @@
       "line": 8,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-08: Donation slide for the congregation screen (pre/post loop): fixed German visitor labels (Spenden, Empfänger, IBAN, BIC, Bank, Verwendungszweck, QR-Code) like the other public slides; not operator UI.",
-      "technicalReviewHash": "42b57691bd4bd81b431b4b94bdc81bbe7ff5e68ef8443fc6d617f86e497436a1"
+      "exclusionReason": "2026-12-08: Donation slide for the congregation screen (pre/post loop): fixed German visitor labels (Spenden, Empfänger, IBAN, BIC, Bank, Verwendungszweck, QR-Code) like the other public slides; not operator UI. 2026-12-21: plain white house style without the duplicate kicker.",
+      "technicalReviewHash": "44ab44c786c975a88805634b119e12b61ccbd0c6384d30c28c0f83066fca5ea8"
     },
     {
       "key": "source.48a15cae1831153fdf3a.1",
@@ -39949,8 +40009,8 @@
       "line": 8,
       "context": "ArrayLiteralExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-08: Donation slide for the congregation screen (pre/post loop): fixed German visitor labels (Spenden, Empfänger, IBAN, BIC, Bank, Verwendungszweck, QR-Code) like the other public slides; not operator UI.",
-      "technicalReviewHash": "42b57691bd4bd81b431b4b94bdc81bbe7ff5e68ef8443fc6d617f86e497436a1"
+      "exclusionReason": "2026-12-08: Donation slide for the congregation screen (pre/post loop): fixed German visitor labels (Spenden, Empfänger, IBAN, BIC, Bank, Verwendungszweck, QR-Code) like the other public slides; not operator UI. 2026-12-21: plain white house style without the duplicate kicker.",
+      "technicalReviewHash": "44ab44c786c975a88805634b119e12b61ccbd0c6384d30c28c0f83066fca5ea8"
     },
     {
       "key": "source.fe8c59a17bed17fa29fa.1",
@@ -39959,18 +40019,8 @@
       "line": 9,
       "context": "jsx-attribute:aria-label",
       "status": "excluded",
-      "exclusionReason": "2026-12-08: Donation slide for the congregation screen (pre/post loop): fixed German visitor labels (Spenden, Empfänger, IBAN, BIC, Bank, Verwendungszweck, QR-Code) like the other public slides; not operator UI.",
-      "technicalReviewHash": "42b57691bd4bd81b431b4b94bdc81bbe7ff5e68ef8443fc6d617f86e497436a1"
-    },
-    {
-      "key": "source.bb018e329c488c410146.1",
-      "text": "Spenden",
-      "source": "src/donation/DonationView.tsx",
-      "line": 10,
-      "context": "jsx-text:span",
-      "status": "excluded",
-      "exclusionReason": "2026-12-08: Donation slide for the congregation screen (pre/post loop): fixed German visitor labels (Spenden, Empfänger, IBAN, BIC, Bank, Verwendungszweck, QR-Code) like the other public slides; not operator UI.",
-      "technicalReviewHash": "42b57691bd4bd81b431b4b94bdc81bbe7ff5e68ef8443fc6d617f86e497436a1"
+      "exclusionReason": "2026-12-08: Donation slide for the congregation screen (pre/post loop): fixed German visitor labels (Spenden, Empfänger, IBAN, BIC, Bank, Verwendungszweck, QR-Code) like the other public slides; not operator UI. 2026-12-21: plain white house style without the duplicate kicker.",
+      "technicalReviewHash": "44ab44c786c975a88805634b119e12b61ccbd0c6384d30c28c0f83066fca5ea8"
     },
     {
       "key": "source.f7158c05a07644acabe9.1",
@@ -39979,28 +40029,28 @@
       "line": 13,
       "context": "BinaryExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-08: Donation slide for the congregation screen (pre/post loop): fixed German visitor labels (Spenden, Empfänger, IBAN, BIC, Bank, Verwendungszweck, QR-Code) like the other public slides; not operator UI.",
-      "technicalReviewHash": "42b57691bd4bd81b431b4b94bdc81bbe7ff5e68ef8443fc6d617f86e497436a1"
+      "exclusionReason": "2026-12-08: Donation slide for the congregation screen (pre/post loop): fixed German visitor labels (Spenden, Empfänger, IBAN, BIC, Bank, Verwendungszweck, QR-Code) like the other public slides; not operator UI. 2026-12-21: plain white house style without the duplicate kicker.",
+      "technicalReviewHash": "44ab44c786c975a88805634b119e12b61ccbd0c6384d30c28c0f83066fca5ea8"
     },
     {
-      "key": "source.4386eed22dcda5b1df92.1",
-      "text": "Danke für deine Spende",
+      "key": "source.906fa70136c59d5fbc43.1",
+      "text": "Spenden",
       "source": "src/donation/model.ts",
       "line": 6,
       "context": "property:donationHeading",
       "status": "excluded",
-      "exclusionReason": "2026-12-08: Default, editable visitor content of the donation slide (heading, text, purpose, QR caption) and the protected layer name; congregation content independent of operator region.",
-      "technicalReviewHash": "e21eaa6ed29bf52f1d3c20bb21cd5e3c00c03571e0ceb75d29232b367197ab17"
+      "exclusionReason": "2026-12-08: Default, editable visitor content of the donation slide (heading, text, purpose, QR caption) and the protected layer name; congregation content independent of operator region. 2026-12-21: simpler default heading and text.",
+      "technicalReviewHash": "3f2e13ddcd62d677f0bfe67d436e2aa203f1f4a79e012f94bfc9537b2dac660a"
     },
     {
-      "key": "source.74ff144ca64df7e5657c.1",
-      "text": "Mit deiner Gabe unterstützt du die Arbeit unserer Gemeinde. Vielen Dank!",
+      "key": "source.06efef8dd367cb73b7b8.1",
+      "text": "Unsere Gemeinde finanziert sich aus Spenden. Danke, wenn du mitträgst.",
       "source": "src/donation/model.ts",
       "line": 6,
       "context": "property:donationText",
       "status": "excluded",
-      "exclusionReason": "2026-12-08: Default, editable visitor content of the donation slide (heading, text, purpose, QR caption) and the protected layer name; congregation content independent of operator region.",
-      "technicalReviewHash": "e21eaa6ed29bf52f1d3c20bb21cd5e3c00c03571e0ceb75d29232b367197ab17"
+      "exclusionReason": "2026-12-08: Default, editable visitor content of the donation slide (heading, text, purpose, QR caption) and the protected layer name; congregation content independent of operator region. 2026-12-21: simpler default heading and text.",
+      "technicalReviewHash": "3f2e13ddcd62d677f0bfe67d436e2aa203f1f4a79e012f94bfc9537b2dac660a"
     },
     {
       "key": "source.43c27f74002cdd879ee5.1",
@@ -40009,8 +40059,8 @@
       "line": 6,
       "context": "property:donationPurpose",
       "status": "excluded",
-      "exclusionReason": "2026-12-08: Default, editable visitor content of the donation slide (heading, text, purpose, QR caption) and the protected layer name; congregation content independent of operator region.",
-      "technicalReviewHash": "e21eaa6ed29bf52f1d3c20bb21cd5e3c00c03571e0ceb75d29232b367197ab17"
+      "exclusionReason": "2026-12-08: Default, editable visitor content of the donation slide (heading, text, purpose, QR caption) and the protected layer name; congregation content independent of operator region. 2026-12-21: simpler default heading and text.",
+      "technicalReviewHash": "3f2e13ddcd62d677f0bfe67d436e2aa203f1f4a79e012f94bfc9537b2dac660a"
     },
     {
       "key": "source.0442984d20239635b5d1.1",
@@ -40019,8 +40069,8 @@
       "line": 6,
       "context": "property:donationUrlLabel",
       "status": "excluded",
-      "exclusionReason": "2026-12-08: Default, editable visitor content of the donation slide (heading, text, purpose, QR caption) and the protected layer name; congregation content independent of operator region.",
-      "technicalReviewHash": "e21eaa6ed29bf52f1d3c20bb21cd5e3c00c03571e0ceb75d29232b367197ab17"
+      "exclusionReason": "2026-12-08: Default, editable visitor content of the donation slide (heading, text, purpose, QR caption) and the protected layer name; congregation content independent of operator region. 2026-12-21: simpler default heading and text.",
+      "technicalReviewHash": "3f2e13ddcd62d677f0bfe67d436e2aa203f1f4a79e012f94bfc9537b2dac660a"
     },
     {
       "key": "source.e88854c9040a80a3eb23.1",
@@ -40029,8 +40079,8 @@
       "line": 18,
       "context": "property:name",
       "status": "excluded",
-      "exclusionReason": "2026-12-08: Default, editable visitor content of the donation slide (heading, text, purpose, QR caption) and the protected layer name; congregation content independent of operator region.",
-      "technicalReviewHash": "e21eaa6ed29bf52f1d3c20bb21cd5e3c00c03571e0ceb75d29232b367197ab17"
+      "exclusionReason": "2026-12-08: Default, editable visitor content of the donation slide (heading, text, purpose, QR caption) and the protected layer name; congregation content independent of operator region. 2026-12-21: simpler default heading and text.",
+      "technicalReviewHash": "3f2e13ddcd62d677f0bfe67d436e2aa203f1f4a79e012f94bfc9537b2dac660a"
     },
     {
       "key": "source.af751cf77185546731a1.1",
@@ -69486,7 +69536,7 @@
       "key": "source.a0619fad6439f6c74029.1",
       "text": "Ungültiger Monitor.",
       "source": "electron/RemoteServer.ts",
-      "line": 65,
+      "line": 68,
       "context": "CallExpression",
       "status": "excluded",
       "exclusionReason": "2026-10-30: Reviewed HTTP/IPC request validation and page caller: GET/POST/size/monitor/device guards are protocol/validation diagnostics. Remote page shows its separately localized connection-loss caption, not raw exceptions; normal creation controls validate their inputs. Permission, token and saved device identities remain unchanged.",
@@ -69496,7 +69546,7 @@
       "key": "source.72f04772313d98bd2c2d.1",
       "text": "Ungültige Monitor-Kennung.",
       "source": "electron/RemoteServer.ts",
-      "line": 67,
+      "line": 70,
       "context": "CallExpression",
       "status": "excluded",
       "exclusionReason": "2026-10-30: Reviewed HTTP/IPC request validation and page caller: GET/POST/size/monitor/device guards are protocol/validation diagnostics. Remote page shows its separately localized connection-loss caption, not raw exceptions; normal creation controls validate their inputs. Permission, token and saved device identities remain unchanged.",
@@ -69506,7 +69556,7 @@
       "key": "source.621c355b8019413acb0a.1",
       "text": "Ungültige Gerätefreigabe.",
       "source": "electron/RemoteServer.ts",
-      "line": 76,
+      "line": 79,
       "context": "CallExpression",
       "status": "excluded",
       "exclusionReason": "2026-10-30: Reviewed HTTP/IPC request validation and page caller: GET/POST/size/monitor/device guards are protocol/validation diagnostics. Remote page shows its separately localized connection-loss caption, not raw exceptions; normal creation controls validate their inputs. Permission, token and saved device identities remain unchanged.",
@@ -69516,7 +69566,7 @@
       "key": "source.4ec4ec4a91f1a8520f43.1",
       "text": "application/json; charset=utf-8",
       "source": "electron/RemoteServer.ts",
-      "line": 81,
+      "line": 84,
       "context": "property:'content-type'",
       "status": "excluded",
       "exclusionReason": "Reviewed 2026-10-29 against its concrete AST usage: HTTP protocol header value (content-type); translating it would corrupt authentication, caching or content negotiation.",
@@ -69526,7 +69576,7 @@
       "key": "source.ea89836a9bcffa3ad9ca.1",
       "text": "too large",
       "source": "electron/RemoteServer.ts",
-      "line": 82,
+      "line": 85,
       "context": "CallExpression",
       "status": "excluded",
       "exclusionReason": "2026-10-30: Reviewed HTTP/IPC request validation and page caller: GET/POST/size/monitor/device guards are protocol/validation diagnostics. Remote page shows its separately localized connection-loss caption, not raw exceptions; normal creation controls validate their inputs. Permission, token and saved device identities remain unchanged.",
@@ -69536,7 +69586,7 @@
       "key": "source.8014a446eeb700cf5f49.1",
       "text": "POST",
       "source": "electron/RemoteServer.ts",
-      "line": 93,
+      "line": 96,
       "context": "BinaryExpression",
       "status": "excluded",
       "exclusionReason": "2026-10-30: Reviewed HTTP/IPC request validation and page caller: GET/POST/size/monitor/device guards are protocol/validation diagnostics. Remote page shows its separately localized connection-loss caption, not raw exceptions; normal creation controls validate their inputs. Permission, token and saved device identities remain unchanged.",
@@ -69546,7 +69596,7 @@
       "key": "source.b77217f37f4b272ea443.1",
       "text": "GET",
       "source": "electron/RemoteServer.ts",
-      "line": 96,
+      "line": 99,
       "context": "BinaryExpression",
       "status": "excluded",
       "exclusionReason": "2026-10-30: Reviewed HTTP/IPC request validation and page caller: GET/POST/size/monitor/device guards are protocol/validation diagnostics. Remote page shows its separately localized connection-loss caption, not raw exceptions; normal creation controls validate their inputs. Permission, token and saved device identities remain unchanged.",
@@ -69556,7 +69606,7 @@
       "key": "source.8014a446eeb700cf5f49.2",
       "text": "POST",
       "source": "electron/RemoteServer.ts",
-      "line": 97,
+      "line": 100,
       "context": "BinaryExpression",
       "status": "excluded",
       "exclusionReason": "Manually reviewed 2026-11-02: HTTP request method protocol comparison (GET/POST); localizing it would break authenticated signaling.",
@@ -69566,7 +69616,7 @@
       "key": "source.8014a446eeb700cf5f49.3",
       "text": "POST",
       "source": "electron/RemoteServer.ts",
-      "line": 98,
+      "line": 101,
       "context": "BinaryExpression",
       "status": "excluded",
       "exclusionReason": "Manually reviewed 2026-11-02: HTTP request method protocol comparison (GET/POST); localizing it would break authenticated signaling.",
@@ -69576,7 +69626,7 @@
       "key": "source.b77217f37f4b272ea443.2",
       "text": "GET",
       "source": "electron/RemoteServer.ts",
-      "line": 101,
+      "line": 104,
       "context": "BinaryExpression",
       "status": "excluded",
       "exclusionReason": "2026-10-30: Reviewed HTTP/IPC request validation and page caller: GET/POST/size/monitor/device guards are protocol/validation diagnostics. Remote page shows its separately localized connection-loss caption, not raw exceptions; normal creation controls validate their inputs. Permission, token and saved device identities remain unchanged.",
@@ -69586,7 +69636,7 @@
       "key": "source.5a5106f518266ac8ee2b.1",
       "text": "text/html; charset=utf-8",
       "source": "electron/RemoteServer.ts",
-      "line": 106,
+      "line": 109,
       "context": "property:'content-type'",
       "status": "excluded",
       "exclusionReason": "Reviewed 2026-10-29 against its concrete AST usage: HTTP protocol header value (content-type); translating it would corrupt authentication, caching or content negotiation.",
@@ -69596,7 +69646,7 @@
       "key": "source.3a30fbee78ef66f378fa.1",
       "text": "DENY",
       "source": "electron/RemoteServer.ts",
-      "line": 106,
+      "line": 109,
       "context": "property:'x-frame-options'",
       "status": "excluded",
       "exclusionReason": "Standard HTTP security header values. Translating them would break browser enforcement.",
@@ -69606,7 +69656,7 @@
       "key": "source.dfc95739569e9f3b4e18.1",
       "text": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob:; font-src data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
       "source": "electron/RemoteServer.ts",
-      "line": 106,
+      "line": 109,
       "context": "property:'content-security-policy'",
       "status": "excluded",
       "exclusionReason": "2026-12-08: Content-Security-Policy header syntax (adds font-src data: for the inline Inter font).",
@@ -69616,7 +69666,7 @@
       "key": "source.b77217f37f4b272ea443.3",
       "text": "GET",
       "source": "electron/RemoteServer.ts",
-      "line": 108,
+      "line": 111,
       "context": "BinaryExpression",
       "status": "excluded",
       "exclusionReason": "Manually reviewed 2026-11-02: HTTP request method protocol comparison (GET/POST); localizing it would break authenticated signaling.",
@@ -69626,7 +69676,7 @@
       "key": "source.b77217f37f4b272ea443.4",
       "text": "GET",
       "source": "electron/RemoteServer.ts",
-      "line": 122,
+      "line": 125,
       "context": "BinaryExpression",
       "status": "excluded",
       "exclusionReason": "Reviewed transport metadata only: multipart MIME headers, HTTP request method and CSP. Not user-facing prose.",
@@ -69636,7 +69686,7 @@
       "key": "source.8014a446eeb700cf5f49.4",
       "text": "POST",
       "source": "electron/RemoteServer.ts",
-      "line": 143,
+      "line": 146,
       "context": "BinaryExpression",
       "status": "excluded",
       "exclusionReason": "Manually reviewed 2026-11-02: HTTP request method protocol comparison (GET/POST); localizing it would break authenticated signaling.",
@@ -69646,7 +69696,7 @@
       "key": "source.8014a446eeb700cf5f49.5",
       "text": "POST",
       "source": "electron/RemoteServer.ts",
-      "line": 149,
+      "line": 152,
       "context": "BinaryExpression",
       "status": "excluded",
       "exclusionReason": "2026-12-08: HTTP method; never shown.",
@@ -74121,6 +74171,300 @@
       "status": "excluded",
       "exclusionReason": "Reviewed 2026-10-29 against its concrete AST usage: Stable exception protocol code passed to Error, not a human-language sentence. It must remain exact for error matching; surrounding operator explanation is inventoried separately.",
       "technicalReviewHash": "3f339f0fa63f9118449008515b1dfaec92e86ff4556ba33d31296220889d01b3"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].overview.label",
+      "text": "Saubere Durchsagen und ruhigere Saalscreen-Folien",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].overview.text",
+      "text": "Durchsagen lesen keine HTML-Reste mehr vor, Sonderansagen bieten alle freigegebenen Meldungen an, und Spenden- sowie Übersichtsfolien wirken schlichter.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.new.0.label",
+      "text": "Freigegebene Meldungen als Sonderansage",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.new.0.text",
+      "text": "Unter Sonderansagen lassen sich jetzt alle öffentlichen, aktuellen Meldungen aus der Gemeindedatenbank auswählen, die für eine Durchsage freigegeben sind – nicht nur die für den Saal vorgesehenen. Fehlt ein eigener Durchsagetext, werden Titel und Meldungstext vorgelesen.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.new.1.label",
+      "text": "Achtung-Symbol im Laufband",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.new.1.text",
+      "text": "Links im Infotext-Laufband steht ein festes rotes Achtung-Symbol. Es bleibt an seinem Platz, während der Text darunter durchläuft.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.improved.0.label",
+      "text": "Durchsagen ohne HTML und Formatierungszeichen",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.improved.0.text",
+      "text": "Vor dem Vorlesen werden HTML-Zeilenumbrüche, HTML-Tags, maskierte Zeichen und Markdown-Zeichen in allen Sprachen entfernt. Zeilenumbrüche werden zu kurzen Sprechpausen. Das gilt auch für übersetzte und gespeicherte englische Texte.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.improved.1.label",
+      "text": "Verspätungsgrund direkt im Auswahlfeld suchen",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.improved.1.text",
+      "text": "Der Verspätungsgrund ist jetzt ein Auswahlfeld mit eingebauter Suche: Eintippen filtert die Gründe, Pfeiltasten und Eingabe wählen aus. Das getrennte Suchfeld entfällt.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.improved.2.label",
+      "text": "Schlichtere Spenden-, Abendmahl- und Gottesdienstfolien",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.improved.2.text",
+      "text": "Die Folien Spenden, Abendmahl und Gottesdienste verwenden jetzt das ruhige weiße Saalscreen-Layout der Veranstaltungstabelle mit dünnen Trennlinien statt Farbverlauf, Karten und Großbuchstaben-Überschrift. Neue Spendenfolien starten mit kürzeren Standardtexten.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.improved.3.label",
+      "text": "Abgesagte Veranstaltungen nur mit „Entfällt“",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.improved.3.text",
+      "text": "Abgesagte Veranstaltungen wechseln in der Veranstaltungstabelle und im Nachprogramm nur noch zwischen Titel und „Entfällt“. Der zusätzliche rote Balken „Fällt aus“ davor entfällt.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.improved.4.label",
+      "text": "Laufband bei mehreren Infotexten etwas schneller",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.improved.4.text",
+      "text": "Laufen mehr als zwei Infotexte im Laufband, bewegt sich der Text rund zehn Prozent schneller. Bei ein oder zwei Texten bleibt das Tempo unverändert.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.improved.5.label",
+      "text": "Background-Audio startet mit voller Lautstärke",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.improved.5.text",
+      "text": "Der Lautstärkeregler für Background-Audio in der unteren Leiste steht beim Start jeder Wiedergabe auf 100 %. Musikabsenkung, Audio-Routing und Stummschaltung wirken weiterhin wie gewohnt.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.0.label",
+      "text": "Hinweise zum Live-Betrieb",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.0.text",
+      "text": "Der Monitorwechsel ist bei PowerPoint-Originalwiedergabe und aktiver Bildschirmfreigabe gesperrt. KI-Modelle werden bei OFF AIR vorbereitet. Bei knappem Arbeitsspeicher bleibt der Textentwurf verfügbar.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.1.label",
+      "text": "Originalgetreue PowerPoint-Wiedergabe",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.1.text",
+      "text": "Die originalgetreue Wiedergabe benötigt weiterhin Windows und installiertes Microsoft PowerPoint. Die neuen Vorbereitungs- und Diagnosefunktionen ersetzen diesen Wiedergabeweg nicht.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.2.label",
+      "text": "Bildrate im lokalen Netzwerk",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.2.text",
+      "text": "Die tatsächliche Bildrate hängt von Ausgabeleistung, Browser und Netzwerk ab. Die Prüfungen umfassen einen lokalen Browser-Bildstrom und die native Bildaufnahme; sie ersetzen keine Prüfung im jeweiligen Saalnetz.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.3.label",
+      "text": "Erreichbarkeit der Lichtoperator-Ansicht",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.3.text",
+      "text": "Solange der Lichtoperator aktiviert ist, kann jedes Gerät mit Zugriff auf den lokalen Regieserver seine ON-AIR-Inhalte über die feste Adresse sehen. Die Ansicht erlaubt keine Steuerbefehle. Lichtempfehlungen sind Vorschläge und ersetzen keine Prüfung am eingesetzten Scheinwerfer.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.4.label",
+      "text": "Lokales Netzwerk und Vertrauen des Zertifikats",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.4.text",
+      "text": "regie.local benötigt ein gemeinsames lokales Netzwerk, das mDNS zulässt. Die erfolgreiche Anmeldung ist keine Prüfung aller verbundenen Geräte. Beim ersten Öffnen kann es nötig sein, das erneuerte lokale Zertifikat anhand des angezeigten Fingerabdrucks zu bestätigen. Die Anwendung installiert kein Vertrauen automatisch. Ein zweites Gerät im tatsächlichen Saalnetz wurde hier nicht geprüft.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.5.label",
+      "text": "Räumliche Darstellung und lokale Farbpaletten",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.5.text",
+      "text": "Die räumlichen Objekte verwenden projizierte SVG-Geometrie mit Schattierung. Eigene Farben, Favoriten und zuletzt verwendete Einträge werden lokal am jeweiligen Regie-PC beziehungsweise Browser gespeichert. Die Verfügbarkeit der Pipette hängt vom Browser und Betriebssystem ab.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.6.label",
+      "text": "Feste Haltestelle und regionale Fachbegriffe",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.6.text",
+      "text": "Die ÖPNV-Anbindung ist auf Bielefeld, Beckhausstraße und die dort unterstützten Linien begrenzt. Eine freie Haltestellensuche ist nicht enthalten. Neue ÖPNV-Bedientexte verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Der vorhandene Worker und seine Verwaltungsoberfläche werden durch dieses Update nicht verändert.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.7.label",
+      "text": "Originalquiz und fachliche Schreibweisen",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.7.text",
+      "text": "Die unveränderte Quiz-Webseite benötigt eine Internetverbindung und wählt ihre Fragen je geöffnetem Fenster selbst zufällig. Getrennte Ausgaben können deshalb unterschiedliche Fragen zeigen. Neue Bedienbegriffe und Versionshinweise verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Radiotitel können nur angezeigt werden, wenn der Sender passende Metadaten bereitstellt.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.8.label",
+      "text": "Verfügbarkeit und Textqualität der Losungs-API",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.8.text",
+      "text": "Die Losungsfolie benötigt eine erreichbare PGB Losungs-API und gültige aktuelle Daten. Nicht verfügbare Endpunkte und veraltete Tageslosungen werden übersprungen. Einzelne Monatssprüche können bereits in der API einen Satzteil in der Bibelstellenzeile enthalten. Die Software übernimmt diese Quelldaten, ohne den Worker oder den Bibeltext stillschweigend zu verändern.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.9.label",
+      "text": "Lokale Freischaltung nach dem Update einrichten",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.9.text",
+      "text": "Auf diesem PC muss nach dem Update zunächst einmal eine vollständige Anmeldung mit erfolgreicher 2FA erfolgen. Alte gespeicherte Anmeldungen enthalten keinen ausreichenden Nachweis und werden nicht automatisch freigeschaltet. Die Freigabe benötigt einen geschützten Betriebssystemspeicher und gilt für das jeweilige OS-Benutzerprofil. Nicht lokal gespeicherte Cloud-Medien und Funktionen mit Cloudänderungen stehen im Notbetrieb nicht zur Verfügung.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.10.label",
+      "text": "Voraussetzungen für die Live-Speicherung",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.10.text",
+      "text": "Die automatische Speicherung benötigt eine verknüpfte, verfügbare Veranstaltung mit gültigen Zeiten, eine Berechtigung für ON AIR, eine Online-Verbindung und Schreibzugriff auf die vorhandenen Veranstaltungsfelder. Testbetrieb, lokaler Notbetrieb und OFF AIR schreiben keine automatischen Verspätungen in die Gemeindedaten. Die Firebase-Struktur und ihre Zugriffsregeln werden durch dieses Update nicht umgestellt.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.11.label",
+      "text": "Erster Download und Prüfung englischer Texte",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.50].sections.known.11.text",
+      "text": "Für die erste automatische Übersetzung eines fehlenden englischen Texts wird das lokale Übersetzungsmodell einmalig aus dem Internet geladen. Vorlagen und bereits gespeicherte englische Texte benötigen dieses Modell nicht. Automatische Übersetzungen können redaktionelle Nacharbeit benötigen; eine eigene englische Fassung bleibt vorrangig. Die mitgelieferten Ansagenstimmen benötigen keine separate Installation.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
     },
     {
       "key": "release.versions[0.99].builds[0.99.49].overview.label",
