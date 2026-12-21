@@ -6,4 +6,40 @@
 .quick-overlay.countdown.screenquiz-countdown>.screenquiz-original-frame{width:100%;height:100%}
 .quick-overlay.countdown.screenquiz-countdown .screenquiz-host-countdown strong{font-size:1.3em;line-height:1.2;color:#fff;margin:0}
 .screenquiz-designer{padding:12px 0}.screenquiz-designer p{font-size:13px;line-height:1.6;overflow-wrap:anywhere}.screenquiz-designer label{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}.screenquiz-designer input{width:90px;min-height:34px}.screenquiz-countdown-setting{display:flex;gap:8px;align-items:center;margin:12px;padding:8px 0;font-size:13px;line-height:1.5}
-.screenquiz-native{container-type:size;font-family:Inter,Arial,sans-serif;color:#111;background:#f8f8f8}.screenquiz-logo{position:absolute;right:2%;top:2%;height:8%;max-width:23%;object-fit:contain;z-index:1}.screenquiz-question-view{padding:14cqh 6cqw 4cqh;height:100%;box-sizing:border-box}.screenquiz-native h2{color:#111;line-height:1.25;font-size:clamp(16px,5.4cqh,65px);margin:0 0 3cqh;font-weight:700;overflow-wrap:anywhere}.screenquiz-answers{display:flex;flex-direction:column;gap:2.4cqh}.screenquiz-answer{display:flex;align-items:center;gap:2cqw;font-size:clamp(12px,4.4cqh,55px);line-height:1.25;transition:opacity .8s}.screenquiz-letter{display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;width:6.5cqh;height:6.5cqh;border-radius:50%;font-size:3cqh;font-weight:700;color:white;background:#608f9a}.screenquiz-answer[data-correct=true]{color:#537f31;font-weight:700}.screenquiz-answer[data-correct=true] .screenquiz-letter{background:#699f3e}.screenquiz-progress{position:absolute;bottom:0;left:0;right:0;height:2%;background:#ddd}.screenquiz-progress i{display:block;width:100%;height:100%;background:#608f9a;transform-origin:left;transition:transform .1s linear}.screenquiz-answer-view{padding:14cqh 6cqw 5cqh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-sizing:border-box;height:100%;gap:3cqh}.screenquiz-answer-view h2{display:flex;align-items:center;justify-content:center;gap:2cqw;font-size:6cqh}.screenquiz-answer-view p{font-size:4.6cqh;line-height:1.4;margin:0;color:#333;max-width:94%;overflow-wrap:anywhere}.screenquiz-url{padding:1cqh 2cqw;background:#608f9a;color:#fff;font-size:2.8cqh;overflow-wrap:anywhere}.screenquiz-empty{display:grid;place-items:center;height:100%;font-size:6cqh;font-weight:600}
+.screenquiz-native{container-type:size;font-family:Inter,Arial,sans-serif;color:#111;background:#f8f8f8}.screenquiz-logo{position:absolute;right:2%;top:2%;height:8%;max-width:23%;object-fit:contain;z-index:1}.screenquiz-question-view{padding:14cqh 6cqw 4cqh;height:100%;box-sizing:border-box}.screenquiz-native h2{color:#111;line-height:1.25;font-size:clamp(16px,5.4cqh,65px);margin:0 0 3cqh;font-weight:700;overflow-wrap:anywhere}.screenquiz-answers{display:flex;flex-direction:column;gap:2.4cqh}.screenquiz-answer{display:flex;align-items:center;gap:2cqw;font-size:clamp(12px,4.4cqh,55px);line-height:1.25}.screenquiz-letter{display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;width:6.5cqh;height:6.5cqh;border-radius:50%;font-size:3cqh;font-weight:700;color:white;background:#608f9a}.screenquiz-answer[data-correct=true]{color:#537f31;font-weight:700}.screenquiz-answer[data-correct=true] .screenquiz-letter{background:#699f3e}.screenquiz-progress{position:absolute;bottom:0;left:0;right:0;height:2%;background:#ddd}.screenquiz-progress i{display:block;width:100%;height:100%;background:#608f9a;transform-origin:left;transition:transform .1s linear}.screenquiz-answer-view{padding:14cqh 6cqw 5cqh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-sizing:border-box;height:100%;gap:3cqh}.screenquiz-answer-view h2{display:flex;align-items:center;justify-content:center;gap:2cqw;font-size:6cqh}.screenquiz-answer-view p{font-size:4.6cqh;line-height:1.4;margin:0;color:#333;max-width:94%;overflow-wrap:anywhere}.screenquiz-url{padding:1cqh 2cqw;background:#608f9a;color:#fff;font-size:2.8cqh;overflow-wrap:anywhere}.screenquiz-empty{display:grid;place-items:center;height:100%;font-size:6cqh;font-weight:600}
+
+/* Animations: each round remounts, so every question and answer enters freshly. */
+.screenquiz-native .screenquiz-question-view>h2{animation:sq-rise .7s cubic-bezier(.2,.8,.2,1) both}
+.screenquiz-native .screenquiz-answer{opacity:1;animation:sq-answer-in .6s cubic-bezier(.2,.9,.25,1.15) backwards;transition:opacity .6s ease,transform .6s ease,color .4s ease;transform-origin:left center}
+.screenquiz-native .screenquiz-answer .screenquiz-letter{transition:background-color .4s ease,transform .4s ease}
+.screenquiz-native .screenquiz-answer[data-wrong=true]{opacity:.32;transform:scale(.97)}
+.screenquiz-native .screenquiz-answer[data-correct=true]{animation:sq-correct 1.1s .1s ease-in-out 2}
+.screenquiz-native .screenquiz-answer[data-correct=true] .screenquiz-letter{transform:scale(1.12)}
+.screenquiz-answer-view{animation:sq-fade .5s ease both}
+.screenquiz-answer-kicker{font-size:2.6cqh;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#699f3e;animation:sq-rise .5s .1s both}
+.screenquiz-answer-view h2 .screenquiz-letter{background:#699f3e;width:9cqh;height:9cqh;font-size:4.4cqh;animation:sq-pop .7s .15s cubic-bezier(.3,1.6,.5,1) both}
+.screenquiz-answer-view .screenquiz-answer-text{animation:sq-rise .6s .3s both}
+.screenquiz-answer-view p{animation:sq-rise .7s .7s both}
+.screenquiz-answer-view .screenquiz-url{animation:sq-rise .6s 1.1s both}
+@keyframes sq-rise{from{opacity:0;transform:translateY(2.5cqh)}to{opacity:1;transform:none}}
+@keyframes sq-fade{from{opacity:0}to{opacity:1}}
+@keyframes sq-answer-in{from{opacity:0;transform:translateX(-4cqw)}to{opacity:1;transform:none}}
+@keyframes sq-correct{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes sq-pop{0%{opacity:0;transform:scale(.2)}70%{opacity:1;transform:scale(1.15)}100%{transform:scale(1)}}
+.screenquiz-native[data-static=true] *,.screenquiz-native[data-static=true] .screenquiz-answer{animation:none!important;opacity:1}
+@media (prefers-reduced-motion:reduce){.screenquiz-native *{animation:none!important;transition:none!important}.screenquiz-native .screenquiz-answer{opacity:1}.screenquiz-native .screenquiz-answer[data-wrong=true]{opacity:.32}}
+
+/* Answer cards in a 2×2 grid, like public screen quizzes. */
+.screenquiz-native .screenquiz-question-view>h2{font-size:clamp(18px,6.2cqh,78px);margin-bottom:5cqh;max-width:84cqw}
+.screenquiz-native .screenquiz-answers{display:grid;grid-template-columns:1fr 1fr;gap:2.6cqh 2.4cqw;max-width:88cqw}
+.screenquiz-native .screenquiz-answer{padding:2.2cqh 2cqw;border-radius:1.6cqh;background:#fff;border:.35cqh solid #dfe5e7;box-shadow:0 .6cqh 1.8cqh rgba(23,36,45,.06);font-weight:600}
+.screenquiz-native .screenquiz-answer[data-correct=true]{background:#eef6e8;border-color:#699f3e}
+.screenquiz-native .screenquiz-answer[data-wrong=true]{opacity:.38}
+.screenquiz-native .screenquiz-answer:nth-child(2n){animation-name:sq-answer-in-right}
+@keyframes sq-answer-in-right{from{opacity:0;transform:translateX(4cqw)}to{opacity:1;transform:none}}
+.screenquiz-native[data-quiz-phase=answer]{background:radial-gradient(circle at 50% 45%,#f3f8ef 0%,#f8f8f8 60%)}
+.screenquiz-badge{position:absolute;right:2.4cqw;top:3cqh;z-index:1;display:flex;align-items:center;gap:1cqh;padding:1.1cqh 2.2cqh 1.1cqh 1.4cqh;border-radius:99cqh;background:#17242d;color:#fff;font-weight:700;font-size:2.6cqh;animation:sq-fade .5s ease both}
+.screenquiz-badge .ui-icon{display:grid;place-items:center;width:4.2cqh;height:4.2cqh;border-radius:50%;background:#608f9a;font-size:2.6cqh}.screenquiz-badge .ui-icon svg{width:2.6cqh!important;height:2.6cqh!important}
+.screenquiz-native .screenquiz-question-view{display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;height:100%;padding-block:12cqh 10cqh}
+.screenquiz-native .screenquiz-answer{font-size:4.4cqh;padding:3.4cqh 2.6cqw;gap:2cqw}
+.screenquiz-native .screenquiz-answer .screenquiz-letter{width:6.4cqh;height:6.4cqh;font-size:3.2cqh;flex:none}

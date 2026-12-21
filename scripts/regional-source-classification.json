@@ -16767,8 +16767,8 @@
       "reason": "Public visitor-facing transit slide for the fixed Bielefeld stop, not operator copy. Route and stop names, displayed notices and source times must remain canonical across regional operator interfaces. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. Reviewed 2026-11-29: original quiz duration defaults and visitor matrix rendering; operator labels remain registered. 2026-12-21: any German stop and vehicle type icons; stop names, lines and destinations remain provider content and fixed German visitor labels like the other public slides."
     },
     "src/screenQuiz/ScreenQuizFrame.tsx": {
-      "sha256": "59e583e23619dc5ac92d7d48819c909ea285e879b5f5a477909005d2ec603327",
-      "reason": "Isolated public visitor-content renderer for the unchanged original Screenquiz page and public countdown chip. iframe sandbox tokens and document/thumbnail descriptions are transport metadata; quiz content and public output copy stay canonical across regional operator interfaces."
+      "sha256": "df6ccee9c4cf30b5349f3de371a4ce3c5bce06ece6057b59035c132e5e84a48c",
+      "reason": "Isolated public visitor-content renderer for the unchanged original Screenquiz page and public countdown chip. iframe sandbox tokens and document/thumbnail descriptions are transport metadata; quiz content and public output copy stay canonical across regional operator interfaces. 2026-12-21: selectable question set, answer cards, countdown and „Richtige Antwort“ label (fixed German visitor label like the other public slides). 2026-12-21: visitor quiz slide with fixed German labels (Richtige Antwort, Allgemeinwissen, Zahlen & Fakten, Bibel & Kirche) like the German question content; not operator copy. 2026-12-21: no seconds counter; progress bar runs as before; quicker answer reveal."
     },
     "src/sermons/SermonView.tsx": {
       "sha256": "7fc8d9c8afa08739501347e679b236e46621e7a5acb6e0064b918a55abe0ef7f",

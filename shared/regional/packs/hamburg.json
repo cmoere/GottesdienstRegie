@@ -3344,7 +3344,11 @@
     "v9952_66e9f44f7c4e": "Anderer Wettbewerb (OpenLigaDB-Kürzel)",
     "v9952_2082f613729c": "Nur eine Mannschaft",
     "v9952_6bc54654bff9": "Alle Mannschaften",
-    "v9952_51ec4b84b165": "Die gewählte Mannschaft ist im aktuellen Datenstand nicht verfügbar."
+    "v9952_51ec4b84b165": "Die gewählte Mannschaft ist im aktuellen Datenstand nicht verfügbar.",
+    "v9953_51b644c0b14d": "Screenquiz ist eine eigenständige Folie. MAIN und Vorschau zeigen dieselbe Runde.",
+    "v9953_e06730e88c1b": "Gemeindefragen (aus den Gemeindedaten)",
+    "v9953_603e7230bace": "Allgemeinwissen (Zahlen, Natur, Erdkunde, Geschichte)",
+    "v9953_db57e6f6c93b": "Bibel und Kirche"
   },
   "native": {
     "updateAvailableTitle": "Niege Verschoon is dor",

@@ -24,7 +24,7 @@ describe('native screen quiz',()=>{
  });
  it('renders natively and retains the countdown overlay without remote code',()=>{const {container,rerender}=render(<ScreenQuizFrame/>);expect(container.querySelector('iframe,script')).toBeNull();rerender(<ScreenQuizFrame countdown="01:23"/>);expect(screen.getByText('01:23')).toBeInTheDocument()});
  it('uses a static thumbnail without running Firebase/quiz scripts in every card',()=>{
-  const {container}=render(<ScreenQuizFrame staticPreview/>);expect(container.querySelector('iframe,script')).toBeNull();expect(screen.getByText('Screenquiz')).toBeInTheDocument();
+  const {container}=render(<ScreenQuizFrame staticPreview/>);expect(container.querySelector('iframe,script')).toBeNull();expect(container.querySelector('.screenquiz-native')).toHaveAttribute('data-static','true');expect(screen.getByText('Welcher Planet ist der Sonne am nächsten?')).toBeInTheDocument();
  });
  it('stores duration without making original source or question text editable',()=>{
   usePreferences.setState({language:'de',germanRegion:null});const item=createServiceItem('screenQuiz',{sectionId:'pre',title:'Screenquiz',plannedDuration:60000});
@@ -48,4 +48,15 @@ it('shows links from the database also without protocol, under other field names
  expect(quizLink('javascript:alert(1)')).toBe('');expect(quizLink('https://user:pw@example.org')).toBe('');expect(quizLink('kein link')).toBe('');
  expect(quizLinkLabel('https://www.pg-bielefeld.de/')).toBe('www.pg-bielefeld.de');
  expect(normalizeQuizQuestions([{frage:'F',antworten:['a','b'],richtig:0,link:'pg-bielefeld.de/quiz'}])[0].url).toBe('https://pg-bielefeld.de/quiz');
+});
+
+import {quizDeck,quizSource,quizTakeProperties,readQuizTake} from './catalog';
+it('offers congregation and general questions as selectable sets',()=>{
+ const own=[{id:'g1',frage:'Wann ist Gemeindefest?',antworten:['Mai','Juni'],richtig:1}] as any;
+ expect(quizSource('allgemein')).toBe('allgemein');expect(quizSource('x')).toBe('gemeinde');
+ expect(quizDeck('gemeinde',own).map(q=>q.id)).toEqual(['g1']);
+ expect(quizDeck('gemeinde',[])[0].id).toBe('allgemein-1');
+ expect(quizDeck('allgemein',own).length).toBeGreaterThanOrEqual(70);
+ expect(quizDeck('gemischt',own).slice(0,3).map(q=>q.id)).toEqual(['g1','allgemein-1','glaube-1']);
+ const take=readQuizTake(quizTakeProperties(5000,'allgemein'));expect(take.every(q=>/^(allgemein|zahlen)-/.test(q.id))).toBe(true);
 });

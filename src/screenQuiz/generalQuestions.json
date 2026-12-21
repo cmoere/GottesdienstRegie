@@ -1,0 +1,1110 @@
+[
+  {
+    "id": "allgemein-1",
+    "frage": "Welcher Planet ist der Sonne am nächsten?",
+    "antworten": [
+      "Merkur",
+      "Venus",
+      "Mars",
+      "Erde"
+    ],
+    "richtig": 0,
+    "erklärung": "Merkur braucht nur 88 Tage für einen Umlauf um die Sonne."
+  },
+  {
+    "id": "allgemein-2",
+    "frage": "Wie viele Beine hat eine Spinne?",
+    "antworten": [
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "richtig": 1,
+    "erklärung": "Insekten haben sechs Beine, Spinnen gehören nicht zu den Insekten."
+  },
+  {
+    "id": "allgemein-3",
+    "frage": "Was ist das größte Organ des Menschen?",
+    "antworten": [
+      "Leber",
+      "Lunge",
+      "Haut",
+      "Gehirn"
+    ],
+    "richtig": 2,
+    "erklärung": "Die Haut eines Erwachsenen hat eine Fläche von etwa zwei Quadratmetern."
+  },
+  {
+    "id": "allgemein-4",
+    "frage": "Bei wie viel Grad Celsius siedet Wasser auf Meereshöhe?",
+    "antworten": [
+      "90",
+      "110",
+      "120",
+      "100"
+    ],
+    "richtig": 3,
+    "erklärung": "In großer Höhe siedet Wasser früher, weil der Luftdruck geringer ist."
+  },
+  {
+    "id": "allgemein-5",
+    "frage": "Welches Gas nehmen Pflanzen für die Photosynthese auf?",
+    "antworten": [
+      "Kohlendioxid",
+      "Sauerstoff",
+      "Stickstoff",
+      "Helium"
+    ],
+    "richtig": 0,
+    "erklärung": "Dabei geben sie Sauerstoff ab."
+  },
+  {
+    "id": "allgemein-6",
+    "frage": "Welches ist das größte Tier der Erde?",
+    "antworten": [
+      "Afrikanischer Elefant",
+      "Blauwal",
+      "Pottwal",
+      "Walhai"
+    ],
+    "richtig": 1,
+    "erklärung": "Ein Blauwal kann über 30 Meter lang werden."
+  },
+  {
+    "id": "allgemein-7",
+    "frage": "Wie viele Knochen hat ein erwachsener Mensch ungefähr?",
+    "antworten": [
+      "106",
+      "306",
+      "206",
+      "406"
+    ],
+    "richtig": 2,
+    "erklärung": "Bei Neugeborenen sind es mehr, weil manche Knochen später zusammenwachsen."
+  },
+  {
+    "id": "allgemein-8",
+    "frage": "Welcher ist der größte Planet unseres Sonnensystems?",
+    "antworten": [
+      "Saturn",
+      "Neptun",
+      "Uranus",
+      "Jupiter"
+    ],
+    "richtig": 3,
+    "erklärung": "Jupiter hat mehr Masse als alle anderen Planeten zusammen."
+  },
+  {
+    "id": "allgemein-9",
+    "frage": "Wie lange braucht das Licht der Sonne ungefähr bis zur Erde?",
+    "antworten": [
+      "Etwa 8 Minuten",
+      "Etwa 8 Sekunden",
+      "Etwa 8 Stunden",
+      "Etwa 8 Tage"
+    ],
+    "richtig": 0,
+    "erklärung": "Genauer sind es rund 8 Minuten und 20 Sekunden."
+  },
+  {
+    "id": "allgemein-10",
+    "frage": "Welches chemische Symbol hat Gold?",
+    "antworten": [
+      "Go",
+      "Au",
+      "Ag",
+      "Gd"
+    ],
+    "richtig": 1,
+    "erklärung": "Au kommt vom lateinischen Wort „aurum“."
+  },
+  {
+    "id": "allgemein-11",
+    "frage": "Welches Landtier ist das schnellste?",
+    "antworten": [
+      "Löwe",
+      "Antilope",
+      "Gepard",
+      "Pferd"
+    ],
+    "richtig": 2,
+    "erklärung": "Ein Gepard erreicht kurzzeitig über 90 km/h."
+  },
+  {
+    "id": "allgemein-12",
+    "frage": "Wie viele Zähne hat ein vollständiges Erwachsenengebiss mit Weisheitszähnen?",
+    "antworten": [
+      "28",
+      "30",
+      "36",
+      "32"
+    ],
+    "richtig": 3,
+    "erklärung": "Ohne Weisheitszähne sind es 28."
+  },
+  {
+    "id": "allgemein-13",
+    "frage": "Was misst ein Barometer?",
+    "antworten": [
+      "Den Luftdruck",
+      "Die Temperatur",
+      "Die Luftfeuchtigkeit",
+      "Die Windgeschwindigkeit"
+    ],
+    "richtig": 0,
+    "erklärung": "Fallender Luftdruck kündigt oft schlechteres Wetter an."
+  },
+  {
+    "id": "allgemein-14",
+    "frage": "Welcher Fluss hat den längsten Abschnitt in Deutschland?",
+    "antworten": [
+      "Donau",
+      "Rhein",
+      "Elbe",
+      "Weser"
+    ],
+    "richtig": 1,
+    "erklärung": "Rund 865 Kilometer des Rheins liegen in Deutschland."
+  },
+  {
+    "id": "allgemein-15",
+    "frage": "Wie heißt der höchste Berg Deutschlands?",
+    "antworten": [
+      "Brocken",
+      "Feldberg",
+      "Zugspitze",
+      "Watzmann"
+    ],
+    "richtig": 2,
+    "erklärung": "Die Zugspitze ist 2962 Meter hoch."
+  },
+  {
+    "id": "allgemein-16",
+    "frage": "Wie viele Bundesländer hat Deutschland?",
+    "antworten": [
+      "14",
+      "15",
+      "17",
+      "16"
+    ],
+    "richtig": 3,
+    "erklärung": "Drei davon sind Stadtstaaten: Berlin, Hamburg und Bremen."
+  },
+  {
+    "id": "allgemein-17",
+    "frage": "Welche Stadt ist die Hauptstadt von Nordrhein-Westfalen?",
+    "antworten": [
+      "Düsseldorf",
+      "Köln",
+      "Dortmund",
+      "Münster"
+    ],
+    "richtig": 0,
+    "erklärung": "Köln ist die größte Stadt des Landes, Hauptstadt ist Düsseldorf."
+  },
+  {
+    "id": "allgemein-18",
+    "frage": "An welchem Höhenzug liegt Bielefeld?",
+    "antworten": [
+      "Harz",
+      "Teutoburger Wald",
+      "Eifel",
+      "Sauerland"
+    ],
+    "richtig": 1,
+    "erklärung": "Der Teutoburger Wald teilt Bielefeld in einen nördlichen und einen südlichen Teil."
+  },
+  {
+    "id": "allgemein-19",
+    "frage": "Welcher ist der größte Ozean der Erde?",
+    "antworten": [
+      "Atlantik",
+      "Indischer Ozean",
+      "Pazifik",
+      "Arktischer Ozean"
+    ],
+    "richtig": 2,
+    "erklärung": "Der Pazifik bedeckt etwa ein Drittel der Erdoberfläche."
+  },
+  {
+    "id": "allgemein-20",
+    "frage": "Auf welchem Kontinent liegt der größte Teil Ägyptens?",
+    "antworten": [
+      "Asien",
+      "Europa",
+      "Australien",
+      "Afrika"
+    ],
+    "richtig": 3,
+    "erklärung": "Nur die Sinai-Halbinsel gehört zu Asien."
+  },
+  {
+    "id": "allgemein-21",
+    "frage": "Wie heißt die Hauptstadt von Kanada?",
+    "antworten": [
+      "Ottawa",
+      "Toronto",
+      "Montreal",
+      "Vancouver"
+    ],
+    "richtig": 0,
+    "erklärung": "Toronto ist die größte Stadt, Hauptstadt ist Ottawa."
+  },
+  {
+    "id": "allgemein-22",
+    "frage": "Welcher ist der längste Fluss Europas?",
+    "antworten": [
+      "Donau",
+      "Wolga",
+      "Rhein",
+      "Dnepr"
+    ],
+    "richtig": 1,
+    "erklärung": "Die Wolga ist rund 3500 Kilometer lang."
+  },
+  {
+    "id": "allgemein-23",
+    "frage": "Welche ist die größte Insel Deutschlands?",
+    "antworten": [
+      "Sylt",
+      "Usedom",
+      "Rügen",
+      "Fehmarn"
+    ],
+    "richtig": 2,
+    "erklärung": "Rügen liegt in der Ostsee vor Mecklenburg-Vorpommern."
+  },
+  {
+    "id": "allgemein-24",
+    "frage": "Wie viele Tasten hat ein üblicher Konzertflügel?",
+    "antworten": [
+      "76",
+      "88",
+      "85",
+      "96"
+    ],
+    "richtig": 1,
+    "erklärung": "52 weiße und 36 schwarze Tasten."
+  },
+  {
+    "id": "allgemein-25",
+    "frage": "Wie viele Minuten hat ein Tag?",
+    "antworten": [
+      "1240",
+      "1640",
+      "1440",
+      "2440"
+    ],
+    "richtig": 2,
+    "erklärung": "24 Stunden mal 60 Minuten."
+  },
+  {
+    "id": "allgemein-26",
+    "frage": "Wie viele Spieler einer Fußballmannschaft stehen gleichzeitig auf dem Platz?",
+    "antworten": [
+      "9",
+      "10",
+      "12",
+      "11"
+    ],
+    "richtig": 3,
+    "erklärung": "Zehn Feldspieler und ein Torwart."
+  },
+  {
+    "id": "allgemein-27",
+    "frage": "Welche Farbe entsteht, wenn man im Malkasten Blau und Gelb mischt?",
+    "antworten": [
+      "Grün",
+      "Lila",
+      "Orange",
+      "Braun"
+    ],
+    "richtig": 0,
+    "erklärung": "Blau und Gelb ergeben Grün."
+  },
+  {
+    "id": "allgemein-28",
+    "frage": "In welchem Jahr fiel die Berliner Mauer?",
+    "antworten": [
+      "1987",
+      "1989",
+      "1990",
+      "1991"
+    ],
+    "richtig": 1,
+    "erklärung": "Am 9. November 1989."
+  },
+  {
+    "id": "allgemein-29",
+    "frage": "Welches Tier ist im Wappen der Bundesrepublik Deutschland zu sehen?",
+    "antworten": [
+      "Löwe",
+      "Bär",
+      "Adler",
+      "Hirsch"
+    ],
+    "richtig": 2,
+    "erklärung": "Der Bundesadler ist schwarz auf goldenem Grund."
+  },
+  {
+    "id": "allgemein-30",
+    "frage": "Wie viele Stunden hat eine Woche?",
+    "antworten": [
+      "148",
+      "178",
+      "186",
+      "168"
+    ],
+    "richtig": 3,
+    "erklärung": "7 Tage mal 24 Stunden."
+  },
+  {
+    "id": "allgemein-31",
+    "frage": "Wie viele Menschen leben ungefähr in Deutschland?",
+    "antworten": [
+      "Rund 64 Millionen",
+      "Rund 74 Millionen",
+      "Rund 84 Millionen",
+      "Rund 94 Millionen"
+    ],
+    "richtig": 2,
+    "erklärung": "Nach den Zahlen des Statistischen Bundesamts leben in Deutschland rund 83 bis 84 Millionen Menschen.",
+    "url": "www.destatis.de"
+  },
+  {
+    "id": "allgemein-32",
+    "frage": "Welches ist das bevölkerungsreichste Bundesland?",
+    "antworten": [
+      "Bayern",
+      "Nordrhein-Westfalen",
+      "Baden-Württemberg",
+      "Niedersachsen"
+    ],
+    "richtig": 1,
+    "erklärung": "In Nordrhein-Westfalen leben rund 18 Millionen Menschen – mehr als in jedem anderen Bundesland.",
+    "url": "www.destatis.de"
+  },
+  {
+    "id": "allgemein-33",
+    "frage": "Welches ist das flächenmäßig größte Bundesland?",
+    "antworten": [
+      "Niedersachsen",
+      "Nordrhein-Westfalen",
+      "Bayern",
+      "Brandenburg"
+    ],
+    "richtig": 2,
+    "erklärung": "Bayern ist mit rund 70.500 Quadratkilometern das größte Bundesland.",
+    "url": "www.destatis.de"
+  },
+  {
+    "id": "allgemein-34",
+    "frage": "Welche ist die einwohnerreichste Stadt Deutschlands?",
+    "antworten": [
+      "Hamburg",
+      "München",
+      "Köln",
+      "Berlin"
+    ],
+    "richtig": 3,
+    "erklärung": "Berlin hat fast doppelt so viele Einwohnerinnen und Einwohner wie Hamburg, die zweitgrößte Stadt.",
+    "url": "www.destatis.de"
+  },
+  {
+    "id": "allgemein-35",
+    "frage": "Wie viele Einwohner hat Bielefeld ungefähr?",
+    "antworten": [
+      "Rund 150.000",
+      "Rund 340.000",
+      "Rund 600.000",
+      "Rund 1 Million"
+    ],
+    "richtig": 1,
+    "erklärung": "Bielefeld ist die größte Stadt in Ostwestfalen-Lippe und eine der 20 größten Städte Deutschlands."
+  },
+  {
+    "id": "allgemein-36",
+    "frage": "Wie viele Tage hat ein Schaltjahr?",
+    "antworten": [
+      "364",
+      "365",
+      "366",
+      "367"
+    ],
+    "richtig": 2,
+    "erklärung": "Im Schaltjahr kommt der 29. Februar hinzu."
+  },
+  {
+    "id": "allgemein-37",
+    "frage": "Wie viele Länder grenzen direkt an Deutschland?",
+    "antworten": [
+      "7",
+      "9",
+      "11",
+      "13"
+    ],
+    "richtig": 1,
+    "erklärung": "Dänemark, Polen, Tschechien, Österreich, die Schweiz, Frankreich, Luxemburg, Belgien und die Niederlande."
+  },
+  {
+    "id": "allgemein-38",
+    "frage": "Wie lang ist ein Marathon?",
+    "antworten": [
+      "21,1 km",
+      "35 km",
+      "42,195 km",
+      "50 km"
+    ],
+    "richtig": 2,
+    "erklärung": "Die heutige Länge geht auf die Olympischen Spiele 1908 in London zurück."
+  },
+  {
+    "id": "allgemein-39",
+    "frage": "Wie viele Sekunden hat eine Stunde?",
+    "antworten": [
+      "600",
+      "3600",
+      "6000",
+      "36000"
+    ],
+    "richtig": 1,
+    "erklärung": "60 Minuten mal 60 Sekunden ergeben 3600 Sekunden."
+  },
+  {
+    "id": "allgemein-40",
+    "frage": "Welcher Monat hat die wenigsten Tage?",
+    "antworten": [
+      "Januar",
+      "Februar",
+      "April",
+      "November"
+    ],
+    "richtig": 1,
+    "erklärung": "Der Februar hat 28 Tage, im Schaltjahr 29."
+  },
+  {
+    "id": "allgemein-41",
+    "frage": "Was ist die Hauptstadt von Australien?",
+    "antworten": [
+      "Sydney",
+      "Melbourne",
+      "Canberra",
+      "Perth"
+    ],
+    "richtig": 2,
+    "erklärung": "Canberra wurde eigens als Hauptstadt geplant – als Kompromiss zwischen Sydney und Melbourne."
+  },
+  {
+    "id": "allgemein-42",
+    "frage": "Welcher ist der längste Fluss der Erde?",
+    "antworten": [
+      "Amazonas",
+      "Nil",
+      "Jangtse",
+      "Mississippi"
+    ],
+    "richtig": 1,
+    "erklärung": "Meist wird der Nil mit rund 6650 Kilometern als längster Fluss genannt; manche Messungen sehen den Amazonas knapp vorne."
+  },
+  {
+    "id": "allgemein-43",
+    "frage": "Welcher Berg ist der höchste der Erde?",
+    "antworten": [
+      "K2",
+      "Mount Everest",
+      "Kilimandscharo",
+      "Mont Blanc"
+    ],
+    "richtig": 1,
+    "erklärung": "Der Mount Everest ist 8849 Meter hoch."
+  },
+  {
+    "id": "allgemein-44",
+    "frage": "Welcher ist der größte Kontinent?",
+    "antworten": [
+      "Afrika",
+      "Nordamerika",
+      "Asien",
+      "Europa"
+    ],
+    "richtig": 2,
+    "erklärung": "Asien umfasst etwa ein Drittel der Landfläche der Erde."
+  },
+  {
+    "id": "allgemein-45",
+    "frage": "Welches Land hat die größte Fläche der Welt?",
+    "antworten": [
+      "Kanada",
+      "China",
+      "USA",
+      "Russland"
+    ],
+    "richtig": 3,
+    "erklärung": "Russland ist mit rund 17 Millionen Quadratkilometern fast doppelt so groß wie Kanada."
+  },
+  {
+    "id": "allgemein-46",
+    "frage": "Welcher See ist der größte in Deutschland, der ganz in Deutschland liegt?",
+    "antworten": [
+      "Bodensee",
+      "Müritz",
+      "Chiemsee",
+      "Starnberger See"
+    ],
+    "richtig": 1,
+    "erklärung": "Die Müritz in Mecklenburg-Vorpommern ist der größte See, der vollständig in Deutschland liegt; den Bodensee teilt sich Deutschland mit Österreich und der Schweiz."
+  },
+  {
+    "id": "allgemein-47",
+    "frage": "In welchem Land liegt die Stadt Venedig?",
+    "antworten": [
+      "Spanien",
+      "Italien",
+      "Frankreich",
+      "Kroatien"
+    ],
+    "richtig": 1,
+    "erklärung": "Venedig ist auf mehr als 100 kleinen Inseln in einer Lagune gebaut."
+  },
+  {
+    "id": "allgemein-48",
+    "frage": "Welches Meer liegt im Norden Deutschlands zwischen Dänemark und den Niederlanden?",
+    "antworten": [
+      "Ostsee",
+      "Nordsee",
+      "Mittelmeer",
+      "Schwarzes Meer"
+    ],
+    "richtig": 1,
+    "erklärung": "An der Nordsee liegt das Wattenmeer, ein UNESCO-Weltnaturerbe."
+  },
+  {
+    "id": "allgemein-49",
+    "frage": "Was ist die Hauptstadt von Spanien?",
+    "antworten": [
+      "Barcelona",
+      "Madrid",
+      "Sevilla",
+      "Valencia"
+    ],
+    "richtig": 1,
+    "erklärung": "Madrid liegt fast genau in der Mitte des Landes."
+  },
+  {
+    "id": "allgemein-50",
+    "frage": "Durch welche Stadt fließt die Themse?",
+    "antworten": [
+      "Paris",
+      "London",
+      "Dublin",
+      "Amsterdam"
+    ],
+    "richtig": 1,
+    "erklärung": "Die Themse ist rund 346 Kilometer lang."
+  },
+  {
+    "id": "allgemein-51",
+    "frage": "Wie viele Herzen hat ein Oktopus?",
+    "antworten": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "richtig": 2,
+    "erklärung": "Zwei Herzen versorgen die Kiemen, eines den übrigen Körper."
+  },
+  {
+    "id": "allgemein-52",
+    "frage": "Welches Tier schläft oft kopfüber hängend?",
+    "antworten": [
+      "Eule",
+      "Fledermaus",
+      "Faultier",
+      "Eichhörnchen"
+    ],
+    "richtig": 1,
+    "erklärung": "Fledermäuse hängen sich mit den Füßen auf und können so sofort losfliegen."
+  },
+  {
+    "id": "allgemein-53",
+    "frage": "Welches ist das häufigste Gas in der Luft?",
+    "antworten": [
+      "Sauerstoff",
+      "Kohlendioxid",
+      "Stickstoff",
+      "Wasserstoff"
+    ],
+    "richtig": 2,
+    "erklärung": "Luft besteht zu etwa 78 Prozent aus Stickstoff und zu 21 Prozent aus Sauerstoff."
+  },
+  {
+    "id": "allgemein-54",
+    "frage": "Welcher Planet wird der „Rote Planet“ genannt?",
+    "antworten": [
+      "Venus",
+      "Mars",
+      "Jupiter",
+      "Saturn"
+    ],
+    "richtig": 1,
+    "erklärung": "Eisenoxid im Boden färbt den Mars rötlich."
+  },
+  {
+    "id": "allgemein-55",
+    "frage": "Wie viele Planeten hat unser Sonnensystem?",
+    "antworten": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "richtig": 1,
+    "erklärung": "Seit 2006 zählt Pluto als Zwergplanet."
+  },
+  {
+    "id": "allgemein-56",
+    "frage": "Wie heißt der Vorgang, bei dem eine Raupe zum Schmetterling wird?",
+    "antworten": [
+      "Photosynthese",
+      "Metamorphose",
+      "Evolution",
+      "Mitose"
+    ],
+    "richtig": 1,
+    "erklärung": "Dazwischen liegt das Puppenstadium."
+  },
+  {
+    "id": "allgemein-57",
+    "frage": "Welches Organ pumpt das Blut durch den Körper?",
+    "antworten": [
+      "Lunge",
+      "Leber",
+      "Herz",
+      "Niere"
+    ],
+    "richtig": 2,
+    "erklärung": "Ein Herz schlägt in Ruhe etwa 60- bis 80-mal pro Minute."
+  },
+  {
+    "id": "allgemein-58",
+    "frage": "Welcher Vogel kann rückwärts fliegen?",
+    "antworten": [
+      "Kolibri",
+      "Spatz",
+      "Adler",
+      "Pinguin"
+    ],
+    "richtig": 0,
+    "erklärung": "Kolibris können in der Luft stehen und sogar rückwärts fliegen."
+  },
+  {
+    "id": "allgemein-59",
+    "frage": "Was ist der härteste natürliche Stoff?",
+    "antworten": [
+      "Granit",
+      "Stahl",
+      "Diamant",
+      "Quarz"
+    ],
+    "richtig": 2,
+    "erklärung": "Diamant besteht aus reinem Kohlenstoff."
+  },
+  {
+    "id": "allgemein-60",
+    "frage": "Wie viele Farben hat ein Regenbogen nach üblicher Zählung?",
+    "antworten": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "richtig": 2,
+    "erklärung": "Rot, Orange, Gelb, Grün, Blau, Indigo und Violett."
+  },
+  {
+    "id": "allgemein-61",
+    "frage": "Wer malte die „Mona Lisa“?",
+    "antworten": [
+      "Michelangelo",
+      "Leonardo da Vinci",
+      "Raffael",
+      "Rembrandt"
+    ],
+    "richtig": 1,
+    "erklärung": "Das Gemälde hängt im Louvre in Paris."
+  },
+  {
+    "id": "allgemein-62",
+    "frage": "In welchem Jahr landeten erstmals Menschen auf dem Mond?",
+    "antworten": [
+      "1959",
+      "1965",
+      "1969",
+      "1975"
+    ],
+    "richtig": 2,
+    "erklärung": "Am 20. Juli 1969 betraten Neil Armstrong und Buzz Aldrin den Mond."
+  },
+  {
+    "id": "allgemein-63",
+    "frage": "Wer erfand den Buchdruck mit beweglichen Lettern in Europa?",
+    "antworten": [
+      "Johannes Gutenberg",
+      "Albrecht Dürer",
+      "Martin Luther",
+      "Leonardo da Vinci"
+    ],
+    "richtig": 0,
+    "erklärung": "Gutenberg druckte in Mainz um 1455 die berühmte Gutenberg-Bibel."
+  },
+  {
+    "id": "allgemein-64",
+    "frage": "Wer komponierte die „Ode an die Freude“ in seiner 9. Sinfonie?",
+    "antworten": [
+      "Mozart",
+      "Bach",
+      "Beethoven",
+      "Händel"
+    ],
+    "richtig": 2,
+    "erklärung": "Die Melodie ist heute die Hymne der Europäischen Union."
+  },
+  {
+    "id": "allgemein-65",
+    "frage": "In welchem Jahr wurde die Bundesrepublik Deutschland gegründet?",
+    "antworten": [
+      "1945",
+      "1949",
+      "1955",
+      "1961"
+    ],
+    "richtig": 1,
+    "erklärung": "Das Grundgesetz trat am 23. Mai 1949 in Kraft."
+  },
+  {
+    "id": "allgemein-66",
+    "frage": "Seit welchem Jahr ist Deutschland wiedervereinigt?",
+    "antworten": [
+      "1989",
+      "1990",
+      "1991",
+      "1992"
+    ],
+    "richtig": 1,
+    "erklärung": "Am 3. Oktober 1990 – daran erinnert der Tag der Deutschen Einheit."
+  },
+  {
+    "id": "allgemein-67",
+    "frage": "Wie viele Saiten hat eine klassische Gitarre?",
+    "antworten": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "richtig": 2,
+    "erklärung": "Die Saiten sind meist E-A-D-G-H-E gestimmt."
+  },
+  {
+    "id": "allgemein-68",
+    "frage": "Wer schrieb „Faust“?",
+    "antworten": [
+      "Friedrich Schiller",
+      "Johann Wolfgang von Goethe",
+      "Heinrich Heine",
+      "Thomas Mann"
+    ],
+    "richtig": 1,
+    "erklärung": "Goethe arbeitete fast sein ganzes Leben an diesem Werk."
+  },
+  {
+    "id": "allgemein-69",
+    "frage": "Welche Sprache wird weltweit von den meisten Menschen als Muttersprache gesprochen?",
+    "antworten": [
+      "Englisch",
+      "Spanisch",
+      "Hindi",
+      "Chinesisch (Mandarin)"
+    ],
+    "richtig": 3,
+    "erklärung": "Mandarin hat weit über 900 Millionen Muttersprachler."
+  },
+  {
+    "id": "allgemein-70",
+    "frage": "Wie viele Ringe zeigt die olympische Flagge?",
+    "antworten": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "richtig": 1,
+    "erklärung": "Die fünf Ringe stehen für die fünf Erdteile, die sich in der olympischen Bewegung verbinden."
+  },
+  {
+    "id": "allgemein-71",
+    "frage": "Wie viele Gramm hat ein Kilogramm?",
+    "antworten": [
+      "100",
+      "500",
+      "1000",
+      "10.000"
+    ],
+    "richtig": 2,
+    "erklärung": "„Kilo“ bedeutet tausend."
+  },
+  {
+    "id": "allgemein-72",
+    "frage": "Welche Zutat lässt Hefeteig aufgehen?",
+    "antworten": [
+      "Salz",
+      "Hefe",
+      "Zucker",
+      "Backpulver"
+    ],
+    "richtig": 1,
+    "erklärung": "Hefepilze bilden Kohlendioxid, das den Teig lockert."
+  },
+  {
+    "id": "allgemein-73",
+    "frage": "Wie viele Felder hat ein Schachbrett?",
+    "antworten": [
+      "36",
+      "49",
+      "64",
+      "81"
+    ],
+    "richtig": 2,
+    "erklärung": "Acht mal acht Felder, abwechselnd hell und dunkel."
+  },
+  {
+    "id": "allgemein-74",
+    "frage": "Welche Farbe hat ein Smaragd?",
+    "antworten": [
+      "Rot",
+      "Blau",
+      "Grün",
+      "Gelb"
+    ],
+    "richtig": 2,
+    "erklärung": "Smaragde sind grüne Edelsteine aus der Beryll-Familie."
+  },
+  {
+    "id": "allgemein-75",
+    "frage": "Wie viele Spielkarten hat ein Skatblatt?",
+    "antworten": [
+      "24",
+      "32",
+      "52",
+      "54"
+    ],
+    "richtig": 1,
+    "erklärung": "Gespielt wird mit den Karten von Sieben bis Ass in vier Farben."
+  },
+  {
+    "id": "allgemein-76",
+    "frage": "Was zeigt ein Hygrometer an?",
+    "antworten": [
+      "Temperatur",
+      "Luftfeuchtigkeit",
+      "Windstärke",
+      "Luftdruck"
+    ],
+    "richtig": 1,
+    "erklärung": "In Wohnräumen gelten etwa 40 bis 60 Prozent als angenehm."
+  },
+  {
+    "id": "allgemein-77",
+    "frage": "Wie viele Minuten dauert ein Fußballspiel ohne Nachspielzeit?",
+    "antworten": [
+      "80",
+      "90",
+      "100",
+      "120"
+    ],
+    "richtig": 1,
+    "erklärung": "Zwei Halbzeiten zu je 45 Minuten."
+  },
+  {
+    "id": "zahlen-1",
+    "frage": "Wie viel Prozent der Erdoberfläche sind mit Wasser bedeckt?",
+    "antworten": [
+      "Etwa 31 %",
+      "Etwa 51 %",
+      "Etwa 71 %",
+      "Etwa 91 %"
+    ],
+    "richtig": 2,
+    "erklärung": "Rund 71 Prozent der Erdoberfläche sind Meere, Seen und Flüsse."
+  },
+  {
+    "id": "zahlen-2",
+    "frage": "Welches Land hat seit 2023 die meisten Einwohner der Welt?",
+    "antworten": [
+      "China",
+      "Indien",
+      "USA",
+      "Indonesien"
+    ],
+    "richtig": 1,
+    "erklärung": "Nach Schätzungen der Vereinten Nationen hat Indien 2023 China überholt."
+  },
+  {
+    "id": "zahlen-3",
+    "frage": "Wie viele Menschen leben ungefähr auf der Erde?",
+    "antworten": [
+      "Rund 4 Milliarden",
+      "Rund 6 Milliarden",
+      "Über 8 Milliarden",
+      "Über 12 Milliarden"
+    ],
+    "richtig": 2,
+    "erklärung": "Die Vereinten Nationen sahen die Marke von 8 Milliarden Menschen im November 2022 erreicht."
+  },
+  {
+    "id": "zahlen-4",
+    "frage": "Welcher Nachname ist in Deutschland am häufigsten?",
+    "antworten": [
+      "Schmidt",
+      "Meyer",
+      "Müller",
+      "Schneider"
+    ],
+    "richtig": 2,
+    "erklärung": "Müller kommt vom Beruf des Müllers – Berufsnamen sind besonders häufig."
+  },
+  {
+    "id": "zahlen-5",
+    "frage": "Welches ist das kleinste Bundesland?",
+    "antworten": [
+      "Saarland",
+      "Bremen",
+      "Hamburg",
+      "Berlin"
+    ],
+    "richtig": 1,
+    "erklärung": "Der Stadtstaat Bremen besteht aus den Städten Bremen und Bremerhaven."
+  },
+  {
+    "id": "zahlen-6",
+    "frage": "Wie viel Trinkwasser verbraucht ein Mensch in Deutschland im Haushalt ungefähr pro Tag?",
+    "antworten": [
+      "Rund 25 Liter",
+      "Rund 125 Liter",
+      "Rund 325 Liter",
+      "Rund 525 Liter"
+    ],
+    "richtig": 1,
+    "erklärung": "Der größte Teil fließt durch Toilette, Dusche und Badewanne."
+  },
+  {
+    "id": "zahlen-7",
+    "frage": "Welche Stadt in Europa hat besonders viele Brücken – mehr als Venedig und Amsterdam zusammen?",
+    "antworten": [
+      "Hamburg",
+      "Paris",
+      "Prag",
+      "Wien"
+    ],
+    "richtig": 0,
+    "erklärung": "Hamburg hat rund 2500 Brücken."
+  },
+  {
+    "id": "zahlen-8",
+    "frage": "Wie viele Kilometer Autobahn gibt es in Deutschland ungefähr?",
+    "antworten": [
+      "Rund 3000",
+      "Rund 8000",
+      "Rund 13.000",
+      "Rund 30.000"
+    ],
+    "richtig": 2,
+    "erklärung": "Das deutsche Autobahnnetz gehört zu den dichtesten der Welt."
+  },
+  {
+    "id": "zahlen-9",
+    "frage": "Welcher Kontinent hat die meisten Länder?",
+    "antworten": [
+      "Asien",
+      "Europa",
+      "Afrika",
+      "Südamerika"
+    ],
+    "richtig": 2,
+    "erklärung": "Afrika hat 54 von den Vereinten Nationen anerkannte Staaten."
+  },
+  {
+    "id": "zahlen-10",
+    "frage": "Wie viele Tage braucht die Erde für eine Runde um die Sonne?",
+    "antworten": [
+      "Rund 30",
+      "Rund 180",
+      "Rund 365",
+      "Rund 730"
+    ],
+    "richtig": 2,
+    "erklärung": "Genau sind es etwa 365,25 Tage – deshalb gibt es Schaltjahre."
+  },
+  {
+    "id": "zahlen-11",
+    "frage": "Wie viel Prozent der Luft sind Sauerstoff?",
+    "antworten": [
+      "Etwa 5 %",
+      "Etwa 21 %",
+      "Etwa 50 %",
+      "Etwa 78 %"
+    ],
+    "richtig": 1,
+    "erklärung": "Der größte Teil der Luft ist Stickstoff."
+  },
+  {
+    "id": "zahlen-12",
+    "frage": "Wie viele Stunden schläft ein Neugeborenes ungefähr pro Tag?",
+    "antworten": [
+      "4 bis 6",
+      "8 bis 10",
+      "14 bis 17",
+      "20 bis 23"
+    ],
+    "richtig": 2,
+    "erklärung": "Neugeborene schlafen viel, aber meist nur wenige Stunden am Stück."
+  },
+  {
+    "id": "zahlen-13",
+    "frage": "Wie viele Länder sind Mitglied der Europäischen Union?",
+    "antworten": [
+      "15",
+      "21",
+      "27",
+      "32"
+    ],
+    "richtig": 2,
+    "erklärung": "Seit dem Austritt des Vereinigten Königreichs 2020 sind es 27."
+  },
+  {
+    "id": "zahlen-14",
+    "frage": "Welches ist die meistgesprochene Sprache in der Europäischen Union als Muttersprache?",
+    "antworten": [
+      "Französisch",
+      "Englisch",
+      "Deutsch",
+      "Italienisch"
+    ],
+    "richtig": 2,
+    "erklärung": "Deutsch ist Amtssprache in Deutschland, Österreich, Luxemburg und Belgien."
+  },
+  {
+    "id": "zahlen-15",
+    "frage": "Wie hoch ist der Kölner Dom ungefähr?",
+    "antworten": [
+      "Rund 57 Meter",
+      "Rund 107 Meter",
+      "Rund 157 Meter",
+      "Rund 257 Meter"
+    ],
+    "richtig": 2,
+    "erklärung": "Mit seinen 157 Meter hohen Türmen ist er eine der höchsten Kirchen der Welt."
+  }
+]
