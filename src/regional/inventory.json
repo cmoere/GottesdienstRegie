@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "complete": true,
-  "sourceFingerprint": "18312d9ef314c12a128d324e0395f45a93856bd6fd24656b1d1030ae4d90c5cf",
-  "note": "Release 0.99.52: DWD-style warning symbols and colour scale, sport slide, selectable news source, symbol style, volume warnings, web ticker, extended help; complete 31-region resource audit.",
+  "sourceFingerprint": "20a96913db36a9ca16c579e83f3cf317ed67f11a8883e8481b094dc64036279a",
+  "note": "Release 0.99.53: screen quiz with congregation, general knowledge, statistics and Bible question sets, new animations; complete 31-region resource audit.",
   "preserveLiteral": [
     "TESTBETRIEB",
     "GottesdienstRegie",
@@ -58011,21 +58011,76 @@
       "technicalReviewHash": "c1fc277f36d3771c50e70be047b3ebb20d554077d9317b992cc994a83b905458"
     },
     {
-      "key": "source.b2fc0fbead1fe2551e69.1",
-      "text": "Screenquiz ist eine eigenständige Folie. Fragen und Antworten werden aus den Gemeindedaten geladen; MAIN und Vorschau zeigen dieselbe Runde.",
+      "key": "source.cbf2e51a75dfea4e2a5b.1",
+      "text": "Screenquiz ist eine eigenständige Folie. MAIN und Vorschau zeigen dieselbe Runde.",
       "source": "src/screenQuiz/ScreenQuizDesigner.tsx",
-      "line": 10,
+      "line": 11,
       "context": "operator-copy-resource",
       "status": "excluded",
-      "resourceKey": "ui.liveMediaDelay_b9dd12982908",
-      "exclusionReason": "Explicit operator-copy binding resolves canonical resource ui.liveMediaDelay_b9dd12982908; locale coverage is validated against that resource.",
-      "technicalReviewHash": "92d3e68babfd6b87e632d30cf2fc76c637915d08611eacfe34ce34aa77016ddc"
+      "resourceKey": "ui.v9953_51b644c0b14d",
+      "exclusionReason": "Explicit operator-copy binding resolves canonical resource ui.v9953_51b644c0b14d; locale coverage is validated against that resource.",
+      "technicalReviewHash": "c0c4a6a5808ee1023a95aee9787e6458dcc3ecc32bc4080faff3f14810acaff8"
+    },
+    {
+      "key": "source.495acaebfa8654562d81.1",
+      "text": "Fragen",
+      "source": "src/screenQuiz/ScreenQuizDesigner.tsx",
+      "line": 12,
+      "context": "operator-copy-resource",
+      "status": "excluded",
+      "resourceKey": "ui.operatorSource_7404f1ddd8073a53",
+      "exclusionReason": "Explicit operator-copy binding resolves canonical resource ui.operatorSource_7404f1ddd8073a53; locale coverage is validated against that resource.",
+      "technicalReviewHash": "797dc159552c55463cb97ba63388a61f87a9413861498be06fe7a3de5ce3d0d2"
+    },
+    {
+      "key": "source.e1386c9810591f09ced6.1",
+      "text": "Gemeindefragen (aus den Gemeindedaten)",
+      "source": "src/screenQuiz/ScreenQuizDesigner.tsx",
+      "line": 12,
+      "context": "operator-copy-resource",
+      "status": "excluded",
+      "resourceKey": "ui.v9953_e06730e88c1b",
+      "exclusionReason": "Explicit operator-copy binding resolves canonical resource ui.v9953_e06730e88c1b; locale coverage is validated against that resource.",
+      "technicalReviewHash": "ae457adc091e3496da81d4749d4e5c2c226ad30fbc7c740f68adfd1f7739e482"
+    },
+    {
+      "key": "source.5ba221e569146a924d4c.1",
+      "text": "Allgemeinwissen (Zahlen, Natur, Erdkunde, Geschichte)",
+      "source": "src/screenQuiz/ScreenQuizDesigner.tsx",
+      "line": 12,
+      "context": "operator-copy-resource",
+      "status": "excluded",
+      "resourceKey": "ui.v9953_603e7230bace",
+      "exclusionReason": "Explicit operator-copy binding resolves canonical resource ui.v9953_603e7230bace; locale coverage is validated against that resource.",
+      "technicalReviewHash": "46abeecb9868b62727f070ff0d8c903254ef320daecc957b93a87cbbf35bcff6"
+    },
+    {
+      "key": "source.dec72b6d1c02210b83c6.1",
+      "text": "Bibel und Kirche",
+      "source": "src/screenQuiz/ScreenQuizDesigner.tsx",
+      "line": 12,
+      "context": "operator-copy-resource",
+      "status": "excluded",
+      "resourceKey": "ui.v9953_db57e6f6c93b",
+      "exclusionReason": "Explicit operator-copy binding resolves canonical resource ui.v9953_db57e6f6c93b; locale coverage is validated against that resource.",
+      "technicalReviewHash": "49390b1a2b710b6b9af2dd290a203558cceaa4f11e7341e97650c78c1562bb1b"
+    },
+    {
+      "key": "source.b2d2542f27a3eaad4c95.1",
+      "text": "Gemischt",
+      "source": "src/screenQuiz/ScreenQuizDesigner.tsx",
+      "line": 12,
+      "context": "operator-copy-resource",
+      "status": "excluded",
+      "resourceKey": "ui.operatorSource_278f85af43bd1620",
+      "exclusionReason": "Explicit operator-copy binding resolves canonical resource ui.operatorSource_278f85af43bd1620; locale coverage is validated against that resource.",
+      "technicalReviewHash": "3d18cde7836866df1c18cec0cf546cc9acf5af3c31c752898c94ae4dc58b1553"
     },
     {
       "key": "source.0b0469657df1b75ccada.1",
       "text": "Anzeigedauer (Sekunden)",
       "source": "src/screenQuiz/ScreenQuizDesigner.tsx",
-      "line": 11,
+      "line": 13,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.operatorSource_37a3b6d93146f43e",
@@ -58036,7 +58091,7 @@
       "key": "source.ae4dc77c062234040850.1",
       "text": "s",
       "source": "src/screenQuiz/ScreenQuizDesigner.tsx",
-      "line": 12,
+      "line": 14,
       "context": "jsx-text:button",
       "status": "excluded",
       "exclusionReason": "Standard SI seconds unit beside the numeric suggested duration, identical in all supported interface locales.",
@@ -58046,7 +58101,7 @@
       "key": "source.997ae935804b066ce6a2.1",
       "text": "Eine Runde dauert 30 Sekunden: 17 Sekunden Frage und 13 Sekunden Auflösung. Neue Fragen werden automatisch geladen.",
       "source": "src/screenQuiz/ScreenQuizDesigner.tsx",
-      "line": 13,
+      "line": 15,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.liveMediaDelay_74d2782e3ec6",
@@ -58057,7 +58112,7 @@
       "key": "source.3ff6569eb206d1cd2273.1",
       "text": "Die Fragen bleiben während einer Runde unverändert. Miniaturen zeigen eine statische Vorschau.",
       "source": "src/screenQuiz/ScreenQuizDesigner.tsx",
-      "line": 14,
+      "line": 16,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.liveMediaDelay_6bb91cbf1b40",
@@ -58068,7 +58123,7 @@
       "key": "source.7164431b1cfa92f4f75b.1",
       "text": "Nur im Vor- und Nachprogramm verfügbar. Für die Countdown-Schnellanzeige lässt sich Screenquiz unter Einstellungen → Schnellanzeigen zuschalten.",
       "source": "src/screenQuiz/ScreenQuizDesigner.tsx",
-      "line": 15,
+      "line": 17,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.screenQuiz_placement",
@@ -58076,40 +58131,80 @@
       "technicalReviewHash": "e15c79af297a028aca1269069113df247743b1102e07ae6d5ee384783ce8420f"
     },
     {
+      "key": "source.0215044e3bb8500c6bd9.1",
+      "text": "Zahlen & Fakten",
+      "source": "src/screenQuiz/ScreenQuizFrame.tsx",
+      "line": 8,
+      "context": "property:label",
+      "status": "excluded",
+      "exclusionReason": "Isolated public visitor-content renderer for the unchanged original Screenquiz page and public countdown chip. iframe sandbox tokens and document/thumbnail descriptions are transport metadata; quiz content and public output copy stay canonical across regional operator interfaces. 2026-12-21: selectable question set, answer cards, countdown and „Richtige Antwort“ label (fixed German visitor label like the other public slides). 2026-12-21: visitor quiz slide with fixed German labels (Richtige Antwort, Allgemeinwissen, Zahlen & Fakten, Bibel & Kirche) like the German question content; not operator copy. 2026-12-21: no seconds counter; progress bar runs as before; quicker answer reveal.",
+      "technicalReviewHash": "df6ccee9c4cf30b5349f3de371a4ce3c5bce06ece6057b59035c132e5e84a48c"
+    },
+    {
+      "key": "source.31733b22b06f7dfeffad.1",
+      "text": "Allgemeinwissen",
+      "source": "src/screenQuiz/ScreenQuizFrame.tsx",
+      "line": 8,
+      "context": "property:label",
+      "status": "excluded",
+      "exclusionReason": "Isolated public visitor-content renderer for the unchanged original Screenquiz page and public countdown chip. iframe sandbox tokens and document/thumbnail descriptions are transport metadata; quiz content and public output copy stay canonical across regional operator interfaces. 2026-12-21: selectable question set, answer cards, countdown and „Richtige Antwort“ label (fixed German visitor label like the other public slides). 2026-12-21: visitor quiz slide with fixed German labels (Richtige Antwort, Allgemeinwissen, Zahlen & Fakten, Bibel & Kirche) like the German question content; not operator copy. 2026-12-21: no seconds counter; progress bar runs as before; quicker answer reveal.",
+      "technicalReviewHash": "df6ccee9c4cf30b5349f3de371a4ce3c5bce06ece6057b59035c132e5e84a48c"
+    },
+    {
+      "key": "source.a9afe18a620c34c13cd5.1",
+      "text": "Bibel & Kirche",
+      "source": "src/screenQuiz/ScreenQuizFrame.tsx",
+      "line": 8,
+      "context": "property:label",
+      "status": "excluded",
+      "exclusionReason": "Isolated public visitor-content renderer for the unchanged original Screenquiz page and public countdown chip. iframe sandbox tokens and document/thumbnail descriptions are transport metadata; quiz content and public output copy stay canonical across regional operator interfaces. 2026-12-21: selectable question set, answer cards, countdown and „Richtige Antwort“ label (fixed German visitor label like the other public slides). 2026-12-21: visitor quiz slide with fixed German labels (Richtige Antwort, Allgemeinwissen, Zahlen & Fakten, Bibel & Kirche) like the German question content; not operator copy. 2026-12-21: no seconds counter; progress bar runs as before; quicker answer reveal.",
+      "technicalReviewHash": "df6ccee9c4cf30b5349f3de371a4ce3c5bce06ece6057b59035c132e5e84a48c"
+    },
+    {
       "key": "source.1ec4a017fa901455dc43.1",
       "text": "Philippus Gemeinde",
       "source": "src/screenQuiz/ScreenQuizFrame.tsx",
-      "line": 14,
+      "line": 18,
       "context": "jsx-attribute:alt",
       "status": "excluded",
-      "exclusionReason": "Visitor-only native quiz identity, congregation-logo alt text and countdown caption; questions themselves remain supplied public content.",
-      "technicalReviewHash": "a5f064161dcb619b831bda851decbe1e979d0c6dfa33f41b42536e7b7e6e6aee"
+      "exclusionReason": "Isolated public visitor-content renderer for the unchanged original Screenquiz page and public countdown chip. iframe sandbox tokens and document/thumbnail descriptions are transport metadata; quiz content and public output copy stay canonical across regional operator interfaces. 2026-12-21: selectable question set, answer cards, countdown and „Richtige Antwort“ label (fixed German visitor label like the other public slides). 2026-12-21: visitor quiz slide with fixed German labels (Richtige Antwort, Allgemeinwissen, Zahlen & Fakten, Bibel & Kirche) like the German question content; not operator copy. 2026-12-21: no seconds counter; progress bar runs as before; quicker answer reveal.",
+      "technicalReviewHash": "df6ccee9c4cf30b5349f3de371a4ce3c5bce06ece6057b59035c132e5e84a48c"
+    },
+    {
+      "key": "source.5f0235d6858960e85a3d.1",
+      "text": "Richtige Antwort",
+      "source": "src/screenQuiz/ScreenQuizFrame.tsx",
+      "line": 20,
+      "context": "jsx-text:span",
+      "status": "excluded",
+      "exclusionReason": "Isolated public visitor-content renderer for the unchanged original Screenquiz page and public countdown chip. iframe sandbox tokens and document/thumbnail descriptions are transport metadata; quiz content and public output copy stay canonical across regional operator interfaces. 2026-12-21: selectable question set, answer cards, countdown and „Richtige Antwort“ label (fixed German visitor label like the other public slides). 2026-12-21: visitor quiz slide with fixed German labels (Richtige Antwort, Allgemeinwissen, Zahlen & Fakten, Bibel & Kirche) like the German question content; not operator copy. 2026-12-21: no seconds counter; progress bar runs as before; quicker answer reveal.",
+      "technicalReviewHash": "df6ccee9c4cf30b5349f3de371a4ce3c5bce06ece6057b59035c132e5e84a48c"
     },
     {
       "key": "source.5385171dc4517ed3bb22.1",
       "text": "Screenquiz",
       "source": "src/screenQuiz/ScreenQuizFrame.tsx",
-      "line": 15,
+      "line": 27,
       "context": "jsx-text:div",
       "status": "excluded",
-      "exclusionReason": "Visitor-only native quiz identity, congregation-logo alt text and countdown caption; questions themselves remain supplied public content.",
-      "technicalReviewHash": "5158dfa4aaa7fc31f605fb591bcafe80261dfb9096f5c48e9ccbcc619ef600cc"
+      "exclusionReason": "Isolated public visitor-content renderer for the unchanged original Screenquiz page and public countdown chip. iframe sandbox tokens and document/thumbnail descriptions are transport metadata; quiz content and public output copy stay canonical across regional operator interfaces. 2026-12-21: selectable question set, answer cards, countdown and „Richtige Antwort“ label (fixed German visitor label like the other public slides). 2026-12-21: visitor quiz slide with fixed German labels (Richtige Antwort, Allgemeinwissen, Zahlen & Fakten, Bibel & Kirche) like the German question content; not operator copy. 2026-12-21: no seconds counter; progress bar runs as before; quicker answer reveal.",
+      "technicalReviewHash": "df6ccee9c4cf30b5349f3de371a4ce3c5bce06ece6057b59035c132e5e84a48c"
     },
     {
       "key": "source.826c9c0f29ca6fc03447.1",
       "text": "Beginn in",
       "source": "src/screenQuiz/ScreenQuizFrame.tsx",
-      "line": 16,
+      "line": 28,
       "context": "jsx-text:span",
       "status": "excluded",
-      "exclusionReason": "Visitor-only native quiz identity, congregation-logo alt text and countdown caption; questions themselves remain supplied public content.",
-      "technicalReviewHash": "aa7ce2e026905b7175902bee81734f8a9400f42808a3118804cd3f00385432eb"
+      "exclusionReason": "Isolated public visitor-content renderer for the unchanged original Screenquiz page and public countdown chip. iframe sandbox tokens and document/thumbnail descriptions are transport metadata; quiz content and public output copy stay canonical across regional operator interfaces. 2026-12-21: selectable question set, answer cards, countdown and „Richtige Antwort“ label (fixed German visitor label like the other public slides). 2026-12-21: visitor quiz slide with fixed German labels (Richtige Antwort, Allgemeinwissen, Zahlen & Fakten, Bibel & Kirche) like the German question content; not operator copy. 2026-12-21: no seconds counter; progress bar runs as before; quicker answer reveal.",
+      "technicalReviewHash": "df6ccee9c4cf30b5349f3de371a4ce3c5bce06ece6057b59035c132e5e84a48c"
     },
     {
       "key": "source.8f40b05c8f06ecb4aa49.1",
       "text": "SCREEN_QUIZ_READ",
       "source": "src/screenQuiz/catalog.ts",
-      "line": 10,
+      "line": 28,
       "context": "CallExpression",
       "status": "excluded",
       "exclusionReason": "Internal diagnostic error identifier; never displayed as a visitor message.",
@@ -76032,6 +76127,286 @@
       "status": "excluded",
       "exclusionReason": "Reviewed 2026-10-29 against its concrete AST usage: Stable exception protocol code passed to Error, not a human-language sentence. It must remain exact for error matching; surrounding operator explanation is inventoried separately.",
       "technicalReviewHash": "3f339f0fa63f9118449008515b1dfaec92e86ff4556ba33d31296220889d01b3"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].overview.label",
+      "text": "Screenquiz mit Gemeinde- und Wissensfragen",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].overview.text",
+      "text": "Die Quizfolie im Vor- und Nachprogramm zeigt wahlweise Gemeindefragen, Allgemeinwissen mit Zahlen und Fakten, Bibel und Kirche oder alles gemischt – mit neuen Animationen.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.new.0.label",
+      "text": "Fragenauswahl per Auswahlfeld",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.new.0.text",
+      "text": "Im Screenquiz wählst du per Auswahlfeld zwischen Gemeindefragen aus den Gemeindedaten, Allgemeinwissen (Zahlen und Fakten, Natur, Erdkunde, Geschichte), Bibel und Kirche oder einer gemischten Runde. Ohne Gemeindefragen springt die Folie auf Allgemeinwissen um, statt leer zu bleiben.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.new.1.label",
+      "text": "Über 100 neue Fragen",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.new.1.text",
+      "text": "Dazu gehören 92 Fragen zu Allgemeinwissen, Zahlen und Fakten sowie 25 Fragen zu Bibel und Kirche, jeweils mit kurzer Erklärung zur Auflösung.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.new.2.label",
+      "text": "Passendes Zeichen je Frage",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.new.2.text",
+      "text": "Gemeindefragen zeigen das Gemeindelogo, die übrigen Fragen ein Zeichen für Allgemeinwissen, Zahlen und Fakten oder Bibel und Kirche.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.improved.0.label",
+      "text": "Neue Quiz-Animationen",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.improved.0.text",
+      "text": "Frage und alle Antworten erscheinen zügig nacheinander als große Antwortkarten, unten läuft wie bisher der Balken ab, die richtige Antwort wird hervorgehoben und die Auflösung baut sich Schritt für Schritt auf. Eine Sekundenanzeige gibt es nicht. Bei reduzierter Bewegung bleibt alles ruhig.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.0.label",
+      "text": "Hinweise zum Live-Betrieb",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.0.text",
+      "text": "Der Monitorwechsel ist bei PowerPoint-Originalwiedergabe und aktiver Bildschirmfreigabe gesperrt. KI-Modelle werden bei OFF AIR vorbereitet. Bei knappem Arbeitsspeicher bleibt der Textentwurf verfügbar.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.1.label",
+      "text": "Originalgetreue PowerPoint-Wiedergabe",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.1.text",
+      "text": "Die originalgetreue Wiedergabe benötigt weiterhin Windows und installiertes Microsoft PowerPoint. Die neuen Vorbereitungs- und Diagnosefunktionen ersetzen diesen Wiedergabeweg nicht.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.2.label",
+      "text": "Bildrate im lokalen Netzwerk",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.2.text",
+      "text": "Die tatsächliche Bildrate hängt von Ausgabeleistung, Browser und Netzwerk ab. Die Prüfungen umfassen einen lokalen Browser-Bildstrom und die native Bildaufnahme; sie ersetzen keine Prüfung im jeweiligen Saalnetz.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.3.label",
+      "text": "Erreichbarkeit der Lichtoperator-Ansicht",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.3.text",
+      "text": "Solange der Lichtoperator aktiviert ist, kann jedes Gerät mit Zugriff auf den lokalen Regieserver seine ON-AIR-Inhalte über die feste Adresse sehen. Die Ansicht erlaubt keine Steuerbefehle. Lichtempfehlungen sind Vorschläge und ersetzen keine Prüfung am eingesetzten Scheinwerfer.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.4.label",
+      "text": "Lokales Netzwerk und Vertrauen des Zertifikats",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.4.text",
+      "text": "regie.local benötigt ein gemeinsames lokales Netzwerk, das mDNS zulässt. Die erfolgreiche Anmeldung ist keine Prüfung aller verbundenen Geräte. Beim ersten Öffnen kann es nötig sein, das erneuerte lokale Zertifikat anhand des angezeigten Fingerabdrucks zu bestätigen. Die Anwendung installiert kein Vertrauen automatisch. Ein zweites Gerät im tatsächlichen Saalnetz wurde hier nicht geprüft.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.5.label",
+      "text": "Räumliche Darstellung und lokale Farbpaletten",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.5.text",
+      "text": "Die räumlichen Objekte verwenden projizierte SVG-Geometrie mit Schattierung. Eigene Farben, Favoriten und zuletzt verwendete Einträge werden lokal am jeweiligen Regie-PC beziehungsweise Browser gespeichert. Die Verfügbarkeit der Pipette hängt vom Browser und Betriebssystem ab.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.6.label",
+      "text": "Feste Haltestelle und regionale Fachbegriffe",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.6.text",
+      "text": "Die ÖPNV-Anbindung ist auf Bielefeld, Beckhausstraße und die dort unterstützten Linien begrenzt. Eine freie Haltestellensuche ist nicht enthalten. Neue ÖPNV-Bedientexte verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Der vorhandene Worker und seine Verwaltungsoberfläche werden durch dieses Update nicht verändert.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.7.label",
+      "text": "Originalquiz und fachliche Schreibweisen",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.7.text",
+      "text": "Die unveränderte Quiz-Webseite benötigt eine Internetverbindung und wählt ihre Fragen je geöffnetem Fenster selbst zufällig. Getrennte Ausgaben können deshalb unterschiedliche Fragen zeigen. Neue Bedienbegriffe und Versionshinweise verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Radiotitel können nur angezeigt werden, wenn der Sender passende Metadaten bereitstellt.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.8.label",
+      "text": "Verfügbarkeit und Textqualität der Losungs-API",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.8.text",
+      "text": "Die Losungsfolie benötigt eine erreichbare PGB Losungs-API und gültige aktuelle Daten. Nicht verfügbare Endpunkte und veraltete Tageslosungen werden übersprungen. Einzelne Monatssprüche können bereits in der API einen Satzteil in der Bibelstellenzeile enthalten. Die Software übernimmt diese Quelldaten, ohne den Worker oder den Bibeltext stillschweigend zu verändern.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.9.label",
+      "text": "Lokale Freischaltung nach dem Update einrichten",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.9.text",
+      "text": "Auf diesem PC muss nach dem Update zunächst einmal eine vollständige Anmeldung mit erfolgreicher 2FA erfolgen. Alte gespeicherte Anmeldungen enthalten keinen ausreichenden Nachweis und werden nicht automatisch freigeschaltet. Die Freigabe benötigt einen geschützten Betriebssystemspeicher und gilt für das jeweilige OS-Benutzerprofil. Nicht lokal gespeicherte Cloud-Medien und Funktionen mit Cloudänderungen stehen im Notbetrieb nicht zur Verfügung.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.10.label",
+      "text": "Voraussetzungen für die Live-Speicherung",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.10.text",
+      "text": "Die automatische Speicherung benötigt eine verknüpfte, verfügbare Veranstaltung mit gültigen Zeiten, eine Berechtigung für ON AIR, eine Online-Verbindung und Schreibzugriff auf die vorhandenen Veranstaltungsfelder. Testbetrieb, lokaler Notbetrieb und OFF AIR schreiben keine automatischen Verspätungen in die Gemeindedaten. Die Firebase-Struktur und ihre Zugriffsregeln werden durch dieses Update nicht umgestellt.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.11.label",
+      "text": "Erster Download und Prüfung englischer Texte",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.11.text",
+      "text": "Für die erste automatische Übersetzung eines fehlenden englischen Texts wird das lokale Übersetzungsmodell einmalig aus dem Internet geladen. Vorlagen und bereits gespeicherte englische Texte benötigen dieses Modell nicht. Automatische Übersetzungen können redaktionelle Nacharbeit benötigen; eine eigene englische Fassung bleibt vorrangig. Die mitgelieferten Ansagenstimmen benötigen keine separate Installation.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.12.label",
+      "text": "Neue Funktionen und Regionalvarianten",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.12.text",
+      "text": "Die Absenkung anderer Programme wirkt nur unter Windows. Der ungefähre PC-Standort wird über die öffentliche Internetadresse ermittelt. Abfahrten anderer Haltestellen stammen aus dem öffentlichen Fahrplan der Deutschen Bahn und enthalten keine Verkehrsmeldungen. Neue Bedientexte verwenden in deutschen Regionalvarianten zunächst Standarddeutsch.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.13.label",
+      "text": "Neue Funktionen und Regionalvarianten",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.13.text",
+      "text": "Sportarten ohne freie Datenquelle wie Tennis sind nicht verfügbar. Für tagesschau, ZDFheute und Deutschlandfunk wird der Quellenname statt eines Logos angezeigt. Die neuen Hilfeabschnitte gibt es auf Deutsch und Englisch; deutsche Regionalvarianten zeigen sie zunächst auf Standarddeutsch, andere Sprachen noch nicht.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.14.label",
+      "text": "Neue Funktionen und Regionalvarianten",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.53].sections.known.14.text",
+      "text": "Die Quizfragen für Allgemeinwissen und Bibel sind fest eingebaut und auf Deutsch; Fragen von Statistik-Diensten wie Statista werden nicht übernommen. Neue Bedientexte verwenden in deutschen Regionalvarianten zunächst Standarddeutsch.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
     },
     {
       "key": "release.versions[0.99].builds[0.99.52].overview.label",
@@ -114123,6 +114498,34 @@
     {
       "key": "ui.v9952_51ec4b84b165",
       "text": "Die gewählte Mannschaft ist im aktuellen Datenstand nicht verfügbar.",
+      "source": "shared/regional/v98Templates.json",
+      "context": "regional-controls",
+      "status": "app-owned"
+    },
+    {
+      "key": "ui.v9953_51b644c0b14d",
+      "text": "Screenquiz ist eine eigenständige Folie. MAIN und Vorschau zeigen dieselbe Runde.",
+      "source": "shared/regional/v98Templates.json",
+      "context": "regional-controls",
+      "status": "app-owned"
+    },
+    {
+      "key": "ui.v9953_e06730e88c1b",
+      "text": "Gemeindefragen (aus den Gemeindedaten)",
+      "source": "shared/regional/v98Templates.json",
+      "context": "regional-controls",
+      "status": "app-owned"
+    },
+    {
+      "key": "ui.v9953_603e7230bace",
+      "text": "Allgemeinwissen (Zahlen, Natur, Erdkunde, Geschichte)",
+      "source": "shared/regional/v98Templates.json",
+      "context": "regional-controls",
+      "status": "app-owned"
+    },
+    {
+      "key": "ui.v9953_db57e6f6c93b",
+      "text": "Bibel und Kirche",
       "source": "shared/regional/v98Templates.json",
       "context": "regional-controls",
       "status": "app-owned"
