@@ -99,7 +99,7 @@ contextBridge.exposeInMainWorld("desktop", {
   weatherWarnings:{read:(location:import('../shared/externalLoop').WeatherLocation)=>ipcRenderer.invoke('weather-warnings:read',location)},
   sendServiceDelay:(state:import('../shared/serviceDelay').ServiceDelaySnapshot|null)=>ipcRenderer.invoke('outputs:send-service-delay',state),
   sendWeatherWarnings:(state:import('../shared/weatherWarnings').WeatherWarningState|null)=>ipcRenderer.invoke('outputs:send-weather-warnings',state),
-  advertising:{read:(source:import('../shared/advertising').AdSource)=>ipcRenderer.invoke('advertising:read',source)},
+  advertising:{read:(source:import('../shared/advertising').AdSource,fresh?:boolean)=>ipcRenderer.invoke('advertising:read',source,fresh===true),track:(urls:string[],errorCode?:string)=>ipcRenderer.invoke('advertising:track',urls,errorCode),log:(entry:Omit<import('../shared/advertising').AdLogEntry,'at'>)=>ipcRenderer.invoke('advertising:log',entry),readLog:():Promise<import('../shared/advertising').AdLogEntry[]>=>ipcRenderer.invoke('advertising:read-log')},
   sendAnnotations:(state:import('../shared/liveAnnotations').AnnotationState|null)=>ipcRenderer.invoke('outputs:send-annotations',state),
   onOutputState:(callback:(payload:unknown)=>void)=>{const listener=(_event:Electron.IpcRendererEvent,payload:unknown)=>callback(payload);ipcRenderer.on('outputs:state',listener);return()=>ipcRenderer.removeListener('outputs:state',listener)},
   onLiveSlide: (callback: (payload: unknown) => void) => {

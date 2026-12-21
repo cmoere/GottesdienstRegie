@@ -16529,6 +16529,180 @@
       "context": "CallExpression",
       "text": "Für die Meldungsfolie {value1} im Gottesdienst ist keine gültige Meldung ausgewählt. Sie wird übersprungen.",
       "reason": "2026-10-29: Explicit copy(source, values) callback resolves an authored operator resource. App passes current useI18n().tx through LiveEngine.preflight/startLiveSession and the pure preflight/status helper; default sourceCopy preserves legacy German callers. Source and placeholders are pack-validated; output data/guard decisions are unchanged. 2026-12-21 (0.99.54): fixed announcement slide in the service; German source is also a v98 template."
+    },
+    "source.57a815d84a160e94d6e8.1": {
+      "source": "src/advertising/AdvertisingDesigner.tsx",
+      "context": "ConditionalExpression",
+      "text": "· {expression1}",
+      "reason": "2026-12-21 (0.99.55): punctuation and unit separators around values and translated status words (tx) in the advertising play log and creative list; \"s\" is the SI unit for seconds."
+    },
+    "source.57a815d84a160e94d6e8.2": {
+      "source": "src/advertising/AdvertisingDesigner.tsx",
+      "context": "ConditionalExpression",
+      "text": "· {expression1}",
+      "reason": "2026-12-21 (0.99.55): punctuation and unit separators around values and translated status words (tx) in the advertising play log and creative list; \"s\" is the SI unit for seconds."
+    },
+    "source.57a815d84a160e94d6e8.3": {
+      "source": "src/advertising/AdvertisingDesigner.tsx",
+      "context": "ConditionalExpression",
+      "text": "· {expression1}",
+      "reason": "2026-12-21 (0.99.55): punctuation and unit separators around values and translated status words (tx) in the advertising play log and creative list; \"s\" is the SI unit for seconds."
+    },
+    "source.0e16e698509f4a9b9709.1": {
+      "source": "src/advertising/AdvertisingDesigner.tsx",
+      "context": "ConditionalExpression",
+      "text": "({expression1})",
+      "reason": "2026-12-21 (0.99.55): punctuation and unit separators around values and translated status words (tx) in the advertising play log and creative list; \"s\" is the SI unit for seconds."
+    },
+    "source.2ab73aa5d8c79cd40f70.1": {
+      "source": "src/advertising/AdvertisingDesigner.tsx",
+      "context": "jsx-text:li",
+      "text": "s",
+      "reason": "2026-12-21 (0.99.55): punctuation and unit separators around values and translated status words (tx) in the advertising play log and creative list; \"s\" is the SI unit for seconds."
+    },
+    "source.57a815d84a160e94d6e8.4": {
+      "source": "src/advertising/AdvertisingDesigner.tsx",
+      "context": "ConditionalExpression",
+      "text": "· {expression1}",
+      "reason": "2026-12-21 (0.99.55): punctuation and unit separators around values and translated status words (tx) in the advertising play log and creative list; \"s\" is the SI unit for seconds."
+    },
+    "source.94fdd11efa100355c1bb.1": {
+      "source": "src/advertising/model.ts",
+      "context": "CallExpression",
+      "text": "ADVERTISING_LISTENER",
+      "reason": "Technical console log tag; never shown to operators."
+    },
+    "source.a8a28498bdb34c0ba1e7.1": {
+      "source": "electron/advertising/service.ts",
+      "context": "CallExpression",
+      "text": "Ungültige Tracking-Adressen.",
+      "reason": "Main-process IPC validation errors for malformed tracking or log requests from the own renderer; never shown in normal operation (renderer only sends validated data)."
+    },
+    "source.ef0e1c3efcae7279bf41.1": {
+      "source": "electron/advertising/service.ts",
+      "context": "CallExpression",
+      "text": "Ungültiger Protokolleintrag.",
+      "reason": "Main-process IPC validation errors for malformed tracking or log requests from the own renderer; never shown in normal operation (renderer only sends validated data)."
+    },
+    "source.458faf240ac7cb3d7c92.1": {
+      "source": "electron/advertising/vast.ts",
+      "context": "BinaryExpression",
+      "text": "Tracking",
+      "reason": "VAST XML element and attribute names of the IAB standard (technical identifiers compared during parsing); never displayed."
+    },
+    "source.5d69e58782e4094b3a14.1": {
+      "source": "electron/advertising/vast.ts",
+      "context": "BinaryExpression",
+      "text": "Error",
+      "reason": "VAST XML element and attribute names of the IAB standard (technical identifiers compared during parsing); never displayed."
+    },
+    "source.4baffe349c2256b49a6c.1": {
+      "source": "electron/advertising/vast.ts",
+      "context": "BinaryExpression",
+      "text": "Advertiser",
+      "reason": "VAST XML element and attribute names of the IAB standard (technical identifiers compared during parsing); never displayed."
+    },
+    "source.173b3f32c4c6543676ab.1": {
+      "source": "electron/advertising/vast.ts",
+      "context": "BinaryExpression",
+      "text": "Category",
+      "reason": "VAST XML element and attribute names of the IAB standard (technical identifiers compared during parsing); never displayed."
+    },
+    "source.722a0160b57bbe318a73.1": {
+      "source": "electron/advertising/vast.ts",
+      "context": "BinaryExpression",
+      "text": "Impression",
+      "reason": "VAST XML element and attribute names of the IAB standard (technical identifiers compared during parsing); never displayed."
+    },
+    "source.5d69e58782e4094b3a14.2": {
+      "source": "electron/advertising/vast.ts",
+      "context": "BinaryExpression",
+      "text": "Error",
+      "reason": "VAST XML element and attribute names of the IAB standard (technical identifiers compared during parsing); never displayed."
+    },
+    "source.458faf240ac7cb3d7c92.2": {
+      "source": "electron/advertising/vast.ts",
+      "context": "BinaryExpression",
+      "text": "Tracking",
+      "reason": "VAST XML element and attribute names of the IAB standard (technical identifiers compared during parsing); never displayed."
+    },
+    "source.cff9cec3519e36a87910.1": {
+      "source": "electron/main.ts",
+      "context": "CallExpression",
+      "text": "Nicht erlaubt.",
+      "reason": "IPC sender guard error for advertising tracking/log calls from foreign windows; never shown in normal operation."
+    },
+    "source.cff9cec3519e36a87910.2": {
+      "source": "electron/main.ts",
+      "context": "CallExpression",
+      "text": "Nicht erlaubt.",
+      "reason": "IPC sender guard error for advertising tracking/log calls from foreign windows; never shown in normal operation."
+    },
+    "source.cff9cec3519e36a87910.3": {
+      "source": "electron/main.ts",
+      "context": "CallExpression",
+      "text": "Nicht erlaubt.",
+      "reason": "IPC sender guard error for advertising tracking/log calls from foreign windows; never shown in normal operation."
+    },
+    "source.0551da0e1d0e445f179e.1": {
+      "source": "src/advertising/AdvertisingBrowser.tsx",
+      "context": "CallExpression",
+      "text": "UC",
+      "reason": "2026-12-21 (0.99.55): Technical prefix of YouTube channel ids (UC…), compared during input parsing; never displayed."
+    },
+    "source.a32392de240bce4f60c9.1": {
+      "source": "src/advertising/AdvertisingBrowser.tsx",
+      "context": "jsx-attribute:placeholder",
+      "text": "@IKEA, @Sony, @LEGO",
+      "reason": "2026-12-21 (0.99.55): Example YouTube channel handles (proper names/brand handles) in a placeholder; identical in all languages."
+    },
+    "source.244fd78ed77fbd74fe7b.1": {
+      "source": "src/advertising/AdvertisingBrowser.tsx",
+      "context": "ConditionalExpression",
+      "text": "· {expression1}",
+      "reason": "2026-12-21 (0.99.55): Separator before the advertiser name (data) in the advertising preview list."
+    },
+    "source.57a815d84a160e94d6e8.5": {
+      "source": "src/advertising/AdvertisingDesigner.tsx",
+      "context": "ConditionalExpression",
+      "text": "· {expression1}",
+      "reason": "2026-12-21 (0.99.55): Separator before the advertiser name (data) in the advertising preview list."
+    },
+    "source.4b138a88810304c99669.1": {
+      "source": "src/advertising/controller.tsx",
+      "context": "jsx-attribute:title",
+      "text": "YouTube-Längenprüfung",
+      "reason": "2026-12-21 (0.99.55): Accessible title of an invisible, aria-hidden helper frame that measures spot lengths; never visible."
+    },
+    "source.5e2a0bac79f09a6b4dd2.1": {
+      "source": "electron/advertising/brands.ts",
+      "context": "CallExpression",
+      "text": "Ungültiger YouTube-Feed.",
+      "reason": "2026-12-21 (0.99.55): Main-process parse guard for malformed feed XML; caught internally and never displayed."
+    },
+    "source.5e2a0bac79f09a6b4dd2.2": {
+      "source": "electron/advertising/brands.ts",
+      "context": "CallExpression",
+      "text": "Ungültiger YouTube-Feed.",
+      "reason": "2026-12-21 (0.99.55): Main-process parse guard for malformed feed XML; caught internally and never displayed."
+    },
+    "source.ac60fd695cbe8bafab84.1": {
+      "source": "electron/advertising/service.ts",
+      "context": "CallExpression",
+      "text": "Kanal nicht gefunden.",
+      "reason": "2026-12-21 (0.99.55): Internal lookup error, caught per channel and never displayed."
+    },
+    "source.17d2694fed7058d86cb2.1": {
+      "source": "electron/advertising/service.ts",
+      "context": "BinaryExpression",
+      "text": "Werbung",
+      "reason": "2026-12-21 (0.99.55): Fallback title of an advertising creative without title (advertising data shown on the hall screen, like the other visitor content)."
+    },
+    "source.d0713b10275f0cc8a423.1": {
+      "source": "electron/advertising/service.ts",
+      "context": "CallExpression",
+      "text": "Von den gewählten Kanälen konnten derzeit keine Werbespots geladen werden.",
+      "reason": "2026-10-30: Reviewed advertising read/load failure chain: AdvertisingBrowser renders canonical error through tx; operatorCopy recognizes only registered IPC messages and reviewed diagnostic templates. All31 authored resources cover this caption. Unknown partner/document text stays verbatim; creative assets/tracking/validation behavior are unchanged. 2026-12-21 (0.99.55): same handling for the brand channel error; German text is also a v98 template."
     }
   },
   "reviewedTechnicalFiles": {

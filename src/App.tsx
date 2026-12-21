@@ -7179,6 +7179,8 @@ export function AppShell({
   const [airStarting, setAirStarting] = useState(false);
   const [testStartOpen,setTestStartOpen]=useState(false);
   const [appMode,setAppMode]=useState<AppModeState>(NORMAL_APP_MODE);
+  // Programmatic advertising is never counted in test mode.
+  useEffect(()=>advertisingRuntime.setTestMode(appMode.mode==='test'),[appMode.mode]);
   // Runtime-only: presentations and restarts never persist test mode.
   useEffect(()=>setAppMode(current=>current.onAir===state.onAir?current:setAppOnAir(current,state.onAir)),[state.onAir]);
   useEffect(()=>{void (window.desktop as any)?.setOutputAppMode?.(appMode)},[appMode]);
