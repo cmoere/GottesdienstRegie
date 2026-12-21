@@ -38,3 +38,15 @@ describe('verified admin-meldungen speech text selection',()=>{
     expect(selectSpeechText({...message,textDurchsageSaalscreen:'😀'.repeat(10_000)})).toEqual({text:'😀'.repeat(10_000)});
   });
 });
+
+import {speakableText} from './textSelection';
+it('never reads markup, entities or escape sequences aloud in any language',()=>{
+  expect(speakableText('Hallo<br>Welt')).toBe('Hallo. Welt');
+  expect(speakableText('Welcome&lt;br&gt;to church')).toBe('Welcome. to church');
+  expect(speakableText('A<br/>B &amp; C')).toBe('A. B & C');
+  expect(speakableText('Bienvenue <br /> à l’église')).toBe('Bienvenue. à l’église');
+  expect(speakableText('<p>Hi</p><div>du</div>')).toBe('Hi. du');
+  expect(speakableText('**Wichtig:** Kaffee &nbsp;danach')).toBe('Wichtig: Kaffee danach');
+  expect(speakableText('Zeile 1\\nZeile 2')).toBe('Zeile 1 Zeile 2');
+  expect(speakableText('Text br/> mehr')).toBe('Text mehr');
+});

@@ -1,6 +1,7 @@
 import type {SpokenAnnouncement} from './types';
 import type {AnnouncementSettings} from './settings';
 import {isBundledAnnouncementVoice} from './settings';
+import {speakableText} from './textSelection';
 import {extraLanguage,type AnnouncementLanguage,type ExtraAnnouncementLanguage} from './languages';
 export class EnglishAnnouncementError extends Error{constructor(){super('English announcement preparation failed');this.name='EnglishAnnouncementError'}}
 export const englishAnnouncementPreparationHint='Die englische Fassung konnte nicht vorbereitet werden. Bitte einen englischen Text ergänzen oder die Internetverbindung für den ersten Modelldownload prüfen.';
@@ -30,8 +31,9 @@ export class AnnouncementRun{
  extraWaitMs=45_000;
  constructor(private io:AnnouncementRunIO){}
  cancel(){this.controller?.abort();this.io.cancelSynthesis()}
- async start(row:SpokenAnnouncement,percent:number,isCurrent:()=>boolean){
+ async start(input:SpokenAnnouncement,percent:number,isCurrent:()=>boolean){
   if(this.busy)return;
+  const row={...input,text:speakableText(input.text),...(input.englishText!==undefined?{englishText:speakableText(input.englishText)}:{})};
   this.busy=true;const controller=new AbortController();this.controller=controller;let ducked=false;
   const current=()=>!controller.signal.aborted&&isCurrent();
   try{
@@ -40,7 +42,7 @@ export class AnnouncementRun{
    // English is also needed as the source of languages that are translated from English.
    const needEnglish=speakEnglish||codes.some(code=>extraLanguage(code).translation.source!=='de');
    let english:string|undefined;
-   if(needEnglish){try{english=(row.englishText?.trim()||await this.io.translate?.(row.text,controller.signal))?.trim()}catch{if(!current())return;throw new EnglishAnnouncementError()}
+   if(needEnglish){try{const raw=row.englishText?.trim()||await this.io.translate?.(row.text,controller.signal);english=raw===undefined?undefined:speakableText(raw)}catch{if(!current())return;throw new EnglishAnnouncementError()}
     if(!current())return;
     if(!english||[...english].length>10000)throw new EnglishAnnouncementError();}
    const germanData=speakGerman?await this.io.synthesize(row.text,'de'):null;
@@ -54,7 +56,7 @@ export class AnnouncementRun{
    const failed:ExtraAnnouncementLanguage[]=[];
    const slots=codes.map(()=>{let resolve!:(value:Uint8Array|null)=>void;const promise=new Promise<Uint8Array|null>(done=>{resolve=done});return {promise,resolve}});
    void (async()=>{for(const [index,code] of codes.entries()){
-    try{if(!current())break;const route=extraLanguage(code).translation,text=await this.io.translate?.(route.source==='de'?row.text:english!,controller.signal,code);if(!current())break;if(text?.trim()&&[...text].length<=10000){spoken.push({language:code,text:text.trim()});this.io.texts?.([...spoken])}slots[index].resolve(text?.trim()&&[...text].length<=10000?await this.io.synthesize(text.trim(),code):null)}
+    try{if(!current())break;const route=extraLanguage(code).translation,translated=await this.io.translate?.(route.source==='de'?row.text:english!,controller.signal,code),text=translated===undefined?undefined:speakableText(translated);if(!current())break;if(text?.trim()&&[...text].length<=10000){spoken.push({language:code,text:text.trim()});this.io.texts?.([...spoken])}slots[index].resolve(text?.trim()&&[...text].length<=10000?await this.io.synthesize(text.trim(),code):null)}
     catch{slots[index].resolve(null)}
    }for(const slot of slots)slot.resolve(null)})();
    ducked=true;await this.io.duck(percent);

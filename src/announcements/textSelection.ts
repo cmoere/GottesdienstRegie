@@ -31,3 +31,28 @@ export function selectSpeechText(raw:RawAnnouncement):SpeechSelection {
   if([...text].length>10_000)return {reason:'Der Durchsagetext überschreitet 10.000 Zeichen.'};
   return {text};
 }
+
+const entities:Record<string,string>={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',shy:'',ndash:'–',mdash:'—',hellip:'…',euro:'€',bdquo:'„',ldquo:'“',rdquo:'”',lsquo:'‘',rsquo:'’',auml:'ä',ouml:'ö',uuml:'ü',Auml:'Ä',Ouml:'Ö',Uuml:'Ü',szlig:'ß'};
+const decodeEntities=(text:string)=>text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi,(match,code:string)=>{
+  if(code[0]==='#'){const point=code[1]==='x'||code[1]==='X'?parseInt(code.slice(2),16):parseInt(code.slice(1),10);return Number.isFinite(point)&&point>0&&point<0x110000?String.fromCodePoint(point):''}
+  return entities[code]??entities[code.toLowerCase()]??match;
+});
+/** Last cleanup right before a text is spoken (every language): no tags, entities, markdown or escape sequences are read aloud. */
+export function speakableText(value:string):string{
+  let text=value;
+  for(let round=0;round<3;round++){const next=decodeEntities(text);if(next===text)break;text=next}
+  return text
+    .replace(/\\[nrt]/g,' ')
+    .replace(/<\s*br\s*\/?\s*>/gi,'\n')
+    .replace(/<\s*\/?\s*(p|div|li|ul|ol|h[1-6]|tr|section|article)\b[^>]*>/gi,'\n')
+    .replace(/<\/?[a-z][^<>]*>/gi,' ')
+    .replace(/<\s*\/?\s*[a-z]*\s*\/?\s*>/gi,' ')
+    .replace(/\b(?:br|nbsp)\s*\/?>/gi,' ')
+    .replace(/(\*\*|__|~~|`+)/g,'')
+    .replace(/^\s{0,3}(#{1,6}|>|[-*•]|\d+[.)])\s+/gm,'')
+    .replace(/\[(.*?)\]\((?:https?:)?[^)]*\)/g,'$1')
+    .replace(/[<>{}|\\^]/g,' ')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g,'')
+    .replace(/[^\S\n]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{2,}/g,'\n').trim()
+    .replace(/([^.!?:;,\n])\n/g,'$1.\n').replace(/\n/g,' ').replace(/ {2,}/g,' ').trim();
+}

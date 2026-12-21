@@ -37,7 +37,7 @@ const emptyState: BackgroundAudioState = {
   muted: false,
   currentTime: 0,
   duration: 0,
-  volume: 70,
+  volume: 100,
   sourceKey: "",
 };
 
@@ -104,7 +104,7 @@ export class BackgroundAudioEngine {
         ? this.audio.duration
         : (this.config?.tracks[this.index]?.durationSeconds ?? 0),
       volume: Math.round(
-        (this.config?.volume ?? 70) *
+        (this.config?.volume ?? 100) *
           this.duckingFactor(),
       ),
       configuredVolume: this.config?.volume,
@@ -158,7 +158,7 @@ export class BackgroundAudioEngine {
       0,
       Math.min(
         1,
-        ((this.config?.volume ?? 70) / 100) *
+        ((this.config?.volume ?? 100) / 100) *
           this.routeVolume *
           this.duckingFactor(),
       ),
@@ -279,7 +279,8 @@ export class BackgroundAudioEngine {
     await this.stop(0);
     this.sourceKey = sourceKey;
     this.sourceSectionId = sectionId;
-    this.config = config;
+    // The live volume control in the bottom bar always starts at full volume; ducking and routing still apply.
+    this.config = { ...config, volume: 100 };
     this.index =
       config.shuffle && config.tracks.length > 1
         ? Math.floor(Math.random() * config.tracks.length)

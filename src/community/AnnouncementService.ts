@@ -34,6 +34,23 @@ export class AnnouncementService {
         revision:JSON.stringify([raw.messageId,selected.text]),priority}];
     }).sort((a,b)=>rank[a.priority]-rank[b.priority]||(a.id<b.id?-1:a.id>b.id?1:0));
   }
+  /** Manual special announcements: every public, current message that is released for any announcement target
+   *  (not only the hall screen); the text falls back to the plain title and message when no announcement text exists. */
+  getSpecialSpoken(records:RawAnnouncement[],now:Date):SpokenAnnouncement[]{
+    const rank={urgent:0,important:1,normal:2},hall=new Set(this.getSpoken(records,now).map(row=>row.id));
+    const regular=this.getSpoken(records,now);
+    const extra=records.flatMap(raw=>{
+      if(hall.has(raw.messageId)||!this.isPublicAndCurrent(raw,now))return [];
+      const targets=raw.durchsageTargets,anyTarget=targets&&typeof targets==='object'&&!Array.isArray(targets)&&Object.values(targets as Record<string,unknown>).some(truthy);
+      if(!truthy(raw.showDurchsage)&&!anyTarget)return [];
+      const selected=selectSpeechText(raw),title=speechPlainText(raw.titel),body=speechPlainText(raw.textMeldung)||speechPlainText(raw.beschreibung);
+      const text='text'in selected?selected.text:[title.replace(/[:：.]\s*$/u,''),body].filter(Boolean).join('. ');
+      if(!text||[...text].length>10_000)return [];
+      const priority=typeof raw.priority==='string'&&priorities.has(raw.priority)?raw.priority as AnnouncementPriority:'normal';
+      return [{id:raw.messageId,title,text,revision:JSON.stringify([raw.messageId,text]),priority}];
+    });
+    return [...regular,...extra].sort((a,b)=>rank[a.priority]-rank[b.priority]||(a.id<b.id?-1:a.id>b.id?1:0));
+  }
   private readonly bannerTextCache=new WeakMap<RawAnnouncement,{values:unknown[];text:string|undefined}>();
   private bannerText(raw:RawAnnouncement):string|undefined{
     const values=[raw.textBanner,raw.textLaufbanner,raw.textMeldung,raw.beschreibung,raw.titel,raw.bannerTextMode,raw.textBannerManual],cached=this.bannerTextCache.get(raw);

@@ -4,7 +4,7 @@ import {PostProgramRoomNoticeView} from './PostProgramRoomNotice';
 afterEach(cleanup);
 it('marks cancelled test rows like the event slide, without status words behind the title',()=>{
  const {getAllByText,queryByText}=render(<PostProgramRoomNoticeView snapshot={{sessionId:1,headerColor:'#608F9A',page:0,pageCount:1,notice:{type:'next-events',events:[{id:'a',title:'Test (Beispieldaten)',room:'Saal',start:'2026-10-10T10:00:00Z',status:'cancelled'},{id:'b',title:'Test 2',room:'Saal',start:'2026-10-10T10:05:00Z',status:'delayed'}]}}}/>);
- expect(getAllByText('Fällt aus').length).toBeGreaterThan(0);expect(queryByText(/· Fällt aus|Verspätung \(|Raum geändert/)).toBeNull();
+ expect(getAllByText('Entfällt').length).toBeGreaterThan(0);expect(document.querySelector('.post-program-cancelled')).toBeNull();expect(queryByText(/· Fällt aus|Verspätung \(|Raum geändert/)).toBeNull();
 });
 it('shows column labels and keeps long titles intact without images',()=>{
  const title='Sehr lange Veranstaltung '.repeat(20);

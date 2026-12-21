@@ -36,6 +36,7 @@ export function AnnouncementSettings({bridge, rows}: {bridge?: AnnouncementSetti
   const [error, setError] = useState<TranslationKey|''>('');
   const [message, setMessage] = useState<TranslationKey|''>('');
   const [communityRows, setCommunityRows] = useState<SpokenAnnouncement[]>([]);
+  const [specialRows, setSpecialRows] = useState<SpokenAnnouncement[]>([]);
   const [loaded, setLoaded] = useState(Boolean(rows));
   const [engine,setEngine]=useState({ready:false,name:''});
   const [voiceState,setVoiceState]=useState<Partial<Record<ExtraAnnouncementLanguage,'loading'|'ready'|'failed'>>>({});
@@ -46,6 +47,7 @@ export function AnnouncementSettings({bridge, rows}: {bridge?: AnnouncementSetti
   const refreshTexts = useCallback(() => {
     setLoaded(getCommunityRuntimeSnapshot().loaded?.announcements === true);
     setCommunityRows(service.getSpoken(getCommunityAnnouncementRecords(), new Date()));
+    setSpecialRows(service.getSpecialSpoken(getCommunityAnnouncementRecords(), new Date()));
   }, []);
 
   useEffect(() => {
@@ -140,7 +142,7 @@ export function AnnouncementSettings({bridge, rows}: {bridge?: AnnouncementSetti
     <button type="button" disabled={!ready || busy} onClick={() => {void save();}}>{t('speechSettingsSave')}</button>
     {message && <p role="status">{t(message)}</p>}
     {error && <p role="alert">{t(error)}</p>}
-    <SpecialAnnouncementsPanel value={saved.specialAnnouncements??[]} rows={texts} disabled={!ready||busy} canPlay={engine.ready&&Boolean(native?.synthesize)} onSave={async specialAnnouncements=>{if(!await save({specialAnnouncements}))throw Error(t('speechSettingsSaveError'))}}/>
+    <SpecialAnnouncementsPanel value={saved.specialAnnouncements??[]} rows={rows??specialRows} disabled={!ready||busy} canPlay={engine.ready&&Boolean(native?.synthesize)} onSave={async specialAnnouncements=>{if(!await save({specialAnnouncements}))throw Error(t('speechSettingsSaveError'))}}/>
     <fieldset className="announcement-test-controls">
       <legend>{german?tx("Ansagen testen"):'Test announcements'}</legend>
       <p>{german?tx("Tonprobe mit Gong und anschließendem Text über den eingestellten Background-Audio-Ausgang, auch OFF AIR. Laufende Hintergrundmusik wird dabei abgesenkt. Automatische Ansagen werden dadurch nicht eingeschaltet."):'Play the gong and selected text through Background Audio, including OFF AIR. Background music is attenuated; automatic announcements stay unchanged.'}</p>

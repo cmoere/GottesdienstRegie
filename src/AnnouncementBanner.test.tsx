@@ -55,3 +55,9 @@ it('condenses the letters of long single messages and keeps short ones at full w
  expect(bannerTextScale([{text:'x'.repeat(160)}])).toBeCloseTo(.86,2);
  expect(bannerTextScale([{text:'x'.repeat(600)}])).toBe(.72);
 });
+it('shows a fixed red attention icon on the left that does not move with the text',()=>{
+ const state={revision:1,position:'bottom' as const,items:[item,{...item,id:'b'},{...item,id:'c'}],cycleStartedAtMs:0,reserved:true,textWidth:3000};
+ const view=render(<AnnouncementBanner state={state} nowMs={5000} reducedMotion={false}/>);
+ const icon=view.container.querySelector('.banner-alert');
+ expect(icon).not.toBeNull();expect(icon?.closest('[data-banner-track]')).toBeNull();
+});

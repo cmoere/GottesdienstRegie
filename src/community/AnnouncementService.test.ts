@@ -143,3 +143,19 @@ describe('independent spoken hall announcement channel',()=>{
     expect(speech).toEqual(original);
   });
 });
+
+import {AnnouncementService as SpecialService} from './AnnouncementService';
+it('lists every message released for announcements as a special announcement, not only hall-screen ones',()=>{
+  const now=new Date('2026-12-20T10:00:00Z');
+  const records=[
+    {messageId:'hall',status:'öffentlich',showDurchsage:true,durchsageSaalscreen:true,titel:'Saal',textDurchsageSaalscreen:'Saaltext'},
+    {messageId:'other',status:'öffentlich',showDurchsage:true,durchsageTargets:{gemeindehaus:true},titel:'Kaffee',textMeldung:'Nach dem Gottesdienst<br>im Foyer'},
+    {messageId:'off',status:'öffentlich',showDurchsage:false,titel:'Nicht freigegeben',textMeldung:'x'},
+    {messageId:'draft',status:'entwurf',showDurchsage:true,titel:'Entwurf',textMeldung:'x'},
+  ];
+  const service=new SpecialService();
+  expect(service.getSpoken(records,now).map(row=>row.id)).toEqual(['hall']);
+  const special=service.getSpecialSpoken(records,now);
+  expect(special.map(row=>row.id)).toEqual(['hall','other']);
+  expect(special[1].text).toBe('Kaffee. Nach dem Gottesdienst\nim Foyer');
+});

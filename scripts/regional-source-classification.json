@@ -16277,6 +16277,60 @@
       "context": "CallExpression",
       "text": "COMMUNION_RULES_READ_FAILED",
       "reason": "2026-12-09: Internal error code; never shown."
+    },
+    "source.a5f02cfd623d26780836.1": {
+      "source": "src/DelayReasonPicker.tsx",
+      "context": "BinaryExpression",
+      "text": "Enter",
+      "reason": "Keyboard key identifier compared with KeyboardEvent.key; never displayed."
+    },
+    "source.fa3758c23ed89bcf6ae8.1": {
+      "source": "src/DelayReasonPicker.tsx",
+      "context": "BinaryExpression",
+      "text": "Escape",
+      "reason": "Keyboard key identifier compared with KeyboardEvent.key; never displayed."
+    },
+    "source.1ca27a33ed08394ba991.1": {
+      "source": "src/announcements/textSelection.ts",
+      "context": "property:auml",
+      "text": "ä",
+      "reason": "HTML entity decoding table for speech text normalization; never displayed."
+    },
+    "source.680041a6714781a7b973.1": {
+      "source": "src/announcements/textSelection.ts",
+      "context": "property:ouml",
+      "text": "ö",
+      "reason": "HTML entity decoding table for speech text normalization; never displayed."
+    },
+    "source.10a94892ea360b7ee23f.1": {
+      "source": "src/announcements/textSelection.ts",
+      "context": "property:uuml",
+      "text": "ü",
+      "reason": "HTML entity decoding table for speech text normalization; never displayed."
+    },
+    "source.a3c0da9557f514b2584e.1": {
+      "source": "src/announcements/textSelection.ts",
+      "context": "property:Auml",
+      "text": "Ä",
+      "reason": "HTML entity decoding table for speech text normalization; never displayed."
+    },
+    "source.425c551c86631c246017.1": {
+      "source": "src/announcements/textSelection.ts",
+      "context": "property:Ouml",
+      "text": "Ö",
+      "reason": "HTML entity decoding table for speech text normalization; never displayed."
+    },
+    "source.1ab0b1844e8517c52735.1": {
+      "source": "src/announcements/textSelection.ts",
+      "context": "property:Uuml",
+      "text": "Ü",
+      "reason": "HTML entity decoding table for speech text normalization; never displayed."
+    },
+    "source.ffc852c694b231352269.1": {
+      "source": "src/announcements/textSelection.ts",
+      "context": "property:szlig",
+      "text": "ß",
+      "reason": "HTML entity decoding table for speech text normalization; never displayed."
     }
   },
   "reviewedTechnicalFiles": {
@@ -16341,16 +16395,16 @@
       "reason": "2026-12-08: Font family names (proper names of typefaces) and CSS font stacks; never translated."
     },
     "src/EventOverviewTable.tsx": {
-      "sha256": "a81cb5f4107ea7b406acf60d0972ffd5147f1fe74b7e46fad7b4bbaf18f7988b",
-      "reason": "Reviewed entire module: visitor event-table headings, supplied public event content and title scrolling only; no operator controls. Presentation output remains independent of regional operator selection. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. 2026-12-08b: Cancelled titles alternate with \"Fällt aus\" every 0.9 s; visitor output in German like the existing badge."
+      "sha256": "f5c66e6105ac33fb7e6545e17044e84a0b7028bc92e22c715421b50af814c31a",
+      "reason": "Reviewed entire module: visitor event-table headings, supplied public event content and title scrolling only; no operator controls. Presentation output remains independent of regional operator selection. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. 2026-12-08b: Cancelled titles alternate with \"Fällt aus\" every 0.9 s; visitor output in German like the existing badge. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge."
     },
     "src/EventScrollViewport.tsx": {
       "sha256": "9b0f2bd567d3fe47ceab66d711616da5871fb8a5611a79c67a434f252c15917c",
       "reason": "Manually read in full 2026-10-19: Output animation/clock and CSS reduced-motion media-query tokens only; no operator prose. Any source content change revokes this exact review. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/PostProgramRoomNotice.tsx": {
-      "sha256": "e717e670088b60a4fe7921decb17665d9f1f8f62e56875e7af152a9722722894",
-      "reason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output."
+      "sha256": "f7d9c839b1c25ce2a2d7fa7311b1b613797f6fca43e0fbe46ad72cf9d1361d98",
+      "reason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge."
     },
     "src/CountdownView.tsx": {
       "sha256": "d1f2996e0154840ac173a6fd7ad3eb2e5344b466d0dedd5c3d5d207e2d441a9a",
@@ -16557,12 +16611,12 @@
       "reason": "2026-12-08: Generated brand icon data from simple-icons (CC0): official network names (Instagram, YouTube, …) and SVG path geometry. Brand names are proper names and must not be translated or rewritten in dialect; path data is geometry."
     },
     "src/donation/DonationView.tsx": {
-      "sha256": "42b57691bd4bd81b431b4b94bdc81bbe7ff5e68ef8443fc6d617f86e497436a1",
-      "reason": "2026-12-08: Donation slide for the congregation screen (pre/post loop): fixed German visitor labels (Spenden, Empfänger, IBAN, BIC, Bank, Verwendungszweck, QR-Code) like the other public slides; not operator UI."
+      "sha256": "44ab44c786c975a88805634b119e12b61ccbd0c6384d30c28c0f83066fca5ea8",
+      "reason": "2026-12-08: Donation slide for the congregation screen (pre/post loop): fixed German visitor labels (Spenden, Empfänger, IBAN, BIC, Bank, Verwendungszweck, QR-Code) like the other public slides; not operator UI. 2026-12-21: plain white house style without the duplicate kicker."
     },
     "src/donation/model.ts": {
-      "sha256": "e21eaa6ed29bf52f1d3c20bb21cd5e3c00c03571e0ceb75d29232b367197ab17",
-      "reason": "2026-12-08: Default, editable visitor content of the donation slide (heading, text, purpose, QR caption) and the protected layer name; congregation content independent of operator region."
+      "sha256": "3f2e13ddcd62d677f0bfe67d436e2aa203f1f4a79e012f94bfc9537b2dac660a",
+      "reason": "2026-12-08: Default, editable visitor content of the donation slide (heading, text, purpose, QR caption) and the protected layer name; congregation content independent of operator region. 2026-12-21: simpler default heading and text."
     },
     "src/objectStickers.ts": {
       "sha256": "db815157ce826a42b197d90f59015ce181f1a3beb40820b4706f55eb4b78e385",
@@ -16617,8 +16671,8 @@
       "reason": "2026-12-08: In-memory store for control-desk messages; only an internal error code, no visible text."
     },
     "src/churchOverview/ChurchOverviewView.tsx": {
-      "sha256": "e46784f34f3323ca926486d61ce935b0486e97c8c64430ab8c8e7fd71bbf75b9",
-      "reason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides."
+      "sha256": "80d95d96ebc3474d21f6b443318173bef262152b577c1ee9dba7df5fe4a4ffa8",
+      "reason": "2026-12-09: Communion and service overview slides for the congregation screen (pre/post loop): fixed German visitor labels (Abendmahl, Gottesdienste, Einlass, Fällt aus, Nachholtermin, Verschoben …); visitor content, German by design like the other visitor slides. 2026-12-21: neutral \"Die nächsten … Tage\" label and \"Entfällt\" for cancelled services."
     },
     "src/churchOverview/item.ts": {
       "sha256": "1b89cb47f4aa6fa7f83f52d1a21c4ee7231c3db99c4f3584af2051e151b15b59",

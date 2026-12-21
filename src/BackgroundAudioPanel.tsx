@@ -21,7 +21,7 @@ export const defaultBackgroundAudio = (
   shuffle: false,
   repeat: true,
   continueUntil: "sectionEnd",
-  volume: 70,
+  volume: 100,
   fadeInSeconds: 1.5,
   fadeOutSeconds: 2.5,
   crossfadeSeconds: 2,

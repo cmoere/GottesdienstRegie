@@ -51,7 +51,7 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
   const manualAllowed=()=>!quickRef.current||quickRef.current.type==='countdown';
   const specialRow=(selection:SpecialAnnouncementSelection):SpokenAnnouncement|undefined=>{
    if(selection.kind==='preset')return resolveSpecialPreset(selection.id,'de');
-   if(selection.kind==='message')return rows().find(row=>row.id===selection.id);
+   if(selection.kind==='message')return service.getSpecialSpoken(getCommunityAnnouncementRecords(),AppClock.now()).find(row=>row.id===selection.id);
    const row=settings.specialAnnouncements?.find(row=>row.id===selection.id);
    return row?{...row,englishText:row.textEn,revision:JSON.stringify(row),priority:'normal'}:undefined;
   };

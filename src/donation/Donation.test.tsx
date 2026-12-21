@@ -6,7 +6,7 @@ import {DonationView} from './DonationView';
 afterEach(cleanup);
 it('creates a donation slide for the pre- and post-programme loop only',()=>{
  const item=createServiceItem('donation',{sectionId:'pre'});
- expect(item.metadata.donationHeading).toBe('Danke für deine Spende');
+ expect(item.metadata.donationHeading).toBe('Spenden');
  expect(item.slides[0].elements.find(element=>element.properties.loopType==='donation')).toBeTruthy();
  expect(canPlaceItem(item,{id:'x',type:'preLoop'} as never)).toBe(true);
  expect(canPlaceItem(item,{id:'x',type:'service'} as never)).toBe(false);

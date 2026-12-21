@@ -1,6 +1,6 @@
 import type {PublicBannerAnnouncement} from './community/AnnouncementService';
 import type {BannerPosition} from './announcementBannerModel';
-import {bannerCycleDurationMs} from './announcementBannerModel';
+import {bannerCycleDurationMs,bannerScrollSpeedPxPerS} from './announcementBannerModel';
 import type {BannerOutputState} from './outputState';
 export const BANNER_SEPARATOR='                ·                ';
 /** Long messages are condensed horizontally (up to 72 %) so more text fits into one pass. */
@@ -23,7 +23,7 @@ export function bannerTextPages(text:string):string[]{
 }
 export function bannerDisplayDuration(state:BannerOutputState):number{
   const text=bannerRibbonText(state.items);
-  return state.reducedMotion?bannerTextPages(text).reduce((sum,page)=>sum+Math.max(4000,page.length*80),0):bannerCycleDurationMs(bannerPhysicalWidth(state.textWidth??text.length*24,state.items),1920);
+  return state.reducedMotion?bannerTextPages(text).reduce((sum,page)=>sum+Math.max(4000,page.length*80),0):bannerCycleDurationMs(bannerPhysicalWidth(state.textWidth??text.length*24,state.items),1920,bannerScrollSpeedPxPerS(state.items.length));
 }
 export class BannerSession{
   private active:BannerOutputState|null=null;
