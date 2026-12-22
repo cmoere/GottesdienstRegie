@@ -431,8 +431,11 @@ app.whenReady().then(async() => {
   const slideModelRoot=path.join(app.getPath('userData'),'local-slide-models');
   const slideModelPack=new SlideModelPack(slideModelRoot,localSlideModel);
   const liveSlideModelPack=new SlideModelPack(slideModelRoot,liveSlideModel);
-  const localSlideService=new LocalSlideService(slideModelPack,runSlideWorker,draftingBlocked);
-  const liveSlideService=new LocalSlideService(liveSlideModelPack,(directory,request,signal)=>runSlideWorker(directory,request,signal,true),()=>outputStarting);
+  const localSlideService=new LocalSlideService(slideModelPack,(directory,request,signal,onProgress)=>runSlideWorker(directory,request,signal,false,onProgress),draftingBlocked);
+  const liveSlideService=new LocalSlideService(liveSlideModelPack,(directory,request,signal,onProgress)=>runSlideWorker(directory,request,signal,true,onProgress),()=>outputStarting);
+  // Progress of the local AI for the thinking lines in the control window (stages and counts only, no text).
+  const sendAiProgress=(progress:import('../shared/aiProgress').AiProgress)=>{if(controlWindow&&!controlWindow.isDestroyed())controlWindow.webContents.send('local-slides:progress',progress)};
+  localSlideService.onProgress=sendAiProgress;liveSlideService.onProgress=sendAiProgress;
   const textDraftBusy=()=>localSlideService.busy||liveSlideService.busy;
   // Sermon recordings: local file first, upload to a private GitHub repository only outside ON AIR.
   const youtubeAccount=new YouTubeAccount(path.join(app.getPath('userData'),'youtube-account.bin'),{available:()=>safeStorage.isEncryptionAvailable(),encrypt:value=>safeStorage.encryptString(value),decrypt:value=>safeStorage.decryptString(value)},url=>shell.openExternal(url));

@@ -16,3 +16,15 @@ it('revises one slide and retries once on broken output',async()=>{
  expect(await service.revise({revise:true,title:'Lang',body:'Gott hört immer zu, wenn wir beten.',instruction:'shorter'})).toEqual({title:'Kurz',body:'Gott hört.'});
  await expect(service.revise({revise:true,title:'x',body:'y',instruction:'nope'})).rejects.toThrow('SLIDE_DRAFT_REQUEST_INVALID');
 });
+import {readSlideWorkerProgress} from './runSlideWorker';
+import {readAiProgress} from '../../shared/aiProgress';
+it('reports progress stages for the thinking lines without any generated text',async()=>{
+ const answers=[JSON.stringify({slides:[{title:'Eins',body:'Gott ist da.'},{title:'',body:''}]}),JSON.stringify({slides:[{title:'Zwei',body:'Er hört.'}]})];
+ const service=new LocalSlideService(pack,async(_directory,_request,_signal,onProgress)=>{onProgress?.({stage:'writing',items:1});return answers.shift()!},()=>false);
+ const seen:unknown[]=[];service.onProgress=progress=>seen.push(progress);
+ await service.generate({topic:'Gebet',notes:'',count:2});
+ expect(seen).toEqual([{task:'draft',stage:'loading'},{task:'draft',stage:'writing',items:1,total:2},{task:'draft',stage:'checking',total:2},{task:'draft',stage:'repairing',slide:2,total:2},{task:'draft',stage:'repairing',slide:2,total:2}]);
+ expect(readSlideWorkerProgress({type:'progress',stage:'writing',items:3,characters:120})).toEqual({stage:'writing',items:3,characters:120});
+ expect(readSlideWorkerProgress({type:'progress',stage:'writing',text:'secret'})).toEqual({stage:'writing'});
+ expect(readAiProgress({task:'draft',stage:'hacking'})).toBeNull();
+});

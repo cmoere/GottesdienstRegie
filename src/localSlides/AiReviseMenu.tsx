@@ -2,11 +2,13 @@ import {useState} from 'react';
 import {useI18n} from '../i18n';
 import {usePresentation,type ServiceItem,type Slide} from '../store';
 import type {ReviseInstruction} from '../../shared/localSlideDraft';
+import {AiThinking,useAiProgress} from './AiThinking';
 
 /** "Mit KI überarbeiten" in the slide editor: shorten, plain language, question, spelling, festive tone or an English
  *  second language shown smaller below. Runs on this computer with the local text model. */
 export function AiReviseMenu({item,slide,canEdit}:{item:ServiceItem;slide:Slide;canEdit:boolean}){
  const {tx}=useI18n(),api=window.desktop?.localSlides,[open,setOpen]=useState(false),[busy,setBusy]=useState<ReviseInstruction|null>(null),[message,setMessage]=useState('');
+ const progress=useAiProgress(busy!==null);
  if(!api?.revise||!['content','announcement','bible'].includes(item.type))return null;
  const titleElement=slide.elements.find(element=>element.type==='text'&&element.properties.contentRole==='title');
  const bodyElement=slide.elements.find(element=>element.type==='text'&&element.properties.contentRole==='body')??slide.elements.find(element=>element.type==='text'&&element!==titleElement);
@@ -32,6 +34,7 @@ export function AiReviseMenu({item,slide,canEdit}:{item:ServiceItem;slide:Slide;
  return <div className="ai-revise-menu">
   <button type="button" disabled={!canEdit||!body||busy!==null} aria-expanded={open} onClick={()=>setOpen(value=>!value)}>{busy?tx('KI arbeitet …'):tx('Mit KI überarbeiten')}</button>
   {open&&<div className="ai-revise-options" role="menu">{actions.map(([instruction,label])=><button type="button" role="menuitem" key={instruction} disabled={busy!==null} onClick={()=>void run(instruction)}>{label}</button>)}</div>}
-  {message&&<small role="status">{message}</small>}
+  {busy&&<AiThinking compact situation={{task:'revise',progress,instruction:busy}}/>}
+  {message&&!busy&&<small role="status">{message}</small>}
  </div>;
 }

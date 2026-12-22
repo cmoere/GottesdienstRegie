@@ -1,3 +1,4 @@
+import {AiThinking,useAiProgress} from './localSlides/AiThinking';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {usePresentation} from './store';
 import {AppClock} from './community/AppClock';
@@ -50,6 +51,9 @@ function useCommunityEvents(){
  return events;
 }
 
+/** Thinking line while the AI estimates slide durations in the background. */
+function TimingThinking(){const progress=useAiProgress(true);return <AiThinking compact situation={{task:'timing',progress}}/>}
+
 /** Advisory timing for the operator only. It reads the live take and never changes it. */
 export function ServiceTimingAdvice(){
  const {tx}=useI18n();
@@ -62,7 +66,7 @@ export function ServiceTimingAdvice(){
  const inService=onAir&&items.find(item=>item.id===liveItemId)?.sectionId==='service';
  const estimating=useAutomaticTimingEstimates(onAir,entries,liveSlideId);
  useEffect(()=>{if(!inService)return;setNow(AppClock.now().getTime());const timer=setInterval(()=>setNow(AppClock.now().getTime()),1000);return()=>clearInterval(timer)},[inService]);
- if(!onAir)return estimating?<span className="service-timing-status" role="status">{tx('Foliendauern werden geschätzt …')}</span>:null;
+ if(!onAir)return estimating?<span className="service-timing-status"><TimingThinking/></span>:null;
  if(!inService)return null;
  const plan=planServiceTiming(entries,{currentSlideId:liveSlideId,slideStartedAtMs:liveTakenAtMs??now,nowMs:now,endAtMs:serviceTimingEndAtMs({eventLink,serviceSession},events)});
  if(!plan)return null;

@@ -13,6 +13,7 @@ import {DEFAULT_OSB_SETTINGS} from '../osb/settingsModel';
 import {expandBibleReference} from '../../shared/bibleBooks';
 import {createBibleItem} from '../bible/createBibleItem';
 import {contrastRatio,relativeLuminance,sampleImageLuminance} from '../imageContrast';
+import {AiThinking,useAiProgress} from './AiThinking';
 import './localSlides.css';
 
 const RECENT_KEY='gottesdienstregie.ai-slides.recent.v1';
@@ -35,12 +36,15 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
  const [audience,setAudience]=useState<SlideAudience|''>(recent.audience??''),[tone,setTone]=useState<SlideTone|''>(recent.tone??''),[useContext,setUseContext]=useState(true),[speakerNotes,setSpeakerNotes]=useState(recent.speakerNotes!==false),[lowerThird,setLowerThird]=useState(recent.lowerThird!==false);
  const [withImages,setWithImages]=useState(Boolean(imageApi)&&!onAir),[images,setImages]=useState<Record<number,{id:string;preview:string}>>({}),[imageStatus,setImageStatus]=useState<{done:number;total:number}|null>(null),[panelOpacity,setPanelOpacity]=useState<Record<number,number>>({});
  const [pack,setPack]=useState<SlidePackStatus|null>(null),[busy,setBusy]=useState(false),[drafts,setDrafts]=useState<SlideDraft[]>([]),[error,setError]=useState(''),[notice,setNotice]=useState('');
- const [imagePack,setImagePack]=useState<SlidePackStatus|null>(null),[elapsed,setElapsed]=useState(0),[revising,setRevising]=useState<number|'all'|null>(null);
+ const [imagePack,setImagePack]=useState<SlidePackStatus|null>(null),[elapsed,setElapsed]=useState(0),[revising,setRevising]=useState<number|'all'|null>(null),[reviseInstruction,setReviseInstruction]=useState<ReviseInstruction>('regenerate'),[translateIndex,setTranslateIndex]=useState(0);
  const [english,setEnglish]=useState<Record<number,{title:string;body:string}>>({}),[extraBible,setExtraBible]=useState<Record<string,boolean>>({});
  const layoutLabels:Record<Exclude<DraftLayout,'ai'>,string>={light:tx('Hell'),dark:tx('Dunkel'),accent:tx('Mit Kopfbereich'),centered:tx('Zentriert'),sidebar:tx('Seitenleiste'),quote:tx('Zitat'),band:tx('Mit Farbband'),minimal:tx('Schlicht schwarz'),split:tx('Zweigeteilt')};
  const kindLabels:Record<string,string>={title:tx('Titel'),statement:tx('Kernaussage'),scripture:tx('Bibelzitat'),points:tx('Aufzählung'),question:tx('Frage'),cloze:tx('Lückentext')};
  const [questions,setQuestions]=useState<string[]>([]),[answers,setAnswers]=useState<string[]>([]),[clarifying,setClarifying]=useState(false);
  const resetQuestions=()=>{setQuestions([]);setAnswers([])};
+ const progress=useAiProgress(busy||revising!==null);
+ const contextSeason=useMemo(()=>{const date=usePresentation.getState().date;return useContext&&/^\d{4}-\d{2}-\d{2}$/.test(date)?churchSeasonFor(date).name:undefined},[useContext]);
+ const songCount=useMemo(()=>useContext?usePresentation.getState().items.filter(entry=>entry.type==='song'&&entry.enabled!==false).length:0,[useContext]);
  useEffect(()=>{if(!busy){setElapsed(0);return}const started=Date.now(),timer=setInterval(()=>setElapsed(Math.floor((Date.now()-started)/1000)),1000);return()=>clearInterval(timer)},[busy]);
  useEffect(()=>{
   let active=true,polling=false;const previous=document.activeElement as HTMLElement|null;
@@ -120,7 +124,7 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
  };
  const revise=async(index:number,instruction:ReviseInstruction)=>{
   const draft=drafts[index];if(!api?.revise||!draft||revising!==null||busy)return;
-  setRevising(index);setError('');
+  setRevising(index);setReviseInstruction(instruction);setError('');
   try{
    const result=await api.revise({revise:true,title:draft.title,body:draft.body,instruction,topic:draftTopic,...(audience?{audience}:{}),...(tone?{tone}:{})});
    if(instruction==='english')setEnglish(current=>({...current,[index]:result}));
@@ -130,7 +134,7 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
  };
  const translateAll=async()=>{
   if(!api?.revise||revising!==null||busy)return;setRevising('all');setError('');
-  try{for(let index=0;index<drafts.length;index++){if(english[index])continue;const draft=drafts[index];const result=await api.revise({revise:true,title:draft.title,body:draft.body,instruction:'english',topic:draftTopic});setEnglish(current=>({...current,[index]:result}))}}
+  try{for(let index=0;index<drafts.length;index++){if(english[index])continue;setTranslateIndex(index);const draft=drafts[index];const result=await api.revise({revise:true,title:draft.title,body:draft.body,instruction:'english',topic:draftTopic});setEnglish(current=>({...current,[index]:result}))}}
   catch{setError('Die Übersetzung konnte nicht vollständig erstellt werden.')}finally{setRevising(null)}
  };
  const removeDraft=(index:number)=>{
@@ -206,8 +210,10 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
    </fieldset>}
    <div className="local-slide-actions">
     <button disabled={generationUnavailable} onClick={()=>void generate()}>{clarifying?t('localSlidesCheckingBrief'):busy?tx('Folien werden erstellt …'):tx('Folien erstellen')}</button>
-    {busy&&<><progress aria-label={clarifying?t('localSlidesCheckingBrief'):tx('Folien werden erstellt …')}/><output>{elapsed} s</output><button onClick={()=>{generation.current++;imageRun.current++;setBusy(false);setClarifying(false);setImages({});setImageStatus(null);void api?.cancel();void imageApi?.discard()}}>{tx('Erstellung abbrechen')}</button><p>{tx('Die Erstellung kann einige Minuten dauern. Du kannst sie jederzeit abbrechen.')}</p></>}
-    {imageStatus&&<p className="local-slide-image-status" role="status"><progress value={imageStatus.done} max={imageStatus.total}/> {tx('Bilder werden im Hintergrund erstellt: {value1} von {value2}',{value1:imageStatus.done,value2:imageStatus.total})}</p>}
+    {busy&&<><progress aria-label={clarifying?t('localSlidesCheckingBrief'):tx('Folien werden erstellt …')}/><output>{elapsed} s</output><button onClick={()=>{generation.current++;imageRun.current++;setBusy(false);setClarifying(false);setImages({});setImageStatus(null);void api?.cancel();void imageApi?.discard()}}>{tx('Erstellung abbrechen')}</button></>}
+    {busy&&<AiThinking situation={{task:clarifying?'clarify':'draft',progress,elapsedSeconds:elapsed,hasSource:Boolean(source.trim()),sourceName,bibleReference:bibleReference.trim()?expandBibleReference(bibleReference.trim()):undefined,audience,tone,season:contextSeason,songs:songCount,speakerNotes,total:count}}/>}
+    {imageStatus&&<div className="local-slide-image-status"><p role="status"><progress value={imageStatus.done} max={imageStatus.total}/> {tx('Bilder werden im Hintergrund erstellt: {value1} von {value2}',{value1:imageStatus.done,value2:imageStatus.total})}</p><AiThinking compact situation={{task:'images',index:imageStatus.done,total:imageStatus.total}}/></div>}
+    {revising==='all'&&<AiThinking situation={{task:'translate',progress,index:translateIndex,total:drafts.length}}/>}
    </div>
    {error&&<p role="alert">{tx(error)}</p>}
    {notice&&<p role="status">{notice}</p>}
@@ -221,6 +227,7 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
      <label>{tx('Text')}<textarea value={drafts[index].body} maxLength={1400} rows={4} onChange={event=>update(index,'body',event.target.value)}/></label>
      {(drafts[index].notes!==undefined||speakerNotes)&&<label>{tx('Sprechernotizen')}<textarea value={drafts[index].notes??''} maxLength={900} rows={2} onChange={event=>update(index,'notes',event.target.value)}/></label>}
      {english[index]&&<p className="local-slide-english"><small>{tx('Englisch')}</small>{english[index].body}<button type="button" onClick={()=>setEnglish(current=>{const next={...current};delete next[index];return next})} aria-label={tx('Englische Fassung entfernen')}>×</button></p>}
+     {revising===index&&<AiThinking compact situation={{task:'revise',progress,instruction:reviseInstruction}}/>}
      <div className="local-slide-revise">{api?.revise&&drafts[index].kind!=='scripture'&&reviseButtons.map(([instruction,label])=><button type="button" key={instruction} disabled={revising!==null||busy} onClick={()=>void revise(index,instruction)}>{revising===index?'…':label}</button>)}<button type="button" disabled={drafts.length<=1||revising!==null||busy} onClick={()=>removeDraft(index)}>{tx('Löschen')}</button></div>
     </article>)}</div>
     {mentioned.length>0&&<fieldset className="local-slide-bible"><legend>{tx('Erwähnte Bibelstellen als Bibelfolien danach einfügen')}</legend>{mentioned.map(reference=><label key={reference.label}><input type="checkbox" checked={Boolean(extraBible[reference.label])} onChange={event=>setExtraBible(current=>({...current,[reference.label]:event.target.checked}))}/> {reference.label}</label>)}</fieldset>}

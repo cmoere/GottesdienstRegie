@@ -154,6 +154,7 @@ interface Window {
             generate: (request: import('../shared/localSlideDraft').SlideDraftRequest) => Promise<import('../shared/localSlideDraft').SlideDraft[]>;
             revise?: (request: import('../shared/localSlideDraft').SlideReviseRequest) => Promise<{title:string;body:string}>;
             readDocument?: () => Promise<{name:string;text:string;truncated:boolean}|null>;
+            onProgress?: (callback:(progress:unknown)=>void)=>()=>void;
             cancel: () => Promise<void>;
         };
         localModels?: {
