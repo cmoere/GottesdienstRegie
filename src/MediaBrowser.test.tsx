@@ -21,3 +21,19 @@ it('clears a cancelled load-more state before reopening Unsplash',async()=>{
  usePreferences.setState({language:'de',germanRegion:null});let loadMoreStarted=false;const photos=Array.from({length:30},(_,i)=>({id:'photo-'+i,name:'Foto '+i,path:'photo.png',kind:'image',size:1,checksum:String(i),downloadUrl:'photo.png'}));
  Object.defineProperty(window,'desktop',{configurable:true,value:{media:{onlineStatus:vi.fn().mockResolvedValue({online:true}),cloudList:vi.fn().mockResolvedValue([]),unsplashSearch:(_query:string,_key:string,page:number)=>page===2?(loadMoreStarted=true,new Promise(()=>{})):Promise.resolve(photos)}}});render(<MediaBrowser/>);fireEvent.click(screen.getByRole('button',{name:'Unsplash'}));fireEvent.click(await screen.findByRole('button',{name:'Mehr laden'}));await waitFor(()=>expect(loadMoreStarted).toBe(true));fireEvent.click(screen.getByRole('button',{name:'Cloud-Medien'}));fireEvent.click(screen.getByRole('button',{name:'Unsplash'}));expect(await screen.findByRole('button',{name:'Mehr laden'})).toBeEnabled();
 });
+it('offers the notice slides with 15 designs per notice and sends the chosen one to the running order',async()=>{
+ usePreferences.setState({language:'de',germanRegion:null});const selectNotice=vi.fn().mockResolvedValue(true);
+ Object.defineProperty(window,'desktop',{configurable:true,value:{media:{onlineStatus:vi.fn().mockResolvedValue({online:true}),cloudList:vi.fn().mockResolvedValue([])},mediaWindow:{selectNotice,onContext:()=>()=>{}}}});
+ render(<MediaBrowser/>);fireEvent.click(screen.getByRole('button',{name:'Hinweisfolien'}));
+ expect(screen.getByRole('heading',{name:'Hinweisfolien'})).toBeTruthy();expect(screen.getAllByRole('radio')).toHaveLength(15);
+ for(const label of ['Handy lautlos','Rauchen und Cannabis verboten','Alkohol und Drogen verboten'])expect(screen.getByRole('tab',{name:label})).toBeTruthy();
+ fireEvent.click(screen.getByRole('tab',{name:'Rauchen und Cannabis verboten'}));fireEvent.click(screen.getByRole('radio',{name:'Zweisprachig'}));
+ fireEvent.click(screen.getByRole('button',{name:'Zum Ablauf hinzufügen'}));await waitFor(()=>expect(selectNotice).toHaveBeenCalledWith('smoking','bilingual'));
+ fireEvent.click(screen.getByRole('button',{name:'Zurück zu Medien'}));expect(screen.getByRole('heading',{name:'Medienbibliothek'})).toBeTruthy();
+});
+it('shows an error when the running order refuses the notice',async()=>{
+ usePreferences.setState({language:'de',germanRegion:null});
+ Object.defineProperty(window,'desktop',{configurable:true,value:{media:{onlineStatus:vi.fn().mockResolvedValue({online:true}),cloudList:vi.fn().mockResolvedValue([])},mediaWindow:{selectNotice:vi.fn().mockResolvedValue(false),onContext:()=>()=>{}}}});
+ render(<MediaBrowser/>);fireEvent.click(screen.getByRole('button',{name:'Hinweisfolien'}));fireEvent.click(screen.getByRole('button',{name:'Zum Ablauf hinzufügen'}));
+ expect(await screen.findByRole('alert')).toHaveTextContent('Die Hinweisfolie konnte hier nicht eingefügt werden.');
+});

@@ -244,6 +244,7 @@ contextBridge.exposeInMainWorld("desktop", {
     close: () => ipcRenderer.invoke("media-window:close"),
     selectAdvertising:(selection:import('../shared/advertising').AdSelection)=>ipcRenderer.invoke('media-window:select-advertising',selection),
     selectCountdown: (presetId:string) => ipcRenderer.invoke('media-window:select-countdown',presetId),
+    selectNotice: (topic:string,design:string) => ipcRenderer.invoke('media-window:select-notice',topic,design),
     select: (asset: unknown, purpose: string) =>
       ipcRenderer.invoke("media-window:select", asset, purpose),
     selectAudio: (assets: unknown[], targetType: string, targetId: string) =>

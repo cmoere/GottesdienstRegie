@@ -381,7 +381,19 @@ export const expandedShapeGermanTemplates={
   "shapeExtended_icon_refresh_cw": "Wiederholen",
   "shapeExtended_icon_play": "Abspielen",
   "shapeExtended_icon_pause": "Pause",
-  "shapeExtended_icon_square_stop": "Stopp"
+  "shapeExtended_icon_square_stop": "Stopp",
+  "shapeExtended_icon_cannabis": "Cannabis",
+  "shapeExtended_icon_cigarette": "Zigarette",
+  "shapeExtended_icon_wine": "Weinglas",
+  "shapeExtended_icon_wine_off": "Kein Alkohol",
+  "shapeExtended_icon_beer": "Bier",
+  "shapeExtended_icon_beer_off": "Kein Bier",
+  "shapeExtended_icon_martini": "Cocktail",
+  "shapeExtended_icon_syringe": "Spritze",
+  "shapeExtended_icon_pill_bottle": "Tablettendose",
+  "shapeExtended_icon_ban": "Verbot",
+  "shapeExtended_icon_bell_off": "Klingelton aus",
+  "shapeExtended_icon_vibrate": "Vibration"
 } as const;
 export const expandedShapeEnglishTemplates={
   "shapeExtended_polygon_9": "9-sided polygon",
@@ -765,7 +777,19 @@ export const expandedShapeEnglishTemplates={
   "shapeExtended_icon_refresh_cw": "Refresh cw",
   "shapeExtended_icon_play": "Play",
   "shapeExtended_icon_pause": "Pause",
-  "shapeExtended_icon_square_stop": "Square stop"
+  "shapeExtended_icon_square_stop": "Square stop",
+  "shapeExtended_icon_cannabis": "Cannabis",
+  "shapeExtended_icon_cigarette": "Cigarette",
+  "shapeExtended_icon_wine": "Wine",
+  "shapeExtended_icon_wine_off": "Wine off",
+  "shapeExtended_icon_beer": "Beer",
+  "shapeExtended_icon_beer_off": "Beer off",
+  "shapeExtended_icon_martini": "Martini",
+  "shapeExtended_icon_syringe": "Syringe",
+  "shapeExtended_icon_pill_bottle": "Pill bottle",
+  "shapeExtended_icon_ban": "Ban",
+  "shapeExtended_icon_bell_off": "Bell off",
+  "shapeExtended_icon_vibrate": "Vibrate"
 } as const;
 export const expandedShapeNameKeys={
   "polygon-9": "shapeExtended_polygon_9",
@@ -1149,5 +1173,17 @@ export const expandedShapeNameKeys={
   "icon-refresh-cw": "shapeExtended_icon_refresh_cw",
   "icon-play": "shapeExtended_icon_play",
   "icon-pause": "shapeExtended_icon_pause",
-  "icon-square-stop": "shapeExtended_icon_square_stop"
+  "icon-square-stop": "shapeExtended_icon_square_stop",
+  "icon-cannabis": "shapeExtended_icon_cannabis",
+  "icon-cigarette": "shapeExtended_icon_cigarette",
+  "icon-wine": "shapeExtended_icon_wine",
+  "icon-wine-off": "shapeExtended_icon_wine_off",
+  "icon-beer": "shapeExtended_icon_beer",
+  "icon-beer-off": "shapeExtended_icon_beer_off",
+  "icon-martini": "shapeExtended_icon_martini",
+  "icon-syringe": "shapeExtended_icon_syringe",
+  "icon-pill-bottle": "shapeExtended_icon_pill_bottle",
+  "icon-ban": "shapeExtended_icon_ban",
+  "icon-bell-off": "shapeExtended_icon_bell_off",
+  "icon-vibrate": "shapeExtended_icon_vibrate"
 } as const;

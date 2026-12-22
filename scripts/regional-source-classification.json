@@ -16655,6 +16655,30 @@
       "context": "CallExpression",
       "text": "SLIDE_DRAFT_BUSY",
       "reason": "Internal error code of the slide revision IPC handler; the dialog shows its own translated message."
+    },
+    "source.dfbf8e1a579832b5b22d.1": {
+      "source": "src/App.tsx",
+      "context": "BinaryExpression",
+      "text": "Inter",
+      "reason": "Default font family name for notice slides inserted from the media library; never shown as text."
+    },
+    "source.df7d875e7bbeb6ce6d61.1": {
+      "source": "electron/LocalEmergencyPolicy.ts",
+      "context": "PropertyAccessExpression",
+      "text": "auth:login auth:2fa:verify auth:2fa:cancel auth:restore auth:logout auth:connection auth:local-status auth:local-start\npresentation:list presentation:load presentation:recovery presentation:session-start presentation:mark-clean\ndevice:get window-preferences:get window:toggle-fullscreen window:fullscreen-state window:control platform:appearance\nservice-reminder:show service-reminder:close community:quiz-read community:start community:sermons-read community:delay-reasons weather-warnings:read external-loop:read external-loop:weather-locations\nannouncements:settings-read announcements:engine-status announcements:indicator-get announcements:cancel announcements:indicator-set\nregional:selection-read spelling:set-language device-settings:osb-read device-settings:banner-position-read device-settings:output-displays-read\nmedia:list media:mark-used media:legacy-list media:cloud-list media:online-list media:online-status media-window:open media-window:close media-window:select media-window:select-audio media-window:select-countdown media-window:select-notice media-window:select-advertising\nradio:metadata-start radio:metadata-stop advertising:read spotify:resolve spotify:open spotify:status\ntranslation-packs:list storage:snapshot history-window:open history-window:close service-context:open slide-export:copy slide-export:save screen-test:export\nremote:get remote:next-get remote:next-ready remote:next-thumbnail remote:share-output-ready remote:share-relay\noutputs:off-air outputs:get-state outputs:get-app-mode outputs:paint-report outputs:preview-paint-report outputs:timings outputs:screen-test-report outputs:screen-test-restore\npowerpoint:thumbnail powerpoint:stop powerpoint:receiver-boot local-slides:status local-slides:cancel local-images:status local-images:discard local-models:status\nupdates:current-version updates:status updates:metadata updates:check updates:download updates:cancel-download updates:previous external:open displays:list",
+      "reason": "List of IPC channel names allowed in local emergency mode (now including media-window:select-notice); technical identifiers, never shown."
+    },
+    "source.34db56c0da6f224e212e.2": {
+      "source": "src/EditorModeControl.tsx",
+      "context": "JsxExpression",
+      "text": "{expression1} / {expression2}",
+      "reason": "Combines the two already translated mode names with a slash for the switch tooltip."
+    },
+    "source.d877f7bd011c13b64d16.1": {
+      "source": "src/EditorModeControl.tsx",
+      "context": "BinaryExpression",
+      "text": "End",
+      "reason": "Keyboard key name compared in the key handler; never shown."
     }
   },
   "reviewedTechnicalFiles": {
@@ -16919,8 +16943,8 @@
       "reason": "Reviewed operator typography implementation. Preserves PC and digit-prefixed technical acronyms such as 2FA while retaining the existing normalization of uppercase operator templates. No new UI captions or user-authored text processing."
     },
     "src/iconShapeData.ts": {
-      "sha256": "848dba674860c4ca0b52feeb3df3f1af52e11c60c0a8de372ff0c97a48105936",
-      "reason": "2026-12-07: Generated Lucide (ISC) line icon geometry with canonical German document names; operator labels come from shapeNameKeys resources (shapeExtended_icon_*). No UI captions."
+      "sha256": "de7ba0edce781886f4deca9e37d6b048d263f78496db0de7796966820b4f23b2",
+      "reason": "2026-12-07: Generated Lucide (ISC) line icon geometry with canonical German document names; operator labels come from shapeNameKeys resources (shapeExtended_icon_*). No UI captions. 2026-12-22 (0.99.65): generated line icons (Lucide, ISC) extended by cannabis, cigarette, wine, beer, cocktail, syringe, pill bottle, prohibition sign, bell off and vibration; German names are object labels supplied through shared/regional/expandedShapeLabels.ts and every regional pack."
     },
     "src/iconShapes.ts": {
       "sha256": "a84bb7fa09883473fd3bb05b3bc0d2178a2fddd0ef8a1ccefc096107e17a13a3",
@@ -17153,6 +17177,14 @@
     "src/localSlides/topicIdeas.ts": {
       "sha256": "dd48359da928cd2b52902e856fc79b2ca4c30f1923a900435528add6bf9c9e79",
       "reason": "2026-12-22 (0.99.64): standard German sermon topics with Bible references and Bible book completion; they become slide text and AI input and stay standard German like Bible references, which are never regionalised."
+    },
+    "src/noticeSlides.ts": {
+      "sha256": "3ed493fce46a966c0e29bb9350d2f8d38643cbe904a57b3918570a82815023b6",
+      "reason": "2026-12-22 (0.99.65): ready-made notice slides; the German notice texts are slide content inserted into the running order and edited there like any slide text (as for AI drafts), topic and design labels are shown through tx() in NoticeSlideDialog, font name and colour values are technical. 2026-12-22 (0.99.65): ready-made notice slides; the German notice texts are slide content inserted into the running order and edited there like any slide text (as for AI drafts), topic and design labels are shown through tx() in NoticeSlideBrowser, font name and colour values are technical."
+    },
+    "src/NoticeSlideBrowser.tsx": {
+      "sha256": "af79ab6cf389be6220c3368fcb04fa1166c756a5b3d60e9051a479184bc7ebe4",
+      "reason": "2026-12-22 (0.99.65): notice slide library in the media window; operator texts through tx() (templates v9965), default font name and section id are technical."
     }
   }
 }

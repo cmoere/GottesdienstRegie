@@ -76,6 +76,9 @@ export interface PreferencesState {
   videoInputSources:VideoInputSource[];
   quickScreens:QuickScreenConfig[];
   showServiceCountdown:boolean;
+  /** Single click in the running order while ON AIR: only jump to the element (Proclaim default) or show its first slide at once (old behaviour). */
+  orderOfServiceClick:'scroll'|'present';
+  setOrderOfServiceClick:(value:'scroll'|'present')=>void;
   weatherWarningsEnabled:boolean;
   /** CCLI mode: song credits (title, authors, copyright, CCLI song and licence number) on song slides. */
   ccli?:import('./songCcli').CcliSettings;
@@ -216,6 +219,7 @@ export const usePreferences=create<PreferencesState>()(persist(set=>({
   videoInputSources:[],
   quickScreens:defaultQuickScreens,
   showServiceCountdown:false,
+  orderOfServiceClick:'scroll',
   weatherWarningsEnabled:true,
   setFollowAlongEnabled:followAlongEnabled=>set({followAlongEnabled}),
   setLowerThirds:lowerThirds=>set({lowerThirds}),
@@ -224,6 +228,7 @@ export const usePreferences=create<PreferencesState>()(persist(set=>({
   setWeatherWarningsEnabled:weatherWarningsEnabled=>set({weatherWarningsEnabled}),
   setWeatherWarningsEnglish:weatherWarningsEnglish=>set({weatherWarningsEnglish}),
   setShowServiceCountdown:showServiceCountdown=>set({showServiceCountdown}),
+  setOrderOfServiceClick:orderOfServiceClick=>set({orderOfServiceClick:orderOfServiceClick==='present'?'present':'scroll'}),
   keyboardShortcuts:defaultKeyboardShortcuts,
   defaultFont:'Inter',
   defaultFontSize:72,

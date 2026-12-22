@@ -5,7 +5,7 @@ device:get window-preferences:get window:toggle-fullscreen window:fullscreen-sta
 service-reminder:show service-reminder:close community:quiz-read community:start community:sermons-read community:delay-reasons weather-warnings:read external-loop:read external-loop:weather-locations
 announcements:settings-read announcements:engine-status announcements:indicator-get announcements:cancel announcements:indicator-set
 regional:selection-read spelling:set-language device-settings:osb-read device-settings:banner-position-read device-settings:output-displays-read
-media:list media:mark-used media:legacy-list media:cloud-list media:online-list media:online-status media-window:open media-window:close media-window:select media-window:select-audio media-window:select-countdown media-window:select-advertising
+media:list media:mark-used media:legacy-list media:cloud-list media:online-list media:online-status media-window:open media-window:close media-window:select media-window:select-audio media-window:select-countdown media-window:select-notice media-window:select-advertising
 radio:metadata-start radio:metadata-stop advertising:read spotify:resolve spotify:open spotify:status
 translation-packs:list storage:snapshot history-window:open history-window:close service-context:open slide-export:copy slide-export:save screen-test:export
 remote:get remote:next-get remote:next-ready remote:next-thumbnail remote:share-output-ready remote:share-relay

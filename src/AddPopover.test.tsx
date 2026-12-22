@@ -53,3 +53,8 @@ it('shows Meldungen only once in „Alle“',()=>{
  render(<AddPopover close={vi.fn()} targetSectionId="service"/>);expect(screen.getAllByRole('button',{name:'Meldungen'})).toHaveLength(1);cleanup();
  render(<AddPopover close={vi.fn()} targetSectionId="pre"/>);expect(screen.getAllByRole('button',{name:'Meldungen'})).toHaveLength(1);
 });
+
+it('keeps the notice slides out of the add menu (they live in the media library)',()=>{
+ usePreferences.setState({language:'de',germanRegion:null,aiEnabled:false});usePresentation.getState().newDocument('Ablauf');
+ render(<AddPopover close={vi.fn()} targetSectionId="service"/>);expect(screen.queryByRole('button',{name:'Hinweisfolien'})).toBeNull();
+});

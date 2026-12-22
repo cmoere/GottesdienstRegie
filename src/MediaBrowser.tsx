@@ -10,6 +10,7 @@ import {nextGenerationSeed} from './release54Model';
 import {SpotifyBrowser} from './spotify/SpotifyBrowser';
 import {MusicServiceLinks} from './spotify/MusicServiceLinks';
 import {CountdownPresetBrowser} from './CountdownPresetBrowser';
+import {NoticeSlideBrowser} from './NoticeSlideBrowser';
 import {AdvertisingBrowser} from './advertising/AdvertisingBrowser';
 import {generatorDimensions,videoMotionTransform,type GeneratorAspectRatio,type GeneratorMotion,type GeneratorQuality} from './generatorSettingsModel';
 const Icon = ({ name }: { name: string }) => (
@@ -146,7 +147,7 @@ const drawCover = (
 };
 export function MediaBrowser() {
   const {tx}=useI18n();
-  const [countdownsOpen,setCountdownsOpen]=useState(false),[advertisingOpen,setAdvertisingOpen]=useState(false);
+  const [countdownsOpen,setCountdownsOpen]=useState(false),[advertisingOpen,setAdvertisingOpen]=useState(false),[noticesOpen,setNoticesOpen]=useState(false);
   const prefs = usePreferences();
   const initial = useMemo(() => {
     const q = new URLSearchParams(location.hash.split("?")[1] ?? ""),
@@ -334,7 +335,7 @@ export function MediaBrowser() {
         setKind(next.purpose === "audio" ? "audio" : (["image","video","audio","pdf"].includes(next.mediaKind??'')?next.mediaKind as CloudMediaAsset["kind"]:"all"));
         setTargetType(next.targetType ?? "section");
         setTargetId(next.targetId ?? "");
-        setAudioSelection([]);setCountdownsOpen(false);setAdvertisingOpen(false);
+        setAudioSelection([]);setCountdownsOpen(false);setAdvertisingOpen(false);setNoticesOpen(false);
       },
     );
     return () => {requestRef.current++;dispose?.()};
@@ -830,6 +831,7 @@ export function MediaBrowser() {
     }
   }
   if(advertisingOpen&&!isAudio)return <AdvertisingBrowser purpose={purpose} onClose={()=>setAdvertisingOpen(false)}/>;
+  if(noticesOpen&&!isAudio&&purpose==='item')return <main className="cloud-media-browser countdown-mode notice-mode"><header className="media-window-header"><div><h1>{tx("Hinweisfolien")}</h1><p>{tx("Handy lautlos, Rauchen und Cannabis verboten, Alkohol und Drogen verboten – je 15 Designs")}</p></div><button onClick={()=>setNoticesOpen(false)}>{tx("Zurück zu Medien")}</button></header><NoticeSlideBrowser onSelect={(topic,design)=>(window.desktop as any)?.mediaWindow?.selectNotice(topic,design)??false}/></main>;
   if(countdownsOpen&&!isAudio)return <main className="cloud-media-browser countdown-mode"><header className="media-window-header"><h1>{tx("Countdown-Bibliothek")}</h1><button onClick={()=>setCountdownsOpen(false)}>{tx("Zurück zu Medien")}</button></header><CountdownPresetBrowser purpose={purpose} onSelect={id=>(window.desktop as any)?.mediaWindow?.selectCountdown(id)??false}/></main>;
   return (
     <main
@@ -858,6 +860,7 @@ export function MediaBrowser() {
       {!isAudio && (
         <nav className="media-tabs"><button onClick={()=>setAdvertisingOpen(true)}>{tx("Externe Werbung")}</button>
           <button onClick={()=>{setGeneratorOpen(false);setCountdownsOpen(true)}}>{tx("Countdowns")}</button>
+          {purpose==="item"&&<button onClick={()=>{setGeneratorOpen(false);setNoticesOpen(true)}}>{tx("Hinweisfolien")}</button>}
           <button
             className={!generatorOpen && tab === "cloud" ? "active" : ""}
             onClick={() => switchTab("cloud")}

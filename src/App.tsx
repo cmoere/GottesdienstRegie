@@ -105,6 +105,8 @@ import {
   type TransitionType,
 } from "./store";
 import { SlideRenderer } from "./SlideRenderer";
+import {insertNoticeSlide} from "./noticeSlides";
+import {isNoticeDesignId,isNoticeTopicId} from "../shared/noticeSlideIds";
 import { canPlaceItem, isLoopItemType, isLoopSection, loopDurationMs, WEATHER_SCREEN_URL, type LoopItemType } from "./loopDomain";
 import {isPostProgramSystemItem,isSystemLoopItem,isWeatherWarningSystemItem} from './postProgramSystemSlide';
 import {subscribeWeatherWarningPresent,weatherWarningPresent} from './weatherWarnings/availability';
@@ -1198,7 +1200,12 @@ function SortableItem({
   const {t, tx} = useI18n();
   const state = usePresentation(),
     [editingDuration, setEditingDuration] = useState(false),
-    [durationValue, setDurationValue] = useState("");
+    [durationValue, setDurationValue] = useState(""),
+    [renaming, setRenaming] = useState(false),
+    [titleValue, setTitleValue] = useState("");
+  // Proclaim: double-clicking the title renames the element (not while presenting ON AIR in preview).
+  const canRename=canEdit&&!(state.onAir&&state.mode==='preview')&&!isSystemLoopItem(item);
+  const commitTitle=()=>{const value=titleValue.replace(/\s+/g,' ').trim().slice(0,180);if(value&&value!==item.title)state.updateItem(item.id,{title:value});setRenaming(false)};
   const {
     attributes,
     listeners,
@@ -1318,11 +1325,13 @@ function SortableItem({
         {item.slides[0] && <LazyThumbnail slide={item.slides[0]} />}
       </span>
       <span className="service-copy">
-        <b>
+        {renaming?<input className="service-title-editor" autoFocus aria-label={tx("Titel")} value={titleValue} maxLength={180} onClick={event=>event.stopPropagation()} onDoubleClick={event=>event.stopPropagation()} onPointerDown={event=>event.stopPropagation()} onChange={event=>setTitleValue(event.target.value)} onBlur={commitTitle} onKeyDown={event=>{event.stopPropagation();if(event.key==='Enter')commitTitle();if(event.key==='Escape')setRenaming(false)}}/>:
+        <b onDoubleClick={event=>{if(!canRename)return;event.preventDefault();event.stopPropagation();setTitleValue(item.title);setRenaming(true)}} title={canRename?tx("Doppelklick zum Umbenennen"):undefined}>
           <Icon name={icon[item.type]} />
-          {item.title}
+          <span className="service-title-text">{item.title}</span>
+          {item.type==='song'&&<span className="service-song-mark" aria-hidden="true">♪</span>}
           {item.linkedContentId && <Icon name="link" />}
-        </b>
+        </b>}
         {item.timing?.repeat&&<small><Icon name="repeat"/> {tx("Wiederholung")}</small>}
         {loopRoundInterval(item)>1&&<small className="loop-round-badge" title={tx("Wird nur in jeder {value1}. Runde angezeigt",{value1:String(loopRoundInterval(item))})}><Icon name="autorenew"/> {tx("Alle {value1} Runden",{value1:String(loopRoundInterval(item))})}</small>}
       </span>
@@ -2463,7 +2472,12 @@ export function OrderOfService({
     item: ServiceItem,
   ) {
     if(state.onAir&&state.mode==='preview'&&'detail' in event&&event.detail===1&&markSermonBoundary(item))return;
-    if(state.onAir&&state.mode==='preview'&&'detail' in event&&event.detail===1){const first=item.slides.find(slide=>slide.enabled);if(first){state.goLive(item.id,first.id);return}}
+    // Proclaim: a single click only jumps to the element; the old behaviour (show its first slide at once) is a setting.
+    if(state.onAir&&state.mode==='preview'&&'detail' in event&&event.detail===1&&usePreferences.getState().orderOfServiceClick==='present'&&!event.shiftKey&&!(event.ctrlKey||event.metaKey)){const first=item.slides.find(slide=>slide.enabled);if(first){state.goLive(item.id,first.id);return}}
+    if("shiftKey" in event&&event.shiftKey&&state.selectedItemId&&state.selectedItemId!==item.id){
+      const order=state.sections.slice().sort((a,b)=>a.order-b.order).flatMap(section=>state.items.filter(entry=>entry.sectionId===section.id&&!isSermonRecordingMarker(entry)).sort((a,b)=>a.order-b.order)),from=order.findIndex(entry=>entry.id===state.selectedItemId),to=order.findIndex(entry=>entry.id===item.id);
+      if(from>=0&&to>=0){state.selectServiceItems(order.slice(Math.min(from,to),Math.max(from,to)+1).map(entry=>entry.id),item.id);return}
+    }
     if ("ctrlKey" in event && (event.ctrlKey || event.metaKey)) {
       const next = state.selectedServiceItemIds.includes(item.id)
         ? state.selectedServiceItemIds.filter((id) => id !== item.id)
@@ -5248,6 +5262,17 @@ export function SettingsModal({
                     <RegionalSelector/>
                   </div>
                   <div className="settings-group">
+                    <h4>{tx("Ablauf")}</h4>
+                    <label>
+                      {tx("Einfacher Klick auf ein Element im Ablauf während ON AIR")}
+                      <select value={prefs.orderOfServiceClick} onChange={event=>prefs.setOrderOfServiceClick(event.target.value as 'scroll'|'present')}>
+                        <option value="scroll">{tx("Springt nur zum Element (wie Proclaim)")}</option>
+                        <option value="present">{tx("Zeigt sofort die erste Folie (bisheriges Verhalten)")}</option>
+                      </select>
+                    </label>
+                    <small className="settings-hint">{tx("Live gezeigt wird mit einem Klick auf eine Folie oder einem Doppelklick auf das Element. Ein Doppelklick auf den Titel benennt das Element um, Umschalt+Klick wählt mehrere Elemente aus.")}</small>
+                  </div>
+                  <div className="settings-group">
                     <h4>{t("appearance")}</h4>
                     <label>
                       {t("theme")}
@@ -7547,7 +7572,9 @@ export function AppShell({
     () =>
       (window.desktop as any)?.mediaWindow?.onSelected(
         (payload: {
-          kind?: 'countdown-preset'|'advertising';
+          kind?: 'countdown-preset'|'advertising'|'notice-slide';
+          topic?: string;
+          design?: string;
           selection?: import('../shared/advertising').AdSelection;
           presetId?: string;
           asset?: CloudMediaAsset;
@@ -7563,6 +7590,10 @@ export function AppShell({
              current.addItem('content',{title:'Externe Werbung',section:'',sectionId,body:'',metadata:{externalAdvertising:true,advertisingIntervalMinutes:selection.intervalMinutes,advertisingCreativesJson:JSON.stringify(selection.creatives),...(selection.source?{advertisingSourceJson:JSON.stringify(selection.source)}:{})}});
              const latest=usePresentation.getState(),item=latest.items.find(item=>item.id===latest.selectedItemId);if(item)latest.updateItem(item.id,{slides:[advertisingSlide(item.slides[0],selection.creatives[0])],itemCategory:'loop',placementPolicy:'loopOnly',autoAdvance:true,repeat:true,plannedDuration:selection.creatives[0].durationSeconds*1000,timing:{...item.timing,autoAdvance:true,repeat:true,slideDurationSeconds:selection.creatives[0].durationSeconds}});
             }catch{alert(tx("Die Werbeauswahl konnte nicht übernommen werden. Bitte Quelle und Bereich erneut prüfen."))}return;
+          }
+          if(payload.kind==='notice-slide'){
+            const current=usePresentation.getState(),sectionId=payload.targetType==='section'?payload.targetId:current.items.find(item=>item.id===payload.targetId)?.sectionId;
+            if(payload.targetId&&!sectionId||!isNoticeTopicId(payload.topic)||!isNoticeDesignId(payload.design)||!insertNoticeSlide(payload.topic,payload.design,sectionId,usePreferences.getState().defaultFont||'Inter'))alert(tx('Die Hinweisfolie konnte hier nicht eingefügt werden. Bitte einen anderen Bereich wählen.'));return;
           }
           if(payload.kind==='countdown-preset'){
             const current=usePresentation.getState(),sectionId=payload.targetType==='section'?payload.targetId:current.items.find(item=>item.id===payload.targetId)?.sectionId;
@@ -9311,8 +9342,8 @@ export function AppShell({
       <CloudHealth status={mediaStorage} />
       <div className="toolbar">
         <div className="operator-toolbar-notice"><OfflineNotice/><SystemMuteNotice/><OperatorServiceDelayNotice/><ServiceTimingAdvice/><SermonRecordingIndicator/></div>
-        <EditorModeControl />
         <div className="live-session-controls">
+        <EditorModeControl />
         <button
           className={`onair ${state.onAir&&appMode.mode==='normal' ? "live" : ""}`}
           disabled={

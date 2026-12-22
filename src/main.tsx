@@ -61,6 +61,7 @@ import './native-feel.css';
 import './settings-layout.css';
 import './media-browser-modern.css';
 import './operator-shell.css';
+import './order-of-service-proclaim.css';
 
 function FatalRenderError({message}:{message:string}){const {tx}=useI18n();return <main className="fatal-render-error"><div><UiIcon name="error" /><h1>{tx("GottesdienstRegie konnte die Oberfläche nicht laden")}</h1><p>{message}</p><button onClick={()=>location.reload()}>{tx("ERNEUT LADEN")}</button></div></main>}
 

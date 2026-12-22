@@ -37,6 +37,7 @@ import {createLocalEmergencyEndpoints} from './LocalEmergencyEndpoints';
 import{copySlideImage}from'./slideClipboard';
 import path from 'node:path';
 import {countdownMediaSelection,type CountdownMediaContext} from './countdownMediaSelection';
+import {noticeMediaSelection} from './noticeMediaSelection';
 import {createAnnouncementSettingsAccess} from './announcements/SettingsAccess';
 import {AdvertisingService} from './advertising/service';
 import {readAdSelection} from '../shared/advertising';
@@ -744,6 +745,7 @@ app.whenReady().then(async() => {
   ipcMain.handle('media-window:select-advertising',(event,value:unknown)=>{if(!mediaWindow||mediaWindow.isDestroyed()||event.sender.id!==mediaWindow.webContents.id||event.senderFrame!==event.sender.mainFrame||mediaSelectionContext.purpose!=='item')return false;const selection=readAdSelection(value);const sent=sendToLiveWindow(controlWindow,'media:selected',{kind:'advertising',selection,...mediaSelectionContext});if(sent){controlWindow?.focus();mediaWindow.close()}return sent});
   ipcMain.handle('media-window:close',()=>{mediaWindow?.close();return true});
   ipcMain.handle('media-window:select-countdown',(event,presetId:unknown)=>{if(!mediaWindow||mediaWindow.isDestroyed()||event.senderFrame!==mediaWindow.webContents.mainFrame)return false;const selection=countdownMediaSelection(presetId,event.sender.id,mediaWindow.webContents.id,mediaSelectionContext);if(!selection)return false;const sent=sendToLiveWindow(controlWindow,'media:selected',selection);if(!sent)return false;controlWindow?.focus();mediaWindow.close();return true});
+  ipcMain.handle('media-window:select-notice',(event,topic:unknown,design:unknown)=>{if(!mediaWindow||mediaWindow.isDestroyed()||event.senderFrame!==mediaWindow.webContents.mainFrame)return false;const selection=noticeMediaSelection(topic,design,event.sender.id,mediaWindow.webContents.id,mediaSelectionContext);if(!selection)return false;const sent=sendToLiveWindow(controlWindow,'media:selected',selection);if(!sent)return false;controlWindow?.focus();mediaWindow.close();return true});
   ipcMain.handle('media-window:select',(_event,asset:unknown,purpose:string)=>{if(sendToLiveWindow(controlWindow,'media:selected',{asset,purpose,...mediaSelectionContext}))controlWindow?.focus();mediaWindow?.close();return true});
   ipcMain.handle('media-window:select-audio',(_event,assets:unknown[],targetType:string,targetId:string)=>{if(sendToLiveWindow(controlWindow,'media:selected',{assets,purpose:'audio',targetType,targetId}))controlWindow?.focus();mediaWindow?.close();return true});
   ipcMain.handle('history-window:open',()=>openHistoryWindow());
