@@ -515,7 +515,15 @@
     "v9962_d9a5855485e6": "Ich wähle eine feierliche Sprache …",
     "v9962_7f11e9beee34": "Ich beziehe die Zeit im Kirchenjahr ein: {value1} …",
     "v9962_e404ebad7971": "Ich schaue mir die Lieder des Gottesdienstes an …",
-    "v9962_10780eaaffb4": "Ich überlege, welche Folienarten passen …"
+    "v9962_10780eaaffb4": "Ich überlege, welche Folienarten passen …",
+    "v9963_d5afa8ff11bc": "Gottes Gnade",
+    "v9963_baa3d8c4c9bd": "Sie trägt uns\njeden Tag neu",
+    "v9963_4985ba4de0a6": "Wirklich schließen?",
+    "v9963_455f68ceb14c": "Die KI arbeitet gerade. Wenn du schließt, wird deine Anfrage abgebrochen und der bisherige Entwurf geht verloren.",
+    "v9963_cb785f76b886": "Weiterarbeiten lassen",
+    "v9963_a7c03d3853a2": "Abbrechen und schließen",
+    "v9963_10bcc54096c6": "noch ca. {value1}",
+    "v9963_fd8e90cf99ea": "gleich fertig"
   },
   "native": {},
   "en": {
@@ -1034,7 +1042,15 @@
     "v9962_d9a5855485e6": "Choosing festive language …",
     "v9962_7f11e9beee34": "Including the church-year season: {value1} …",
     "v9962_e404ebad7971": "Looking at the songs of the service …",
-    "v9962_10780eaaffb4": "Considering which kinds of slides fit …"
+    "v9962_10780eaaffb4": "Considering which kinds of slides fit …",
+    "v9963_d5afa8ff11bc": "God’s grace",
+    "v9963_baa3d8c4c9bd": "It carries us\nnew every day",
+    "v9963_4985ba4de0a6": "Really close?",
+    "v9963_455f68ceb14c": "The AI is working right now. If you close, your request is cancelled and the draft so far is lost.",
+    "v9963_cb785f76b886": "Let it keep working",
+    "v9963_a7c03d3853a2": "Cancel and close",
+    "v9963_10bcc54096c6": "about {value1} left",
+    "v9963_fd8e90cf99ea": "almost done"
   },
   "documentation": {
     "helpTitle": "Lokale KI: Modelle, Gestaltung und Bilder",

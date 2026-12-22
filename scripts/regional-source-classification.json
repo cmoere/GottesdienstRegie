@@ -17035,8 +17035,8 @@
       "reason": "Question deck selection for the screen quiz. Only technical log tags (console error codes); questions come from community data or are generated at runtime from World Bank open data. 2026-12-21 (0.99.56): take duration stored with the quiz take; ids only."
     },
     "src/localSlides/draftInsertion.ts": {
-      "sha256": "5707141d7c8e0c78a5fc033afa5fb42956b4a98c84c5bb6876f90a0802bb89a3",
-      "reason": "2026-12-21 (0.99.55): names of decorative shapes in new fixed layouts (editor layer names like the existing \"Kopfbereich\"). 2026-12-22 (0.99.60): AI slide insertion; element names (Band, Kopfbereich, Seitenleiste) as before, language code of the English second language."
+      "sha256": "c208535ba4fdb79065ecacf569954c4aa609d454a9fd2d627f7b7672058d3d29",
+      "reason": "2026-12-21 (0.99.55): names of decorative shapes in new fixed layouts (editor layer names like the existing \"Kopfbereich\"). 2026-12-22 (0.99.60): AI slide insertion; element names (Band, Kopfbereich, Seitenleiste) as before, language code of the English second language. 2026-12-22 (0.99.63): AI slide insertion; element names (Band, Kopfbereich, Seitenleiste) as before, language code of the English second language."
     },
     "src/songCcli.ts": {
       "sha256": "eee89360847db972927ca8981f69468e6c4adda6a663c5d0ce121ba0b82a2522",
@@ -17131,7 +17131,7 @@
       "reason": "Manuscript import: error codes, file extensions and the pdf.js module loader; no visible text."
     },
     "electron/localSlides/LocalSlideService.ts": {
-      "sha256": "2bf12962c88fde8118740fb2331330ee6c065a754296473a9839a7fb7a6c0ae3",
+      "sha256": "4185c3ce685f5aef1e580afa89caf8d58f24efbffa310777d9fef7080b55127f",
       "reason": "Error codes and English context lines for the local model when a broken slide is generated again; never shown."
     },
     "src/localSlides/draftDesign.ts": {
@@ -17139,8 +17139,8 @@
       "reason": "2026-12-22 (0.99.60): AI design compositions; no new visible text."
     },
     "src/localSlides/LocalSlideDraftDialog.tsx": {
-      "sha256": "46960f60f352604cb2148b41dc037092f60cec1dce7cdc9cf47d0b0bc8c3db00",
-      "reason": "2026-12-22 (0.99.60): AI slide dialog; operator texts through tx() with v9960 templates, error codes, Bible reference example and slide titles built from references. 2026-12-22 (0.99.62): AI slide dialog with thinking lines; operator texts through tx() with v9960/v9962 templates, error codes, Bible reference example and slide titles built from references."
+      "sha256": "29d72b6a758621d0dbd3461b55d47241432d6929541d9a8b0af639e2fa42c538",
+      "reason": "2026-12-22 (0.99.60): AI slide dialog; operator texts through tx() with v9960 templates, error codes, Bible reference example and slide titles built from references. 2026-12-22 (0.99.62): AI slide dialog with thinking lines; operator texts through tx() with v9960/v9962 templates, error codes, Bible reference example and slide titles built from references. 2026-12-22 (0.99.63): AI slide dialog with close confirmation, progress bar, retry and layout previews; operator texts through tx() (templates v9960–v9963), error codes, seconds unit and Bible reference example."
     },
     "src/localSlides/AiReviseMenu.tsx": {
       "sha256": "b3c77878db17764efdfb5cd62eed99408caa551798613831e5fc0ee5e26ffcd8",

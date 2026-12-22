@@ -28,3 +28,9 @@ it('reports progress stages for the thinking lines without any generated text',a
  expect(readSlideWorkerProgress({type:'progress',stage:'writing',text:'secret'})).toEqual({stage:'writing'});
  expect(readAiProgress({task:'draft',stage:'hacking'})).toBeNull();
 });
+it('uses a minimal prompt with an example for the second attempt after unusable output',async()=>{
+ const run=vi.fn(async(_directory:string,request:any)=>request.strict?JSON.stringify({slides:[{title:'Gnade',body:'Geschenkt'},{title:'Halt',body:'Gott trägt'}]}):'Ich kann das leider nicht.');
+ const drafts=await new LocalSlideService(pack,run as never,()=>false).generate({topic:'Gottes Gnade',notes:'',count:2,design:true});
+ expect(drafts.map(draft=>draft.title)).toEqual(['Gnade','Halt']);
+ expect((run.mock.calls[1] as any[])[1]).toMatchObject({strict:true,design:false,speakerNotes:false});
+});

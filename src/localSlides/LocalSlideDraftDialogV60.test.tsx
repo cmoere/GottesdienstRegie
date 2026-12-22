@@ -23,12 +23,12 @@ it('builds slides from a Bible passage with service context, speaker notes, revi
  const ai=window.desktop!.localSlides!;
  expect(ai.clarify).not.toHaveBeenCalled();
  expect(ai.generate).toHaveBeenCalledWith(expect.objectContaining({bibleReference:'Johannes 15,1–2',bibleText:expect.stringContaining('1 Ich bin ein rechter Weinstock.'),audience:'kids',speakerNotes:true,context:expect.objectContaining({date:'2026-12-27',season:'Weihnachten',serviceTitle:'Familiengottesdienst'})}));
- const slides=screen.getAllByTestId('slide');expect(slides[0].textContent).toContain('Ich bin ein rechter Weinstock.');expect(slides).toHaveLength(3);
+ const draftSlides=()=>[...document.querySelectorAll('.local-slide-drafts [data-testid="slide"]')];const slides=draftSlides();expect(slides[0].textContent).toContain('Ich bin ein rechter Weinstock.');expect(slides).toHaveLength(3);
  expect(screen.getByDisplayValue('Bild vom Weinstock zeigen.')).toBeInTheDocument();
  fireEvent.click(screen.getAllByRole('button',{name:'Kürzer'})[0]);
  await screen.findByDisplayValue('Jesus trägt uns.');
  fireEvent.click(screen.getByRole('button',{name:'Englische Zweitsprache erzeugen'}));
- await waitFor(()=>expect(screen.getAllByTestId('slide')[1].textContent).toContain('/ Jesus is the vine.'));
+ await waitFor(()=>expect(draftSlides()[1].textContent).toContain('/ Jesus is the vine.'));
  const before=usePresentation.getState().items.length;
  fireEvent.click(screen.getByRole('button',{name:'In den Ablauf übernehmen'}));
  await waitFor(()=>expect(usePresentation.getState().items).toHaveLength(before+1));
@@ -55,4 +55,25 @@ it('uses an inserted manuscript and keeps text visible while pictures follow in 
 it('keeps white text readable over bright photos',()=>{
  expect(readablePanelOpacity(0.02)).toBe(0.55);
  expect(readablePanelOpacity(0.9)).toBeGreaterThan(0.75);
+});
+
+it('asks before closing while the AI works, shows a progress bar with remaining time and offers a retry after a failure',async()=>{
+ let finish:(value:unknown)=>void=()=>{};
+ window.desktop!.localSlides!.generate=vi.fn(()=>new Promise(resolve=>{finish=resolve})) as any;
+ const close=vi.fn();render(<LocalSlideDraftDialog sectionId="service" close={close}/>);
+ fireEvent.change(screen.getByLabelText('Thema'),{target:{value:'Gottes Gnade'}});
+ await waitFor(()=>expect(screen.getByRole('button',{name:'Folien erstellen'})).toBeEnabled());
+ fireEvent.click(screen.getByRole('button',{name:'Folien erstellen'}));
+ const bar=await screen.findByRole('progressbar',{name:'Folien werden erstellt …'});expect(bar).toHaveAttribute('max','100');
+ expect(screen.getByText(/noch ca\./)).toBeInTheDocument();
+ fireEvent.click(screen.getByRole('button',{name:'Schließen'}));
+ expect(await screen.findByRole('alertdialog')).toHaveTextContent('deine Anfrage abgebrochen');
+ fireEvent.click(screen.getByRole('button',{name:'Weiterarbeiten lassen'}));expect(close).not.toHaveBeenCalled();
+ finish(Promise.reject(Error('SLIDE_DRAFT_INVALID')));
+ const retry=await screen.findByRole('button',{name:'Erneut versuchen'});
+ window.desktop!.localSlides!.generate=vi.fn(async()=>[{title:'Gnade',body:'Geschenkt.'}]) as any;
+ fireEvent.click(retry);
+ expect(await screen.findByDisplayValue('Geschenkt.')).toBeInTheDocument();
+ fireEvent.click(screen.getByRole('button',{name:'Schließen'}));expect(close).toHaveBeenCalledOnce();
+ expect(screen.getAllByRole('radio').length).toBe(10);
 });

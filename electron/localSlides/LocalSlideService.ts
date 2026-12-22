@@ -18,10 +18,13 @@ export class LocalSlideService{
   const request=readSlideDraftRequest(value);
   if(!request||request.clarify)throw Error('SLIDE_DRAFT_REQUEST_INVALID');
   return this.session('draft',async(directory,signal)=>{
-   const valid=(draft:SlideDraft|null)=>Boolean(draft&&(!request.design||draft.design));
+   // A slide without design is still usable: the layout then follows its kind (title, quote, points …).
+   const valid=(draft:SlideDraft|null)=>Boolean(draft);
    let slides:(SlideDraft|null)[]=[];
    for(let attempt=0;attempt<2&&!slides.some(valid);attempt++){
-    try{slides=parseSlideDraftLenient(await this.step(directory,request,signal,'draft',request.count));this.report({task:'draft',stage:'checking',total:request.count})}catch(error){if(signal.aborted)throw error;slides=[]}
+    // The second attempt uses a minimal prompt with an example: small models often manage that when the full one fails.
+    const attemptRequest:SlideDraftRequest=attempt?{...request,strict:true,design:false,speakerNotes:false}:request;
+    try{slides=parseSlideDraftLenient(await this.step(directory,attemptRequest,signal,'draft',request.count));this.report({task:'draft',stage:'checking',total:request.count})}catch(error){if(signal.aborted)throw error;slides=[]}
    }
    if(!slides.some(valid))throw Error('SLIDE_DRAFT_INVALID');
    slides=slides.slice(0,request.count);while(slides.length<request.count)slides.push(null);

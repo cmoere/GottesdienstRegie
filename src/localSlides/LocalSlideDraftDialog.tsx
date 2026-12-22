@@ -14,6 +14,7 @@ import {expandBibleReference} from '../../shared/bibleBooks';
 import {createBibleItem} from '../bible/createBibleItem';
 import {contrastRatio,relativeLuminance,sampleImageLuminance} from '../imageContrast';
 import {AiThinking,useAiProgress} from './AiThinking';
+import {draftProgress,estimateDraftDurationSeconds,learnedDuration,recordDraftDuration} from './aiDuration';
 import './localSlides.css';
 
 const RECENT_KEY='gottesdienstregie.ai-slides.recent.v1';
@@ -37,12 +38,20 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
  const [withImages,setWithImages]=useState(Boolean(imageApi)&&!onAir),[images,setImages]=useState<Record<number,{id:string;preview:string}>>({}),[imageStatus,setImageStatus]=useState<{done:number;total:number}|null>(null),[panelOpacity,setPanelOpacity]=useState<Record<number,number>>({});
  const [pack,setPack]=useState<SlidePackStatus|null>(null),[busy,setBusy]=useState(false),[drafts,setDrafts]=useState<SlideDraft[]>([]),[error,setError]=useState(''),[notice,setNotice]=useState('');
  const [imagePack,setImagePack]=useState<SlidePackStatus|null>(null),[elapsed,setElapsed]=useState(0),[revising,setRevising]=useState<number|'all'|null>(null),[reviseInstruction,setReviseInstruction]=useState<ReviseInstruction>('regenerate'),[translateIndex,setTranslateIndex]=useState(0);
- const [english,setEnglish]=useState<Record<number,{title:string;body:string}>>({}),[extraBible,setExtraBible]=useState<Record<string,boolean>>({});
+ const [confirmClose,setConfirmClose]=useState(false),[canRetry,setCanRetry]=useState(false),[english,setEnglish]=useState<Record<number,{title:string;body:string}>>({}),[extraBible,setExtraBible]=useState<Record<string,boolean>>({});
  const layoutLabels:Record<Exclude<DraftLayout,'ai'>,string>={light:tx('Hell'),dark:tx('Dunkel'),accent:tx('Mit Kopfbereich'),centered:tx('Zentriert'),sidebar:tx('Seitenleiste'),quote:tx('Zitat'),band:tx('Mit Farbband'),minimal:tx('Schlicht schwarz'),split:tx('Zweigeteilt')};
+ const layoutSamples=useMemo(()=>Object.fromEntries((['ai',...DRAFT_LAYOUTS] as DraftLayout[]).map(value=>[value,buildDraftItem(tx('Gottes Gnade'),[{title:tx('Gottes Gnade'),body:tx('Sie trägt uns\njeden Tag neu'),design:{layout:'cover',accent:'#699f3e'}}],sectionId,value).slides[0]])) as Record<DraftLayout,ReturnType<typeof buildDraftItem>['slides'][number]>,[sectionId,tx]);
  const kindLabels:Record<string,string>={title:tx('Titel'),statement:tx('Kernaussage'),scripture:tx('Bibelzitat'),points:tx('Aufzählung'),question:tx('Frage'),cloze:tx('Lückentext')};
  const [questions,setQuestions]=useState<string[]>([]),[answers,setAnswers]=useState<string[]>([]),[clarifying,setClarifying]=useState(false);
  const resetQuestions=()=>{setQuestions([]);setAnswers([])};
  const progress=useAiProgress(busy||revising!==null);
+ const model:'normal'|'live'=onAir?'live':'normal',loadDoneAt=useRef<number|null>(null);
+ useEffect(()=>{if(busy&&progress&&progress.stage!=='loading'&&loadDoneAt.current===null)loadDoneAt.current=elapsed},[busy,progress,elapsed]);
+ const estimate=useMemo(()=>estimateDraftDurationSeconds(model,count,{design:!onAir&&layout==='ai',notes:speakerNotes,source:Boolean(source.trim())}),[model,count,onAir,layout,speakerNotes,source]);
+ const bar=clarifying?null:draftProgress(elapsed,estimate,progress,count,learnedDuration(model).load);
+ const working=busy||revising!==null||imageStatus!==null;
+ /** Closing while the AI works asks first, because the request is then cancelled. */
+ const requestClose=()=>{if(working){setConfirmClose(true);return}close()};
  const contextSeason=useMemo(()=>{const date=usePresentation.getState().date;return useContext&&/^\d{4}-\d{2}-\d{2}$/.test(date)?churchSeasonFor(date).name:undefined},[useContext]);
  const songCount=useMemo(()=>useContext?usePresentation.getState().items.filter(entry=>entry.type==='song'&&entry.enabled!==false).length:0,[useContext]);
  useEffect(()=>{if(!busy){setElapsed(0);return}const started=Date.now(),timer=setInterval(()=>setElapsed(Math.floor((Date.now()-started)/1000)),1000);return()=>clearInterval(timer)},[busy]);
@@ -95,7 +104,7 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
  const generate=async()=>{
   const wantImages=withImages&&layout==='ai'&&Boolean(imageApi);
   if(!api||busy||pack?.state!=='ready'||(wantImages&&imagePack?.state!=='ready')||!draftTopic)return;
-  const revision=++generation.current;imageRun.current++;setBusy(true);setError('');setNotice('');setImageStatus(null);
+  const revision=++generation.current;imageRun.current++;setBusy(true);setError('');setNotice('');setImageStatus(null);setCanRetry(false);loadDoneAt.current=null;const startedAt=Date.now();
   saveRecent({topics:[draftTopic,...recent.topics.filter(entry=>entry!==draftTopic)].slice(0,6),...(audience?{audience}:{}),...(tone?{tone}:{}),layout,count,speakerNotes,lowerThird});
   try{
    const bible=await loadBibleBasis().catch(error=>{throw error instanceof Error&&error.message==='BIBLE_REFERENCE'?Error('BIBLE_REFERENCE'):Error('BIBLE_TEXT')});
@@ -113,13 +122,14 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
    const result=await api.generate({...request,...(details.length?{answers:details.join('\n')}:{})});
    if(generation.current!==revision)return;
    const all=[...(bible?.slides??[]),...result];
+   recordDraftDuration(model,loadDoneAt.current??Math.min(30,(Date.now()-startedAt)/1000/2),(Date.now()-startedAt)/1000,count,{design:!onAir&&layout==='ai',notes:speakerNotes});
    setDrafts(all);setEnglish({});setExtraBible({});resetQuestions();
    if(result.length<count)setNotice(tx('{value1} von {value2} Folien waren brauchbar; die übrigen wurden weggelassen.',{value1:result.length,value2:count}));
    setBusy(false);
    // Texts are shown at once; pictures follow in the background, slide by slide.
    if(wantImages&&onAir===usePresentation.getState().onAir)void generateImages(all);
   }
-  catch(error){if(generation.current===revision&&(onAir||!usePresentation.getState().onAir))setError(error instanceof Error&&error.message==='BIBLE_REFERENCE'?'Die Bibelstelle wurde nicht erkannt, zum Beispiel „Joh 15,1–8“.':error instanceof Error&&error.message==='BIBLE_TEXT'?'Der Bibeltext konnte nicht geladen werden. Bitte die Verbindung prüfen.':'Es konnte kein gültiger Folienentwurf erstellt werden. Bitte kürzere Stichpunkte verwenden und erneut versuchen.')}
+  catch(error){if(generation.current===revision)setCanRetry(true);if(generation.current===revision&&(onAir||!usePresentation.getState().onAir))setError(error instanceof Error&&error.message==='BIBLE_REFERENCE'?'Die Bibelstelle wurde nicht erkannt, zum Beispiel „Joh 15,1–8“.':error instanceof Error&&error.message==='BIBLE_TEXT'?'Der Bibeltext konnte nicht geladen werden. Bitte die Verbindung prüfen.':'Es konnte kein gültiger Folienentwurf erstellt werden. Bitte kürzere Stichpunkte verwenden und erneut versuchen.')}
   finally{if(generation.current===revision){setBusy(false);setClarifying(false)}}
  };
  const revise=async(index:number,instruction:ReviseInstruction)=>{
@@ -169,15 +179,16 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
  const generationUnavailable=busy||!api||pack?.state!=='ready'||Boolean(withImages&&layout==='ai'&&imageApi&&imagePack?.state!=='ready')||!draftTopic||!Number.isInteger(count)||count<1||count>DRAFT_MAX_SLIDES;
  const update=(index:number,key:'title'|'body'|'notes',value:string)=>setDrafts(current=>current.map((draft,i)=>i===index?{...draft,[key]:value}:draft));
  const reviseButtons:[ReviseInstruction,string][]=[['shorter',tx('Kürzer')],['simpler',tx('Einfacher')],['question',tx('Als Frage')],['regenerate',tx('Neu')],['english',tx('Englisch')]];
- return <div className="local-slide-backdrop" onPointerDown={event=>{if(event.target===event.currentTarget)close()}}>
+ return <div className="local-slide-backdrop" onPointerDown={event=>{if(event.target===event.currentTarget)requestClose()}}>
   <div ref={dialog} className="local-slide-dialog" role="dialog" aria-modal="true" aria-labelledby="local-slide-title" onKeyDown={event=>{
-   if(event.key==='Escape'){event.stopPropagation();close()}
+   if(event.key==='Escape'){event.stopPropagation();if(confirmClose)setConfirmClose(false);else requestClose()}
    if(event.key==='Tab'){
     const controls=[...event.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled),textarea:not(:disabled),select:not(:disabled)')],first=controls[0],last=controls.at(-1);
     if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}
    }
   }}>
-   <header><h2 id="local-slide-title">{tx('Folien mit KI erstellen')}</h2><button type="button" onClick={close}>{tx('Schließen')}</button></header>
+   <header><h2 id="local-slide-title">{tx('Folien mit KI erstellen')}</h2><button type="button" className="local-slide-close" aria-label={tx('Schließen')} title={tx('Schließen')} onClick={requestClose}>×</button></header>
+   {confirmClose&&<div className="local-slide-confirm" role="alertdialog" aria-modal="true" aria-labelledby="local-slide-confirm-title"><div><h3 id="local-slide-confirm-title">{tx('Wirklich schließen?')}</h3><p>{tx('Die KI arbeitet gerade. Wenn du schließt, wird deine Anfrage abgebrochen und der bisherige Entwurf geht verloren.')}</p><div className="local-slide-confirm-actions"><button type="button" autoFocus onClick={()=>setConfirmClose(false)}>{tx('Weiterarbeiten lassen')}</button><button type="button" className="danger" onClick={()=>{setConfirmClose(false);close()}}>{tx('Abbrechen und schließen')}</button></div></div></div>}
    {onAir&&pack&&pack.state!=='ready'&&<p role="status">{tx('Das Textmodell für ON AIR muss vorher bei OFF AIR heruntergeladen werden.')}</p>}
    {!api&&<p role="alert">{tx('Die Folien-KI ist nur in der Desktop-Anwendung verfügbar.')}</p>}
    <div className="local-slide-inputs">
@@ -195,8 +206,12 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
      <label>{tx('Zielgruppe')}<select value={audience} disabled={busy} onChange={event=>setAudience(event.target.value as SlideAudience|'')}><option value="">{tx('Gemeinde allgemein')}</option><option value="kids">{tx('Kinder')}</option><option value="youth">{tx('Jugendliche')}</option><option value="adults">{tx('Erwachsene')}</option><option value="mixed">{tx('Alle Generationen')}</option></select></label>
      <label>{tx('Ton')}<select value={tone} disabled={busy} onChange={event=>setTone(event.target.value as SlideTone|'')}><option value="">{tx('Ausgewogen')}</option><option value="festive">{tx('Feierlich')}</option><option value="casual">{tx('Locker')}</option><option value="simple">{tx('Einfache Sprache')}</option></select></label>
      <label>{tx('Anzahl Folien')}<input type="number" min={1} max={DRAFT_MAX_SLIDES} value={count} onChange={event=>{setCount(Number(event.target.value));resetQuestions()}} disabled={busy}/></label>
-     <label>{tx('Layout')}<select disabled={busy} value={layout} onChange={event=>setLayout(event.target.value as DraftLayout)}><option value="ai">{onAir?tx('Standard'):tx('KI-Gestaltung')}</option>{DRAFT_LAYOUTS.map(value=><option key={value} value={value}>{layoutLabels[value]}</option>)}</select></label>
     </div>
+    <fieldset className="local-slide-layouts" disabled={busy} role="radiogroup" aria-label={tx('Layout')}><legend>{tx('Layout')}</legend>
+     {(['ai',...DRAFT_LAYOUTS] as DraftLayout[]).map(value=><button type="button" key={value} role="radio" aria-checked={layout===value} className={layout===value?'active':''} onClick={()=>setLayout(value)}>
+      <span className="local-slide-layout-preview"><SlideRenderer slide={layoutSamples[value]} mode="thumbnail"/></span><span>{value==='ai'?(onAir?tx('Standard'):tx('KI-Gestaltung')):layoutLabels[value]}</span>
+     </button>)}
+    </fieldset>
     <div className="local-slide-checks">
      <label><input type="checkbox" checked={useContext} disabled={busy} onChange={event=>setUseContext(event.target.checked)}/> {tx('Datum, Kirchenjahr und Lieder des Gottesdienstes einbeziehen')}</label>
      <label><input type="checkbox" checked={speakerNotes} disabled={busy} onChange={event=>setSpeakerNotes(event.target.checked)}/> {tx('Sprechernotizen für das Stage-Display')}</label>
@@ -210,12 +225,12 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
    </fieldset>}
    <div className="local-slide-actions">
     <button disabled={generationUnavailable} onClick={()=>void generate()}>{clarifying?t('localSlidesCheckingBrief'):busy?tx('Folien werden erstellt …'):tx('Folien erstellen')}</button>
-    {busy&&<><progress aria-label={clarifying?t('localSlidesCheckingBrief'):tx('Folien werden erstellt …')}/><output>{elapsed} s</output><button onClick={()=>{generation.current++;imageRun.current++;setBusy(false);setClarifying(false);setImages({});setImageStatus(null);void api?.cancel();void imageApi?.discard()}}>{tx('Erstellung abbrechen')}</button></>}
+    {busy&&<><div className="local-slide-progress">{bar?<progress aria-label={tx('Folien werden erstellt …')} max={100} value={Math.round(bar.fraction*100)}/>:<progress aria-label={t('localSlidesCheckingBrief')}/>}<output>{bar?(bar.remaining>=10?tx('noch ca. {value1}',{value1:formatDuration(bar.remaining)}):tx('gleich fertig')):`${elapsed} s`}</output></div><button onClick={()=>{generation.current++;imageRun.current++;setBusy(false);setClarifying(false);setImages({});setImageStatus(null);void api?.cancel();void imageApi?.discard()}}>{tx('Erstellung abbrechen')}</button></>}
     {busy&&<AiThinking situation={{task:clarifying?'clarify':'draft',progress,elapsedSeconds:elapsed,hasSource:Boolean(source.trim()),sourceName,bibleReference:bibleReference.trim()?expandBibleReference(bibleReference.trim()):undefined,audience,tone,season:contextSeason,songs:songCount,speakerNotes,total:count}}/>}
     {imageStatus&&<div className="local-slide-image-status"><p role="status"><progress value={imageStatus.done} max={imageStatus.total}/> {tx('Bilder werden im Hintergrund erstellt: {value1} von {value2}',{value1:imageStatus.done,value2:imageStatus.total})}</p><AiThinking compact situation={{task:'images',index:imageStatus.done,total:imageStatus.total}}/></div>}
     {revising==='all'&&<AiThinking situation={{task:'translate',progress,index:translateIndex,total:drafts.length}}/>}
    </div>
-   {error&&<p role="alert">{tx(error)}</p>}
+   {error&&<div className="local-slide-error" role="alert"><p>{tx(error)}</p>{canRetry&&<button type="button" className="primary" disabled={generationUnavailable} onClick={()=>void generate()}>{tx('Erneut versuchen')}</button>}</div>}
    {notice&&<p role="status">{notice}</p>}
    {item&&<><p>{tx('KI-Entwurf: Bitte Inhalt, Bibelstellen und Formulierungen vor der Übernahme prüfen. Alle Folien bleiben bearbeitbar.')}</p>
     <p className="local-slide-duration" role="status">{tx('Geschätzte Dauer')}: <b>≈ {formatDuration(drafts.reduce((sum,draft)=>sum+estimateDraftSeconds(draft),0))}</b> · {tx('{value1} Folien',{value1:String(drafts.length)})}

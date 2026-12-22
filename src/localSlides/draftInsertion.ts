@@ -45,6 +45,8 @@ export function buildDraftItem(topic:string,drafts:SlideDraft[],sectionId:string
  return item;
 }
 export function insertDraftItem(item:ServiceItem,presentationId:string,sectionId:string,afterId?:string){
+ // Every slide needs its own title and text (edited fields may be empty in the preview, but not on insertion).
+ if(item.slides.some(slide=>!slide.title.trim()||!slide.body.trim()))return false;
  try{parseSlideDraft(JSON.stringify({slides:item.slides.map(slide=>({title:slide.title,body:slide.body}))}),item.slides.length)}catch{return false}
  return usePresentation.getState().insertDraftContent(item,presentationId,sectionId,afterId);
 }

@@ -3626,7 +3626,15 @@
     "v9962_d9a5855485e6": "Ich wähle eine feierliche Sprache …",
     "v9962_7f11e9beee34": "Ich beziehe die Zeit im Kirchenjahr ein: {value1} …",
     "v9962_e404ebad7971": "Ich schaue mir die Lieder des Gottesdienstes an …",
-    "v9962_10780eaaffb4": "Ich überlege, welche Folienarten passen …"
+    "v9962_10780eaaffb4": "Ich überlege, welche Folienarten passen …",
+    "v9963_d5afa8ff11bc": "Gottes Gnade",
+    "v9963_baa3d8c4c9bd": "Sie trägt uns\njeden Tag neu",
+    "v9963_4985ba4de0a6": "Wirklich schließen?",
+    "v9963_455f68ceb14c": "Die KI arbeitet gerade. Wenn du schließt, wird deine Anfrage abgebrochen und der bisherige Entwurf geht verloren.",
+    "v9963_cb785f76b886": "Weiterarbeiten lassen",
+    "v9963_a7c03d3853a2": "Abbrechen und schließen",
+    "v9963_10bcc54096c6": "noch ca. {value1}",
+    "v9963_fd8e90cf99ea": "gleich fertig"
   },
   "native": {
     "updateAvailableTitle": "Neie Version is do",

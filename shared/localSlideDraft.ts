@@ -9,7 +9,9 @@ export type SlideDraftRequest={topic:string;notes:string;count:number;design?:bo
  bibleReference?:string;bibleText?:string;
  audience?:SlideAudience;tone?:SlideTone;context?:SlideDraftContext;
  /** Ask for speaker notes for every slide (shown on the stage display). */
- speakerNotes?:boolean};
+ speakerNotes?:boolean;
+ /** Second attempt after unusable output: a minimal prompt with an example, only title and body. */
+ strict?:true};
 export const DRAFT_COMPOSITIONS=['cover','split-left','split-right','quote','statement','points','band','photo'] as const;
 export type DraftComposition=typeof DRAFT_COMPOSITIONS[number];
 export const DRAFT_ACCENTS=['#699f3e','#608f9a','#b6bec3'] as const;
@@ -26,7 +28,7 @@ const control=/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/;
 const safeText=(value:unknown,max:number)=>typeof value==='string'&&value.trim().length>0&&value.length<=max&&!control.test(value)&&!/[<>]/.test(value);
 const longText=(value:unknown,max:number)=>typeof value==='string'&&value.length<=max&&!control.test(value);
 const AUDIENCES:SlideAudience[]=['kids','youth','adults','mixed'],TONES:SlideTone[]=['festive','casual','simple'];
-const REQUEST_KEYS=['topic','notes','count','design','clarify','answers','source','bibleReference','bibleText','audience','tone','context','speakerNotes'];
+const REQUEST_KEYS=['topic','notes','count','design','clarify','answers','source','bibleReference','bibleText','audience','tone','context','speakerNotes','strict'];
 function readContext(value:unknown):SlideDraftContext|null|undefined{
  if(value===undefined)return undefined;if(!value||typeof value!=='object'||Array.isArray(value))return null;
  const data=value as Record<string,unknown>;if(Object.keys(data).some(key=>!['date','season','serviceTitle','songs'].includes(key)))return null;
@@ -46,13 +48,14 @@ export function readSlideDraftRequest(value:unknown):SlideDraftRequest|null{
  if(data.audience!==undefined&&!AUDIENCES.includes(data.audience as SlideAudience))return null;
  if(data.tone!==undefined&&!TONES.includes(data.tone as SlideTone))return null;
  if(data.speakerNotes!==undefined&&typeof data.speakerNotes!=='boolean')return null;
+ if(data.strict!==undefined&&data.strict!==true)return null;
  const context=readContext(data.context);if(context===null)return null;
  return{topic:(data.topic as string).trim(),notes:data.notes.trim(),count:data.count,
   ...(typeof data.answers==='string'?{answers:data.answers.trim()}:{}),...(data.clarify===true?{clarify:true as const}:{}),...(data.design!==undefined?{design:data.design as boolean}:{}),
   ...(typeof data.source==='string'&&data.source.trim()?{source:data.source.trim()}:{}),
   ...(typeof data.bibleReference==='string'?{bibleReference:data.bibleReference.trim()}:{}),...(typeof data.bibleText==='string'&&data.bibleText.trim()?{bibleText:data.bibleText.trim()}:{}),
   ...(data.audience?{audience:data.audience as SlideAudience}:{}),...(data.tone?{tone:data.tone as SlideTone}:{}),...(context&&Object.keys(context).length?{context}:{}),
-  ...(typeof data.speakerNotes==='boolean'?{speakerNotes:data.speakerNotes}:{})};
+  ...(typeof data.speakerNotes==='boolean'?{speakerNotes:data.speakerNotes}:{}),...(data.strict===true?{strict:true as const}:{})};
 }
 function parseModelJson(text:string):unknown{
  if(typeof text!=='string'||text.length>24000)throw Error('SLIDE_DRAFT_INVALID');
@@ -71,29 +74,47 @@ export function parseSlideQuestions(text:string):string[]{
  if(!data||typeof data!=='object'||Object.keys(data).length!==1||!('questions' in data)||!Array.isArray(data.questions)||data.questions.length>3||!data.questions.every((question:unknown)=>safeText(question,200)))throw Error('SLIDE_DRAFT_INVALID');
  return [...new Set((data.questions as string[]).map(question=>question.trim()))];
 }
-/** One slide from model output; null when unusable (empty, too long, markup). */
+const textOf=(value:unknown):string|undefined=>{
+ if(typeof value==='string')return value;
+ // Small models sometimes return points as an array of strings.
+ if(Array.isArray(value)&&value.length&&value.length<=12&&value.every(entry=>typeof entry==='string'))return value.map(entry=>entry.trim()).filter(Boolean).join('\n');
+ return undefined;
+};
+const firstText=(value:Record<string,unknown>,keys:string[])=>{for(const key of keys){const text=textOf(value[key]);if(text!==undefined&&text.trim())return text}return undefined};
+/** One slide from model output; null when unusable (empty, too long, markup). Unknown fields are ignored and common
+ *  variants (German field names, points as a list, "text" instead of "body") are accepted. */
 export function readDraftSlide(slide:unknown):SlideDraft|null{
+ if(typeof slide==='string'&&slide.trim()){const [first,...rest]=slide.trim().split('\n');slide={title:first,body:rest.join('\n')||first}}
  if(!slide||typeof slide!=='object'||Array.isArray(slide))return null;
  const value=slide as Record<string,unknown>;
- if(Object.keys(value).some(key=>!['title','body','design','kind','notes','reference'].includes(key))||!safeText(value.title,180)||!safeText(value.body,1400))return null;
+ let body=firstText(value,['body','text','content','inhalt','Inhalt','Text','points','bullets','punkte']),title=firstText(value,['title','titel','Titel','heading','headline','ueberschrift','Überschrift']);
+ if(!title&&body){const [first,...rest]=body.split('\n');if(rest.length){title=first;body=rest.join('\n')}else title=first.split(/\s+/).slice(0,6).join(' ')}
+ if(!body&&title)body=title;
+ if(!safeText(title,180)||!safeText(body,1400))return null;
  let design:SlideDraftDesign|undefined;
- if(value.design!==undefined){
-  const raw=value.design as Record<string,unknown>;
-  if(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.keys(raw).some(key=>!['layout','accent','imagePrompt'].includes(key))||!DRAFT_COMPOSITIONS.includes(raw.layout as DraftComposition)||!DRAFT_ACCENTS.includes(raw.accent as SlideDraftDesign['accent'])||(raw.imagePrompt!==undefined&&raw.imagePrompt!==''&&!safeText(raw.imagePrompt,900)))return null;
-  design={layout:raw.layout as DraftComposition,accent:raw.accent as SlideDraftDesign['accent'],...(typeof raw.imagePrompt==='string'?{imagePrompt:raw.imagePrompt.trim()}:{})};
+ const raw=value.design as Record<string,unknown>|undefined;
+ if(raw&&typeof raw==='object'&&!Array.isArray(raw)&&DRAFT_COMPOSITIONS.includes(raw.layout as DraftComposition)){
+  // A design with an unknown accent or a broken image brief keeps its layout; the rest falls back to safe defaults.
+  const accent=DRAFT_ACCENTS.includes(raw.accent as SlideDraftDesign['accent'])?raw.accent as SlideDraftDesign['accent']:DRAFT_ACCENTS[1];
+  design={layout:raw.layout as DraftComposition,accent,...(typeof raw.imagePrompt==='string'&&(raw.imagePrompt===''||safeText(raw.imagePrompt,900))?{imagePrompt:raw.imagePrompt.trim()}:{})};
  }
- const kind=DRAFT_KINDS.includes(value.kind as DraftKind)?value.kind as DraftKind:undefined;
- const notes=safeText(value.notes,900)?(value.notes as string).trim():undefined,reference=safeText(value.reference,120)?(value.reference as string).trim():undefined;
- let body=(value.body as string).trim();
- if(kind==='cloze'&&!/\[\[[^\]\n]{1,40}\]\]/.test(body))return{title:(value.title as string).trim(),body,...(design?{design}:{}),kind:'statement',...(notes?{notes}:{}),...(reference?{reference}:{})};
- body=body.replace(/\[\[\s*\]\]/g,'');
- return{title:(value.title as string).trim(),body,...(design?{design}:{}),...(kind?{kind}:{}),...(notes?{notes}:{}),...(reference?{reference}:{})};
+ const kindRaw=typeof value.kind==='string'?value.kind.toLowerCase():typeof value.type==='string'?value.type.toLowerCase():'';
+ const kind=DRAFT_KINDS.includes(kindRaw as DraftKind)?kindRaw as DraftKind:undefined;
+ const notesRaw=firstText(value,['notes','notizen','speakerNotes','speaker_notes']),notes=safeText(notesRaw,900)?notesRaw!.trim():undefined;
+ const reference=safeText(value.reference,120)?(value.reference as string).trim():undefined;
+ let text=body!.trim();
+ if(kind==='cloze'&&!/\[\[[^\]\n]{1,40}\]\]/.test(text))return{title:title!.trim(),body:text,...(design?{design}:{}),kind:'statement',...(notes?{notes}:{}),...(reference?{reference}:{})};
+ text=text.replace(/\[\[\s*\]\]/g,'');
+ return{title:title!.trim(),body:text,...(design?{design}:{}),...(kind?{kind}:{}),...(notes?{notes}:{}),...(reference?{reference}:{})};
 }
 /** Lenient reading of a draft: every usable slide is kept in order; unusable ones come back as null so they can be
  *  generated again on their own. Throws only when the output is no slide list at all. */
 export function parseSlideDraftLenient(text:string):(SlideDraft|null)[]{
  const data=parseModelJson(text);
- const slides=Array.isArray(data)?data:data&&typeof data==='object'&&Array.isArray((data as {slides?:unknown}).slides)?(data as {slides:unknown[]}).slides:null;
+ // Accept {"slides":[…]}, a bare array, or any single list in the object (e.g. {"Folien":[…]}); a single slide object too.
+ const record=data&&typeof data==='object'&&!Array.isArray(data)?data as Record<string,unknown>:null;
+ const lists=record?Object.values(record).filter(Array.isArray):[];
+ const slides=Array.isArray(data)?data:record&&Array.isArray(record.slides)?record.slides as unknown[]:lists.length===1?lists[0] as unknown[]:record&&(record.title||record.body)?[record]:null;
  if(!slides||!slides.length||slides.length>DRAFT_MAX_SLIDES*2)throw Error('SLIDE_DRAFT_INVALID');
  return slides.map(readDraftSlide);
 }

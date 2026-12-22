@@ -5,7 +5,12 @@ describe('local slide drafting contract',()=>{
   expect(readSlideDraftRequest({topic:'Gemeinschaft',notes:'',count:1,design:true})).toMatchObject({design:true});
   const draft={title:'Gemeinsam unterwegs',body:'Einander zuhören und füreinander da sein.',design:{layout:'split-left',accent:'#608f9a',imagePrompt:'A peaceful sunlit country path, no text, no people'}};
   expect(parseSlideDraft(JSON.stringify({slides:[draft]}),1)).toEqual([draft]);
-  for(const design of [{...draft.design,layout:'javascript'},{...draft.design,imagePrompt:'<lora:../private:1>'},{...draft.design,accent:'url(secret)'},{...draft.design,command:'execute'}])expect(()=>parseSlideDraft(JSON.stringify({slides:[{...draft,design}]}),1)).toThrow();
+  // Unsafe design values never pass: an unknown layout drops the design, markup in the image brief drops the brief, an unknown accent falls back to a fixed one, unknown fields are ignored.
+  const read=(design:object)=>parseSlideDraft(JSON.stringify({slides:[{...draft,design}]}),1)[0].design;
+  expect(read({...draft.design,layout:'javascript'})).toBeUndefined();
+  expect(read({...draft.design,imagePrompt:'<lora:../private:1>'})).toEqual({layout:'split-left',accent:'#608f9a'});
+  expect(read({...draft.design,accent:'url(secret)'})?.accent).toBe('#608f9a');
+  expect(read({...draft.design,command:'execute'})).toEqual(draft.design);
  });
  it('only accepts bounded plain text clarification questions',()=>{
   expect(parseSlideQuestions('{"questions":[]}')).toEqual([]);
@@ -19,7 +24,8 @@ describe('local slide drafting contract',()=>{
  it('accepts only complete plain text model drafts, not executable content or truncated fallback',()=>{
   const valid=JSON.stringify({slides:[{title:'Danke sagen',body:'Wofür bist du heute dankbar?'}]});
   expect(parseSlideDraft(valid,1)).toEqual([{title:'Danke sagen',body:'Wofür bist du heute dankbar?'}]);
-  for(const value of ['{slides:',valid.replace('Danke sagen','<script>alert(1)</script>'),JSON.stringify({slides:[{title:'x',body:'y',command:'run'}]}),JSON.stringify({slides:[{title:'x'.repeat(181),body:'y'}]})])expect(()=>parseSlideDraft(value,1)).toThrow();
+  for(const value of ['{slides:',valid.replace('Danke sagen','<script>alert(1)</script>'),JSON.stringify({slides:[{title:'x'.repeat(181),body:'y'}]})])expect(()=>parseSlideDraft(value,1)).toThrow();
+  expect(parseSlideDraft(JSON.stringify({slides:[{title:'x',body:'y',command:'run'}]}),1)).toEqual([{title:'x',body:'y'}]);
   expect(()=>parseSlideDraft(valid,2)).toThrow();
  });
  it('normalizes fenced output and recovers JSON surrounded by a sentence, but rejects output without slides',()=>{
@@ -36,7 +42,7 @@ describe('AI slides 0.99.60',()=>{
  it('keeps usable slides, marks broken ones and reads kinds, notes and cloze',()=>{
   const slides=parseSlideDraftLenient(JSON.stringify({slides:[{title:'Gott ist treu',body:'Er hält, was er verspricht.',kind:'statement',notes:'Langsam sprechen.'},{title:'',body:'leer'},{title:'Lücke',body:'Gott ist [[treu]].',kind:'cloze'},{title:'Ohne Lücke',body:'Kein Wort markiert.',kind:'cloze'},{title:'<b>',body:'x'}]}));
   expect(slides[0]).toEqual({title:'Gott ist treu',body:'Er hält, was er verspricht.',kind:'statement',notes:'Langsam sprechen.'});
-  expect(slides[1]).toBeNull();expect(slides[2]?.kind).toBe('cloze');expect(slides[3]?.kind).toBe('statement');expect(slides[4]).toBeNull();
+  expect(slides[1]).toEqual({title:'leer',body:'leer'});expect(slides[2]?.kind).toBe('cloze');expect(slides[3]?.kind).toBe('statement');expect(slides[4]).toBeNull();
  });
  it('splits slides that are too long for the projector',()=>{
   const long='Gott ruft uns. Er kennt unseren Namen und unsere Wege. Er geht mit, auch wenn wir zweifeln und nicht weiter wissen. Er schenkt neuen Mut für jeden Tag. Er bleibt bei uns bis ans Ende der Welt. Darum dürfen wir getrost sein. Und wir tragen dieses Licht weiter in unsere Häuser und Straßen.';
@@ -60,5 +66,20 @@ describe('AI slides 0.99.60',()=>{
   expect(slideReviseMessages(revise!)[0].content).toContain('shorter');
   expect(parseSlideRevision('{"title":"Kurz","body":"Text."}')).toEqual({title:'Kurz',body:'Text.'});
   expect(()=>parseSlideRevision('{"title":"","body":""}')).toThrow();
+ });
+});
+
+describe('tolerant reading of small-model output',()=>{
+ it('accepts German field names, points as a list and other single lists',()=>{
+  expect(parseSlideDraftLenient(JSON.stringify({Folien:[{Titel:'Gnade',Inhalt:['Geschenkt','Nicht verdient']}]}))).toEqual([{title:'Gnade',body:'Geschenkt\nNicht verdient'}]);
+  expect(parseSlideDraftLenient(JSON.stringify({slides:[{text:'Gottes Gnade\nsie trägt uns'}]}))).toEqual([{title:'Gottes Gnade',body:'sie trägt uns'}]);
+  expect(parseSlideDraftLenient(JSON.stringify({title:'Eine',body:'Folie'}))).toEqual([{title:'Eine',body:'Folie'}]);
+ });
+});
+describe('strict retry prompt',()=>{
+ it('asks for title and body only, with an example',async()=>{
+  const {slideDraftMessages:messages}=await import('./localSlidePrompts');
+  const [system]=messages({topic:'Gnade',notes:'',count:3,strict:true});
+  expect(system.content).toContain('"slides"');expect(system.content).toContain('Write 3 short German presentation slides');expect(system.content).not.toContain('kind is one of');
  });
 });
