@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "complete": true,
-  "sourceFingerprint": "0a877d10041193b840bf07f4a7473de4669533bf6c4d6d85f245ccdf53d66560",
-  "note": "Release 0.99.59: Bible overlay like presentation software, collapsible design area, preflight fixes for weather and announcements; complete 31-region resource audit.",
+  "sourceFingerprint": "6565d86b2c3579e4f2881974718a213a3d7d715f3f3e3c65d4b01943bae476e8",
+  "note": "Release 0.99.60: contains 0.99.58 and 0.99.59 with completed installation packages; complete 31-region resource audit.",
   "preserveLiteral": [
     "TESTBETRIEB",
     "GottesdienstRegie",
@@ -79170,6 +79170,244 @@
       "status": "excluded",
       "exclusionReason": "Reviewed 2026-10-29 against its concrete AST usage: Stable exception protocol code passed to Error, not a human-language sentence. It must remain exact for error matching; surrounding operator explanation is inventoried separately.",
       "technicalReviewHash": "3f339f0fa63f9118449008515b1dfaec92e86ff4556ba33d31296220889d01b3"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].overview.label",
+      "text": "Enthält alle Neuerungen aus 0.99.58 und 0.99.59",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].overview.text",
+      "text": "Stage-Display mit Bausteinen, zweite Präsentation, Bibel mit zwei Übersetzungen, Song-Zeiten, Kirchenjahr-Medien, PDF-Bericht, neue Bibel-Einblendung, einklappbarer Design-Bereich und Preflight-Korrekturen – jetzt mit fertigen Installationspaketen.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.fixed.0.label",
+      "text": "Installationspakete",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.fixed.0.text",
+      "text": "Die Installationspakete für 0.99.58 und 0.99.59 wurden wegen einer veralteten Prüfung nicht fertiggestellt. 0.99.60 enthält alle Neuerungen beider Versionen.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.0.label",
+      "text": "Hinweise zum Live-Betrieb",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.0.text",
+      "text": "Der Monitorwechsel ist bei PowerPoint-Originalwiedergabe und aktiver Bildschirmfreigabe gesperrt. KI-Modelle werden bei OFF AIR vorbereitet. Bei knappem Arbeitsspeicher bleibt der Textentwurf verfügbar.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.1.label",
+      "text": "Originalgetreue PowerPoint-Wiedergabe",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.1.text",
+      "text": "Die originalgetreue Wiedergabe benötigt weiterhin Windows und installiertes Microsoft PowerPoint. Die neuen Vorbereitungs- und Diagnosefunktionen ersetzen diesen Wiedergabeweg nicht.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.2.label",
+      "text": "Bildrate im lokalen Netzwerk",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.2.text",
+      "text": "Die tatsächliche Bildrate hängt von Ausgabeleistung, Browser und Netzwerk ab. Die Prüfungen umfassen einen lokalen Browser-Bildstrom und die native Bildaufnahme; sie ersetzen keine Prüfung im jeweiligen Saalnetz.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.3.label",
+      "text": "Erreichbarkeit der Lichtoperator-Ansicht",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.3.text",
+      "text": "Solange der Lichtoperator aktiviert ist, kann jedes Gerät mit Zugriff auf den lokalen Regieserver seine ON-AIR-Inhalte über die feste Adresse sehen. Die Ansicht erlaubt keine Steuerbefehle. Lichtempfehlungen sind Vorschläge und ersetzen keine Prüfung am eingesetzten Scheinwerfer.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.4.label",
+      "text": "Lokales Netzwerk und Vertrauen des Zertifikats",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.4.text",
+      "text": "regie.local benötigt ein gemeinsames lokales Netzwerk, das mDNS zulässt. Die erfolgreiche Anmeldung ist keine Prüfung aller verbundenen Geräte. Beim ersten Öffnen kann es nötig sein, das erneuerte lokale Zertifikat anhand des angezeigten Fingerabdrucks zu bestätigen. Die Anwendung installiert kein Vertrauen automatisch. Ein zweites Gerät im tatsächlichen Saalnetz wurde hier nicht geprüft.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.5.label",
+      "text": "Räumliche Darstellung und lokale Farbpaletten",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.5.text",
+      "text": "Die räumlichen Objekte verwenden projizierte SVG-Geometrie mit Schattierung. Eigene Farben, Favoriten und zuletzt verwendete Einträge werden lokal am jeweiligen Regie-PC beziehungsweise Browser gespeichert. Die Verfügbarkeit der Pipette hängt vom Browser und Betriebssystem ab.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.6.label",
+      "text": "Feste Haltestelle und regionale Fachbegriffe",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.6.text",
+      "text": "Die ÖPNV-Anbindung ist auf Bielefeld, Beckhausstraße und die dort unterstützten Linien begrenzt. Eine freie Haltestellensuche ist nicht enthalten. Neue ÖPNV-Bedientexte verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Der vorhandene Worker und seine Verwaltungsoberfläche werden durch dieses Update nicht verändert.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.7.label",
+      "text": "Originalquiz und fachliche Schreibweisen",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.7.text",
+      "text": "Die unveränderte Quiz-Webseite benötigt eine Internetverbindung und wählt ihre Fragen je geöffnetem Fenster selbst zufällig. Getrennte Ausgaben können deshalb unterschiedliche Fragen zeigen. Neue Bedienbegriffe und Versionshinweise verwenden in deutschen Regionalvarianten zunächst standarddeutsche Fachsprache. Radiotitel können nur angezeigt werden, wenn der Sender passende Metadaten bereitstellt.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.8.label",
+      "text": "Verfügbarkeit und Textqualität der Losungs-API",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.8.text",
+      "text": "Die Losungsfolie benötigt eine erreichbare PGB Losungs-API und gültige aktuelle Daten. Nicht verfügbare Endpunkte und veraltete Tageslosungen werden übersprungen. Einzelne Monatssprüche können bereits in der API einen Satzteil in der Bibelstellenzeile enthalten. Die Software übernimmt diese Quelldaten, ohne den Worker oder den Bibeltext stillschweigend zu verändern.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.9.label",
+      "text": "Lokale Freischaltung nach dem Update einrichten",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.9.text",
+      "text": "Auf diesem PC muss nach dem Update zunächst einmal eine vollständige Anmeldung mit erfolgreicher 2FA erfolgen. Alte gespeicherte Anmeldungen enthalten keinen ausreichenden Nachweis und werden nicht automatisch freigeschaltet. Die Freigabe benötigt einen geschützten Betriebssystemspeicher und gilt für das jeweilige OS-Benutzerprofil. Nicht lokal gespeicherte Cloud-Medien und Funktionen mit Cloudänderungen stehen im Notbetrieb nicht zur Verfügung.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.10.label",
+      "text": "Voraussetzungen für die Live-Speicherung",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.10.text",
+      "text": "Die automatische Speicherung benötigt eine verknüpfte, verfügbare Veranstaltung mit gültigen Zeiten, eine Berechtigung für ON AIR, eine Online-Verbindung und Schreibzugriff auf die vorhandenen Veranstaltungsfelder. Testbetrieb, lokaler Notbetrieb und OFF AIR schreiben keine automatischen Verspätungen in die Gemeindedaten. Die Firebase-Struktur und ihre Zugriffsregeln werden durch dieses Update nicht umgestellt.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.11.label",
+      "text": "Erster Download und Prüfung englischer Texte",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.11.text",
+      "text": "Für die erste automatische Übersetzung eines fehlenden englischen Texts wird das lokale Übersetzungsmodell einmalig aus dem Internet geladen. Vorlagen und bereits gespeicherte englische Texte benötigen dieses Modell nicht. Automatische Übersetzungen können redaktionelle Nacharbeit benötigen; eine eigene englische Fassung bleibt vorrangig. Die mitgelieferten Ansagenstimmen benötigen keine separate Installation.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.12.label",
+      "text": "Neue Funktionen und Regionalvarianten",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.12.text",
+      "text": "Die Absenkung anderer Programme wirkt nur unter Windows. Der ungefähre PC-Standort wird über die öffentliche Internetadresse ermittelt. Abfahrten anderer Haltestellen stammen aus dem öffentlichen Fahrplan der Deutschen Bahn und enthalten keine Verkehrsmeldungen. Neue Bedientexte verwenden in deutschen Regionalvarianten zunächst Standarddeutsch.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.13.label",
+      "text": "Neue Funktionen und Regionalvarianten",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.13.text",
+      "text": "Sportarten ohne freie Datenquelle wie Tennis sind nicht verfügbar. Für tagesschau, ZDFheute und Deutschlandfunk wird der Quellenname statt eines Logos angezeigt. Die neuen Hilfeabschnitte gibt es auf Deutsch und Englisch; deutsche Regionalvarianten zeigen sie zunächst auf Standarddeutsch, andere Sprachen noch nicht.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.14.label",
+      "text": "Neue Funktionen und Regionalvarianten",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
+    },
+    {
+      "key": "release.versions[0.99].builds[0.99.60].sections.known.14.text",
+      "text": "Die Zahlenfragen brauchen beim ersten Laden eine Internetverbindung zur Weltbank und sind auf Deutsch. Neue Bedientexte verwenden in deutschen Regionalvarianten zunächst Standarddeutsch.",
+      "source": "public/releases.json",
+      "context": "release-history",
+      "status": "app-owned"
     },
     {
       "key": "release.versions[0.99].builds[0.99.59].overview.label",
