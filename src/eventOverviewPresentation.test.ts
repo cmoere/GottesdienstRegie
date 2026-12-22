@@ -38,3 +38,13 @@ describe('event overview scrolling',()=>{
   expect(prepared.plan.distance).toBe(0);
  });
 });
+
+describe('Saalscreen event slide duration',()=>{
+ it('keeps the „Veranstaltungen“ slide for 35 seconds per measured Saalscreen page',async()=>{
+  const {setSaalscreenPages}=await import('./saalscreen/data');
+  setSaalscreenPages(3);
+  expect(prepareEventOverview({loopType:'event',eventDesign:'table',eventItemsJson:'[]'}).minDurationMs).toBe(105000);
+  setSaalscreenPages(1);
+  expect(prepareEventOverview({loopType:'event',eventDesign:'table',eventItemsJson:'[]'}).minDurationMs).toBe(35000);
+ });
+});

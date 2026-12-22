@@ -413,7 +413,8 @@ selectServiceItems:(ids,primary)=>set(state=>{const selectedServiceItemIds=[...n
     // All navigation routes converge here. Quick screens and OFF AIR are
     // independent output controls and remain available during this minimum take.
     // The automatic room notice cannot be skipped, in the test mode either.
-    if(state.onAir&&isPostProgramSystemItem(state.items.find(item=>item.id===state.liveItemId))&&now<(state.liveProtectedUntilMs??0))return state;
+    // Going back (to the pre-service, warm-up or service sections) is always allowed; the notice starts again from the beginning when it returns.
+    if(state.onAir&&isPostProgramSystemItem(state.items.find(item=>item.id===state.liveItemId))&&now<(state.liveProtectedUntilMs??0)&&target.sectionId==='post')return state;
     let workingItems=state.items,pending=state.postProgramPendingTarget;const requested=state.items.find(item=>item.id===liveItemId),previous=state.items.find(item=>item.id===state.liveItemId);
     if(state.onAir&&!state.testPostProgramScenario&&requested?.sectionId==='post'&&previous?.sectionId!=='post'){workingItems=state.items.some(isPostProgramSystemItem)?state.items:ensurePostProgramSystemSlide(state.items);const gate=workingItems.find(isPostProgramSystemItem);if(gate){if(!isPostProgramSystemItem(requested))pending={itemId:liveItemId,slideId:liveSlideId};liveItemId=gate.id;liveSlideId=gate.slides[0].id}}
     const finalSameTake=state.liveItemId===liveItemId&&state.liveSlideId===liveSlideId;

@@ -12,7 +12,8 @@ export function PostProgramNoticeOverview(){
  const facts:[string,string][]=[
   ['schedule',tx('Diese Folie steht immer am Anfang des Nachprogramms. Sie kann nicht bearbeitet, entfernt oder dupliziert werden.')],
   ['timer',tx('Mindestens 60 Sekunden sichtbar.')],
-  ['description',tx('Sechs Veranstaltungen pro Seite, jede Seite mindestens 30 Sekunden.')],
+  ['undo',tx('Zurückschalten geht jederzeit, Weiterschalten erst nach einer Minute. Kommt die Folie wieder, beginnt die Minute von vorn.')],
+  ['description',tx('Zeilen wie beim Saalscreen, nur eine Seite ohne Seitenwechsel: Veranstaltungen in diesem Raum in den nächsten 120 Minuten oder seit höchstens 15 Minuten begonnen; entfallene und bald endende nie.')],
   ['experiment',tx('Zum Prüfen: Testbetrieb starten → Raum verlassen oder Testveranstaltung.')],
  ];
  return <section className="production-workspace production-empty post-notice-overview">

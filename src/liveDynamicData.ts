@@ -3,6 +3,7 @@ import { getLatestPublicEvents } from "./dynamicEventSlide";
 import {prepareEventOverview} from './eventOverviewPresentation';
 import {nowPlayingDisplay} from './nowPlayingModel';
 import {currentOverviewRows} from './churchOverview/live';
+import {currentSaalscreenData} from './saalscreen/data';
 
 export function hydrateNowPlayingData(slide:Slide):Slide{
  const audio=nowPlayingDisplay();
@@ -34,6 +35,7 @@ export function hydrateDynamicEventData(slide: Slide): Slide {
         properties: {
           ...element.properties,
           eventItemsJson: JSON.stringify(events),
+          ...(loopType==="event"||loopType==="nextEvents"?{saalscreenJson:JSON.stringify(currentSaalscreenData())}:{}),
           eventStartedAtMs:Date.now(),
         },
       };

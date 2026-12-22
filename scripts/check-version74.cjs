@@ -6,7 +6,7 @@ assert(read('RELEASE_NOTES.md').includes('# GottesdienstRegie 0.74.0'),'notes mu
 const firebase=read('electron/FirebaseGemeindeService.ts'),rooms=read('src/community/RoomService.ts'),post=read('src/community/PostProgramRoomNoticeService.ts'),mode=read('src/appMode.ts'),app=read('src/App.tsx');
 for(const path of ['veranstaltungen','meldungen','rooms'])assert(firebase.includes(`watchChildren('${path}'`),`central ${path} child watcher missing`);
 assert(rooms.includes('function flatten(')&&rooms.includes('roomsById'),'recursive stable room resolution missing');
-assert(post.includes('61*60_000')&&post.includes("type:'leave-room'")&&post.includes('location.roomId!==currentLocation.roomId'),'post-program room boundary logic missing');
+assert(post.includes('120*60_000')/* 0.99.69: window widened to 120 minutes by request */&&post.includes("type:'leave-room'")&&post.includes('location.roomId!==currentLocation.roomId'),'post-program room boundary logic missing');
 assert(mode.includes("mode:'normal'|'test'")&&mode.includes('onAir:boolean'),'independent app mode state missing');
 // The overlay is composed through a React prop; source-string order does not
 // describe paint order. Exercise the actual render contract instead.

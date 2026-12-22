@@ -343,6 +343,17 @@ app.whenReady().then(async() => {
   // Lord's Supper series rules (read only), for the communion and service overview slides.
   let communionRulesCache:Record<string,unknown>|null=null,communionRulesAt=0,communionRulesRead:Promise<Record<string,unknown>|null>|undefined;
   ipcMain.handle('community:communion-rules',()=>{if(communionRulesRead)return communionRulesRead;if(communionRulesAt&&Date.now()-communionRulesAt<60000)return communionRulesCache;communionRulesRead=fetch('https://philippusgemeindebie-default-rtdb.europe-west1.firebasedatabase.app/abendmahlSerienregeln.json',{signal:AbortSignal.timeout(8000),cache:'no-store'}).then(async response=>{if(!response.ok)throw Error('COMMUNION_RULES_READ_FAILED');const raw=await response.json();communionRulesCache=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw as Record<string,unknown>:{};communionRulesAt=Date.now();return communionRulesCache}).catch(()=>communionRulesCache).finally(()=>{communionRulesRead=undefined});return communionRulesRead});
+  // Saalscreen slide: public screen settings (settings.saalEvents …) and today's NRW holiday, read only.
+  const saalscreenExtrasCache=new Map<string,{at:number;value:unknown}>();
+  ipcMain.handle('community:saalscreen-extras',async(_event,day:unknown)=>{
+    if(typeof day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(day))return null;
+    const cached=saalscreenExtrasCache.get(day);if(cached&&Date.now()-cached.at<4*60000)return cached.value;
+    const base='https://philippusgemeindebie-default-rtdb.europe-west1.firebasedatabase.app/';
+    const read=async(path:string)=>{try{const response=await fetch(base+path+'.json',{signal:AbortSignal.timeout(8000),cache:'no-store'});return response.ok?await response.json():undefined}catch{return undefined}};
+    const [settings,holiday]=await Promise.all([read('settings'),read('feiertage/NW/'+day)]);
+    const value={settings:settings&&typeof settings==='object'&&!Array.isArray(settings)?{saalEvents:(settings as Record<string,unknown>).saalEvents}:cached?(cached.value as {settings:unknown}).settings:null,holiday:holiday&&typeof holiday==='object'&&((holiday as Record<string,unknown>).name||(holiday as Record<string,unknown>).localName)?{key:day,name:String((holiday as Record<string,unknown>).name??(holiday as Record<string,unknown>).localName).slice(0,120)}:null};
+    saalscreenExtrasCache.clear();saalscreenExtrasCache.set(day,{at:Date.now(),value});return value;
+  });
   ipcMain.handle('community:sermons-read',()=>{sermonCatalog.start();return sermonCatalog.read()});
   // Only a one-way hash leaves the main process, so unpublished sermon details are never exposed.
   ipcMain.handle('community:sermon-preacher',(_event,date:unknown)=>{sermonCatalog.start();if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date))return null;const identity=sermonPreacherIdentity(sermonCatalog.rawSermons(),date);return identity?'sp-'+createHash('sha256').update('gottesdienstregie-preacher\u0000'+identity).digest('hex').slice(0,16):null});

@@ -4,11 +4,21 @@ import {paginatePostEvents,eventTextWidth,wrapEventText,type PreparedPostRow} fr
 import {prepareEventScrollPlan,type EventScrollPlan} from '../eventScroll';
 import {EventService} from './EventService';
 import {createTestEvents,type TestEventScenario} from './postProgramTestData';
+import {currentSaalscreenData} from '../saalscreen/data';
 
+/** The notice also lists non-public room bookings: the Saalscreen rows must not hide them as private. */
+function noticeRecord(event:Record<string,unknown>){const copy=structuredClone(event);for(const key of ['sichtbar','Sichtbar','visibility','Visibility','visible','Visible'])delete copy[key];return copy}
+/** Time window of „Ihre nächsten Veranstaltungen“. */
+export const NEXT_EVENTS_AHEAD_MS=120*60_000,NEXT_EVENTS_STARTED_MS=15*60_000,NEXT_EVENTS_ENDING_MS=5*60_000;
+/** Starts within the next 120 minutes or began at most 15 minutes ago, and does not end within five minutes. */
+export function isNextEventInWindow(startMs:number,endMs:number|undefined,nowMs:number){
+ if(!Number.isFinite(startMs)||startMs>nowMs+NEXT_EVENTS_AHEAD_MS||startMs<nowMs-NEXT_EVENTS_STARTED_MS)return false;
+ return !(Number.isFinite(endMs)&&(endMs as number)-nowMs<=NEXT_EVENTS_ENDING_MS);
+}
 export const LEAVE_ROOM_TEXT='Wir bitten alle Besucher, den Raum zu verlassen.';
 export type PostProgramEventRow={id:string;title:string;start:string;end?:string;room:string;status?:'normal'|'delayed'|'cancelled'|'room-changed';plannedStart?:string;plannedEnd?:string;plannedRoom?:string;cancelled?:boolean;reason?:string};
 export type PostProgramRoomNotice=
-  |{type:'next-events';events:PostProgramEventRow[]}
+  |{type:'next-events';events:PostProgramEventRow[];/** Raw Firebase records and rooms for the Saalscreen rows. */records?:Record<string,unknown>[];rooms?:Record<string,unknown>}
   |{type:'leave-room';text:typeof LEAVE_ROOM_TEXT};
 export type PostProgramRoomNoticeSnapshot={sessionId:number;headerColor:'#608F9A'|'#699F3E';notice:PostProgramRoomNotice;page:number;pageCount:number;pages?:PreparedPostRow[][];scrollPlan?:EventScrollPlan;minDurationMs?:number;startedAtMs?:number;reducedMotionPages?:PreparedPostRow[][]};
 /** Shift between planned and effective start, e.g. " (+1 Std. 30 Min.)"; empty when unknown. */
@@ -22,7 +32,9 @@ export function preparePostEventPresentation(events:PostProgramEventRow[]){
  for(const event of events){const titleLines=wrapEventText(postEventTitle(event),widths[2],46.08),roomLines=wrapEventText(event.room,widths[3],46.08);for(let offset=0;offset<Math.max(titleLines.length,roomLines.length);offset+=6){const title=titleLines.slice(offset,offset+6),room=roomLines.slice(offset,offset+6),lines=Math.max(1,title.length,room.length),height=Math.max(103.68,lines*64.512+39.4);if(usedHeight+height>808.176&&page.length){reducedMotionPages.push(page);page=[];usedHeight=0}page.push({...event,status:event.status??'normal',title:title.join('\n'),room:room.join('\n'),lines});usedHeight+=height}}
  if(page.length)reducedMotionPages.push(page);
  // The notice turns pages of six rows every thirty seconds; every page must be shown once.
- return {scrollPlan,reducedMotionPages,minDurationMs:Math.max(scrollPlan.minDurationMs,reducedMotionPages.length*30000,Math.ceil(events.length/6)*30000)};
+ // „Ihre nächsten Veranstaltungen“ shows one page (as many rows as fit) and never turns pages: one minute.
+ void scrollPlan;
+ return {scrollPlan,reducedMotionPages,minDurationMs:60000};
 }
 export type PresentationEventLink={presentationId?:string;linkedEventKey?:string;eventLink?:{eventKey?:string}};
 export type PostProgramTestScenario=TestEventScenario;
@@ -36,16 +48,18 @@ export class PostProgramRoomNoticeService{
   compute(presentation:PresentationEventLink,now:Date):PostProgramRoomNotice|null{
     const linkedEventKey=presentation.linkedEventKey??presentation.eventLink?.eventKey,current=this.events.getByKey(linkedEventKey??''),currentLocation=current&&this.events.getEffectiveLocation(current);
     if(!current||currentLocation?.type!=='room'||!currentLocation.roomId)return{type:'leave-room',text:LEAVE_ROOM_TEXT};
-    const nowMs=now.getTime(),endMs=nowMs+61*60_000;
-    // Events taking place in this room within the next hour; changed times and rooms are marked like on the event slide.
+    const nowMs=now.getTime();
+    // Events in this room starting within the next 120 minutes or begun at most 15 minutes ago; never cancelled
+    // ones and never ones ending within the next five minutes. Changed times and rooms are marked like on the Saalscreen.
     const candidates=this.events.getAllEvents().flatMap(event=>{
       if(event.eventKey===current.eventKey||this.events.isCancelled(event)||this.events.isTrashed(event))return[];
-      const start=this.events.getEffectiveStart(event),location=this.events.getEffectiveLocation(event);
-      if(!start||location?.type!=='room'||location.roomId!==currentLocation.roomId||start.getTime()<=nowMs||start.getTime()>endMs)return[];
+      const start=this.events.getEffectiveStart(event),location=this.events.getEffectiveLocation(event),end=this.events.getEffectiveEnd(event);
+      if(!start||location?.type!=='room'||location.roomId!==currentLocation.roomId||!isNextEventInWindow(start.getTime(),end?.getTime(),nowMs))return[];
       return[{event,start,location}];
     }).sort((a,b)=>a.start.getTime()-b.start.getTime());
     if(!candidates.length)return{type:'leave-room',text:LEAVE_ROOM_TEXT};
-    return{type:'next-events',events:candidates.map(({event,start,location})=>{
+    let rooms:Record<string,unknown>={};try{rooms=currentSaalscreenData().rooms}catch{/* rooms unknown: names come from the records */}
+    return{type:'next-events',records:candidates.map(({event})=>noticeRecord(event)),rooms,events:candidates.map(({event,start,location})=>{
       const plannedStart=this.events.getPlannedStart(event),plannedEnd=this.events.getPlannedEnd(event),planned=this.events.getPlannedLocation(event),cancelled=this.events.isCancelled(event);
       const room=location?roomLabel(location):'',plannedRoom=planned?roomLabel(planned):'',moved=Boolean(plannedRoom&&plannedRoom!==room),shifted=Boolean(plannedStart&&plannedStart.getTime()!==start.getTime());
       const reason=this.events.getDelayReason(event)?.trim();
@@ -72,7 +86,7 @@ export class PostProgramRoomNoticeController{
   prepare(presentation:PresentationEventLink,now:Date,test?:PostProgramTestOptions){
     if(presentation.presentationId){this.presentationId=presentation.presentationId;if(this.session)this.session.headerColor=postProgramHeaderColor(this.presentationId)}
     if(test?.mode==='test'&&test.scenario==='leave-room')this.pending={type:'leave-room',text:LEAVE_ROOM_TEXT};
-    else if(test?.mode==='test'&&test.scenario.startsWith('next-events'))this.pending={type:'next-events',events:createTestEvents(test.scenario,now)};
+    else if(test?.mode==='test'&&test.scenario.startsWith('next-events')){const events=createTestEvents(test.scenario,now).filter(event=>!event.cancelled&&event.status!=='cancelled');this.pending=events.length?{type:'next-events',events}:{type:'leave-room',text:LEAVE_ROOM_TEXT}}
     else this.pending=this.service.compute(presentation,now);
     return this.pending;
   }

@@ -16913,6 +16913,12 @@
       "context": "BinaryExpression",
       "text": "Predigt",
       "reason": "Default file name for saved transcripts on a German-language PC; the user can change it in the save dialog."
+    },
+    "source.e6a5cc5a3e4d0c4cfbdf.1": {
+      "source": "electron/LocalEmergencyPolicy.ts",
+      "context": "PropertyAccessExpression",
+      "text": "auth:login auth:2fa:verify auth:2fa:cancel auth:restore auth:logout auth:connection auth:local-status auth:local-start\npresentation:list presentation:load presentation:recovery presentation:session-start presentation:mark-clean\ndevice:get window-preferences:get window:toggle-fullscreen window:fullscreen-state window:control platform:appearance\nservice-reminder:show service-reminder:close community:quiz-read community:start community:sermons-read community:saalscreen-extras community:delay-reasons weather-warnings:read external-loop:read external-loop:weather-locations\nannouncements:settings-read announcements:engine-status announcements:indicator-get announcements:cancel announcements:indicator-set\nregional:selection-read spelling:set-language device-settings:osb-read device-settings:banner-position-read device-settings:output-displays-read\nmedia:list media:mark-used media:legacy-list media:cloud-list media:online-list media:online-status media-window:open media-window:close media-window:select media-window:select-audio media-window:select-countdown media-window:select-notice media-window:select-advertising\nradio:metadata-start radio:metadata-stop advertising:read spotify:resolve spotify:open spotify:status\ntranslation-packs:list storage:snapshot history-window:open history-window:close service-context:open slide-export:copy slide-export:save screen-test:export\nremote:get remote:next-get remote:next-ready remote:next-thumbnail remote:share-output-ready remote:share-relay\noutputs:off-air outputs:get-state outputs:get-app-mode outputs:paint-report outputs:preview-paint-report outputs:timings outputs:screen-test-report outputs:screen-test-restore\npowerpoint:thumbnail powerpoint:stop powerpoint:receiver-boot local-slides:status local-slides:cancel local-images:status local-images:discard local-models:status\nupdates:current-version updates:status updates:metadata updates:check updates:download updates:cancel-download updates:previous external:open displays:list",
+      "reason": "List of read-only IPC channel names allowed in local emergency mode; never shown."
     }
   },
   "reviewedTechnicalFiles": {
@@ -16985,8 +16991,8 @@
       "reason": "Manually read in full 2026-10-19: Output animation/clock and CSS reduced-motion media-query tokens only; no operator prose. Any source content change revokes this exact review. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/PostProgramRoomNotice.tsx": {
-      "sha256": "2e9fa55d56008734109bcb7bfe8714f8d10f463aeb76dee841ba16871853e918",
-      "reason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge. 2026-12-22 (0.99.64): room notice after the programme on output slides; fixed German texts (entfällt, Seite, Nächste Seite in, Sek., Uhr) as on the church’s Saalscreen."
+      "sha256": "027c31071ebc705706d5d6a8b19f97b6645b58433f08bf332bbe8a8da29bb774",
+      "reason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge. 2026-12-22 (0.99.64): room notice after the programme on output slides; fixed German texts (entfällt, Seite, Nächste Seite in, Sek., Uhr) as on the church’s Saalscreen. 2026-12-22 (0.99.69): „Ihre nächsten Veranstaltungen“ shows the Saalscreen rows in the notice look; visitor output in German as before."
     },
     "src/CountdownView.tsx": {
       "sha256": "d1f2996e0154840ac173a6fd7ad3eb2e5344b466d0dedd5c3d5d207e2d441a9a",
@@ -17085,8 +17091,8 @@
       "reason": "Reviewed entire module: visitor announcement scroll composition, supplied public content and geometry only. No settings or other operator controls in this module. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/SlideRenderer.tsx": {
-      "sha256": "a2c6a20dcc6d198977336167cdc4e98c6faaa996e17b8b0c17a92a1c54350541",
-      "reason": "Reviewed 0.99.26 additions: typed visitor loop dispatch for sermons and PGB mottos only. Existing visitor content, geometry and media tokens retain their canonical presentation purpose; no operator controls were added here. Reviewed 2026-12-06 diff: only the local SocialNetworksView import and loop dispatch were added; no renderer-owned literal or geometry changed. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. Reviewed 2026-12-07 diff: only the text-runs import, a textDecoration style value and the ImportedTextContent wrapper that renders imported PowerPoint text runs; no operator-visible text was added. Reviewed 2026-12-07 diff: entrance-animation style (withEntrance, keyframe names), cssDropShadow conversion, ImageElement with crop/shape/outline and the vector-image hook; CSS tokens and identifiers only, no operator-visible text. 2026-12-08: Event table design now pages six rows per page instead of scrolling; only paging wiring changed, no new operator text. 2026-12-08b: Notice objects get a coloured text background, donation slide rendering added; no new operator text (visitor slide content and technical CSS only). 2026-12-08c: Song cover falls back to the symbol when the image cannot be loaded; no new text. 2026-12-08d: Default slide font is Inter; no new text. 2026-12-09: dispatch for the communion and service overview visitor slides only. 2026-12-21: typed dispatch of the automatic weather warning slide. 2026-12-21 (0.99.55): overlay elements (CCLI credit) render beside the body fallback; no new text. 2026-12-21 (0.99.56): fill-in blanks and moving backgrounds; no new text. 2026-12-21 (0.99.56): Shazam QR on now-playing, event pages held at the end of a take; no new text. 2026-12-22 (0.99.58): image zoom, crop and darkening of backgrounds; no new text."
+      "sha256": "928377ffce80d636e77e73a8aa674cb65c898e91c4c2504055472062998d94f2",
+      "reason": "Reviewed 0.99.26 additions: typed visitor loop dispatch for sermons and PGB mottos only. Existing visitor content, geometry and media tokens retain their canonical presentation purpose; no operator controls were added here. Reviewed 2026-12-06 diff: only the local SocialNetworksView import and loop dispatch were added; no renderer-owned literal or geometry changed. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. Reviewed 2026-12-07 diff: only the text-runs import, a textDecoration style value and the ImportedTextContent wrapper that renders imported PowerPoint text runs; no operator-visible text was added. Reviewed 2026-12-07 diff: entrance-animation style (withEntrance, keyframe names), cssDropShadow conversion, ImageElement with crop/shape/outline and the vector-image hook; CSS tokens and identifiers only, no operator-visible text. 2026-12-08: Event table design now pages six rows per page instead of scrolling; only paging wiring changed, no new operator text. 2026-12-08b: Notice objects get a coloured text background, donation slide rendering added; no new operator text (visitor slide content and technical CSS only). 2026-12-08c: Song cover falls back to the symbol when the image cannot be loaded; no new text. 2026-12-08d: Default slide font is Inter; no new text. 2026-12-09: dispatch for the communion and service overview visitor slides only. 2026-12-21: typed dispatch of the automatic weather warning slide. 2026-12-21 (0.99.55): overlay elements (CCLI credit) render beside the body fallback; no new text. 2026-12-21 (0.99.56): fill-in blanks and moving backgrounds; no new text. 2026-12-21 (0.99.56): Shazam QR on now-playing, event pages held at the end of a take; no new text. 2026-12-22 (0.99.58): image zoom, crop and darkening of backgrounds; no new text. 2026-12-22 (0.99.69): „Veranstaltungen“ (loop type event, table design) now renders the Saalscreen slide; no new visible texts."
     },
     "src/languageCatalog.ts": {
       "sha256": "f01c17273e48b2e62eabca71cd1a3f7b5c7d7fe69cc0c8a042f5df36006e7a31",
@@ -17341,8 +17347,8 @@
       "reason": "2026-12-22 (0.99.57): spoken delay length in hours and minutes for visitors (German and English speech texts, like the rest of the announcement)."
     },
     "src/community/PostProgramRoomNoticeService.ts": {
-      "sha256": "86ff596c90d0714dd0ff9bfe73a4eae6e4d0c5cc3fac75734de5e1bab52354d5",
-      "reason": "2026-12-22 (0.99.57): actual delay length instead of a fixed +5 in the visitor room notice; German visitor content."
+      "sha256": "fff66b5454151552f3768bc047f6f933448cba0e09091f02557572e3492abbef",
+      "reason": "2026-12-22 (0.99.57): actual delay length instead of a fixed +5 in the visitor room notice; German visitor content. 2026-12-22 (0.99.69): passes the selected raw records and rooms to the Saalscreen rows; no new texts."
     },
     "src/stageLayout.tsx": {
       "sha256": "7026ffad38a1cfca59d6bd96260c09e4ccc5df3de6f64a8a8110d4a4a4de371b",
@@ -17427,6 +17433,18 @@
     "electron/sermonTranscriptWorker.ts": {
       "sha256": "57eeee223128e092b26e66975c158a6b260c167b986d5f73d81cfd58ced3c873",
       "reason": "Utility-process worker for local speech recognition; only protocol tokens."
+    },
+    "src/saalscreen/engine.ts": {
+      "sha256": "1c917784efdde854bc8697be4b5d6bcd8733b6570ff2f68be7ad345dfae94501",
+      "reason": "Reviewed entire module 2026-12-22 (0.99.69): the church's Saalscreen (screen.js v231) ported 1:1 for the visitor \"Veranstaltungen\" slide. Its texts (Datum, Uhrzeit, entfällt, Seite x/y, Nächste Seite in …, auch am …, Veranstaltungsaushänge beachten!) are visitor output in German exactly like the hall screen, independent of the operator language; no operator controls."
+    },
+    "src/saalscreen/SaalscreenSlide.tsx": {
+      "sha256": "5cb4cdf8445f4320a5dd79fde1106196b64387a6f9d261ce47b258b9b78484f2",
+      "reason": "Reviewed entire module 2026-12-22 (0.99.69): host page of the Saalscreen slide (iframe skeleton, CSS, fonts); visitor output in German like the hall screen; no operator controls."
+    },
+    "src/saalscreen/data.ts": {
+      "sha256": "940b2f326b723b2bed1bc81a455ffec4ce98054cea302c7e9d45427af6783c0c",
+      "reason": "Data preparation for the Saalscreen slide; no visible text. Data preparation for the Saalscreen slide and room notice; no visible text."
     }
   }
 }

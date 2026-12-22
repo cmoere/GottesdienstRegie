@@ -639,7 +639,9 @@
     "v9966_20a168b54a4f": "Weitere Gottesdienste am selben Tag",
     "v9966_55d61d71a837": "Wie in Proclaim: Nach dem Nachprogramm beginnt vor der nächsten Zeit automatisch wieder das Vorprogramm.",
     "v9966_70dcb41ba4ac": "Weitere Servicezeit {value1}",
-    "v9966_b367c070c857": "Weitere Zeit hinzufügen"
+    "v9966_b367c070c857": "Weitere Zeit hinzufügen",
+    "v9969_d425d5e9adeb": "Zeilen wie beim Saalscreen, nur eine Seite ohne Seitenwechsel: Veranstaltungen in diesem Raum in den nächsten 120 Minuten oder seit höchstens 15 Minuten begonnen; entfallene und bald endende nie.",
+    "v9969_e2611c6fb0ed": "Zurückschalten geht jederzeit, Weiterschalten erst nach einer Minute. Kommt die Folie wieder, beginnt die Minute von vorn."
   },
   "native": {},
   "en": {
@@ -1282,7 +1284,9 @@
     "v9966_20a168b54a4f": "Further services on the same day",
     "v9966_55d61d71a837": "As in Proclaim: after the post-service loop, the pre-service loop starts again automatically before the next time.",
     "v9966_70dcb41ba4ac": "Further service time {value1}",
-    "v9966_b367c070c857": "Add another time"
+    "v9966_b367c070c857": "Add another time",
+    "v9969_d425d5e9adeb": "Rows like on the Saalscreen, one page without page changes: events in this room within the next 120 minutes or begun at most 15 minutes ago; never cancelled ones or ones about to end.",
+    "v9969_e2611c6fb0ed": "Going back is always possible, going on only after one minute. When the slide comes back, the minute starts again."
   },
   "documentation": {
     "helpTitle": "Lokale KI: Modelle, Gestaltung und Bilder",

@@ -2,6 +2,7 @@ import {eventSlideItems,normalizeEventSlideSettings} from './dynamicEventSlide';
 import {eventTextWidth,paginateReducedMotionEvents} from './eventPagination';
 import {prepareEventScrollPlan} from './eventScroll';
 import {EVENT_TABLE_TITLE_WIDTH,eventOverviewTitleWidth} from './autoSlideLayout';
+import {SAALSCREEN_PAGE_MS,saalscreenPages} from './saalscreen/data';
 export const EVENT_TABLE_ROWS_PER_PAGE=6,EVENT_TABLE_PAGE_MS=30000;
 export function prepareEventOverview(properties:Record<string,unknown>){
  const items=eventSlideItems(properties),{design}=normalizeEventSlideSettings(properties);
@@ -12,6 +13,8 @@ export function prepareEventOverview(properties:Record<string,unknown>){
   const pageDurationMs=Math.max(EVENT_TABLE_PAGE_MS,Math.ceil((Math.max(0,...items.map(overflow))/35*1000+10000)/1000)*1000);
   const pages=Math.max(1,Math.ceil(items.length/EVENT_TABLE_ROWS_PER_PAGE));
   const plan=prepareEventScrollPlan({contentHeight:0,viewportHeight:700});
+  // „Veranstaltungen“ and „Nächste Termine“ are the Saalscreen: it measures its own pages (35 s each) like the real screen.
+  if(properties.loopType==='event'||properties.loopType==='nextEvents')return {items,plan,pageDurationMs:SAALSCREEN_PAGE_MS,minDurationMs:Math.max(SAALSCREEN_PAGE_MS,saalscreenPages()*SAALSCREEN_PAGE_MS)};
   return {items,plan,pageDurationMs,minDurationMs:Math.max(plan.minDurationMs,pages*pageDurationMs)};
  }
  const columns=design==='cards'||design==='poster'?2:1;

@@ -26,7 +26,7 @@ describe('PostProgramRoomNoticeService',()=>{
     const snapshot=controller.beginTransition()!;
     expect(snapshot.pages).toHaveLength(1);expect(snapshot.pages?.[0]).toHaveLength(20);
     expect(snapshot.scrollPlan?.distance).toBeCloseTo(1265.424);
-    expect(snapshot.minDurationMs).toBeGreaterThan(60000);
+    expect(snapshot.minDurationMs).toBe(60000);
     events.remove('event 19');controller.prepare({linkedEventKey:'current'},now);
     expect(controller.current()).toBe(snapshot);expect(controller.current()?.pages?.[0]).toHaveLength(20);
   });
@@ -35,20 +35,20 @@ describe('PostProgramRoomNoticeService',()=>{
     const prepared=preparePostEventPresentation([{id:'long',title,room,start:now.toISOString()}]);
     expect(prepared.reducedMotionPages.flat().map(row=>row.title.replace(/\n/g,'')).join('')).toBe(title);
     expect(prepared.reducedMotionPages.flat().map(row=>row.room.replace(/\n/g,'')).join('')).toBe(room);
-    expect(prepared.minDurationMs).toBeGreaterThanOrEqual(prepared.reducedMotionPages.length*12000);
+    expect(prepared.minDurationMs).toBe(60000);
   });
   it('compares Firebase wall-clock values with the local trusted app clock',()=>{
     const localNow=new Date(2026,9,4,10,0,0);
     expect(service([event('current','09:00'),event('next','10:30')]).compute({linkedEventKey:'current'},localNow)).toMatchObject({type:'next-events',events:[{id:'next',start:new Date(2026,9,4,10,30).toISOString()}]});
   });
 
-  it('selects the earliest event in the same effective room within the inclusive 61 minute window',()=>{
-    const result=service([event('current','09:00'),event('later','11:01'),event('next','10:30')]).compute({linkedEventKey:'current'},now);
-    expect(result).toMatchObject({type:'next-events',events:[{id:'next',title:'next',room:'Gemeindesaal'},{id:'later'}]});
+  it('lists events in the same effective room starting within 120 minutes or begun at most 15 minutes ago, earliest first',()=>{
+    const result=service([event('current','09:00'),event('later','12:00'),event('next','10:30'),event('running','09:46')]).compute({linkedEventKey:'current'},now);
+    expect(result).toMatchObject({type:'next-events',events:[{id:'running'},{id:'next',title:'next',room:'Gemeindesaal'},{id:'later'}]});
   });
 
-  it('excludes now, after 61 minutes, current, cancelled and trashed candidates',()=>{
-    const events=[event('current','09:00'),event('now','10:00'),event('after','11:02'),event('cancelled','10:20',{cancelled:true}),event('trash','10:25',{trash:true})];
+  it('excludes events begun more than 15 minutes ago, ending within 5 minutes, after 120 minutes, current, cancelled and trashed',()=>{
+    const events=[event('current','09:00'),event('begun','09:44'),event('ending','09:50',{ende_uhrzeit:'10:04'}),event('after','12:01'),event('cancelled','10:20',{cancelled:true}),event('trash','10:25',{trash:true})];
     expect(service(events).compute({linkedEventKey:'current'},now)).toEqual({type:'leave-room',text:'Wir bitten alle Besucher, den Raum zu verlassen.'});
   });
 

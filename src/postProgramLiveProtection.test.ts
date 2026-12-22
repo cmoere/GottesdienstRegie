@@ -17,9 +17,9 @@ beforeEach(()=>{
 });
 afterEach(()=>{usePresentation.getState().setOnAir(false);useLiveOutputPreview.setState({slide:null});vi.useRealTimers()});
 const target=()=>usePresentation.getState().items.find(i=>i.title==='Danach')!;
-it('blocks direct takes, NEXT and PREV during the first 60 seconds',()=>{
+it('blocks direct takes and NEXT during the first 60 seconds',()=>{
  const item=target();
- for(const navigate of [()=>usePresentation.getState().goLive(item.id,item.slides[0].id),()=>usePresentation.getState().nextLive(),()=>usePresentation.getState().previousLive()]){
+ for(const navigate of [()=>usePresentation.getState().goLive(item.id,item.slides[0].id),()=>usePresentation.getState().nextLive()]){
   navigate();expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_SYSTEM_ID);
  }
  vi.advanceTimersByTime(60099);
@@ -96,4 +96,19 @@ it('cannot be skipped in the test mode either',()=>{
  const item=target();usePresentation.getState().nextLive();usePresentation.getState().goLive(item.id,item.slides[0].id);
  expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_SYSTEM_ID);
  vi.advanceTimersByTime(90100);usePresentation.getState().goLive(item.id,item.slides[0].id);expect(usePresentation.getState().liveItemId).toBe(item.id);
+});
+
+it('always allows going back, and the notice starts its minute again when it returns',()=>{
+ usePresentation.getState().addItem('content',{title:'Segen',section:'GOTTESDIENST',sectionId:'service',body:'Segen'});
+ const blessing=usePresentation.getState().items.find(i=>i.title==='Segen')!;
+ vi.advanceTimersByTime(20000);
+ usePresentation.getState().goLive(blessing.id,blessing.slides[0].id);
+ expect(usePresentation.getState().liveItemId).toBe(blessing.id);
+ const notice=usePresentation.getState().items.find(i=>i.id===POST_PROGRAM_SYSTEM_ID)!;
+ usePresentation.getState().goLive(notice.id,notice.slides[0].id);
+ expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_SYSTEM_ID);
+ expect(liveProtectionRemainingMs(usePresentation.getState())).toBeGreaterThan(59000);
+ vi.advanceTimersByTime(45000);
+ const item=target();usePresentation.getState().goLive(item.id,item.slides[0].id);
+ expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_SYSTEM_ID);
 });

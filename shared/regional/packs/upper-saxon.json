@@ -3762,7 +3762,9 @@
     "v9966_20a168b54a4f": "Weitere Gottesdienste am selben Tag",
     "v9966_55d61d71a837": "Wie in Proclaim: Nach dem Nachprogramm beginnt vor der nächsten Zeit automatisch wieder das Vorprogramm.",
     "v9966_70dcb41ba4ac": "Weitere Servicezeit {value1}",
-    "v9966_b367c070c857": "Weitere Zeit hinzufügen"
+    "v9966_b367c070c857": "Weitere Zeit hinzufügen",
+    "v9969_d425d5e9adeb": "Zeilen wie beim Saalscreen, nur eine Seite ohne Seitenwechsel: Veranstaltungen in diesem Raum in den nächsten 120 Minuten oder seit höchstens 15 Minuten begonnen; entfallene und bald endende nie.",
+    "v9969_e2611c6fb0ed": "Zurückschalten geht jederzeit, Weiterschalten erst nach einer Minute. Kommt die Folie wieder, beginnt die Minute von vorn."
   },
   "native": {
     "updateAvailableTitle": "Neie Version is da",

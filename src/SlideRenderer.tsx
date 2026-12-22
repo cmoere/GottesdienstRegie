@@ -19,6 +19,7 @@ import {paginateReducedMotionEvents} from './eventPagination';
 import {EventScrollViewport,useEventPresentationClock} from './EventScrollViewport';
 import {prepareEventOverview,EVENT_TABLE_ROWS_PER_PAGE,EVENT_TABLE_PAGE_MS} from './eventOverviewPresentation';
 import {EventOverviewTable} from './EventOverviewTable';
+import {SaalscreenSlide} from './saalscreen/SaalscreenSlide';
 import {prepareAnnouncementPages} from './announcementDesign';
 import {buildAnnouncementSlide} from './announcementLive';
 import {announcementSettings} from './announcementSettings';
@@ -356,7 +357,7 @@ function RenderElement({
     if (loopType === "nowPlaying")
       return <NowPlayingLoopElement style={style} properties={properties} />;
     if (loopType === "event" || loopType === "nextEvents" || loopType === "today")
-      return <EventLoopElement style={style} properties={properties} live={mode==='live'||mode==='mirror'} />;
+      return <EventLoopElement style={style} properties={properties} live={mode==='live'||mode==='mirror'} staticPreview={mode==='thumbnail'||mode==='editor'} />;
     return (
       <div
         className="slide-renderer-element loop-surface"
@@ -552,7 +553,15 @@ function RenderElement({
   );
 }
 
-function EventLoopElement({
+/** „Veranstaltungen“ and „Nächste Termine“ in the table design = the Saalscreen 1:1; other designs and loops keep their own layouts. */
+function EventLoopElement({style,properties,live=false,staticPreview=false}:{style:CSSProperties;properties:Record<string,string|number|boolean>;live?:boolean;staticPreview?:boolean}){
+  const [reducedMotion,setReducedMotion]=useState(()=>window.matchMedia?.("(prefers-reduced-motion: reduce)").matches??false);
+  useEffect(()=>{const query=window.matchMedia?.("(prefers-reduced-motion: reduce)");const update=()=>setReducedMotion(query?.matches??false);query?.addEventListener("change",update);return()=>query?.removeEventListener("change",update)},[]);
+  if((properties.loopType==='event'||properties.loopType==='nextEvents')&&normalizeEventSlideSettings(properties).design==='table')return <div className="slide-renderer-element loop-surface event-loop-surface event-design-saalscreen" style={{...style,background:'#ffffff',color:'#000000',overflow:'hidden'}}><SaalscreenSlide properties={properties} live={live} staticPreview={staticPreview} reduced={reducedMotion}/></div>;
+  return <EventListLoopElement style={style} properties={properties} live={live}/>;
+}
+
+function EventListLoopElement({
   style,
   properties,
   live=false,

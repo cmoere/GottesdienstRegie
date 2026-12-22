@@ -4,9 +4,9 @@ import {RoomService} from './RoomService';
 import {PostProgramRoomNoticeService,PostProgramRoomNoticeController} from './PostProgramRoomNoticeService';
 const now=new Date(2026,9,4,10,0);
 const event=(id:string,time:string,extra={})=>({eventKey:id,titel:id,start_datum:'2026-10-04',start_uhrzeit:time,ende_datum:'2026-10-04',ende_uhrzeit:'13:00',veranstaltungsort:'raum',raum:'saal',...extra} as ChurchEvent);
-function setup(){const events=new EventService([event('current','09:00'),event('second','11:01'),event('first','10:30',{sichtbar:false}),event('tooLate','11:02'),event('cancelled','10:10',{cancelled:true})],new RoomService({saal:{name:'Saal',floor:'EG'}}));return{events,service:new PostProgramRoomNoticeService(events)}}
+function setup(){const events=new EventService([event('current','09:00'),event('second','11:01'),event('first','10:30',{sichtbar:false}),event('tooLate','12:01'),event('cancelled','10:10',{cancelled:true})],new RoomService({saal:{name:'Saal',floor:'EG'}}));return{events,service:new PostProgramRoomNoticeService(events)}}
 describe('v75 postprogram session',()=>{
- it('includes all chronological matches through exactly 61 minutes',()=>{
+ it('includes all chronological matches within the next 120 minutes',()=>{
   const {service}=setup();expect(service.compute({linkedEventKey:'current'},now)).toMatchObject({type:'next-events',events:[{id:'first',room:'Saal'},{id:'second'}]});
  });
  it('shows the requested leave-room fallback when the linked event is missing',()=>{
