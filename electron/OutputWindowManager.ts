@@ -69,6 +69,10 @@ export class OutputWindowManager{
   setBanner(banner:BannerOutputState|null){this.update('main',{banner});return true}
   setServiceDelay(serviceDelay:ServiceDelaySnapshot|null){this.update('main',{serviceDelay});return true}
   setWeatherWarnings(weatherWarnings:WeatherWarningState|null){this.update('main',{weatherWarnings});return true}
+  setStageMessage(stageMessage:{revision:number;text:string;sentAtMs:number}|null){this.update('stage',{stageMessage});return true}
+  private lobbyProgram=false;
+  /** A second presentation on the LOBBY output (e.g. children's room); null hands LOBBY back to the main programme. */
+  setLobbyProgram(slide:unknown|null){if(slide===null){this.lobbyProgram=false;this.update('lobby',{slide:this.states.get('main')?.slide??null});return true}this.lobbyProgram=true;this.update('lobby',{slide});return Boolean(this.outputs.get('lobby')&&!this.outputs.get('lobby')!.window.isDestroyed())}
   setAnnotations(annotations:import('../shared/liveAnnotations').AnnotationState|null){for(const role of outputRoles)this.update(role,{annotations});return true}
   getAppMode(){return {...this.appMode}}
   private watchingScreens=false;
@@ -147,10 +151,10 @@ export class OutputWindowManager{
     for(const {window,role,displayId} of this.outputs.values())if(!window.isDestroyed()){window.showInactive();placeOnDisplay(window,displayId);this.status(role,'ready')}
     return true;
   }
-  send(payload:unknown){for(const role of outputRoles)this.update(role,{slide:payload})}
+  send(payload:unknown){for(const role of outputRoles)if(role!=='lobby'||!this.lobbyProgram)this.update(role,{slide:payload})}
   sendTo(role:OutputRole,payload:unknown){if(!outputRoles.includes(role))return false;this.update(role,{slide:payload});return Boolean(this.outputs.get(role)&&!this.outputs.get(role)!.window.isDestroyed())}
   sendQuick(roles:OutputRole[],payload:unknown){const value=payload as {type?:string;startedAtMs?:number}|null;const quick=value?.type==='countdown'&&!Number.isFinite(value.startedAtMs)?{...value,startedAtMs:Date.now()}:payload;for(const role of roles)if(outputRoles.includes(role))this.update(role,{quick});return true}
-  setAppMode(state:AppModeState){this.appMode={...state};for(const role of outputRoles)this.update(role,{appMode:this.appMode});for(const {window} of this.outputs.values())if(!window.isDestroyed())window.webContents.send('outputs:app-mode',this.appMode);return true}
+  setAppMode(state:AppModeState){this.appMode={...state};if(!state.onAir)this.lobbyProgram=false;for(const role of outputRoles)this.update(role,{appMode:this.appMode});for(const {window} of this.outputs.values())if(!window.isDestroyed())window.webContents.send('outputs:app-mode',this.appMode);return true}
   async stop(){this.update('main',{serviceDelay:null});const pending=this.pendingMain;this.pendingMain=undefined;if(pending&&!pending.window.isDestroyed())pending.window.close();for(const {window} of this.outputs.values())if(!window.isDestroyed())window.close();this.outputs.clear();this.timingHistory.clear();this.previewReceipt=undefined;this.previewDeliveryRevision=undefined;return true}
   isActive(){return [...this.outputs.values()].some(entry=>!entry.window.isDestroyed())}
   handleRemoved(displayId:number){for(const [role,entry] of this.outputs)if(entry.displayId===displayId){if(!entry.window.isDestroyed())entry.window.close();this.outputs.delete(role);this.status(role,'missing')}}

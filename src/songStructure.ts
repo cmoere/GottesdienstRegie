@@ -85,6 +85,29 @@ export function transposeChords(text: string, from: string, to: string) {
   });
 }
 
+const NOTES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const FLAT:Record<string,string>={Db:'C#',Eb:'D#',Gb:'F#',Ab:'G#',Bb:'A#',Cb:'B',Fb:'E'};
+/** Moves every chord (in brackets or written plainly) by a number of semitones, e.g. for a band playing with capo. */
+export function transposeChordLine(line:string,semitones:number){
+  const shift=((Math.round(semitones)%12)+12)%12;if(!shift)return line;
+  const move=(note:string)=>{const index=NOTES.indexOf(FLAT[note]??note);return index<0?note:NOTES[(index+shift)%12]};
+  return line.replace(/(^|[\s\[(|/])([A-G](?:#|b)?)(?=(?:m|maj|min|dim|aug|sus|add|\d|\/|\]|\)|\s|$|[#b+°ø-]))/g,(_whole,lead:string,note:string)=>lead+move(note));
+}
+/** Chord lines for the stage. The chord text may be split into blocks headed by the section name ("Refrain:");
+ *  then each page of a section gets the matching lines. Without headings the lines follow the slide lines. */
+export function stageChordRowsForSlide(item:{slides:Slide[];metadata:Record<string,unknown>},slide:Slide,semitones=0):StageChordRow[]{
+  const text=String(item.metadata.chords??'').replace(/\r\n?/g,'\n'),blocks=new Map<string,string[]>();let current:string[]|null=null;
+  for(const raw of text.split('\n')){const line=raw.trim(),heading=/^([^\[\]]{1,40}):$/.exec(line);if(heading){current=[];blocks.set(heading[1].trim().toLowerCase(),current);continue}if(current&&line)current.push(line)}
+  const clean=(line:string)=>transposeChordLine(line,semitones).replace(/\[([^\]]+)\]/g,'$1 ').replace(/\s+/g,' ').trim();
+  const block=blocks.get((slide.title||'').trim().toLowerCase());
+  if(!block)return stageChordRows(slide.body,text.split('\n').filter(line=>!/^[^\[\]]{1,40}:$/.test(line.trim())).join('\n')).map(row=>({...row,chords:clean(row.chords)}));
+  // Pages of the same section before this one use up the first chord lines of the block.
+  const enabled=item.slides.filter(entry=>entry.enabled!==false),index=enabled.findIndex(entry=>entry.id===slide.id);let offset=0;
+  for(let i=index-1;i>=0&&enabled[i].title===slide.title;i--)offset+=enabled[i].body.split(/\r?\n/).filter(line=>line.trim()).length;
+  const lyrics=slide.body.split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
+  return lyrics.map((line,position)=>({lyrics:line,chords:clean(block[offset+position]??'')}));
+}
+
 export type SongSectionKind='verse'|'chorus'|'prechorus'|'bridge'|'intro'|'outro'|'tag'|'other';
 /** Section kind from its label (German and English names, short forms like V1, C, B). */
 export function songSectionKind(label:string):SongSectionKind{
@@ -122,4 +145,25 @@ export function parseLyricSheet(text:string):ParsedLyricSheet{
     sections.push({key,label:block.label,body});order.push(key);
   }
   return{sections:sections.filter(section=>section.body.trim()),order:order.filter(key=>sections.some(section=>section.key===key&&section.body.trim()))};
+}
+
+const KIND_TOKENS:Record<string,SongSectionKind>={V:'verse',S:'verse',C:'chorus',R:'chorus',K:'chorus',PC:'prechorus',VR:'prechorus',B:'bridge',I:'intro',O:'outro',E:'outro',T:'tag'};
+/** Short code of a section in its arrangement, e.g. V1, V2, C, B. */
+export function sectionShortcut(structure:SongStructure,sectionId:string){
+  const section=structure.sections.find(entry=>entry.id===sectionId);if(!section)return '?';
+  const kind=songSectionKind(section.label),same=structure.sections.filter(entry=>songSectionKind(entry.label)===kind),prefix=Object.entries(KIND_TOKENS).find(([,value])=>value===kind)?.[0]??'X';
+  if(kind==='other')return shortSection(section.label).replace(/\s+/g,'').slice(0,4)||'X';
+  return same.length>1?`${prefix}${same.indexOf(section)+1}`:prefix;
+}
+/** Arrangement from short codes such as "V1 C V2 C B C C" (German "S1 R S2 R" works too). Returns the unknown codes. */
+export function orderFromShortcuts(structure:SongStructure,text:string):{order:string[];unknown:string[]}{
+  const order:string[]=[],unknown:string[]=[];
+  for(const raw of text.toUpperCase().split(/[\s,;]+/).filter(Boolean)){
+    const match=/^(PC|VR|[VSCRKBIOET])(\d{0,2})$/.exec(raw),byCode=structure.sections.find(section=>sectionShortcut(structure,section.id).toUpperCase()===raw);
+    if(byCode){order.push(byCode.id);continue}
+    if(!match){unknown.push(raw);continue}
+    const kind=KIND_TOKENS[match[1]],same=structure.sections.filter(section=>songSectionKind(section.label)===kind),index=match[2]?Number(match[2])-1:0,section=same[index];
+    if(section)order.push(section.id);else unknown.push(raw);
+  }
+  return{order,unknown};
 }

@@ -744,9 +744,10 @@ export const SlideRenderer=memo(function SlideRenderer({
           filter: slide.backgroundBlur
             ? `blur(${slide.backgroundBlur}px)`
             : undefined,
-          transform: `rotate(${slide.backgroundRotation ?? 0}deg) scale(${slide.backgroundBlur ? 1.06 : 1})`,
+          transform: `rotate(${slide.backgroundRotation ?? 0}deg) scale(${(slide.backgroundBlur ? 1.06 : 1)*Math.max(1,Math.min(3,(slide.backgroundZoom??100)/100))})${slide.backgroundOffsetX||slide.backgroundOffsetY?` translate(${Math.max(-50,Math.min(50,slide.backgroundOffsetX??0))}%,${Math.max(-50,Math.min(50,slide.backgroundOffsetY??0))}%)`:''}`,
         }}
       />
+      {slide.backgroundImage&&Number(slide.backgroundDarken)>0&&<div className="slide-background-darken" aria-hidden="true" style={{position:"absolute",inset:0,zIndex:0,background:"#000",opacity:Math.max(0,Math.min(.85,Number(slide.backgroundDarken))),pointerEvents:"none"}}/>}
       {slide.motionBackground&&!slide.backgroundImage&&<MotionBackground id={slide.motionBackground} still={mode==='thumbnail'||mode==='editor'}/>}
       {hasVisibleElements ? (
         slide.elements

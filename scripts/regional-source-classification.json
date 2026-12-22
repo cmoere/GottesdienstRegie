@@ -16607,6 +16607,42 @@
       "context": "ArrayLiteralExpression",
       "text": "QR-Code zu Shazam anzeigen (nur wenn Shazam den Song kennt)",
       "reason": "2026-12-21 (0.99.56): Same property-toggle table rendered through tx(label); German/English template v9956b."
+    },
+    "source.2162f3aa1f04d55f5799.1": {
+      "source": "src/FileMenu.tsx",
+      "context": "CallExpression",
+      "text": "Gottesdienst-Bericht {expression1} {expression2}",
+      "reason": "Suggested PDF file name built from date and title; the save dialog lets the user change it."
+    },
+    "source.6be0e27bb2585056e459.2": {
+      "source": "src/ProductionWorkspace.tsx",
+      "context": "BinaryExpression",
+      "text": "Enter",
+      "reason": "Keyboard key name compared in a handler; never shown."
+    },
+    "source.4dd1808922d9f057146d.1": {
+      "source": "src/ProductionWorkspace.tsx",
+      "context": "jsx-attribute:placeholder",
+      "text": "V1 C V2 C B C",
+      "reason": "Example of song short codes (V = verse, C = chorus, B = bridge); same codes in every language."
+    },
+    "source.1648e0df0189d2b2b765.1": {
+      "source": "src/ProductionWorkspace.tsx",
+      "context": "ArrowFunction",
+      "text": "{expression1} = {expression2}",
+      "reason": "Joins a short code and a section label from the song; no fixed text."
+    },
+    "source.2ca06f0fb529f4e87a1a.1": {
+      "source": "src/songTranslation.ts",
+      "context": "property:label",
+      "text": "Zweite Sprache kleiner darunter",
+      "reason": "2026-12-22 (0.99.58): translation mode label rendered through tx(mode.label); template v9958."
+    },
+    "source.cfb248d83780988f769f.1": {
+      "source": "electron/main.ts",
+      "context": "property:pageSize",
+      "text": "A4",
+      "reason": "Paper format name passed to Chromium printToPDF; never shown."
     }
   },
   "reviewedTechnicalFiles": {
@@ -16779,8 +16815,8 @@
       "reason": "Reviewed entire module: visitor announcement scroll composition, supplied public content and geometry only. No settings or other operator controls in this module. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/SlideRenderer.tsx": {
-      "sha256": "1e154ba2b3d697b92c6872626d7c5f91f530a27ed2c4f419c34be1ae846814fd",
-      "reason": "Reviewed 0.99.26 additions: typed visitor loop dispatch for sermons and PGB mottos only. Existing visitor content, geometry and media tokens retain their canonical presentation purpose; no operator controls were added here. Reviewed 2026-12-06 diff: only the local SocialNetworksView import and loop dispatch were added; no renderer-owned literal or geometry changed. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. Reviewed 2026-12-07 diff: only the text-runs import, a textDecoration style value and the ImportedTextContent wrapper that renders imported PowerPoint text runs; no operator-visible text was added. Reviewed 2026-12-07 diff: entrance-animation style (withEntrance, keyframe names), cssDropShadow conversion, ImageElement with crop/shape/outline and the vector-image hook; CSS tokens and identifiers only, no operator-visible text. 2026-12-08: Event table design now pages six rows per page instead of scrolling; only paging wiring changed, no new operator text. 2026-12-08b: Notice objects get a coloured text background, donation slide rendering added; no new operator text (visitor slide content and technical CSS only). 2026-12-08c: Song cover falls back to the symbol when the image cannot be loaded; no new text. 2026-12-08d: Default slide font is Inter; no new text. 2026-12-09: dispatch for the communion and service overview visitor slides only. 2026-12-21: typed dispatch of the automatic weather warning slide. 2026-12-21 (0.99.55): overlay elements (CCLI credit) render beside the body fallback; no new text. 2026-12-21 (0.99.56): fill-in blanks and moving backgrounds; no new text. 2026-12-21 (0.99.56): Shazam QR on now-playing, event pages held at the end of a take; no new text."
+      "sha256": "a2c6a20dcc6d198977336167cdc4e98c6faaa996e17b8b0c17a92a1c54350541",
+      "reason": "Reviewed 0.99.26 additions: typed visitor loop dispatch for sermons and PGB mottos only. Existing visitor content, geometry and media tokens retain their canonical presentation purpose; no operator controls were added here. Reviewed 2026-12-06 diff: only the local SocialNetworksView import and loop dispatch were added; no renderer-owned literal or geometry changed. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. Reviewed 2026-12-07 diff: only the text-runs import, a textDecoration style value and the ImportedTextContent wrapper that renders imported PowerPoint text runs; no operator-visible text was added. Reviewed 2026-12-07 diff: entrance-animation style (withEntrance, keyframe names), cssDropShadow conversion, ImageElement with crop/shape/outline and the vector-image hook; CSS tokens and identifiers only, no operator-visible text. 2026-12-08: Event table design now pages six rows per page instead of scrolling; only paging wiring changed, no new operator text. 2026-12-08b: Notice objects get a coloured text background, donation slide rendering added; no new operator text (visitor slide content and technical CSS only). 2026-12-08c: Song cover falls back to the symbol when the image cannot be loaded; no new text. 2026-12-08d: Default slide font is Inter; no new text. 2026-12-09: dispatch for the communion and service overview visitor slides only. 2026-12-21: typed dispatch of the automatic weather warning slide. 2026-12-21 (0.99.55): overlay elements (CCLI credit) render beside the body fallback; no new text. 2026-12-21 (0.99.56): fill-in blanks and moving backgrounds; no new text. 2026-12-21 (0.99.56): Shazam QR on now-playing, event pages held at the end of a take; no new text. 2026-12-22 (0.99.58): image zoom, crop and darkening of backgrounds; no new text."
     },
     "src/languageCatalog.ts": {
       "sha256": "f01c17273e48b2e62eabca71cd1a3f7b5c7d7fe69cc0c8a042f5df36006e7a31",
@@ -17037,6 +17073,42 @@
     "src/community/PostProgramRoomNoticeService.ts": {
       "sha256": "86ff596c90d0714dd0ff9bfe73a4eae6e4d0c5cc3fac75734de5e1bab52354d5",
       "reason": "2026-12-22 (0.99.57): actual delay length instead of a fixed +5 in the visitor room notice; German visitor content."
+    },
+    "src/stageLayout.tsx": {
+      "sha256": "7026ffad38a1cfca59d6bd96260c09e4ccc5df3de6f64a8a8110d4a4a4de371b",
+      "reason": "2026-12-22 (0.99.58): stage display; block labels are bilingual (DE/EN) and chosen by the operator language sent with the stage packet; operator texts go through tx()."
+    },
+    "src/MediaLibraryDialog.tsx": {
+      "sha256": "ce781bb060beceaed85bc4c1e4ee7c2366188c8de16172fc44f545add21285cd",
+      "reason": "2026-12-22 (0.99.58): media library dialog; season names and colours come from shared/churchYear.ts and are shown through tx() with v9958 templates."
+    },
+    "src/mediaLibrary.ts": {
+      "sha256": "509f0661f2c9df319f964e6e037dba0410b21f1b4fa3a16c8614a6077622d8bc",
+      "reason": "Generated SVG backgrounds (markup, colours) and reference names of the media library; the dialog shows its own translated labels."
+    },
+    "src/bible/passages.ts": {
+      "sha256": "92584b5af14a4432cc2d55482848b672e2420f2ba05c38dfca69b16f15f36df3",
+      "reason": "Bible reference parsing and splitting: regular expressions and the reference label built from the official German book name (visitor content)."
+    },
+    "src/bible/BiblePassageDialog.tsx": {
+      "sha256": "8f0bde214218f249efb1a3e234d68b6348a95cdeef45c883364466f190b0de07",
+      "reason": "2026-12-22 (0.99.58): Bible passage dialog; operator texts through tx(), keys and slide titles built from the reference."
+    },
+    "src/bible/BibleReferenceChips.tsx": {
+      "sha256": "4d63033d3d8b5594ad5ba4a523fa8da87eb9978e9fc6add33a95fee83edc8e09",
+      "reason": "2026-12-22 (0.99.58): chips for references found in the text; operator texts through tx()."
+    },
+    "src/secondProgram.tsx": {
+      "sha256": "cd3de0570d265c2cb3e1c12f8d6c71ecd1b80c15f127e8eec327ba4b4d743143",
+      "reason": "2026-12-22 (0.99.58): second presentation on LOBBY; operator texts through tx(), item types and ids only otherwise."
+    },
+    "src/songTimings.tsx": {
+      "sha256": "b3cbb95c12a61ddffd71470bf5af0635a6b95398c647639148e6943268a024d0",
+      "reason": "2026-12-22 (0.99.58): song text timings; operator texts through tx(), number formats only otherwise."
+    },
+    "src/serviceReport.ts": {
+      "sha256": "e9ae95ce3d525fffeb45f09775c90d2e152b30ad7e75aff9e65277ece9682a02",
+      "reason": "Service report for the church leadership: a German document (like printed orders of service); HTML/CSS markup is technical."
     }
   }
 }

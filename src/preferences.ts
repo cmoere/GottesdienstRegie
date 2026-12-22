@@ -82,6 +82,9 @@ export interface PreferencesState {
   /** Visitors read along on their phones in the church Wi-Fi (off by default). */
   followAlongEnabled?:boolean;
   lowerThirds?:import('./lowerThird').LowerThirdSettings;
+  /** Stage display built from blocks (see stageLayout.tsx). */
+  stageLayout?:import('./stageLayout').StageLayout;
+  setStageLayout:(value:import('./stageLayout').StageLayout)=>void;
   setLowerThirds:(value:import('./lowerThird').LowerThirdSettings)=>void;
   setFollowAlongEnabled:(value:boolean)=>void;
   setCcli:(patch:Partial<import('./songCcli').CcliSettings>)=>void;
@@ -216,6 +219,7 @@ export const usePreferences=create<PreferencesState>()(persist(set=>({
   weatherWarningsEnabled:true,
   setFollowAlongEnabled:followAlongEnabled=>set({followAlongEnabled}),
   setLowerThirds:lowerThirds=>set({lowerThirds}),
+  setStageLayout:stageLayout=>set({stageLayout}),
   setCcli:patch=>set(state=>({ccli:{...defaultCcliSettings,...state.ccli,...patch}})),
   setWeatherWarningsEnabled:weatherWarningsEnabled=>set({weatherWarningsEnabled}),
   setWeatherWarningsEnglish:weatherWarningsEnglish=>set({weatherWarningsEnglish}),

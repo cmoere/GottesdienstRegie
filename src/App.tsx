@@ -217,6 +217,12 @@ import {withCcliCredit} from './songCcli';
 import {withClozeReveal} from './cloze';
 import {expandBibleReference,expandBibleReferencesInText} from '../shared/bibleBooks';
 import {LowerThirdOverlay,LowerThirdSettingsPanel,lowerThirdFor} from './lowerThird';
+import {BiblePassageDialog} from './bible/BiblePassageDialog';
+import {createBibleItem} from './bible/createBibleItem';
+import {SongTimingController} from './songTimings';
+import {ServiceLogController} from './serviceReport';
+import {SecondProgramButton,SecondProgramController} from './secondProgram';
+import {buildStagePacket,readStageLayout,readStagePacket,StageLayoutSettings,StageMessageButton,StageView,type StageMessage} from './stageLayout';
 import {CcliSettingsPanel} from './CcliSettingsPanel';
 import {FollowAlongController,FollowAlongSettings} from './followAlong';
 import {AnnouncementSettings} from './announcements/AnnouncementSettings';
@@ -1573,6 +1579,7 @@ export function AddPopover({
     sectionIsLoopTarget = ["pre", "post", "preLoop", "postLoop"].includes(sectionId),
     loopAvailable = sectionCanHostLoop || sectionIsLoopTarget,
     [quizOpen, setQuizOpen] = useState(false),
+    [biblePassageOpen, setBiblePassageOpen] = useState(false),
     popoverRef = useRef<HTMLDivElement>(null);
   useEffect(()=>{if(aiOpen)return;const onPointer=(event:PointerEvent)=>{if(!popoverRef.current?.contains(event.target as Node))close()};window.addEventListener('pointerdown',onPointer);return()=>window.removeEventListener('pointerdown',onPointer)},[close,aiOpen]);
   const options: {
@@ -1924,28 +1931,7 @@ export function AddPopover({
     close();
   }
   function addBible() {
-    const reference = prompt(tx("Bibelstelle"), "Johannes 3,16–18");
-    if (!reference) return;
-    const text = prompt(
-      tx("Bibeltext"),
-      "Denn also hat Gott die Welt geliebt, dass er seinen eingeborenen Sohn gab, auf dass alle, die an ihn glauben, nicht verloren werden, sondern das ewige Leben haben.\n\nDenn Gott hat seinen Sohn nicht gesandt in die Welt, dass er die Welt richte, sondern dass die Welt durch ihn selig werde.\n\nWer an ihn glaubt, der wird nicht gerichtet; wer aber nicht glaubt, der ist schon gerichtet, denn er glaubt nicht an den Namen des eingeborenen Sohnes Gottes.",
-    );
-    if (text === null) return;
-    const verses = text.split(/\n\s*\n/).filter(Boolean);
-    state.addItem("bible", {
-      title: reference,
-      section: "",
-      sectionId,
-      body: verses[0] ?? "",
-      metadata: { reference, translation: "Luther 1912", offline: true },
-    });
-    verses.slice(1).forEach((verse, index) => {
-      usePresentation.getState().addSlide();
-      usePresentation
-        .getState()
-        .updateSlide({ title: `${reference} · ${index + 2}`, body: verse });
-    });
-    close();
+    setBiblePassageOpen(true);
   }
   function createQuiz(value: QuizCreateValue) {
     addLiveQuiz(value, sectionId);
@@ -2026,6 +2012,7 @@ export function AddPopover({
         </>}
       </div>}
       {aiOpen&&<LocalSlideDraftDialog sectionId={sectionId} close={close}/>}
+      {biblePassageOpen&&<BiblePassageDialog initialTranslation={DEFAULT_OSB_SETTINGS.defaultBibleTranslationId} close={()=>{setBiblePassageOpen(false);close()}} onCreate={value=>{createBibleItem(value,sectionId);setBiblePassageOpen(false);close()}}/>}
       {quizOpen && (
         <QuizCreateDialog
           cancel={() => setQuizOpen(false)}
@@ -5714,6 +5701,7 @@ export function SettingsModal({
                   </div>
                 </section>
               ) : tab === "display" ? (
+                <>
                 <section>
                   {displaysLoading&&<LoadingStatus>{tx("Bildschirme werden geladen …")}</LoadingStatus>}
                   <h3>{t("displayTitle")}</h3>
@@ -5785,6 +5773,8 @@ export function SettingsModal({
                     <div className="notice">{t("displayDesktopOnly")}</div>
                   )}
                 </section>
+                <StageLayoutSettings />
+                </>
               ) : tab === "audioRouting" ? (
                 <AudioRoutingSettings />
               ) : tab === "audioEqualizer" ? (
@@ -7755,7 +7745,7 @@ export function AppShell({
       const output=item&&isAdvertising(item)?advertisingRuntime.take(item,base,state.liveTransitionRevision,AppClock.now().getTime()):isPostProgramSystemItem(item)?postProgramNoticeController.current.outputForTake(base,state.liveTransitionRevision):base;
       if(isPostProgramSystemItem(item))extendPostProgramProtection((output as import('./store').Slide&{postProgramRoomNotice?:{minDurationMs?:number}}).postProgramRoomNotice?.minDurationMs??60000);
       if(item?.sectionId!=='post')postProgramNoticeController.current.leavePostProgram();
-      if(output){const current=usePresentation.getState(),revealed=withClozeReveal(output,current.liveRevealStep??0),credited=item?.type==='song'?withCcliCredit(item,revealed,usePreferences.getState().ccli):revealed,lowerThird=item?lowerThirdFor(item,liveSlide,usePreferences.getState().lowerThirds,current.liveTakenAtMs??Date.now()):undefined;void liveEngine.show(lowerThird?{...credited,_lowerThird:lowerThird} as typeof credited:credited)}
+      if(output){const current=usePresentation.getState(),revealed=withClozeReveal(output,current.liveRevealStep??0),credited=item?.type==='song'?withCcliCredit(item,revealed,usePreferences.getState().ccli):revealed,lowerThird=item?lowerThirdFor(item,liveSlide,usePreferences.getState().lowerThirds,current.liveTakenAtMs??Date.now()):undefined;const stageLayout=readStageLayout(usePreferences.getState().stageLayout),stage=item&&stageLayout.enabled?{...buildStagePacket(current.items,item,liveSlide,Date.now(),stageLayout.chordsAlways),layout:stageLayout,language:usePreferences.getState().language}:undefined;void liveEngine.show({...credited,...(lowerThird?{_lowerThird:lowerThird}:{}),...(stage?{_stage:stage}:{})} as typeof credited)}
     }
   }, [state.liveTransitionRevision,state.liveRevealStep,state.liveSlideId,state.liveItemId,state.onAir,liveOutputItem?.slides,liveOutputItem?.metadata,liveOutputItem?.transitionDefault,liveOutputItem?.updatedAt,state.transitionDefault,state.lyricScrolling,songTranslationMode]);
   useEffect(()=>{
@@ -9133,6 +9123,9 @@ export function AppShell({
       <MidiController/>
       <SharedSettingsBridge/>
       <FollowAlongController/>
+      <SecondProgramController/>
+      <SongTimingController/>
+      <ServiceLogController/>
       <SermonRecorder canSync={can('presentationLive')&&!session.localEmergency&&appMode.mode==='normal'}/>
       <SlideTimingRecorder quick={previewQuick} canSync={can('presentationLive')&&!session.localEmergency&&appMode.mode==='normal'}/>
       <ScreenSharingController/><LiveAnnotationsController quickActive={Boolean(previewQuick)}/><AdvertisingController/>
@@ -9233,6 +9226,8 @@ export function AppShell({
           ?
         </button>
         <UpdateQuickButton />
+        <StageMessageButton />
+        <SecondProgramButton />
         <div className={`sync-control ${syncProgress.state}`}>
           <button
             className="menu-icon"
@@ -9486,6 +9481,7 @@ function Output() {
   const [outputAnnotations,setOutputAnnotations]=useState<import('../shared/liveAnnotations').AnnotationState|null>(null);
   const [outputServiceDelay,setOutputServiceDelay]=useState<import('../shared/serviceDelay').ServiceDelaySnapshot|null>(null);
   const [outputWeatherWarnings,setOutputWeatherWarnings]=useState<import('../shared/weatherWarnings').WeatherWarningState|null>(null);
+  const [outputStageMessage,setOutputStageMessage]=useState<StageMessage>(null);
   const stateRevisionRef=useRef(-1);
   const outputRevisionRef=useRef(0);
   const [slide, setSlide] = useScheduledOutputSlide(),
@@ -9516,6 +9512,7 @@ function Output() {
         if(changed.banner)setOutputBanner(state.banner??null);
         if(changed.serviceDelay)setOutputServiceDelay(state.serviceDelay??null);
         if(changed.weatherWarnings)setOutputWeatherWarnings(state.weatherWarnings??null);
+        if(changed.stageMessage)setOutputStageMessage(state.stageMessage??null);
         if(changed.appMode)setOutputAppMode(state.appMode);
       };
       const off=bridge.onOutputState(apply);
@@ -9545,7 +9542,7 @@ function Output() {
     >
       <OutputComposition serviceDelay={role==='main'&&outputAppMode.onAir?outputServiceDelay:null} hideServiceDelay={Boolean(quick&&quick.type!=='countdown')} sectionInfo={role==="main"&&(!quick||quick.type==="countdown")?(slide as import("./liveOutputPreview").LiveOutputSlide|null)?.sectionInfo:undefined} annotations={quick?null:outputAnnotations} announcementActive={announcementActive} weatherWarnings={role==='main'&&(!quick||quick.type==='countdown')?outputWeatherWarnings:null} hideCountdown={Boolean(quick)} serviceCountdownAtMs={role==='main'?(slide as import('./liveOutputPreview').LiveOutputSlide|null)?._serviceCountdownAtMs:undefined} banner={role==='main'&&quick?.type!=='screenTest'?outputBanner:null} testOverlay={<TestModeWatermark role={role} visible={outputAppMode.mode==='test'}/> }>
       {role==='livestream'&&<LowerThirdOverlay value={(slide as (Slide&{_lowerThird?:import('./lowerThird').LowerThird})|null)?._lowerThird}/>}
-      {slide && role==='stage' && songOutput ? <div className="stage-song-shell"><header className="stage-song-header"><span>STAGE</span><strong>{slide.title}</strong></header><section className="stage-song-current"><small>JETZT</small>{songOutput.showChords && songOutput.stageRows?.length ? <div className="stage-song-rows">{songOutput.stageRows.map((row,index)=><div className="stage-song-row" key={`${index}-${row.lyrics}`}><span className="stage-song-chords">{row.chords}</span><span>{row.lyrics}</span></div>)}</div> : <div className="stage-song-lyrics">{slide.body}</div>}</section>{songOutput.currentNext && <section className="stage-song-next"><small>ALS NÄCHSTES</small><div>{songOutput.next || '—'}</div></section>}</div> : renderedSlide && (
+      {role==='stage' && readStagePacket((slide as (Slide&{_stage?:unknown})|null)?._stage) ? <StageView packet={readStagePacket((slide as (Slide&{_stage?:unknown})|null)?._stage)} message={outputStageMessage} layout={readStageLayout(((slide as (Slide&{_stage?:unknown})|null)?._stage as {layout?:unknown}).layout)} language={String(((slide as (Slide&{_stage?:unknown})|null)?._stage as {language?:unknown}).language??'de')}/> : slide && role==='stage' && songOutput ? <div className="stage-song-shell"><header className="stage-song-header"><span>STAGE</span><strong>{slide.title}</strong></header><section className="stage-song-current"><small>JETZT</small>{songOutput.showChords && songOutput.stageRows?.length ? <div className="stage-song-rows">{songOutput.stageRows.map((row,index)=><div className="stage-song-row" key={`${index}-${row.lyrics}`}><span className="stage-song-chords">{row.chords}</span><span>{row.lyrics}</span></div>)}</div> : <div className="stage-song-lyrics">{slide.body}</div>}</section>{songOutput.currentNext && <section className="stage-song-next"><small>ALS NÄCHSTES</small><div>{songOutput.next || '—'}</div></section>}</div> : renderedSlide && (
         lyricScroll && role==='main' ? <LyricScrollRenderer packet={lyricScroll} live/> : <TransitionStage
           slide={renderedSlide}
           transition={

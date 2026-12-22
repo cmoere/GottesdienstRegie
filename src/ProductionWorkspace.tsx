@@ -1,3 +1,7 @@
+import {BibleReferenceChips} from './bible/BibleReferenceChips';
+import {SongTimingPanel} from './songTimings';
+import {MediaLibraryDialog} from './MediaLibraryDialog';
+import {contrastWithDarken,parseColor,relativeLuminance,sampleImageLuminance,suggestedDarken} from './imageContrast';
 import {SocialNetworksDesigner} from './socialNetworks/SocialNetworksDesigner';
 import {DonationDesigner} from './donation/DonationDesigner';
 import {ChurchOverviewDesigner} from './churchOverview/ChurchOverviewDesigner';
@@ -36,6 +40,8 @@ import {
   songPatch,
   shortSection,
   transposeChords,
+  sectionShortcut,
+  orderFromShortcuts,
   type SongStructure,
 } from "./songStructure";
 import { estimateLyricLines } from "./songLayout";
@@ -358,7 +364,7 @@ export function SongEditor({
   const songMotionLabels:Record<MotionBackgroundId,string>={aurora:tx("Polarlicht"),dawn:tx("Morgenrot"),waves:tx("Wellen"),light:tx("Lichtstrahlen"),bokeh:tx("Lichtpunkte"),stars:tx("Sternenhimmel"),meadow:tx("Grün und Ruhe"),mono:tx("Schlicht dunkel")};
   const state = usePresentation();
   const [tab, setTab] = useState<
-    "content" | "order" | "design" | "chords" | "stage" | "stream" | "metadata"
+    "content" | "order" | "design" | "chords" | "stage" | "stream" | "timings" | "metadata"
   >("content");
   const [query, setQuery] = useState("");
   const [searching, setSearching] = useState(item.title === "Neuer Song");
@@ -739,6 +745,7 @@ export function SongEditor({
             ["order", tx("ABLAUF")],
             ["design", tx("DESIGN")],
             ["chords", tx("AKKORDE")],
+            ["timings", tx("ZEITEN")],
             ["stage", "STAGE"],
             ["stream", "LIVESTREAM"],
             ["metadata", tx("METADATEN")],
@@ -845,6 +852,7 @@ export function SongEditor({
           <small>
             {item.slides.length} {tx("generierte Folien · Abschnitte ziehen oder mit den Pfeilen verschieben.")}</small>
           <small>{tx("Beispiel: V1 C V2 C B C C · Der Chorus wird einmal gespeichert und kann mehrfach erscheinen.")}</small>
+          <SongShortcutOrder structure={structure} canEdit={canEdit} onApply={order=>commitSong({...structure,order})}/>
         </section>
       )}
       {tab === "design" && (
@@ -1010,9 +1018,14 @@ export function SongEditor({
                 changeMeta({ stageCurrentNext: event.target.checked })
               }
             />{" "}{tx("Aktuelle und nächste Folie zeigen")}</label>
+          <label>{tx("Akkorde für die Band transponieren")}<select disabled={!canEdit} value={Number(metadata.stageTranspose)||0} onChange={(event)=>changeMeta({stageTranspose:Number(event.target.value)})}>
+            {Array.from({length:13},(_,index)=>index-6).map(value=><option key={value} value={value}>{value===0?tx("Wie notiert"):value>0?tx("+{value1} Halbtöne",{value1:value}):tx("−{value1} Halbtöne",{value1:Math.abs(value)})}</option>)}
+          </select></label>
+          <small>{tx("Nur STAGE: MAIN und die gespeicherte Tonart bleiben unverändert. Im Akkordfeld kannst du Blöcke mit dem Abschnittsnamen beginnen, zum Beispiel „Refrain:“; dann passen die Akkorde zu jeder Folie des Abschnitts.")}</small>
           <small>{tx("MAIN bleibt beim Songtext; STAGE kann zusätzlich Akkorde und Current/Next anzeigen.")}</small>
         </section>
       )}
+      {tab === "timings" && <SongTimingPanel item={item} canEdit={canEdit}/>}
       {tab === "stream" && (
         <section className="song-override-panel">
           <label>
@@ -1908,6 +1921,7 @@ function ContentEditor({
             </div>
           </section>
         )}
+        <BibleReferenceChips item={item} canEdit={canEdit}/>
         <fieldset className="item-lower-third" disabled={!canEdit}>
           <legend>{tx("Bauchbinde im Livestream")}</legend>
           <label>{tx("Name oder Titel")}<input maxLength={120} value={String(item.metadata.lowerThirdTitle??"")} placeholder={tx("z. B. Pastorin Anna Beispiel")} onChange={(event)=>state.updateItem(item.id,{metadata:{...item.metadata,lowerThirdTitle:event.target.value}})}/></label>
@@ -4456,6 +4470,43 @@ function ArrangeMenu({ close }: { close: () => void }) {
   );
 }
 
+function SongShortcutOrder({structure,canEdit,onApply}:{structure:SongStructure;canEdit:boolean;onApply:(order:string[])=>void}){
+  const {tx}=useI18n(),current=structure.order.map(id=>sectionShortcut(structure,id)).join(' '),[draft,setDraft]=useState(current),[problem,setProblem]=useState('');
+  useEffect(()=>{setDraft(current);setProblem('')},[current]);
+  const apply=()=>{const result=orderFromShortcuts(structure,draft);if(result.unknown.length){setProblem(tx("Unbekannt: {value1}",{value1:result.unknown.join(', ')}));return}if(!result.order.length)return;setProblem('');onApply(result.order)};
+  return <div className="song-shortcut-order">
+    <label>{tx("Ablauf als Kürzel")}<input disabled={!canEdit} value={draft} spellCheck={false} onChange={event=>setDraft(event.target.value)} onKeyDown={event=>{if(event.key==="Enter")apply()}} placeholder="V1 C V2 C B C"/></label>
+    <button type="button" disabled={!canEdit||draft.trim()===current} onClick={apply}>{tx("Übernehmen")}</button>
+    <small>{tx("Abschnitte: {value1}",{value1:structure.sections.map(section=>`${sectionShortcut(structure,section.id)} = ${section.label}`).join(' · ')})}</small>
+    {problem&&<small className="song-shortcut-problem" role="alert">{problem}</small>}
+  </div>;
+}
+
+function BackgroundImageEditor({slide,update}:{slide:Slide;update:(patch:Partial<Slide>)=>void}){
+  const {tx}=useI18n(),[check,setCheck]=useState<{ratio:number;suggest:number;light:boolean}|null|'failed'>(null);
+  const text=slide.elements.find(element=>element.type==="text"&&element.visible!==false);
+  const darken=Number(slide.backgroundDarken)||0;
+  useEffect(()=>{setCheck(null)},[slide.backgroundImage,text?.id]);
+  const run=async()=>{
+    const box=text?{x:text.x,y:text.y,width:text.width,height:text.height}:{x:160,y:240,width:1600,height:600};
+    const luminance=await sampleImageLuminance(String(slide.backgroundImage),box);if(luminance===null){setCheck('failed');return}
+    const [r,g,b]=parseColor(String(text?.properties.color??"#ffffff")),textLum=relativeLuminance(r,g,b),light=textLum>0.4;
+    setCheck({ratio:contrastWithDarken(textLum,luminance,light?darken:0),suggest:light?suggestedDarken(textLum,luminance):0,light});
+  };
+  return <fieldset className="background-image-editor">
+    <legend>{tx("Bild bearbeiten")}</legend>
+    <label>{tx("Zuschneiden (Zoom)")}<input type="range" min={100} max={300} step={5} value={slide.backgroundZoom??100} onChange={event=>update({backgroundZoom:Number(event.target.value)})}/><output>{slide.backgroundZoom??100} %</output></label>
+    <label>{tx("Ausschnitt waagerecht")}<input type="range" min={-50} max={50} value={slide.backgroundOffsetX??0} onChange={event=>update({backgroundOffsetX:Number(event.target.value)})}/></label>
+    <label>{tx("Ausschnitt senkrecht")}<input type="range" min={-50} max={50} value={slide.backgroundOffsetY??0} onChange={event=>update({backgroundOffsetY:Number(event.target.value)})}/></label>
+    <label>{tx("Abdunkeln")}<input type="range" min={0} max={85} step={5} value={Math.round(darken*100)} onChange={event=>update({backgroundDarken:Number(event.target.value)/100})}/><output>{Math.round(darken*100)} %</output></label>
+    <button type="button" onClick={()=>void run()}>{tx("Lesbarkeit prüfen")}</button>
+    {check==='failed'&&<small>{tx("Das Bild konnte nicht geprüft werden.")}</small>}
+    {check&&check!=='failed'&&<small className="contrast-result" data-ok={check.ratio>=4.5}>{check.ratio>=4.5?tx("Gut lesbar (Kontrast {value1}:1).",{value1:check.ratio.toFixed(1)}):check.light?tx("Schwer lesbar (Kontrast {value1}:1). Empfohlen: {value2} % abdunkeln.",{value1:check.ratio.toFixed(1),value2:Math.round(check.suggest*100)}):tx("Schwer lesbar (Kontrast {value1}:1). Nimm hellen Text oder ein helleres Bild.",{value1:check.ratio.toFixed(1)})}
+      {check.ratio<4.5&&check.light&&<button type="button" onClick={()=>{update({backgroundDarken:check.suggest});setCheck(null)}}>{tx("Automatisch abdunkeln")}</button>}</small>}
+    <button type="button" onClick={()=>update({backgroundZoom:undefined,backgroundOffsetX:undefined,backgroundOffsetY:undefined,backgroundDarken:undefined,backgroundBlur:0})}>{tx("Bearbeitung zurücksetzen")}</button>
+  </fieldset>;
+}
+
 function BackgroundMenu({
   close,
   browse,
@@ -4467,7 +4518,8 @@ function BackgroundMenu({
   const motionLabels:Record<MotionBackgroundId,string>={aurora:tx("Polarlicht"),dawn:tx("Morgenrot"),waves:tx("Wellen"),light:tx("Lichtstrahlen"),bokeh:tx("Lichtpunkte"),stars:tx("Sternenhimmel"),meadow:tx("Grün und Ruhe"),mono:tx("Schlicht dunkel")};
   const state = usePresentation(),
     { slide } = selected(state),
-    [assets, setAssets] = useState<MediaAsset[]>([]);
+    [assets, setAssets] = useState<MediaAsset[]>([]),
+    [libraryOpen, setLibraryOpen] = useState(false);
   useEffect(() => {
     void window.desktop?.media
       .list()
@@ -4487,6 +4539,9 @@ function BackgroundMenu({
     <div className="toolbar-popover background-menu" role="menu">
       <button onClick={browse}>
         <Icon name="photo_library" />{tx("Medien durchsuchen")}</button>
+      <button onClick={() => setLibraryOpen(true)}>
+        <Icon name="church" />{tx("Medienbibliothek nach Kirchenjahr")}</button>
+      {libraryOpen && <MediaLibraryDialog close={() => setLibraryOpen(false)} />}
       <button onClick={() => void importImage()}>
         <Icon name="upload" />{tx("IMPORTIEREN …")}</button>
       <h4>{tx("Bewegter Hintergrund")}</h4>
@@ -4537,6 +4592,7 @@ function BackgroundMenu({
         />
         <output>{slide.backgroundBlur ?? 0}{tx("px")}</output>
       </label>
+      {slide.backgroundImage && <BackgroundImageEditor slide={slide} update={update} />}
       <h4>{tx("BILDPOSITION")}</h4>
       <button
         onClick={() =>

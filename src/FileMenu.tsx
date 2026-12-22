@@ -8,12 +8,14 @@ import {
   type KeyboardEvent,
 } from "react";
 import { createPortal } from "react-dom";
+import {buildServiceReportHtml,readServiceLog} from "./serviceReport";
 import { SlideRenderer } from "./SlideRenderer";
 import {
   blankPresentationDocument,
   createServiceItem,
   type ItemType,
   type PresentationDocument,
+  usePresentation,
 } from "./store";
 
 function Icon({ name }: { name: string }) {
@@ -1001,6 +1003,13 @@ export function FileMenu({
       alert(lines.join("\n"));
     }
   }
+  async function saveReport() {
+    closeMenu();
+    const state = usePresentation.getState();
+    const html = buildServiceReportHtml({title:state.title,date:state.date,serviceTime:state.serviceTime,eventTitle:state.eventLink?.titleSnapshot,sections:state.sections,items:state.items,log:readServiceLog(state.presentationId),generatedAtMs:Date.now()});
+    try{const path=await window.desktop?.saveReportPdf?.(html,`Gottesdienst-Bericht ${state.date} ${state.title}`);if(path)alert(tx("Der Bericht wurde gespeichert:\n{value1}",{value1:path}));}
+    catch{alert(tx("Der Bericht konnte nicht gespeichert werden."));}
+  }
   async function saveAsTemplate() {
     if (blockWhileLive() || !currentId) return;
     closeMenu();
@@ -1184,6 +1193,10 @@ export function FileMenu({
             <button disabled={!currentId} onClick={() => void share()}>
               <Icon name="share" />
               <span>{tx("Ablaufliste teilen")}</span>
+            </button>
+            <button disabled={!currentId||!window.desktop?.saveReportPdf} onClick={() => void saveReport()}>
+              <Icon name="picture_as_pdf" />
+              <span>{tx("Gottesdienst-Bericht als PDF …")}</span>
             </button>
             <button disabled={!currentId} onClick={() => void saveAsTemplate()}>
               <Icon name="bookmark_add" />

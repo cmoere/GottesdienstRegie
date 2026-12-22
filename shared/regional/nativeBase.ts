@@ -87,6 +87,8 @@ export const nativeBaseTemplates={
   backgroundUpdateTitle:'GottesdienstRegie: Update verfügbar',
   backgroundUpdateMessage:'Version {version} ist verfügbar. Öffne GottesdienstRegie, um das Update zu prüfen und zu installieren.',
   saveScreenTestReport:'Bildschirmtest-Bericht speichern',
+  saveServiceReport:'Gottesdienst-Bericht speichern',
+  serviceReportPdf:'PDF-Dokument',
   screenTestHtmlFormat:'HTML-Bericht',
   screenTestJsonFormat:'JSON-Auswertung',
   importReportTitle:'Importbericht',

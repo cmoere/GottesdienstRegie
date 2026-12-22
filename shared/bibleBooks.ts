@@ -24,3 +24,6 @@ export function expandBibleReferencesInText(text:string){
   const full=BOOKS[`${number??''}${abbr.toLowerCase()}`];return full?`${lead}${full} ${rest}`:whole;
  });
 }
+
+/** Full German book name for an abbreviation such as "Joh", "1. Kor" or "Offb", or undefined. */
+export function fullBibleBookName(token:string){const key=token.toLowerCase().replace(/[.\s]/g,'');return BOOKS[key]}

@@ -104,3 +104,76 @@
 .recommended-duration{display:flex;align-items:center;gap:.6em;margin:.25em 0 .5em;font-size:.86em;color:#0b4f8a}
 .recommended-duration button{padding:.15em .7em;font-size:.95em}
 html[data-theme="dark"] .recommended-duration{color:#9fd0ff}
+
+/* 0.99.58: stage display built from blocks */
+.stage-layout-view{position:absolute;inset:0;background:#05090b;color:#f4f8f9;font-family:Inter,sans-serif;container-type:size;overflow:hidden}
+.stage-block{position:absolute;box-sizing:border-box;padding:1.1cqh 1.2cqw;border:1px solid rgba(160,200,210,.18);display:flex;flex-direction:column;gap:.8cqh;overflow:hidden;font-size:calc(2.6cqh * var(--stage-scale,1))}
+.stage-block small{flex:none;color:#7fc4cd;font-size:calc(1.5cqh * var(--stage-scale,1));font-weight:700;letter-spacing:.12em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage-current,.stage-next,.stage-notes{flex:1;min-height:0;white-space:pre-wrap;overflow:hidden;line-height:1.18}
+.stage-current{font-size:calc(5.2cqh * var(--stage-scale,1));font-weight:650}
+.stage-next{color:#b9cbcf;font-size:calc(3.1cqh * var(--stage-scale,1))}
+.stage-notes{color:#ffe9a8;font-size:calc(2.8cqh * var(--stage-scale,1))}
+.stage-clock,.stage-timer{flex:1;display:flex;align-items:center;font-variant-numeric:tabular-nums;font-weight:700;line-height:1;font-size:calc(10cqh * var(--stage-scale,1))}
+.stage-timer[data-state="last"]{color:#ffcf5a}.stage-timer[data-state="over"]{color:#ff6b6b}.stage-timer.muted{color:#56666a}
+.stage-item-title{font-size:calc(3.6cqh * var(--stage-scale,1));font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage-block-message{background:#b3261e;border-color:#b3261e;justify-content:center}
+.stage-block-message[data-empty="true"]{background:transparent;border-color:rgba(160,200,210,.08)}
+.stage-message-text{font-size:calc(4.6cqh * var(--stage-scale,1));font-weight:750;text-align:center;line-height:1.1}
+.stage-message-overlay{position:absolute;left:0;right:0;top:0;padding:2cqh 3cqw;background:#b3261e;color:#fff;font-size:5cqh;font-weight:750;text-align:center;z-index:5}
+.stage-chord-rows{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;gap:.6cqh;font-size:calc(4.4cqh * var(--stage-scale,1));font-weight:650;line-height:1.05}
+.stage-chord-row{display:flex;flex-direction:column}
+.stage-chord-line{color:#f3d67b;font-size:.68em;min-height:.9em;white-space:pre;font-weight:700}
+.stage-layout-settings .stage-layout-kinds{display:flex;flex-wrap:wrap;gap:6px 14px}
+.stage-layout-board{position:relative;width:100%;max-width:720px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;user-select:none;touch-action:none}
+.stage-layout-handle{position:absolute;box-sizing:border-box;border:2px dashed transparent;cursor:move;z-index:2}
+.stage-layout-handle:hover,.stage-layout-handle[data-selected="true"]{border-color:#4cc3d1;background:rgba(76,195,209,.08)}
+.stage-layout-handle span{position:absolute;left:4px;bottom:3px;font-size:10px;color:#4cc3d1;opacity:0}
+.stage-layout-handle:hover span,.stage-layout-handle[data-selected="true"] span{opacity:1}
+.stage-layout-handle i{position:absolute;right:0;bottom:0;width:14px;height:14px;background:#4cc3d1;cursor:nwse-resize;border-radius:3px 0 0 0}
+.stage-message-control{position:relative}
+.stage-message-control .menu-icon[data-active="true"]{background:#b3261e;color:#fff}
+.stage-message-popover{position:absolute;right:0;top:calc(100% + 6px);width:320px;display:flex;flex-direction:column;gap:8px;z-index:60}
+.stage-message-presets{display:flex;flex-wrap:wrap;gap:4px}.stage-message-presets button{font-size:12px;padding:3px 8px}
+.stage-message-actions{display:flex;gap:6px;justify-content:flex-end}
+.second-program-control{position:relative}
+.second-program-control .menu-icon[data-active="true"]{background:#1f6f43;color:#fff}
+.second-program-popover{position:absolute;right:0;top:calc(100% + 6px);width:360px;display:flex;flex-direction:column;gap:8px;z-index:60}
+.second-program-popover p{margin:0;font-size:12px;line-height:1.4}
+.second-program-now{display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:6px;background:rgba(31,111,67,.12)}
+.second-program-buttons{display:flex;gap:6px;flex-wrap:wrap}
+.bible-reference-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.bible-reference-chips small{width:100%;font-weight:600}
+.bible-reference-chips button{font-size:12px;padding:3px 9px;border-radius:999px}
+.bible-split-preview ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto}
+.bible-split-preview li{padding:8px;border:1px solid rgba(127,127,127,.3);border-radius:6px;white-space:pre-wrap;font-size:13px;line-height:1.35}
+.bible-split-preview li[data-layout="columns"]{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bible-split-preview .bible-split-second{opacity:.78;font-style:italic}
+.bible-split-preview li[data-layout="belowSmall"] .bible-split-second{font-size:11.5px;margin-top:6px}
+.song-shortcut-order{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin-top:10px}
+.song-shortcut-order label{flex:1 1 240px}.song-shortcut-order input{font-family:ui-monospace,Consolas,monospace;letter-spacing:.04em}
+.song-shortcut-order small{width:100%}.song-shortcut-problem{color:#b3261e}
+.song-timing-panel audio{width:100%}
+.song-timing-actions{display:flex;gap:8px;flex-wrap:wrap}
+.song-timing-list{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+.song-timing-list li{display:grid;grid-template-columns:minmax(90px,140px) 1fr 86px;gap:8px;align-items:center;padding:2px 4px;border-radius:4px}
+.song-timing-list li[data-current="true"]{background:rgba(76,195,209,.16)}
+.song-timing-list small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.75}
+.song-timing-list input{font-family:ui-monospace,Consolas,monospace}
+.background-image-editor{display:flex;flex-direction:column;gap:6px;border:1px solid rgba(127,127,127,.3);border-radius:6px;padding:8px;margin:8px 0}
+.background-image-editor label{display:grid;grid-template-columns:1fr 1.3fr 44px;align-items:center;gap:6px;font-size:12px}
+.contrast-result{display:flex;flex-direction:column;gap:4px;color:#b3261e}.contrast-result[data-ok="true"]{color:#2c6b3a}
+.media-library-dialog{width:min(980px,calc(100vw - 40px));max-height:calc(100dvh - 40px);overflow:auto;display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:10px;background:var(--panel,#fff);color:inherit;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.media-library-dialog>header{display:flex;justify-content:space-between;align-items:flex-start}.media-library-dialog h2{margin:2px 0 0}
+.church-year-theme{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px;border-radius:8px;background:rgba(127,127,127,.1)}
+.church-year-theme>div{display:flex;flex-direction:column;flex:1 1 220px}.church-year-theme>small{width:100%}
+.church-year-swatches{display:flex;gap:3px}.church-year-swatches i{width:22px;height:22px;border-radius:4px;border:1px solid rgba(0,0,0,.2)}
+.media-library-seasons{display:flex;flex-wrap:wrap;gap:6px}
+.media-library-seasons button{padding:4px 10px;border-radius:999px;font-size:12.5px}
+.media-library-seasons button.active{background:#1f5a64;color:#fff}
+.media-library-seasons button[data-current="true"]:not(.active){outline:2px solid #1f5a64}
+.media-library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.media-library-grid>button{display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:8px;border:2px solid transparent;text-align:left}
+.media-library-grid>button.active{border-color:#1f5a64}
+.media-library-grid img,.media-library-motion-preview{display:block;width:100%;aspect-ratio:16/9;border-radius:5px;object-fit:cover;position:relative;overflow:hidden;background:#000}
+.media-library-dialog footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+.media-library-dialog footer>div{display:flex;flex-wrap:wrap;gap:6px}
