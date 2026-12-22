@@ -8,7 +8,7 @@ function load(relative){
 }
 const {translationBlocks,translatedSlide,translationModes}=load('src/songTranslation.ts');
 const translated={language:'Deutsch',text:'Guten Morgen\nWillkommen'};
-assert.equal(translationModes.length,6);
+assert.equal(translationModes.length,7);
 assert.deepEqual(translationBlocks('Good morning\nWelcome',translated,'off'),['Good morning\nWelcome']);
 assert.deepEqual(translationBlocks('Good morning\nWelcome',translated,'parentheses'),['Good morning\nWelcome\n\n(Guten Morgen\nWillkommen)']);
 assert.deepEqual(translationBlocks('Good morning\nWelcome',translated,'below'),['Good morning\nWelcome\n\nGuten Morgen\nWillkommen']);
