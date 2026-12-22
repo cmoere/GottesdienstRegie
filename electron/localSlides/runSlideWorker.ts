@@ -1,9 +1,9 @@
 import {utilityProcess} from 'electron';
 import path from 'node:path';
 import {constants,setPriority} from 'node:os';
-import type {SlideDraftRequest} from '../../shared/localSlideDraft';
+import type {SlideDraftRequest,SlideReviseRequest} from '../../shared/localSlideDraft';
 import type {TimingEstimateRequest} from '../../shared/localTimingEstimate';
-export function runSlideWorker(directory:string,request:SlideDraftRequest|TimingEstimateRequest,signal:AbortSignal,live=false):Promise<string>{
+export function runSlideWorker(directory:string,request:SlideDraftRequest|TimingEstimateRequest|SlideReviseRequest,signal:AbortSignal,live=false):Promise<string>{
  return new Promise((resolve,reject)=>{
   if(signal.aborted){reject(Error('SLIDE_DRAFT_CANCELLED'));return}
   const child=utilityProcess.fork(path.join(__dirname,'..','localSlideWorker.js'),[],{stdio:'pipe',serviceName:'GottesdienstRegie'});

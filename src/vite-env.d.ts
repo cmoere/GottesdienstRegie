@@ -152,6 +152,8 @@ interface Window {
             remove: () => Promise<void>;
             clarify: (request: import('../shared/localSlideDraft').SlideDraftRequest) => Promise<string[]>;
             generate: (request: import('../shared/localSlideDraft').SlideDraftRequest) => Promise<import('../shared/localSlideDraft').SlideDraft[]>;
+            revise?: (request: import('../shared/localSlideDraft').SlideReviseRequest) => Promise<{title:string;body:string}>;
+            readDocument?: () => Promise<{name:string;text:string;truncated:boolean}|null>;
             cancel: () => Promise<void>;
         };
         localModels?: {

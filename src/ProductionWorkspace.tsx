@@ -1,4 +1,5 @@
 import {BibleReferenceChips} from './bible/BibleReferenceChips';
+import {AiReviseMenu} from './localSlides/AiReviseMenu';
 import {SongTimingPanel} from './songTimings';
 import {MediaLibraryDialog} from './MediaLibraryDialog';
 import {contrastWithDarken,parseColor,relativeLuminance,sampleImageLuminance,suggestedDarken} from './imageContrast';
@@ -1921,6 +1922,7 @@ function ContentEditor({
             </div>
           </section>
         )}
+        <AiReviseMenu item={item} slide={slide} canEdit={canEdit}/>
         <BibleReferenceChips item={item} canEdit={canEdit}/>
         <fieldset className="item-lower-third" disabled={!canEdit}>
           <legend>{tx("Bauchbinde im Livestream")}</legend>

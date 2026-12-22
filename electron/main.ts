@@ -47,6 +47,7 @@ import {SpeechAccess,SpeechIndicator,deviceSelectedSpeech} from './announcements
 import {readBannerOutputState} from '../src/outputState';
 import {readAnnotationState} from '../shared/liveAnnotations';
 import {readStageMessage} from '../src/outputState';
+import {readDocumentText} from './documentText';
 import { pathToFileURL } from 'node:url';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -847,6 +848,23 @@ app.whenReady().then(async() => {
     event.sender.once('destroyed',cancel);
     try{return request.clarify?await service.clarify(request):await service.generate(live?{...request,design:false}:request)}
     finally{event.sender.removeListener('destroyed',cancel);localModels.resume()}
+  });
+  ipcMain.handle('local-slides:revise',async(event,value:unknown)=>{
+    requireDraftOperator(event);
+    if(localImageService.busy||textDraftBusy())throw Error('SLIDE_DRAFT_BUSY');
+    const service=draftingBlocked()?liveSlideService:localSlideService;
+    localModels.pause();
+    const cancel=()=>service.cancel();
+    event.sender.once('destroyed',cancel);
+    try{return await service.revise(value)}
+    finally{event.sender.removeListener('destroyed',cancel);localModels.resume()}
+  });
+  // Manuscript import for AI slides: the user picks the file in a native dialog; only its text goes back.
+  ipcMain.handle('local-slides:read-document',async event=>{
+    requireDraftOperator(event);
+    const picked=await dialog.showOpenDialog(controlWindow!,{properties:['openFile'],filters:[{name:'Text',extensions:['docx','pdf','txt','md']}]});
+    if(picked.canceled||!picked.filePaths[0])return null;
+    return readDocumentText(picked.filePaths[0]);
   });
   ipcMain.handle('local-timing:estimate',async(event,value:unknown)=>{
     requireDraftOperator(event);

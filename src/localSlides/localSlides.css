@@ -16,3 +16,25 @@
 .local-slide-preview{position:relative}
 .local-slide-seconds{position:absolute;right:6px;bottom:6px;padding:2px 7px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;font-weight:650;font-variant-numeric:tabular-nums}
 .local-slide-duration{margin:6px 0 10px;color:var(--operator-secondary,#cbcbd1)}.local-slide-duration b{color:var(--operator-text,#fff);font-variant-numeric:tabular-nums}
+
+/* 0.99.60: source text, audience/tone, per-slide revision, translation and background images */
+.local-slide-source{border:1px solid rgba(127,127,127,.35);border-radius:6px;padding:6px 8px}
+.local-slide-source>summary{cursor:pointer;font-weight:600;font-size:13px}
+.local-slide-source textarea{width:100%;box-sizing:border-box;margin-top:6px}
+.local-slide-source-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.local-slide-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.local-slide-checks{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px}
+.local-slide-recent{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.local-slide-recent button{font-size:12px;padding:2px 9px;border-radius:999px}
+.local-slide-image-status{display:flex;align-items:center;gap:8px;margin:0}
+.local-slide-kind{position:absolute;left:6px;top:6px;padding:2px 7px;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;font-weight:600}
+.local-slide-image-pending{position:absolute;right:6px;top:6px;padding:2px 7px;border-radius:999px;background:rgba(31,90,100,.85);color:#fff;font-size:11px}
+.local-slide-revise{display:flex;flex-wrap:wrap;gap:4px}.local-slide-revise button{font-size:12px;padding:3px 8px}
+.local-slide-english{display:flex;gap:6px;align-items:flex-start;margin:0;padding:6px;border-radius:5px;background:rgba(127,127,127,.12);font-size:12.5px;font-style:italic;white-space:pre-wrap}
+.local-slide-english small{font-style:normal;font-weight:700}.local-slide-english button{margin-left:auto;padding:0 6px}
+.local-slide-bible{display:flex;flex-wrap:wrap;gap:6px 14px}
+.local-slide-duration button{margin-left:10px}
+.ai-revise-menu{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.ai-revise-options{position:absolute;top:calc(100% + 4px);left:0;z-index:40;display:flex;flex-direction:column;min-width:220px;padding:4px;border-radius:8px;background:var(--operator-surface,#26252c);border:1px solid var(--operator-border,#4a4853);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.ai-revise-options button{text-align:left;padding:7px 10px;border:0;background:transparent;color:inherit;border-radius:5px}
+.ai-revise-options button:hover{background:rgba(127,127,127,.18)}

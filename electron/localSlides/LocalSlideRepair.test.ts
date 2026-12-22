@@ -1,0 +1,18 @@
+import {expect,it,vi} from 'vitest';
+import {LocalSlideService} from './LocalSlideService';
+const pack={verifiedDirectory:async()=>'/models/text'};
+it('regenerates broken slides on their own and retries a completely broken answer once',async()=>{
+ const answers=['kein JSON',JSON.stringify({slides:[{title:'Eins',body:'Gott ist da.',kind:'title'},{title:'',body:''},{title:'Drei',body:'Wir gehen los.'}]}),JSON.stringify({slides:[{title:'Zwei',body:'Er hört uns.',kind:'statement'}]})];
+ const run=vi.fn(async()=>answers.shift()!);
+ const service=new LocalSlideService(pack,run,()=>false);
+ const drafts=await service.generate({topic:'Gebet',notes:'',count:3});
+ expect(drafts.map(draft=>draft.title)).toEqual(['Eins','Zwei','Drei']);
+ expect(run).toHaveBeenCalledTimes(3);
+ expect((run.mock.calls[2] as unknown[])[1]).toMatchObject({count:1});
+});
+it('revises one slide and retries once on broken output',async()=>{
+ const answers=['?','{"title":"Kurz","body":"Gott hört."}'];
+ const service=new LocalSlideService(pack,async()=>answers.shift()!,()=>false);
+ expect(await service.revise({revise:true,title:'Lang',body:'Gott hört immer zu, wenn wir beten.',instruction:'shorter'})).toEqual({title:'Kurz',body:'Gott hört.'});
+ await expect(service.revise({revise:true,title:'x',body:'y',instruction:'nope'})).rejects.toThrow('SLIDE_DRAFT_REQUEST_INVALID');
+});

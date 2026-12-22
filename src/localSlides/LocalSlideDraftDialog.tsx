@@ -4,89 +4,167 @@ import {usePresentation} from '../store';
 import {SlideRenderer} from '../SlideRenderer';
 import {buildDraftItem,estimateDraftSeconds,insertDraftItem,DRAFT_LAYOUTS,type DraftLayout} from './draftInsertion';
 import {formatDuration} from '../store';
-import type {SlideDraft} from '../../shared/localSlideDraft';
+import {DRAFT_MAX_SLIDES,type ReviseInstruction,type SlideAudience,type SlideDraft,type SlideDraftContext,type SlideTone} from '../../shared/localSlideDraft';
 import type {SlidePackStatus} from '../../electron/localSlides/SlideModelPack';
+import {churchSeasonFor} from '../../shared/churchYear';
+import {findBibleReferences,parseBiblePassage,splitBiblePassage} from '../bible/passages';
+import {loadBiblePassage} from '../bible/provider';
+import {DEFAULT_OSB_SETTINGS} from '../osb/settingsModel';
+import {expandBibleReference} from '../../shared/bibleBooks';
+import {createBibleItem} from '../bible/createBibleItem';
+import {contrastRatio,relativeLuminance,sampleImageLuminance} from '../imageContrast';
 import './localSlides.css';
+
+const RECENT_KEY='gottesdienstregie.ai-slides.recent.v1';
+type Recent={topics:string[];audience?:SlideAudience;tone?:SlideTone;layout?:DraftLayout;count?:number;speakerNotes?:boolean;lowerThird?:boolean};
+function readRecent():Recent{try{const value=JSON.parse(localStorage.getItem(RECENT_KEY)??'{}');return{topics:Array.isArray(value.topics)?value.topics.filter((entry:unknown)=>typeof entry==='string').slice(0,6):[],...value}}catch{return{topics:[]}}}
+function saveRecent(value:Recent){try{localStorage.setItem(RECENT_KEY,JSON.stringify(value))}catch{/* only a convenience */}}
+/** Panel opacity over a full-bleed photo so white text reaches at least 4.5:1 (WCAG AA). */
+export function readablePanelOpacity(imageLuminance:number){
+ const panel=relativeLuminance(0x18,0x24,0x2a),white=1;
+ for(let opacity=0.55;opacity<=0.95;opacity+=0.05){if(contrastRatio(white,opacity*panel+(1-opacity)*imageLuminance)>=4.5)return Math.round(opacity*100)/100}
+ return 0.95;
+}
+
 export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:()=>void}){
  const {t,tx}=useI18n(),api=window.desktop?.localSlides,imageApi=window.desktop?.localImages,onAir=usePresentation(state=>state.onAir);
- const presentationId=useRef(usePresentation.getState().presentationId),anchorId=useRef(usePresentation.getState().selectedItemId),generation=useRef(0),dialog=useRef<HTMLDivElement>(null);
- const [topic,setTopic]=useState(''),[notes,setNotes]=useState(''),[count,setCount]=useState(3),[layout,setLayout]=useState<DraftLayout>('ai');
- const [withImages,setWithImages]=useState(Boolean(imageApi)&&!onAir),[images,setImages]=useState<Record<number,{id:string;preview:string}>>({}),[creatingImages,setCreatingImages]=useState(false);
- const [pack,setPack]=useState<SlidePackStatus|null>(null),[busy,setBusy]=useState(false),[drafts,setDrafts]=useState<SlideDraft[]>([]),[error,setError]=useState('');
- const [imagePack,setImagePack]=useState<SlidePackStatus|null>(null);
- const [elapsed,setElapsed]=useState(0);
+ const presentationId=useRef(usePresentation.getState().presentationId),anchorId=useRef(usePresentation.getState().selectedItemId),generation=useRef(0),imageRun=useRef(0),dialog=useRef<HTMLDivElement>(null);
+ const recent=useMemo(readRecent,[]);
+ const [topic,setTopic]=useState(''),[notes,setNotes]=useState(''),[count,setCount]=useState(recent.count&&recent.count<=DRAFT_MAX_SLIDES?recent.count:3),[layout,setLayout]=useState<DraftLayout>(recent.layout??'ai');
+ const [source,setSource]=useState(''),[sourceName,setSourceName]=useState(''),[bibleReference,setBibleReference]=useState('');
+ const [audience,setAudience]=useState<SlideAudience|''>(recent.audience??''),[tone,setTone]=useState<SlideTone|''>(recent.tone??''),[useContext,setUseContext]=useState(true),[speakerNotes,setSpeakerNotes]=useState(recent.speakerNotes!==false),[lowerThird,setLowerThird]=useState(recent.lowerThird!==false);
+ const [withImages,setWithImages]=useState(Boolean(imageApi)&&!onAir),[images,setImages]=useState<Record<number,{id:string;preview:string}>>({}),[imageStatus,setImageStatus]=useState<{done:number;total:number}|null>(null),[panelOpacity,setPanelOpacity]=useState<Record<number,number>>({});
+ const [pack,setPack]=useState<SlidePackStatus|null>(null),[busy,setBusy]=useState(false),[drafts,setDrafts]=useState<SlideDraft[]>([]),[error,setError]=useState(''),[notice,setNotice]=useState('');
+ const [imagePack,setImagePack]=useState<SlidePackStatus|null>(null),[elapsed,setElapsed]=useState(0),[revising,setRevising]=useState<number|'all'|null>(null);
+ const [english,setEnglish]=useState<Record<number,{title:string;body:string}>>({}),[extraBible,setExtraBible]=useState<Record<string,boolean>>({});
  const layoutLabels:Record<Exclude<DraftLayout,'ai'>,string>={light:tx('Hell'),dark:tx('Dunkel'),accent:tx('Mit Kopfbereich'),centered:tx('Zentriert'),sidebar:tx('Seitenleiste'),quote:tx('Zitat'),band:tx('Mit Farbband'),minimal:tx('Schlicht schwarz'),split:tx('Zweigeteilt')};
- const [questions,setQuestions]=useState<string[]>([]),[answers,setAnswers]=useState<string[]>([]);
- const [clarifying,setClarifying]=useState(false);
+ const kindLabels:Record<string,string>={title:tx('Titel'),statement:tx('Kernaussage'),scripture:tx('Bibelzitat'),points:tx('Aufzählung'),question:tx('Frage'),cloze:tx('Lückentext')};
+ const [questions,setQuestions]=useState<string[]>([]),[answers,setAnswers]=useState<string[]>([]),[clarifying,setClarifying]=useState(false);
  const resetQuestions=()=>{setQuestions([]);setAnswers([])};
  useEffect(()=>{if(!busy){setElapsed(0);return}const started=Date.now(),timer=setInterval(()=>setElapsed(Math.floor((Date.now()-started)/1000)),1000);return()=>clearInterval(timer)},[busy]);
  useEffect(()=>{
   let active=true,polling=false;const previous=document.activeElement as HTMLElement|null;
   const refresh=async()=>{if(!api||polling)return;polling=true;try{const [status,pictures]=await Promise.all([api.status(),imageApi?.status().catch(()=>null)]);if(active){setPack(status);setImagePack(pictures??null)}}catch{if(active)setError('Die Folien-KI ist derzeit nicht verfügbar.')}finally{polling=false}};
   void refresh();const timer=setInterval(()=>void refresh(),1000);dialog.current?.querySelector<HTMLInputElement>('input')?.focus();
-  return()=>{active=false;clearInterval(timer);generation.current++;void api?.cancel().catch(()=>{});void imageApi?.discard().catch(()=>{});previous?.focus()};
+  return()=>{active=false;clearInterval(timer);generation.current++;imageRun.current++;void api?.cancel().catch(()=>{});void imageApi?.discard().catch(()=>{});previous?.focus()};
  },[api,imageApi]);
- useEffect(()=>{if(onAir){setWithImages(false);setImages({});void imageApi?.discard().catch(()=>{})}},[onAir,imageApi]);
- const draftTopic=topic.trim()||notes.trim().split('\n',1)[0].replace(/[<>]/g,'').slice(0,120).trim();
- const item=useMemo(()=>drafts.length?buildDraftItem(draftTopic,drafts,sectionId,layout,Object.fromEntries(Object.entries(images).map(([key,value])=>[key,value.preview]))):null,[draftTopic,drafts,sectionId,layout,images]);
- const generate=async(direct:boolean)=>{
-  const generateImages=withImages&&layout==='ai'&&Boolean(imageApi);
-  if(!api||busy||pack?.state!=='ready'||(generateImages&&imagePack?.state!=='ready')||!draftTopic)return;
-  const revision=++generation.current;setBusy(true);setError('');
-  const request={topic:draftTopic,notes,count,design:!onAir};
-  const needsCheck=!direct&&!questions.length&&Boolean(api.clarify);
+ useEffect(()=>{if(onAir){setWithImages(false);setImages({});imageRun.current++;void imageApi?.discard().catch(()=>{})}},[onAir,imageApi]);
+ const draftTopic=topic.trim()||notes.trim().split('\n',1)[0].replace(/[<>]/g,'').slice(0,120).trim()||(bibleReference.trim()?expandBibleReference(bibleReference.trim()).slice(0,120):'')||sourceName.replace(/\.[a-z0-9]+$/i,'').slice(0,120);
+ const options=useMemo(()=>({...(lowerThird&&draftTopic?{lowerThird:{title:draftTopic,subtitle:source||bibleReference.trim()?tx('Predigt'):undefined}}:{}),translations:english,panelOpacity}),[lowerThird,draftTopic,source,bibleReference,english,panelOpacity,tx]);
+ const item=useMemo(()=>drafts.length?buildDraftItem(draftTopic,drafts,sectionId,layout,Object.fromEntries(Object.entries(images).map(([key,value])=>[key,value.preview])),options):null,[draftTopic,drafts,sectionId,layout,images,options]);
+ const serviceContext=():SlideDraftContext|undefined=>{
+  if(!useContext)return undefined;const state=usePresentation.getState(),date=/^\d{4}-\d{2}-\d{2}$/.test(state.date)?state.date:undefined;
+  const songs=state.items.filter(entry=>entry.type==='song'&&entry.enabled!==false&&!entry.disabled).map(entry=>entry.title.replace(/[<>]/g,'').trim()).filter(Boolean).slice(0,16);
+  return{...(date?{date,season:churchSeasonFor(date).name}:{}),...(state.title.trim()?{serviceTitle:state.title.replace(/[<>]/g,'').trim().slice(0,200)}:{}),...(songs.length?{songs}:{})};
+ };
+ /** Bible basis: the passage text (verse numbers kept) and ready-made quotation slides from the real wording. */
+ const loadBibleBasis=async()=>{
+  const value=bibleReference.trim();if(!value)return null;
+  const parsed=parseBiblePassage(expandBibleReference(value));if(!parsed)throw Error('BIBLE_REFERENCE');
+  const passage=await loadBiblePassage({book:parsed.bookId,bookLabel:parsed.bookName,chapter:parsed.chapter,fromVerse:parsed.fromVerse,toVerse:parsed.toVerse,translation:DEFAULT_OSB_SETTINGS.defaultBibleTranslationId});
+  const text=passage.verses.map(verse=>`${verse.number} ${verse.text.trim()}`).join('\n').slice(0,6000);
+  const pages=splitBiblePassage(passage.verses,'length',240);
+  return{label:parsed.label,text,slides:pages.map((page,index):SlideDraft=>({title:pages.length>1?`${parsed.label} (${index+1})`:parsed.label,body:page.text,kind:'scripture',reference:`${parsed.label}${passage.translation?` · ${passage.translation}`:''}`}))};
+ };
+ const generateImages=async(result:SlideDraft[])=>{
+  const run=++imageRun.current;setImages({});setPanelOpacity({});
+  const livePrompt=`A calm illustrative nature or church motif without lettering for this theme: ${draftTopic.replace(/[<>\u0000-\u001f]/g,' ')}`;
+  const prompts=onAir?[livePrompt]:result.map(draft=>draft.design?.imagePrompt);
+  const total=prompts.filter(Boolean).length;if(!total||!imageApi)return;
+  setImageStatus({done:0,total});let done=0;
   try{
-   if(needsCheck){
+   await imageApi.discard();
+   if((await imageApi.status()).state!=='ready')throw Error('MODEL_MISSING');
+   for(let index=0;index<prompts.length;index++){
+    const prompt=prompts[index];if(!prompt)continue;
+    if(imageRun.current!==run||onAir!==usePresentation.getState().onAir)return;
+    const image=await imageApi.generate(prompt);
+    if(imageRun.current!==run||onAir!==usePresentation.getState().onAir)return;
+    setImages(current=>({...current,[index]:image}));done++;setImageStatus({done,total});
+    // Readability: measure the photo under the text panel and let it show through only as far as contrast allows.
+    if(result[index]?.design?.layout==='photo'){const luminance=await sampleImageLuminance(image.preview,{x:80,y:90,width:1050,height:900});if(luminance!==null&&imageRun.current===run)setPanelOpacity(current=>({...current,[index]:readablePanelOpacity(luminance)}))}
+   }
+  }catch(error){
+   if(imageRun.current===run)setError(error instanceof Error&&error.message.includes('LOCAL_IMAGE_LOW_MEMORY')?'Zu wenig freier Arbeitsspeicher für das Bild. Der Textentwurf bleibt erhalten.':'Bilder konnten nicht erstellt werden. Der Textentwurf bleibt erhalten.');
+  }finally{if(imageRun.current===run)setImageStatus(null)}
+ };
+ const generate=async()=>{
+  const wantImages=withImages&&layout==='ai'&&Boolean(imageApi);
+  if(!api||busy||pack?.state!=='ready'||(wantImages&&imagePack?.state!=='ready')||!draftTopic)return;
+  const revision=++generation.current;imageRun.current++;setBusy(true);setError('');setNotice('');setImageStatus(null);
+  saveRecent({topics:[draftTopic,...recent.topics.filter(entry=>entry!==draftTopic)].slice(0,6),...(audience?{audience}:{}),...(tone?{tone}:{}),layout,count,speakerNotes,lowerThird});
+  try{
+   const bible=await loadBibleBasis().catch(error=>{throw error instanceof Error&&error.message==='BIBLE_REFERENCE'?Error('BIBLE_REFERENCE'):Error('BIBLE_TEXT')});
+   if(generation.current!==revision)return;
+   const context=serviceContext();
+   const request={topic:draftTopic,notes,count,design:!onAir,...(source.trim()?{source:source.trim().slice(0,16000)}:{}),...(bible?{bibleReference:bible.label,bibleText:bible.text}:{}),...(audience?{audience}:{}),...(tone?{tone}:{}),...(context&&Object.keys(context).length?{context}:{}),speakerNotes};
+   if(!questions.length&&api.clarify&&!source.trim()&&!bible){
     setClarifying(true);
     const followUps=await api.clarify(request).catch(()=>[]);
     if(generation.current!==revision)return;
     setClarifying(false);
     if(followUps.length){setQuestions(followUps);return}
    }
-   setImages({});
-   await imageApi?.discard();
-   if(generation.current!==revision)return;
-   const details=(direct?[]:questions).flatMap((question,index)=>answers[index]?.trim()?[question+' '+answers[index].trim()]:[]);
+   const details=questions.flatMap((question,index)=>answers[index]?.trim()?[question+' '+answers[index].trim()]:[]);
    const result=await api.generate({...request,...(details.length?{answers:details.join('\n')}:{})});
    if(generation.current!==revision)return;
-   setDrafts(result);
-   resetQuestions();
-   const livePrompt=`A calm illustrative nature or church motif without lettering for this theme: ${draftTopic.replace(/[<>\u0000-\u001f]/g,' ')}`;
-   const prompts=onAir?[livePrompt]:result.map(draft=>draft.design?.imagePrompt);
-   if(generateImages&&onAir===usePresentation.getState().onAir&&imageApi&&prompts.some(Boolean)){
-    setCreatingImages(true);
-    try{
-     if((await imageApi.status()).state!=='ready')throw Error('MODEL_MISSING');
-     for(let index=0;index<prompts.length;index++){
-      const prompt=prompts[index];if(!prompt)continue;
-      if(generation.current!==revision||onAir!==usePresentation.getState().onAir)return;
-      const image=await imageApi.generate(prompt);
-      if(generation.current!==revision||onAir!==usePresentation.getState().onAir)return;
-      setImages(current=>({...current,[index]:image}));
-     }
-    }catch(error){
-     if(generation.current===revision&&onAir===usePresentation.getState().onAir){
-      setError(error instanceof Error&&error.message.includes('LOCAL_IMAGE_LOW_MEMORY')
-       ?'Zu wenig freier Arbeitsspeicher für das Bild. Der Textentwurf bleibt erhalten.'
-       :'Bilder konnten nicht erstellt werden. Der Textentwurf bleibt erhalten.');
-     }
-    }
-   }
+   const all=[...(bible?.slides??[]),...result];
+   setDrafts(all);setEnglish({});setExtraBible({});resetQuestions();
+   if(result.length<count)setNotice(tx('{value1} von {value2} Folien waren brauchbar; die übrigen wurden weggelassen.',{value1:result.length,value2:count}));
+   setBusy(false);
+   // Texts are shown at once; pictures follow in the background, slide by slide.
+   if(wantImages&&onAir===usePresentation.getState().onAir)void generateImages(all);
   }
-  catch{if(generation.current===revision&&(onAir||!usePresentation.getState().onAir))setError('Es konnte kein gültiger Folienentwurf erstellt werden. Bitte kürzere Stichpunkte verwenden und erneut versuchen.')}
-  finally{if(generation.current===revision){setBusy(false);setCreatingImages(false);setClarifying(false)}}
+  catch(error){if(generation.current===revision&&(onAir||!usePresentation.getState().onAir))setError(error instanceof Error&&error.message==='BIBLE_REFERENCE'?'Die Bibelstelle wurde nicht erkannt, zum Beispiel „Joh 15,1–8“.':error instanceof Error&&error.message==='BIBLE_TEXT'?'Der Bibeltext konnte nicht geladen werden. Bitte die Verbindung prüfen.':'Es konnte kein gültiger Folienentwurf erstellt werden. Bitte kürzere Stichpunkte verwenden und erneut versuchen.')}
+  finally{if(generation.current===revision){setBusy(false);setClarifying(false)}}
  };
+ const revise=async(index:number,instruction:ReviseInstruction)=>{
+  const draft=drafts[index];if(!api?.revise||!draft||revising!==null||busy)return;
+  setRevising(index);setError('');
+  try{
+   const result=await api.revise({revise:true,title:draft.title,body:draft.body,instruction,topic:draftTopic,...(audience?{audience}:{}),...(tone?{tone}:{})});
+   if(instruction==='english')setEnglish(current=>({...current,[index]:result}));
+   else setDrafts(current=>current.map((entry,i)=>i===index?{...entry,title:result.title,body:result.body,...(instruction==='question'?{kind:'question' as const}:{})}:entry));
+  }catch{setError('Die Folie konnte nicht überarbeitet werden. Bitte erneut versuchen.')}
+  finally{setRevising(null)}
+ };
+ const translateAll=async()=>{
+  if(!api?.revise||revising!==null||busy)return;setRevising('all');setError('');
+  try{for(let index=0;index<drafts.length;index++){if(english[index])continue;const draft=drafts[index];const result=await api.revise({revise:true,title:draft.title,body:draft.body,instruction:'english',topic:draftTopic});setEnglish(current=>({...current,[index]:result}))}}
+  catch{setError('Die Übersetzung konnte nicht vollständig erstellt werden.')}finally{setRevising(null)}
+ };
+ const removeDraft=(index:number)=>{
+  const shift=<T,>(map:Record<number,T>)=>Object.fromEntries(Object.entries(map).flatMap(([key,value])=>Number(key)===index?[]:[[Number(key)>index?Number(key)-1:Number(key),value]]));
+  setDrafts(current=>current.filter((_,i)=>i!==index));setEnglish(current=>shift(current));setImages(current=>shift(current));setPanelOpacity(current=>shift(current));
+ };
+ const mentioned=useMemo(()=>{const base=bibleReference.trim()?parseBiblePassage(expandBibleReference(bibleReference.trim()))?.label:undefined;return findBibleReferences(drafts.map(draft=>`${draft.title}\n${draft.body}\n${draft.notes??''}`).join('\n')).filter(reference=>reference.label!==base&&!drafts.some(draft=>draft.kind==='scripture'&&draft.reference?.startsWith(reference.label)))},[drafts,bibleReference]);
  const accept=async()=>{
   if(!item||busy)return;
-  const revision=++generation.current;let accepted=item;const entries=layout==='ai'?Object.entries(images):[];setBusy(true);
+  const revision=++generation.current;imageRun.current++;let accepted=item;const entries=layout==='ai'?Object.entries(images):[];setBusy(true);
   try{
-   if(entries.length&&imageApi){const urls=await imageApi.accept(entries.map(([,image])=>image.id));accepted=buildDraftItem(draftTopic,drafts,sectionId,layout,Object.fromEntries(entries.map(([index],order)=>[index,urls[order]])))}
+   if(entries.length&&imageApi){const urls=await imageApi.accept(entries.map(([,image])=>image.id));accepted=buildDraftItem(draftTopic,drafts,sectionId,layout,Object.fromEntries(entries.map(([index],order)=>[index,urls[order]])),options)}
    if(generation.current!==revision)return;
-   if(!insertDraftItem(accepted,presentationId.current,sectionId,anchorId.current)){setError('Die Präsentation oder der Betriebszustand wurde geändert. Bitte den Entwurf erneut öffnen.');return}close();
+   const before=new Set(usePresentation.getState().items.map(entry=>entry.id));
+   if(!insertDraftItem(accepted,presentationId.current,sectionId,anchorId.current)){setError('Die Präsentation oder der Betriebszustand wurde geändert. Bitte den Entwurf erneut öffnen.');return}
+   // Mentioned Bible passages the user ticked follow right after the new item.
+   const insertedId=usePresentation.getState().items.find(entry=>!before.has(entry.id))?.id;
+   for(const reference of insertedId&&!usePresentation.getState().onAir?mentioned.filter(entry=>extraBible[entry.label]):[]){
+    try{const passage=await loadBiblePassage({book:reference.bookId,bookLabel:reference.bookName,chapter:reference.chapter,fromVerse:reference.fromVerse,toVerse:reference.toVerse,translation:DEFAULT_OSB_SETTINGS.defaultBibleTranslationId});
+     const pages=splitBiblePassage(passage.verses,'length',320);
+     if(pages.length)createBibleItem({reference:reference.label,translationName:passage.translation,layout:'columns',pages:pages.map((page,index)=>({title:pages.length>1?`${reference.label} · ${index+1}`:reference.label,body:page.text}))},sectionId,insertedId);
+    }catch{/* the main slides are inserted; a missing passage can be added later via the chips in the editor */}
+   }
+   close();
   }catch{if(generation.current===revision)setError('Die Folien-KI ist derzeit nicht verfügbar.')}finally{if(generation.current===revision)setBusy(false)}
  };
- const generationUnavailable=busy||!api||pack?.state!=='ready'||Boolean(withImages&&layout==='ai'&&imageApi&&imagePack?.state!=='ready')||!draftTopic||!Number.isInteger(count)||count<1||count>8;
- const update=(index:number,key:'title'|'body',value:string)=>setDrafts(current=>current.map((draft,i)=>i===index?{...draft,[key]:value}:draft));
+ const importDocument=async()=>{
+  if(!api?.readDocument)return;setError('');
+  try{const result=await api.readDocument();if(!result)return;setSource(result.text);setSourceName(result.name);resetQuestions();if(result.truncated)setNotice(tx('Der Text war sehr lang; die ersten 16 000 Zeichen werden verwendet.'))}
+  catch{setError('Die Datei konnte nicht gelesen werden. Unterstützt werden Word (.docx), PDF, .txt und .md.')}
+ };
+ const generationUnavailable=busy||!api||pack?.state!=='ready'||Boolean(withImages&&layout==='ai'&&imageApi&&imagePack?.state!=='ready')||!draftTopic||!Number.isInteger(count)||count<1||count>DRAFT_MAX_SLIDES;
+ const update=(index:number,key:'title'|'body'|'notes',value:string)=>setDrafts(current=>current.map((draft,i)=>i===index?{...draft,[key]:value}:draft));
+ const reviseButtons:[ReviseInstruction,string][]=[['shorter',tx('Kürzer')],['simpler',tx('Einfacher')],['question',tx('Als Frage')],['regenerate',tx('Neu')],['english',tx('Englisch')]];
  return <div className="local-slide-backdrop" onPointerDown={event=>{if(event.target===event.currentTarget)close()}}>
   <div ref={dialog} className="local-slide-dialog" role="dialog" aria-modal="true" aria-labelledby="local-slide-title" onKeyDown={event=>{
    if(event.key==='Escape'){event.stopPropagation();close()}
@@ -99,31 +177,54 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
    {onAir&&pack&&pack.state!=='ready'&&<p role="status">{tx('Das Textmodell für ON AIR muss vorher bei OFF AIR heruntergeladen werden.')}</p>}
    {!api&&<p role="alert">{tx('Die Folien-KI ist nur in der Desktop-Anwendung verfügbar.')}</p>}
    <div className="local-slide-inputs">
-    <label>{tx('Thema')}<input maxLength={400} value={topic} onChange={event=>{setTopic(event.target.value);resetQuestions()}} disabled={busy}/></label>
-    <label>{t('localSlidesBrief')}<textarea maxLength={8000} value={notes} onChange={event=>{setNotes(event.target.value);resetQuestions()}} disabled={busy} rows={4}/></label>
-    <label>{tx('Anzahl Folien')}<input type="number" min={1} max={8} value={count} onChange={event=>{setCount(Number(event.target.value));resetQuestions()}} disabled={busy}/></label>
-    <label>{tx('Layout')}<select disabled={busy} value={layout} onChange={event=>setLayout(event.target.value as DraftLayout)}><option value="ai">{onAir?tx('Standard'):tx('KI-Gestaltung')}</option>{DRAFT_LAYOUTS.map(value=><option key={value} value={value}>{layoutLabels[value]}</option>)}</select></label>
+    <label>{tx('Thema')}<input maxLength={400} value={topic} onChange={event=>{setTopic(event.target.value);resetQuestions()}} disabled={busy} list="local-slide-recent"/></label>
+    <datalist id="local-slide-recent">{recent.topics.map(entry=><option key={entry} value={entry}/>)}</datalist>
+    {recent.topics.length>0&&!topic&&<div className="local-slide-recent" aria-label={tx('Zuletzt verwendet')}><small>{tx('Zuletzt verwendet')}</small>{recent.topics.slice(0,4).map(entry=><button type="button" key={entry} disabled={busy} onClick={()=>setTopic(entry)}>{entry}</button>)}</div>}
+    <label>{t('localSlidesBrief')}<textarea maxLength={8000} value={notes} onChange={event=>{setNotes(event.target.value);resetQuestions()}} disabled={busy} rows={3}/></label>
+    <details className="local-slide-source" open={Boolean(source)}>
+     <summary>{tx('Vorhandenen Text verwenden (Predigtmanuskript, Notizen, Word oder PDF)')}</summary>
+     <textarea aria-label={tx('Manuskript oder Notizen')} maxLength={16000} rows={6} value={source} disabled={busy} placeholder={tx('Text hier einfügen …')} onChange={event=>{setSource(event.target.value);setSourceName('');resetQuestions()}}/>
+     <div className="local-slide-source-actions">{api?.readDocument&&<button type="button" disabled={busy} onClick={()=>void importDocument()}>{tx('Datei öffnen …')}</button>}{sourceName&&<small>{sourceName}</small>}<small>{tx('{value1} Zeichen',{value1:source.length})}</small>{source&&<button type="button" disabled={busy} onClick={()=>{setSource('');setSourceName('')}}>{tx('Entfernen')}</button>}</div>
+    </details>
+    <label>{tx('Bibelstelle als Grundlage (optional)')}<input maxLength={120} value={bibleReference} disabled={busy} placeholder="Joh 15,1–8" onChange={event=>{setBibleReference(event.target.value);resetQuestions()}}/></label>
+    <div className="local-slide-row">
+     <label>{tx('Zielgruppe')}<select value={audience} disabled={busy} onChange={event=>setAudience(event.target.value as SlideAudience|'')}><option value="">{tx('Gemeinde allgemein')}</option><option value="kids">{tx('Kinder')}</option><option value="youth">{tx('Jugendliche')}</option><option value="adults">{tx('Erwachsene')}</option><option value="mixed">{tx('Alle Generationen')}</option></select></label>
+     <label>{tx('Ton')}<select value={tone} disabled={busy} onChange={event=>setTone(event.target.value as SlideTone|'')}><option value="">{tx('Ausgewogen')}</option><option value="festive">{tx('Feierlich')}</option><option value="casual">{tx('Locker')}</option><option value="simple">{tx('Einfache Sprache')}</option></select></label>
+     <label>{tx('Anzahl Folien')}<input type="number" min={1} max={DRAFT_MAX_SLIDES} value={count} onChange={event=>{setCount(Number(event.target.value));resetQuestions()}} disabled={busy}/></label>
+     <label>{tx('Layout')}<select disabled={busy} value={layout} onChange={event=>setLayout(event.target.value as DraftLayout)}><option value="ai">{onAir?tx('Standard'):tx('KI-Gestaltung')}</option>{DRAFT_LAYOUTS.map(value=><option key={value} value={value}>{layoutLabels[value]}</option>)}</select></label>
+    </div>
+    <div className="local-slide-checks">
+     <label><input type="checkbox" checked={useContext} disabled={busy} onChange={event=>setUseContext(event.target.checked)}/> {tx('Datum, Kirchenjahr und Lieder des Gottesdienstes einbeziehen')}</label>
+     <label><input type="checkbox" checked={speakerNotes} disabled={busy} onChange={event=>setSpeakerNotes(event.target.checked)}/> {tx('Sprechernotizen für das Stage-Display')}</label>
+     <label><input type="checkbox" checked={lowerThird} disabled={busy} onChange={event=>setLowerThird(event.target.checked)}/> {tx('Titel als Bauchbinde im Livestream')}</label>
+     {imageApi&&!onAir&&layout==='ai'&&<label><input type="checkbox" checked={withImages} disabled={busy} onChange={event=>setWithImages(event.target.checked)}/> {tx('Bilder erzeugen')}</label>}
+    </div>
    </div>
    {questions.length>0&&<fieldset className="local-slide-inputs">
     <legend>{t('localSlidesQuestions')}</legend>
-    {questions.map((question,index)=><label key={question}>{question}<input maxLength={300} disabled={busy} value={answers[index]??''} onChange={event=>{
-     const value=event.target.value;
-     setAnswers(current=>Object.assign([...current],{[index]:value}));
-    }}/></label>)}
+    {questions.map((question,index)=><label key={question}>{question}<input maxLength={300} disabled={busy} value={answers[index]??''} onChange={event=>{const value=event.target.value;setAnswers(current=>Object.assign([...current],{[index]:value}))}}/></label>)}
    </fieldset>}
    <div className="local-slide-actions">
-    <button disabled={generationUnavailable} onClick={()=>void generate(false)}>{clarifying?t('localSlidesCheckingBrief'):busy?tx('Folien werden erstellt …'):tx('Folien erstellen')}</button>
-    {busy&&<><progress aria-label={clarifying?t('localSlidesCheckingBrief'):tx('Folien werden erstellt …')}/><output>{elapsed} s</output><button onClick={()=>{generation.current++;setBusy(false);setCreatingImages(false);setClarifying(false);setImages({});void api?.cancel();void imageApi?.discard()}}>{tx('Erstellung abbrechen')}</button><p>{creatingImages?tx('Bilder werden erstellt …'):tx('Die Erstellung kann einige Minuten dauern. Du kannst sie jederzeit abbrechen.')}</p>{creatingImages&&<p>{tx('Ein Bild kann mehrere Minuten dauern.')}</p>}</>}
+    <button disabled={generationUnavailable} onClick={()=>void generate()}>{clarifying?t('localSlidesCheckingBrief'):busy?tx('Folien werden erstellt …'):tx('Folien erstellen')}</button>
+    {busy&&<><progress aria-label={clarifying?t('localSlidesCheckingBrief'):tx('Folien werden erstellt …')}/><output>{elapsed} s</output><button onClick={()=>{generation.current++;imageRun.current++;setBusy(false);setClarifying(false);setImages({});setImageStatus(null);void api?.cancel();void imageApi?.discard()}}>{tx('Erstellung abbrechen')}</button><p>{tx('Die Erstellung kann einige Minuten dauern. Du kannst sie jederzeit abbrechen.')}</p></>}
+    {imageStatus&&<p className="local-slide-image-status" role="status"><progress value={imageStatus.done} max={imageStatus.total}/> {tx('Bilder werden im Hintergrund erstellt: {value1} von {value2}',{value1:imageStatus.done,value2:imageStatus.total})}</p>}
    </div>
    {error&&<p role="alert">{tx(error)}</p>}
+   {notice&&<p role="status">{notice}</p>}
    {item&&<><p>{tx('KI-Entwurf: Bitte Inhalt, Bibelstellen und Formulierungen vor der Übernahme prüfen. Alle Folien bleiben bearbeitbar.')}</p>
-    <p className="local-slide-duration" role="status">{tx('Geschätzte Dauer')}: <b>≈ {formatDuration(drafts.reduce((sum,draft)=>sum+estimateDraftSeconds(draft),0))}</b> · {tx('{value1} Folien',{value1:String(drafts.length)})}</p>
-    <div className="local-slide-drafts">{item.slides.map((slide,index)=><article key={index}>
-     <div className="local-slide-preview"><SlideRenderer slide={slide} mode="thumbnail"/><span className="local-slide-seconds" title={tx('Geschätzte Lesedauer')}>≈ {formatDuration(estimateDraftSeconds(drafts[index]))}</span></div>
+    <p className="local-slide-duration" role="status">{tx('Geschätzte Dauer')}: <b>≈ {formatDuration(drafts.reduce((sum,draft)=>sum+estimateDraftSeconds(draft),0))}</b> · {tx('{value1} Folien',{value1:String(drafts.length)})}
+     {api?.revise&&<button type="button" disabled={revising!==null} onClick={()=>void translateAll()}>{revising==='all'?tx('Übersetzung läuft …'):tx('Englische Zweitsprache erzeugen')}</button>}
+    </p>
+    <div className="local-slide-drafts">{item.slides.map((slide,index)=><article key={index} aria-busy={revising===index}>
+     <div className="local-slide-preview"><SlideRenderer slide={slide} mode="thumbnail"/><span className="local-slide-seconds" title={tx('Geschätzte Lesedauer')}>≈ {formatDuration(estimateDraftSeconds(drafts[index]))}</span>{drafts[index].kind&&<span className="local-slide-kind">{kindLabels[drafts[index].kind!]}</span>}{withImages&&imageStatus&&drafts[index].design?.imagePrompt&&!images[index]&&<span className="local-slide-image-pending">{tx('Bild folgt …')}</span>}</div>
      <label>{tx('Titel')}<input value={drafts[index].title} maxLength={180} onChange={event=>update(index,'title',event.target.value)}/></label>
      <label>{tx('Text')}<textarea value={drafts[index].body} maxLength={1400} rows={4} onChange={event=>update(index,'body',event.target.value)}/></label>
+     {(drafts[index].notes!==undefined||speakerNotes)&&<label>{tx('Sprechernotizen')}<textarea value={drafts[index].notes??''} maxLength={900} rows={2} onChange={event=>update(index,'notes',event.target.value)}/></label>}
+     {english[index]&&<p className="local-slide-english"><small>{tx('Englisch')}</small>{english[index].body}<button type="button" onClick={()=>setEnglish(current=>{const next={...current};delete next[index];return next})} aria-label={tx('Englische Fassung entfernen')}>×</button></p>}
+     <div className="local-slide-revise">{api?.revise&&drafts[index].kind!=='scripture'&&reviseButtons.map(([instruction,label])=><button type="button" key={instruction} disabled={revising!==null||busy} onClick={()=>void revise(index,instruction)}>{revising===index?'…':label}</button>)}<button type="button" disabled={drafts.length<=1||revising!==null||busy} onClick={()=>removeDraft(index)}>{tx('Löschen')}</button></div>
     </article>)}</div>
-    <footer><button disabled={busy||!draftTopic||drafts.some(draft=>!draft.title.trim()||!draft.body.trim())} onClick={accept}>{tx('In den Ablauf übernehmen')}</button></footer>
+    {mentioned.length>0&&<fieldset className="local-slide-bible"><legend>{tx('Erwähnte Bibelstellen als Bibelfolien danach einfügen')}</legend>{mentioned.map(reference=><label key={reference.label}><input type="checkbox" checked={Boolean(extraBible[reference.label])} onChange={event=>setExtraBible(current=>({...current,[reference.label]:event.target.checked}))}/> {reference.label}</label>)}</fieldset>}
+    <footer><button disabled={busy||revising!==null||!draftTopic||drafts.some(draft=>!draft.title.trim()||!draft.body.trim())} onClick={accept}>{tx('In den Ablauf übernehmen')}</button>{imageStatus&&<small>{tx('Noch fehlende Bilder werden nicht übernommen.')}</small>}</footer>
    </>}
   </div>
  </div>;

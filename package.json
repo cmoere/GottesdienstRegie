@@ -1,6 +1,6 @@
 {
   "name": "gottesdienstregie",
-  "version": "0.99.60",
+  "version": "0.99.61",
   "description": "Desktop-Regiesoftware für Gottesdienstpräsentationen der Philippusgemeinde.",
   "author": {
     "name": "Philippusgemeinde Ev. Freikirche",
@@ -42,6 +42,7 @@
     "keynote-archives": "2.0.1",
     "libsodium-wrappers": "0.7.16",
     "lucide": "1.78.0",
+    "pdfjs-dist": "^4.10.38",
     "qrcode": "^1.5.4",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",

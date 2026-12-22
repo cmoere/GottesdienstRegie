@@ -29,7 +29,8 @@ export function translationBlocks(original: string, translation: SongTranslation
 
 /** Derived render copy; coordinates and original text remain untouched in the document. */
 export function translatedSlide(slide: Slide, fallback: SongTranslationMode): Slide {
-  const primary=slide.elements.find(element=>element.visible&&element.type==='text');
+  // The body text carries the second language; slides with a separate title keep the title untouched.
+  const primary=slide.elements.find(element=>element.visible&&element.type==='text'&&element.properties.contentRole==='body')??slide.elements.find(element=>element.visible&&element.type==='text');
   if (!primary || !String(primary.properties.text??slide.body).trim() || !slide.translation?.text?.trim()) return slide;
   const blocks=translationBlocks(String(primary.properties.text??slide.body),slide.translation,slide.songTranslationMode??fallback);
   if (blocks.length===1 && blocks[0]===String(primary.properties.text??slide.body)) return slide;

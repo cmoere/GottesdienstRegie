@@ -22,9 +22,43 @@ describe('local slide drafting contract',()=>{
   for(const value of ['{slides:',valid.replace('Danke sagen','<script>alert(1)</script>'),JSON.stringify({slides:[{title:'x',body:'y',command:'run'}]}),JSON.stringify({slides:[{title:'x'.repeat(181),body:'y'}]})])expect(()=>parseSlideDraft(value,1)).toThrow();
   expect(()=>parseSlideDraft(valid,2)).toThrow();
  });
- it('normalizes a complete fenced array without accepting trailing model text',()=>{
+ it('normalizes fenced output and recovers JSON surrounded by a sentence, but rejects output without slides',()=>{
   const array='[{"title":"Dankbarkeit","body":"Kleine gute Dinge wahrnehmen."}]';
   expect(parseSlideDraft('```json\n'+array+'\n```',1)).toEqual([{title:'Dankbarkeit',body:'Kleine gute Dinge wahrnehmen.'}]);
-  expect(()=>parseSlideDraft(array+' explanation',1)).toThrow();
+  expect(parseSlideDraft('Hier sind die Folien: '+array+' Viel Erfolg!',1)).toEqual([{title:'Dankbarkeit',body:'Kleine gute Dinge wahrnehmen.'}]);
+  expect(()=>parseSlideDraft('Leider keine Folien.',1)).toThrow();
+ });
+});
+
+import {parseSlideDraftLenient,tidySlideDrafts,wrapDraftLines,readSlideDraftRequest as readRequestV60,readSlideReviseRequest,parseSlideRevision} from './localSlideDraft';
+import {slideDraftMessages,slideReviseMessages} from './localSlidePrompts';
+describe('AI slides 0.99.60',()=>{
+ it('keeps usable slides, marks broken ones and reads kinds, notes and cloze',()=>{
+  const slides=parseSlideDraftLenient(JSON.stringify({slides:[{title:'Gott ist treu',body:'Er hält, was er verspricht.',kind:'statement',notes:'Langsam sprechen.'},{title:'',body:'leer'},{title:'Lücke',body:'Gott ist [[treu]].',kind:'cloze'},{title:'Ohne Lücke',body:'Kein Wort markiert.',kind:'cloze'},{title:'<b>',body:'x'}]}));
+  expect(slides[0]).toEqual({title:'Gott ist treu',body:'Er hält, was er verspricht.',kind:'statement',notes:'Langsam sprechen.'});
+  expect(slides[1]).toBeNull();expect(slides[2]?.kind).toBe('cloze');expect(slides[3]?.kind).toBe('statement');expect(slides[4]).toBeNull();
+ });
+ it('splits slides that are too long for the projector',()=>{
+  const long='Gott ruft uns. Er kennt unseren Namen und unsere Wege. Er geht mit, auch wenn wir zweifeln und nicht weiter wissen. Er schenkt neuen Mut für jeden Tag. Er bleibt bei uns bis ans Ende der Welt. Darum dürfen wir getrost sein. Und wir tragen dieses Licht weiter in unsere Häuser und Straßen.';
+  const out=tidySlideDrafts([{title:'Zuspruch',body:long,notes:'Pause'}]);
+  expect(out.length).toBeGreaterThan(1);expect(out.every(slide=>wrapDraftLines(slide.body).length<=6)).toBe(true);
+  expect(out[1].title).toBe('Zuspruch (2)');expect(out[0].notes).toBe('Pause');expect(out[1].notes).toBeUndefined();
+  expect(tidySlideDrafts([{title:'Bibel',body:long,kind:'scripture'}])).toHaveLength(1);
+ });
+ it('accepts manuscripts, Bible basis, audience, tone and service context and builds prompts from them',()=>{
+  const request=readRequestV60({topic:'Weinstock',notes:'',count:4,source:'Liebe Gemeinde, ...',bibleReference:'Johannes 15,1–8',bibleText:'1 Ich bin der wahre Weinstock.',audience:'youth',tone:'simple',context:{date:'2026-12-27',season:'Weihnachten',songs:['Ich steh an deiner Krippen hier']},speakerNotes:true});
+  expect(request).toMatchObject({audience:'youth',tone:'simple',context:{season:'Weihnachten'}});
+  expect(readRequestV60({topic:'x',notes:'',count:4,audience:'everyone'})).toBeNull();
+  expect(readRequestV60({topic:'x',notes:'',count:13})).toBeNull();
+  const [system,user]=slideDraftMessages(request!);
+  expect(system.content).toContain('manuscript');expect(system.content).toContain('teenagers');expect(system.content).toContain('notes');
+  expect(JSON.parse(user.content)).toMatchObject({manuscript:'Liebe Gemeinde, ...',bible:{reference:'Johannes 15,1–8'},service:{season:'Weihnachten'}});
+ });
+ it('validates revisions of a single slide',()=>{
+  const revise=readSlideReviseRequest({revise:true,title:'Titel',body:'Ein langer Text.',instruction:'shorter',topic:'Thema'});
+  expect(revise).toMatchObject({instruction:'shorter'});expect(readSlideReviseRequest({revise:true,title:'T',body:'x',instruction:'delete'})).toBeNull();
+  expect(slideReviseMessages(revise!)[0].content).toContain('shorter');
+  expect(parseSlideRevision('{"title":"Kurz","body":"Text."}')).toEqual({title:'Kurz',body:'Text.'});
+  expect(()=>parseSlideRevision('{"title":"","body":""}')).toThrow();
  });
 });
