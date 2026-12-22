@@ -15,6 +15,7 @@ import {createBibleItem} from '../bible/createBibleItem';
 import {contrastRatio,relativeLuminance,sampleImageLuminance} from '../imageContrast';
 import {AiThinking,useAiProgress} from './AiThinking';
 import {draftProgress,estimateDraftDurationSeconds,learnedDuration,recordDraftDuration} from './aiDuration';
+import {bibleSuggestions,parseBibleInput,topicIdeas} from './topicIdeas';
 import './localSlides.css';
 
 const RECENT_KEY='gottesdienstregie.ai-slides.recent.v1';
@@ -44,6 +45,10 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
  const kindLabels:Record<string,string>={title:tx('Titel'),statement:tx('Kernaussage'),scripture:tx('Bibelzitat'),points:tx('Aufzählung'),question:tx('Frage'),cloze:tx('Lückentext')};
  const [questions,setQuestions]=useState<string[]>([]),[answers,setAnswers]=useState<string[]>([]),[clarifying,setClarifying]=useState(false);
  const resetQuestions=()=>{setQuestions([]);setAnswers([])};
+ const [ideaSeed,setIdeaSeed]=useState<number|null>(null),[bibleFocus,setBibleFocus]=useState(false);
+ const seasonId=useMemo(()=>{const date=usePresentation.getState().date;return /^\d{4}-\d{2}-\d{2}$/.test(date)?churchSeasonFor(date).id:undefined},[]);
+ const ideas=ideaSeed===null?[]:topicIdeas(seasonId,ideaSeed);
+ const bibleHints=useMemo(()=>bibleSuggestions(bibleReference,topic,seasonId?churchSeasonFor(usePresentation.getState().date).name:''),[bibleReference,topic,seasonId]);
  const progress=useAiProgress(busy||revising!==null);
  const model:'normal'|'live'=onAir?'live':'normal',loadDoneAt=useRef<number|null>(null);
  useEffect(()=>{if(busy&&progress&&progress.stage!=='loading'&&loadDoneAt.current===null)loadDoneAt.current=elapsed},[busy,progress,elapsed]);
@@ -73,11 +78,13 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
  /** Bible basis: the passage text (verse numbers kept) and ready-made quotation slides from the real wording. */
  const loadBibleBasis=async()=>{
   const value=bibleReference.trim();if(!value)return null;
-  const parsed=parseBiblePassage(expandBibleReference(value));if(!parsed)throw Error('BIBLE_REFERENCE');
-  const passage=await loadBiblePassage({book:parsed.bookId,bookLabel:parsed.bookName,chapter:parsed.chapter,fromVerse:parsed.fromVerse,toVerse:parsed.toVerse,translation:DEFAULT_OSB_SETTINGS.defaultBibleTranslationId});
-  const text=passage.verses.map(verse=>`${verse.number} ${verse.text.trim()}`).join('\n').slice(0,6000);
-  const pages=splitBiblePassage(passage.verses,'length',240);
-  return{label:parsed.label,text,slides:pages.map((page,index):SlideDraft=>({title:pages.length>1?`${parsed.label} (${index+1})`:parsed.label,body:page.text,kind:'scripture',reference:`${parsed.label}${passage.translation?` · ${passage.translation}`:''}`}))};
+  const {passages,invalid}=parseBibleInput(expandBibleReference(value));if(!passages.length||invalid.length)throw Error('BIBLE_REFERENCE');
+  const loaded=await Promise.all(passages.slice(0,4).map(async parsed=>{
+   const passage=await loadBiblePassage({book:parsed.bookId,bookLabel:parsed.bookName,chapter:parsed.chapter,fromVerse:parsed.fromVerse,toVerse:parsed.toVerse,translation:DEFAULT_OSB_SETTINGS.defaultBibleTranslationId});
+   const pages=splitBiblePassage(passage.verses,'length',240);
+   return{label:parsed.label,text:`[${parsed.label}]\n${passage.verses.map(verse=>`${verse.number} ${verse.text.trim()}`).join('\n')}`,slides:pages.map((page,index):SlideDraft=>({title:pages.length>1?`${parsed.label} (${index+1})`:parsed.label,body:page.text,kind:'scripture',reference:`${parsed.label}${passage.translation?` · ${passage.translation}`:''}`}))};
+  }));
+  return{label:loaded.map(entry=>entry.label).join('; ').slice(0,300),text:loaded.map(entry=>entry.text).join('\n\n').slice(0,6000),slides:loaded.flatMap(entry=>entry.slides)};
  };
  const generateImages=async(result:SlideDraft[])=>{
   const run=++imageRun.current;setImages({});setPanelOpacity({});
@@ -151,7 +158,7 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
   const shift=<T,>(map:Record<number,T>)=>Object.fromEntries(Object.entries(map).flatMap(([key,value])=>Number(key)===index?[]:[[Number(key)>index?Number(key)-1:Number(key),value]]));
   setDrafts(current=>current.filter((_,i)=>i!==index));setEnglish(current=>shift(current));setImages(current=>shift(current));setPanelOpacity(current=>shift(current));
  };
- const mentioned=useMemo(()=>{const base=bibleReference.trim()?parseBiblePassage(expandBibleReference(bibleReference.trim()))?.label:undefined;return findBibleReferences(drafts.map(draft=>`${draft.title}\n${draft.body}\n${draft.notes??''}`).join('\n')).filter(reference=>reference.label!==base&&!drafts.some(draft=>draft.kind==='scripture'&&draft.reference?.startsWith(reference.label)))},[drafts,bibleReference]);
+ const mentioned=useMemo(()=>{const base=new Set(parseBibleInput(expandBibleReference(bibleReference.trim())).passages.map(passage=>passage.label));return findBibleReferences(drafts.map(draft=>`${draft.title}\n${draft.body}\n${draft.notes??''}`).join('\n')).filter(reference=>!base.has(reference.label)&&!drafts.some(draft=>draft.kind==='scripture'&&draft.reference?.startsWith(reference.label)))},[drafts,bibleReference]);
  const accept=async()=>{
   if(!item||busy)return;
   const revision=++generation.current;imageRun.current++;let accepted=item;const entries=layout==='ai'?Object.entries(images):[];setBusy(true);
@@ -193,6 +200,10 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
    {!api&&<p role="alert">{tx('Die Folien-KI ist nur in der Desktop-Anwendung verfügbar.')}</p>}
    <div className="local-slide-inputs">
     <label>{tx('Thema')}<input maxLength={400} value={topic} onChange={event=>{setTopic(event.target.value);resetQuestions()}} disabled={busy} list="local-slide-recent"/></label>
+    <div className="local-slide-ideas">
+     <button type="button" disabled={busy} aria-expanded={ideaSeed!==null} onClick={()=>setIdeaSeed(current=>current===null?0:null)}>{tx('Keine Idee? Vorschläge zeigen')}</button>
+     {ideaSeed!==null&&<div role="group" aria-label={tx('Themenvorschläge')}>{ideas.map(idea=><button type="button" key={idea.topic} disabled={busy} onClick={()=>{setTopic(idea.topic);if(!bibleReference.trim())setBibleReference(idea.reference);setIdeaSeed(null);resetQuestions()}}><b>{idea.topic}</b><small>{idea.reference}</small></button>)}<button type="button" className="local-slide-ideas-more" disabled={busy} onClick={()=>setIdeaSeed(current=>(current??0)+1)}>{tx('Andere Vorschläge')}</button></div>}
+    </div>
     <datalist id="local-slide-recent">{recent.topics.map(entry=><option key={entry} value={entry}/>)}</datalist>
     {recent.topics.length>0&&!topic&&<div className="local-slide-recent" aria-label={tx('Zuletzt verwendet')}><small>{tx('Zuletzt verwendet')}</small>{recent.topics.slice(0,4).map(entry=><button type="button" key={entry} disabled={busy} onClick={()=>setTopic(entry)}>{entry}</button>)}</div>}
     <label>{t('localSlidesBrief')}<textarea maxLength={8000} value={notes} onChange={event=>{setNotes(event.target.value);resetQuestions()}} disabled={busy} rows={3}/></label>
@@ -201,10 +212,13 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
      <textarea aria-label={tx('Manuskript oder Notizen')} maxLength={16000} rows={6} value={source} disabled={busy} placeholder={tx('Text hier einfügen …')} onChange={event=>{setSource(event.target.value);setSourceName('');resetQuestions()}}/>
      <div className="local-slide-source-actions">{api?.readDocument&&<button type="button" disabled={busy} onClick={()=>void importDocument()}>{tx('Datei öffnen …')}</button>}{sourceName&&<small>{sourceName}</small>}<small>{tx('{value1} Zeichen',{value1:source.length})}</small>{source&&<button type="button" disabled={busy} onClick={()=>{setSource('');setSourceName('')}}>{tx('Entfernen')}</button>}</div>
     </details>
-    <label>{tx('Bibelstelle als Grundlage (optional)')}<input maxLength={120} value={bibleReference} disabled={busy} placeholder="Joh 15,1–8" onChange={event=>{setBibleReference(event.target.value);resetQuestions()}}/></label>
+    <div className="local-slide-bible">
+     <label>{tx('Bibelstellen als Grundlage (optional, mehrere mit Komma trennen)')}<input maxLength={300} value={bibleReference} disabled={busy} placeholder="Joh 15,1–8, Ps 23,1–6" autoComplete="off" onFocus={()=>setBibleFocus(true)} onBlur={()=>setTimeout(()=>setBibleFocus(false),150)} onChange={event=>{setBibleReference(event.target.value);resetQuestions()}}/></label>
+     {bibleFocus&&!busy&&bibleHints.length>0&&<div className="local-slide-bible-hints" role="listbox" aria-label={tx('Passende Bibelstellen')}>{bibleHints.map(hint=><button type="button" role="option" aria-selected={false} key={hint} onMouseDown={event=>event.preventDefault()} onClick={()=>{setBibleReference(hint);resetQuestions()}}>{hint}</button>)}</div>}
+    </div>
     <div className="local-slide-row">
      <label>{tx('Zielgruppe')}<select value={audience} disabled={busy} onChange={event=>setAudience(event.target.value as SlideAudience|'')}><option value="">{tx('Gemeinde allgemein')}</option><option value="kids">{tx('Kinder')}</option><option value="youth">{tx('Jugendliche')}</option><option value="adults">{tx('Erwachsene')}</option><option value="mixed">{tx('Alle Generationen')}</option></select></label>
-     <label>{tx('Ton')}<select value={tone} disabled={busy} onChange={event=>setTone(event.target.value as SlideTone|'')}><option value="">{tx('Ausgewogen')}</option><option value="festive">{tx('Feierlich')}</option><option value="casual">{tx('Locker')}</option><option value="simple">{tx('Einfache Sprache')}</option></select></label>
+     <label>{tx('Ton')}<select value={tone} disabled={busy} onChange={event=>setTone(event.target.value as SlideTone|'')}><option value="">{tx('Ausgewogen')}</option><option value="festive">{tx('Feierlich')}</option><option value="casual">{tx('Locker')}</option><option value="simple">{tx('Einfache Sprache')}</option><option value="joyful">{tx('Fröhlich')}</option><option value="reflective">{tx('Nachdenklich')}</option><option value="comforting">{tx('Tröstend')}</option><option value="encouraging">{tx('Ermutigend')}</option><option value="poetic">{tx('Poetisch')}</option><option value="humorous">{tx('Mit Humor')}</option></select></label>
      <label>{tx('Anzahl Folien')}<input type="number" min={1} max={DRAFT_MAX_SLIDES} value={count} onChange={event=>{setCount(Number(event.target.value));resetQuestions()}} disabled={busy}/></label>
     </div>
     <fieldset className="local-slide-layouts" disabled={busy} role="radiogroup" aria-label={tx('Layout')}><legend>{tx('Layout')}</legend>
@@ -224,7 +238,7 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
     {questions.map((question,index)=><label key={question}>{question}<input maxLength={300} disabled={busy} value={answers[index]??''} onChange={event=>{const value=event.target.value;setAnswers(current=>Object.assign([...current],{[index]:value}))}}/></label>)}
    </fieldset>}
    <div className="local-slide-actions">
-    <button disabled={generationUnavailable} onClick={()=>void generate()}>{clarifying?t('localSlidesCheckingBrief'):busy?tx('Folien werden erstellt …'):tx('Folien erstellen')}</button>
+    <button disabled={generationUnavailable} onClick={()=>void generate()}>{clarifying?t('localSlidesCheckingBrief'):busy?(count===1?tx('Folie wird erstellt …'):tx('Folien werden erstellt …')):(count===1?tx('Folie erstellen'):tx('Folien erstellen'))}</button>
     {busy&&<><div className="local-slide-progress">{bar?<progress aria-label={tx('Folien werden erstellt …')} max={100} value={Math.round(bar.fraction*100)}/>:<progress aria-label={t('localSlidesCheckingBrief')}/>}<output>{bar?(bar.remaining>=10?tx('noch ca. {value1}',{value1:formatDuration(bar.remaining)}):tx('gleich fertig')):`${elapsed} s`}</output></div><button onClick={()=>{generation.current++;imageRun.current++;setBusy(false);setClarifying(false);setImages({});setImageStatus(null);void api?.cancel();void imageApi?.discard()}}>{tx('Erstellung abbrechen')}</button></>}
     {busy&&<AiThinking situation={{task:clarifying?'clarify':'draft',progress,elapsedSeconds:elapsed,hasSource:Boolean(source.trim()),sourceName,bibleReference:bibleReference.trim()?expandBibleReference(bibleReference.trim()):undefined,audience,tone,season:contextSeason,songs:songCount,speakerNotes,total:count}}/>}
     {imageStatus&&<div className="local-slide-image-status"><p role="status"><progress value={imageStatus.done} max={imageStatus.total}/> {tx('Bilder werden im Hintergrund erstellt: {value1} von {value2}',{value1:imageStatus.done,value2:imageStatus.total})}</p><AiThinking compact situation={{task:'images',index:imageStatus.done,total:imageStatus.total}}/></div>}

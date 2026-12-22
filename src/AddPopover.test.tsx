@@ -38,3 +38,18 @@ it('finds the shared time entry in the loop filter and routes it to the pre prog
  usePreferences.setState({language:'de',germanRegion:null,aiEnabled:false});usePresentation.getState().newDocument('Ablauf');render(<AddPopover close={vi.fn()} targetSectionId="service"/>);
  fireEvent.click(screen.getByRole('button',{name:'Loop-Elemente'}));fireEvent.click(screen.getByRole('button',{name:'Timer / Countdown'}));fireEvent.change(screen.getByRole('combobox',{name:'Ansicht'}),{target:{value:'timer'}});expect(screen.queryByLabelText('Endtext')).toBeNull();fireEvent.click(screen.getByRole('button',{name:'Hinzufügen'}));const s=usePresentation.getState(),item=s.items.find(i=>i.id===s.selectedItemId)!;expect(item).toMatchObject({type:'timer',sectionId:'pre',itemCategory:'loop',plannedDuration:300000});
 });
+
+it('lists Meldungen under „Gottesdienst & allgemein“ and adds one fixed message to the service',()=>{
+ usePreferences.setState({language:'de',germanRegion:null,aiEnabled:false});usePresentation.getState().newDocument('Ablauf');const close=vi.fn();render(<AddPopover close={close} targetSectionId="service"/>);
+ fireEvent.click(screen.getByRole('button',{name:'Gottesdienst & allgemein'}));
+ const group=document.querySelector('.add-popover-standard-group') as HTMLElement;
+ expect(group.textContent).toContain('Meldungen');expect(screen.getAllByRole('button',{name:'Meldungen'})).toHaveLength(1);
+ fireEvent.click(screen.getByRole('button',{name:'Meldungen'}));
+ const s=usePresentation.getState(),item=s.items.find(i=>i.id===s.selectedItemId)!;expect(item).toMatchObject({type:'announcement',sectionId:'service'});
+});
+
+it('shows Meldungen only once in „Alle“',()=>{
+ usePreferences.setState({language:'de',germanRegion:null,aiEnabled:false});usePresentation.getState().newDocument('Ablauf');
+ render(<AddPopover close={vi.fn()} targetSectionId="service"/>);expect(screen.getAllByRole('button',{name:'Meldungen'})).toHaveLength(1);cleanup();
+ render(<AddPopover close={vi.fn()} targetSectionId="pre"/>);expect(screen.getAllByRole('button',{name:'Meldungen'})).toHaveLength(1);
+});

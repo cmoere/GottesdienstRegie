@@ -70,3 +70,8 @@
 .post-notice-overview-frame .post-program-room-notice .post-program-leave>p{font-size:calc(4.2 * var(--output-layout-unit,1cqw))}
 .post-program-room-notice .event-cancel-swap-note{color:#ff4d4d;font-weight:700;font-size:1em}
 .post-program-room-notice[data-notice=leave-room]>header{font-size:calc(3.2 * var(--output-layout-unit,1cqw))}
+
+/* v0.99.64: cancelled events: no strikethrough, only "entfällt" is red; rows only as tall as their content. */
+.post-program-row[data-cancelled=true] .post-program-struck,.post-program-row[data-cancelled=true] .post-program-struck span{text-decoration:none;color:inherit}
+.post-program-page{grid-template-rows:none;grid-auto-rows:max-content;align-content:start}
+.post-program-page>.post-program-row{padding-block:calc(.9 * var(--output-layout-unit,1cqw))}

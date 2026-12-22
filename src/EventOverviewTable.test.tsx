@@ -74,7 +74,7 @@ describe('Saalscreen change markers',()=>{
   expect(screen.getByText('17:00–19:00').tagName).toBe('S');expect(screen.getByText('17:00–20:00')).toHaveClass('event-table-changed');
   expect(screen.getByText('Außengelände').tagName).toBe('S');expect(screen.getByText('Gemeindehaus, UG')).toHaveClass('event-table-changed');
   expect(screen.getByText('Mehr Zeit für das Programm')).toBeVisible();
-  expect(document.querySelector('.event-table-cancelled-badge')).toBeNull();expect(document.querySelector('.event-cancel-swap .event-cancel-swap-note')?.textContent).toBe('Entfällt');expect(screen.getByText('Chorprobe').closest('[data-cancelled=true]')).not.toBeNull();
+  expect(document.querySelector('.event-table-cancelled-badge')).toBeNull();expect(document.querySelector('.event-cancel-swap .event-cancel-swap-note')?.textContent).toBe('entfällt');expect(screen.getByText('Chorprobe').closest('[data-cancelled=true]')).not.toBeNull();
  });
  it('shows "in XX Min." for events starting within 30 minutes unless delayed or cancelled',()=>{
   const now=Date.now(),row={title:'Gebet',date:'Mi., 01.01.2020',time:'18:00',location:'Saal',status:'',cancelled:false,previousTime:'',previousLocation:'',reason:'',details:'',coverUrl:''};

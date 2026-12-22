@@ -6,7 +6,7 @@ import {usePreferences} from '../preferences';
 import type {SlideDraft} from '../../shared/localSlideDraft';
 vi.mock('../SlideRenderer',()=>({SlideRenderer:({slide}:any)=><div>{slide.body}</div>}));
 describe('local AI draft review',()=>{
- beforeEach(()=>{
+ beforeEach(()=>{localStorage.removeItem("gottesdienstregie.ai-slides.recent.v1");
   usePreferences.setState({language:'de',germanRegion:null});
   usePresentation.getState().newDocument('Owned AI UI test','2026-11-03');
   window.desktop={localSlides:{status:vi.fn(async()=>({state:'ready',downloadedBytes:10,totalBytes:10,busy:false})),generate:vi.fn(async()=>[{title:'Danke sagen',body:'Wem möchtest du heute danken?'}]),cancel:vi.fn(async()=>true)}} as any;
@@ -37,7 +37,8 @@ describe('local AI draft review',()=>{
   await screen.findByRole('button',{name:'Folien erstellen'});
   fireEvent.change(screen.getByLabelText('Thema'),{target:{value:'Dankbarkeit'}});
   fireEvent.change(screen.getByLabelText('Anzahl Folien'),{target:{value:'1'}});
-  fireEvent.click(screen.getByRole('button',{name:'Folien erstellen'}));
+  expect(screen.queryByRole('button',{name:'Folien erstellen'})).toBeNull();
+  fireEvent.click(screen.getByRole('button',{name:'Folie erstellen'}));
   await screen.findByRole('button',{name:'In den Ablauf übernehmen'});
   expect(usePresentation.getState().items).toHaveLength(initial);
   fireEvent.click(screen.getByRole('button',{name:'In den Ablauf übernehmen'}));

@@ -16719,16 +16719,16 @@
       "reason": "2026-12-08: Font family names (proper names of typefaces) and CSS font stacks; never translated."
     },
     "src/EventOverviewTable.tsx": {
-      "sha256": "f5c66e6105ac33fb7e6545e17044e84a0b7028bc92e22c715421b50af814c31a",
-      "reason": "Reviewed entire module: visitor event-table headings, supplied public event content and title scrolling only; no operator controls. Presentation output remains independent of regional operator selection. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. 2026-12-08b: Cancelled titles alternate with \"Fällt aus\" every 0.9 s; visitor output in German like the existing badge. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge."
+      "sha256": "246e9f9e95532506c72400374e384fec04d153c18c78004394911a31a946a564",
+      "reason": "Reviewed entire module: visitor event-table headings, supplied public event content and title scrolling only; no operator controls. Presentation output remains independent of regional operator selection. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. 2026-12-08b: Cancelled titles alternate with \"Fällt aus\" every 0.9 s; visitor output in German like the existing badge. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge. 2026-12-22 (0.99.64): event table on output slides; fixed German status word „entfällt“ (lower case, as on the church’s Saalscreen) and column headings as before."
     },
     "src/EventScrollViewport.tsx": {
       "sha256": "9b0f2bd567d3fe47ceab66d711616da5871fb8a5611a79c67a434f252c15917c",
       "reason": "Manually read in full 2026-10-19: Output animation/clock and CSS reduced-motion media-query tokens only; no operator prose. Any source content change revokes this exact review. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/PostProgramRoomNotice.tsx": {
-      "sha256": "f7d9c839b1c25ce2a2d7fa7311b1b613797f6fca43e0fbe46ad72cf9d1361d98",
-      "reason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge."
+      "sha256": "2e9fa55d56008734109bcb7bfe8714f8d10f463aeb76dee841ba16871853e918",
+      "reason": "Reviewed entire module: public post-program room notice and event table rendering, including visitor column headings and scroll animation; no operator controls. Visitor designs/copy are retained as requested. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose. 2026-12-08: Room notice now turns pages of six rows with page footer (Seite, Nächste Seite in:, Sek.), header clock (Uhr) and a centred leave screen; these remain exact German visitor output, not operator UI. 2026-12-08b: Leave sentence back in the header bar, cancelled titles alternate with \"Fällt aus\", pages last 30 s and show two-digit seconds; still exact German visitor output. 2026-12-08c: Titles shown without status suffix like the event slide; cancellation also from the status field. Still German visitor output. 2026-12-21: cancelled events only alternate with \"Entfällt\", no separate badge. 2026-12-22 (0.99.64): room notice after the programme on output slides; fixed German texts (entfällt, Seite, Nächste Seite in, Sek., Uhr) as on the church’s Saalscreen."
     },
     "src/CountdownView.tsx": {
       "sha256": "d1f2996e0154840ac173a6fd7ad3eb2e5344b466d0dedd5c3d5d207e2d441a9a",
@@ -17139,16 +17139,20 @@
       "reason": "2026-12-22 (0.99.60): AI design compositions; no new visible text."
     },
     "src/localSlides/LocalSlideDraftDialog.tsx": {
-      "sha256": "29d72b6a758621d0dbd3461b55d47241432d6929541d9a8b0af639e2fa42c538",
-      "reason": "2026-12-22 (0.99.60): AI slide dialog; operator texts through tx() with v9960 templates, error codes, Bible reference example and slide titles built from references. 2026-12-22 (0.99.62): AI slide dialog with thinking lines; operator texts through tx() with v9960/v9962 templates, error codes, Bible reference example and slide titles built from references. 2026-12-22 (0.99.63): AI slide dialog with close confirmation, progress bar, retry and layout previews; operator texts through tx() (templates v9960–v9963), error codes, seconds unit and Bible reference example."
+      "sha256": "34ea9c93a64b660827293d4412745e094d9e5fbc19872c4a23a09911bdfec3a2",
+      "reason": "2026-12-22 (0.99.60): AI slide dialog; operator texts through tx() with v9960 templates, error codes, Bible reference example and slide titles built from references. 2026-12-22 (0.99.62): AI slide dialog with thinking lines; operator texts through tx() with v9960/v9962 templates, error codes, Bible reference example and slide titles built from references. 2026-12-22 (0.99.63): AI slide dialog with close confirmation, progress bar, retry and layout previews; operator texts through tx() (templates v9960–v9963), error codes, seconds unit and Bible reference example. 2026-12-22 (0.99.64): topic ideas, several Bible passages with suggestions, more tones, singular button label; operator texts through tx() (templates v9960–v9964), error codes, passage header in square brackets for the model, placeholder with Bible reference examples."
     },
     "src/localSlides/AiReviseMenu.tsx": {
       "sha256": "b3c77878db17764efdfb5cd62eed99408caa551798613831e5fc0ee5e26ffcd8",
       "reason": "2026-12-22 (0.99.60): editor revision menu; operator texts through tx(), English language code of the second language. 2026-12-22 (0.99.62): editor revision menu with thinking line; operator texts through tx(), English language code of the second language."
     },
     "src/localSlides/AiThinking.tsx": {
-      "sha256": "40e3cf33c6fd1c14fc1c46b29b72779e3878323e689466caa6e0bff932d8d73c",
-      "reason": "Thinking lines of the local AI; every sentence goes through tx() (templates v9962)."
+      "sha256": "0de047a5420f9a18c2c27f2c8a74361a0dd0c4e1b85e40c44145a95380a6f2c7",
+      "reason": "Thinking lines of the local AI; every sentence goes through tx() (templates v9962). 2026-12-22 (0.99.64): situation lines for the new tones; all operator lines through tx()."
+    },
+    "src/localSlides/topicIdeas.ts": {
+      "sha256": "dd48359da928cd2b52902e856fc79b2ca4c30f1923a900435528add6bf9c9e79",
+      "reason": "2026-12-22 (0.99.64): standard German sermon topics with Bible references and Bible book completion; they become slide text and AI input and stay standard German like Bible references, which are never regionalised."
     }
   }
 }

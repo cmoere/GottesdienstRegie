@@ -15,7 +15,7 @@ beforeEach(()=>{
 afterEach(()=>{cleanup();delete window.desktop});
 it('builds slides from a Bible passage with service context, speaker notes, revision and an English second language',async()=>{
  render(<LocalSlideDraftDialog sectionId="service" close={()=>{}}/>);
- fireEvent.change(screen.getByLabelText('Bibelstelle als Grundlage (optional)'),{target:{value:'Joh 15,1-2'}});
+ fireEvent.change(screen.getByLabelText('Bibelstellen als Grundlage (optional, mehrere mit Komma trennen)'),{target:{value:'Joh 15,1-2'}});
  fireEvent.change(screen.getByLabelText('Zielgruppe'),{target:{value:'kids'}});
  await waitFor(()=>expect(screen.getByRole('button',{name:'Folien erstellen'})).toBeEnabled());
  fireEvent.click(screen.getByRole('button',{name:'Folien erstellen'}));
@@ -76,4 +76,17 @@ it('asks before closing while the AI works, shows a progress bar with remaining 
  expect(await screen.findByDisplayValue('Geschenkt.')).toBeInTheDocument();
  fireEvent.click(screen.getByRole('button',{name:'Schließen'}));expect(close).toHaveBeenCalledOnce();
  expect(screen.getAllByRole('radio').length).toBe(10);
+});
+
+it('offers topic ideas, several Bible passages with suggestions and more tones',async()=>{
+ render(<LocalSlideDraftDialog sectionId="service" close={vi.fn()}/>);
+ fireEvent.click(screen.getByRole('button',{name:'Keine Idee? Vorschläge zeigen'}));
+ const ideas=screen.getByRole('group',{name:'Themenvorschläge'});const first=ideas.querySelector('button b')!.textContent!;
+ fireEvent.click(screen.getByRole('button',{name:'Andere Vorschläge'}));expect(screen.getByRole('group',{name:'Themenvorschläge'}).querySelector('button b')!.textContent).not.toBe(first);
+ fireEvent.click(screen.getByRole('group',{name:'Themenvorschläge'}).querySelector('button')!);
+ expect((screen.getByLabelText('Thema') as HTMLInputElement).value).not.toBe('');
+ const bible=screen.getByLabelText('Bibelstellen als Grundlage (optional, mehrere mit Komma trennen)') as HTMLInputElement;expect(bible.value).toMatch(/\d/);
+ fireEvent.focus(bible);fireEvent.change(bible,{target:{value:bible.value+', Ps'}});
+ const hint=screen.getAllByRole('option').find(option=>/, Psalm 1(03|21)/.test(option.textContent??''))!;fireEvent.click(hint);expect(bible.value).toMatch(/, Psalm 1(03,1–5|21,1–8)$/);
+ const tone=screen.getByLabelText('Ton') as HTMLSelectElement;expect([...tone.options].map(option=>option.textContent)).toEqual(expect.arrayContaining(['Fröhlich','Nachdenklich','Tröstend','Ermutigend','Poetisch','Mit Humor']));
 });

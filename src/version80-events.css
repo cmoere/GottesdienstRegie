@@ -154,3 +154,10 @@
 .event-table-title-line>.event-cancel-swap{flex:1}
 /* The table uses the full slide width as well (no side safety margin). */
 .slide-renderer-element.event-loop-surface.event-design-table{padding-left:0!important;padding-right:0!important;background:#fff!important}
+
+/* v0.99.64: cancelled events are not struck through and stay in normal colour; only the alternating word "entfällt" is red. */
+.event-table-row [data-cancelled=true]{color:inherit}
+.event-table-row [data-cancelled=true]>.event-table-title-viewport,.event-table-row [data-cancelled=true] .event-table-title,.event-table-row .event-table-time[data-cancelled=true],.event-table-row .event-table-room[data-cancelled=true]{text-decoration:none}
+/* Rows take only the height their content needs instead of sharing the page evenly. */
+.event-overview-table>.event-table-page>[role=rowgroup]{grid-template-rows:none;grid-auto-rows:max-content;align-content:start;height:auto}
+.event-overview-table>.event-table-page .event-table-row{padding-block:calc(.9 * var(--output-layout-unit,1cqw))}

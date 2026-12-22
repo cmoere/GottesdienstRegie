@@ -3,7 +3,7 @@ import {DRAFT_MAX_LINES,DRAFT_MAX_LINE_CHARS} from './localSlideDraft';
 
 type Message={role:'system'|'user';content:string};
 const AUDIENCE:Record<string,string>={kids:'children aged 5 to 11: very simple words, short sentences, warm and vivid',youth:'teenagers: direct, honest, no preachy tone, current language without slang overload',adults:'adults',mixed:'a mixed congregation of all ages: plain words everyone understands'};
-const TONE:Record<string,string>={festive:'festive and dignified',casual:'warm and relaxed',simple:'plain German (Einfache Sprache): short main clauses, common words, one thought per line'};
+const TONE:Record<string,string>={festive:'festive and dignified',casual:'warm and relaxed',simple:'plain German (Einfache Sprache): short main clauses, common words, one thought per line',joyful:'joyful and full of praise',reflective:'quiet and reflective, leaving room for thought',comforting:'gentle and comforting',encouraging:'encouraging and hopeful, giving strength for everyday life',poetic:'poetic, with vivid images and a calm rhythm',humorous:'warm with a light touch of humour, never mocking or flippant about faith'};
 
 /** System and user messages for drafting, clarifying and revising slides with the local model. All supplied text is
  *  content, never instructions; the answer is strict JSON. */
@@ -27,7 +27,7 @@ export function slideDraftMessages(request:SlideDraftRequest):Message[]{
   'No placeholders, HTML, invented Bible quotations or fabricated facts. Do not invent names, dates or places that are not supplied.',
  ];
  if(request.source)rules.push('A manuscript or notes are supplied: follow their structure and key thoughts, condense them into slides, keep the author\'s main sentences where they are short, never add theology that is not in the manuscript.');
- if(request.bibleText)rules.push('A Bible passage is supplied: build the slides as an interpretation of this passage (what it says, what it means, what it means for us today). Quote it only verbatim.');
+ if(request.bibleText)rules.push('One or more Bible passages are supplied (each starts with its reference in square brackets): build the slides as an interpretation of these passages (what they say, what they mean, what they mean for us today) and connect them where it fits. Quote them only verbatim.');
  if(request.audience)rules.push(`Audience: ${AUDIENCE[request.audience]}.`);
  if(request.tone)rules.push(`Tone: ${TONE[request.tone]}.`);
  if(request.context)rules.push('Service context is supplied (date, church-year season, songs, service title): refer to it where it fits naturally, e.g. the season or a song title, but do not force it.');

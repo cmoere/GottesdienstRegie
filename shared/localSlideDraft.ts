@@ -1,5 +1,5 @@
 export type SlideAudience='kids'|'youth'|'adults'|'mixed';
-export type SlideTone='festive'|'casual'|'simple';
+export type SlideTone='festive'|'casual'|'simple'|'joyful'|'reflective'|'comforting'|'encouraging'|'poetic'|'humorous';
 /** Service context the model may pick up: date, church-year season, songs and the service title. */
 export type SlideDraftContext={date?:string;season?:string;serviceTitle?:string;songs?:string[]};
 export type SlideDraftRequest={topic:string;notes:string;count:number;design?:boolean;clarify?:true;answers?:string;
@@ -27,7 +27,7 @@ export const DRAFT_MAX_LINES=6,DRAFT_MAX_LINE_CHARS=40;
 const control=/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/;
 const safeText=(value:unknown,max:number)=>typeof value==='string'&&value.trim().length>0&&value.length<=max&&!control.test(value)&&!/[<>]/.test(value);
 const longText=(value:unknown,max:number)=>typeof value==='string'&&value.length<=max&&!control.test(value);
-const AUDIENCES:SlideAudience[]=['kids','youth','adults','mixed'],TONES:SlideTone[]=['festive','casual','simple'];
+const AUDIENCES:SlideAudience[]=['kids','youth','adults','mixed'],TONES:SlideTone[]=['festive','casual','simple','joyful','reflective','comforting','encouraging','poetic','humorous'];
 const REQUEST_KEYS=['topic','notes','count','design','clarify','answers','source','bibleReference','bibleText','audience','tone','context','speakerNotes','strict'];
 function readContext(value:unknown):SlideDraftContext|null|undefined{
  if(value===undefined)return undefined;if(!value||typeof value!=='object'||Array.isArray(value))return null;
@@ -43,7 +43,7 @@ export function readSlideDraftRequest(value:unknown):SlideDraftRequest|null{
  const data=value as Record<string,unknown>;
  if(Object.keys(data).some(key=>!REQUEST_KEYS.includes(key))||!safeText(data.topic,400)||typeof data.notes!=='string'||data.notes.length>8000||control.test(data.notes)||typeof data.count!=='number'||!Number.isInteger(data.count)||data.count<1||data.count>DRAFT_MAX_SLIDES||(data.answers!==undefined&&!safeText(data.answers,1600))||(data.clarify!==undefined&&data.clarify!==true)||(data.design!==undefined&&typeof data.design!=='boolean'))return null;
  if(data.source!==undefined&&!longText(data.source,16000))return null;
- if(data.bibleReference!==undefined&&!safeText(data.bibleReference,120))return null;
+ if(data.bibleReference!==undefined&&!safeText(data.bibleReference,300))return null;
  if(data.bibleText!==undefined&&!longText(data.bibleText,6000))return null;
  if(data.audience!==undefined&&!AUDIENCES.includes(data.audience as SlideAudience))return null;
  if(data.tone!==undefined&&!TONES.includes(data.tone as SlideTone))return null;

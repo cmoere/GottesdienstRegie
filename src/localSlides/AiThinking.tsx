@@ -49,7 +49,7 @@ export function thinkingLines(situation:ThinkingSituation,tx:Tx):string[]{
  if(situation.audience==='kids')lines.push(tx('Ich suche Worte, die Kinder verstehen …'));
  else if(situation.audience==='youth')lines.push(tx('Ich formuliere für Jugendliche …'));
  else if(situation.audience==='mixed')lines.push(tx('Ich formuliere so, dass alle Generationen mitkommen …'));
- if(situation.tone==='simple')lines.push(tx('Ich halte die Sätze kurz und einfach …'));else if(situation.tone==='festive')lines.push(tx('Ich wähle eine feierliche Sprache …'));
+ if(situation.tone==='simple')lines.push(tx('Ich halte die Sätze kurz und einfach …'));else if(situation.tone==='festive')lines.push(tx('Ich wähle eine feierliche Sprache …'));else if(situation.tone==='comforting')lines.push(tx('Ich suche tröstende Worte …'));else if(situation.tone==='humorous')lines.push(tx('Ich bringe ein wenig Humor hinein …'));else if(situation.tone==='poetic')lines.push(tx('Ich suche passende Bilder und Worte …'));
  if(situation.season)lines.push(tx('Ich beziehe die Zeit im Kirchenjahr ein: {value1} …',{value1:situation.season}));
  if(situation.songs)lines.push(tx('Ich schaue mir die Lieder des Gottesdienstes an …'));
  lines.push(tx('Ich überlege, welche Folienarten passen …'));

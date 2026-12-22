@@ -1947,7 +1947,11 @@ export function AddPopover({
   const showAi=category!=="loop"&&aiEnabled&&matches(aiLabel);
   const optionMatches=(option:(typeof options)[number])=>matches([option.label,...addElementAliases(option.type).map(label=>tx(label))].join(" "));
   const visibleOptions=category==="loop"?[]:options.filter(option=>catalogGroups[0].entries.some(e=>e.type===option.type)&&optionMatches(option));
-  const visibleLoops=category==="standard"?[]:[...loopOptions.filter(option=>catalogGroups[1].entries.some(e=>e.type===option.type)),...(category==="loop"?options.filter(option=>option.type==="countdown"):[])].filter(optionMatches);
+  // Meldung also belongs to "Gottesdienst & allgemein": in the service it shows one fixed message.
+  const announcementOption=loopOptions.find(option=>option.type==="announcement");
+  const announcementInStandard=Boolean(announcementOption)&&(category==="standard"||(category==="all"&&!loopAvailable));
+  const standardAnnouncement=announcementInStandard&&announcementOption&&optionMatches(announcementOption)?announcementOption:null;
+  const visibleLoops=category==="standard"?[]:[...loopOptions.filter(option=>catalogGroups[1].entries.some(e=>e.type===option.type)&&!(announcementInStandard&&option.type==="announcement")),...(category==="loop"?options.filter(option=>option.type==="countdown"):[])].filter(optionMatches);
   const loopGroup = (
     <div className="add-popover-loop-group">
       <strong>
@@ -1981,8 +1985,9 @@ export function AddPopover({
         </div>}
         </div>
         {timeOpen?<TimeElementDialog sectionId={category==="loop"&&!loopAvailable?(state.sections.find(s=>s.id==="pre"||s.id==="post")?.id??sectionId):sectionId} onAdded={close} onCancel={()=>setTimeOpen(false)}/>:<>
-        {(showAi||visibleOptions.length>0)&&<div className="add-popover-loop-group add-popover-standard-group"><strong>{tx("Gottesdienst & allgemein")}</strong>
+        {(showAi||visibleOptions.length>0||standardAnnouncement)&&<div className="add-popover-loop-group add-popover-standard-group"><strong>{tx("Gottesdienst & allgemein")}</strong>
         {showAi&&<button onClick={()=>setAiOpen(true)}><Icon name="auto_awesome"/><span>{aiLabel}</span></button>}
+        {standardAnnouncement&&<button key="standard-announcement" onClick={()=>addLoopElement(standardAnnouncement)}><Icon name={standardAnnouncement.icon}/><span>{standardAnnouncement.label}</span></button>}
         {visibleOptions.map((option) => (
           <button
             key={option.type}

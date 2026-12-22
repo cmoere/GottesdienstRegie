@@ -71,3 +71,16 @@
 .local-slide-layouts button{display:flex;flex-direction:column;gap:4px;padding:5px;border-radius:7px;border:2px solid transparent;background:transparent;font-size:11.5px;text-align:left}
 .local-slide-layouts button.active{border-color:#4cc3d1;background:rgba(76,195,209,.08)}
 .local-slide-layout-preview{display:block;position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:4px;border:1px solid rgba(127,127,127,.35);background:#000}
+/* 0.99.64: topic ideas and Bible suggestions */
+.local-slide-ideas{display:flex;flex-direction:column;gap:6px;margin:-4px 0 4px}
+.local-slide-ideas>button{align-self:flex-start;padding:4px 8px;border-radius:3px;color:var(--accent,#63a5ad);font-size:12px}
+.local-slide-ideas>button:hover{background:var(--hover,#55545f)}
+.local-slide-ideas>[role=group]{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}
+.local-slide-ideas [role=group] button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;border:1px solid var(--border,#34333c);border-radius:4px;background:var(--panel2,#484751);text-align:left}
+.local-slide-ideas [role=group] button:hover:not(:disabled){border-color:var(--accent,#63a5ad)}
+.local-slide-ideas [role=group] button small{color:var(--muted,#93929d);font-size:11px}
+.local-slide-ideas [role=group] .local-slide-ideas-more{justify-content:center;align-items:center;color:var(--accent,#63a5ad);background:transparent}
+.local-slide-bible{position:relative}
+.local-slide-bible-hints{position:absolute;z-index:5;left:0;right:0;top:100%;margin-top:-8px;display:flex;flex-direction:column;background:#50505b;border:1px solid #292932;border-radius:3px;box-shadow:0 8px 25px #0008;max-height:220px;overflow:auto}
+.local-slide-bible-hints button{padding:7px 10px;text-align:left;font-size:12px}
+.local-slide-bible-hints button:hover,.local-slide-bible-hints button:focus-visible{background:#62626f}
