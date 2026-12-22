@@ -2505,7 +2505,6 @@ export function OrderOfService({
   ) {
     if(state.onAir&&state.mode==='preview'&&'detail' in event&&event.detail===1&&markSermonBoundary(item))return;
     // Proclaim: a single click only jumps to the element; the old behaviour (show its first slide at once) is a setting.
-    if(state.onAir&&state.mode==='preview'&&'detail' in event&&event.detail===1&&usePreferences.getState().orderOfServiceClick==='present'&&!event.shiftKey&&!(event.ctrlKey||event.metaKey)){const first=item.slides.find(slide=>slide.enabled);if(first){state.goLive(item.id,first.id);return}}
     if("shiftKey" in event&&event.shiftKey&&state.selectedItemId&&state.selectedItemId!==item.id){
       const order=state.sections.slice().sort((a,b)=>a.order-b.order).flatMap(section=>state.items.filter(entry=>entry.sectionId===section.id&&!isSermonRecordingMarker(entry)).sort((a,b)=>a.order-b.order)),from=order.findIndex(entry=>entry.id===state.selectedItemId),to=order.findIndex(entry=>entry.id===item.id);
       if(from>=0&&to>=0){state.selectServiceItems(order.slice(Math.min(from,to),Math.max(from,to)+1).map(entry=>entry.id),item.id);return}
@@ -5325,17 +5324,6 @@ export function SettingsModal({
                       </select>
                     </label>
                     <RegionalSelector/>
-                  </div>
-                  <div className="settings-group">
-                    <h4>{tx("Ablauf")}</h4>
-                    <label>
-                      {tx("Einfacher Klick auf ein Element im Ablauf während ON AIR")}
-                      <select value={prefs.orderOfServiceClick} onChange={event=>prefs.setOrderOfServiceClick(event.target.value as 'scroll'|'present')}>
-                        <option value="scroll">{tx("Springt nur zum Element (wie Proclaim)")}</option>
-                        <option value="present">{tx("Zeigt sofort die erste Folie (bisheriges Verhalten)")}</option>
-                      </select>
-                    </label>
-                    <small className="settings-hint">{tx("Live gezeigt wird mit einem Klick auf eine Folie oder einem Doppelklick auf das Element. Ein Doppelklick auf den Titel benennt das Element um, Umschalt+Klick wählt mehrere Elemente aus.")}</small>
                   </div>
                   <div className="settings-group">
                     <h4>{t("appearance")}</h4>

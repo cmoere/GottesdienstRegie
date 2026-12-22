@@ -7,7 +7,7 @@ import {usePreferences} from './preferences';
 const titles=['Begrüßung','Lied','Lesung','Predigt'];
 beforeEach(()=>{
  vi.stubGlobal('IntersectionObserver',class{observe(){}unobserve(){}disconnect(){}});vi.stubGlobal('ResizeObserver',class{observe(){}unobserve(){}disconnect(){}});
- usePreferences.setState({language:'de',germanRegion:null,orderOfServiceClick:'scroll'});
+ usePreferences.setState({language:'de',germanRegion:null});
  const s=usePresentation.getState();s.newDocument('Ablauf','2026-12-27');
  for(const title of titles)usePresentation.getState().addItem('content',{title,section:'',sectionId:'service',body:'Text'});
  usePresentation.setState({mode:'preview'});
@@ -22,12 +22,6 @@ it('only jumps to an element on a single click while ON AIR, like Proclaim, and 
  fireEvent.click(row('Predigt'),{detail:1});
  expect(goLive).not.toHaveBeenCalled();expect(usePresentation.getState()).toMatchObject({selectedItemId:item('Predigt').id,previewItemId:item('Predigt').id});
  fireEvent.doubleClick(row('Predigt'));expect(goLive).toHaveBeenCalledWith(item('Predigt').id,item('Predigt').slides[0].id);
-});
-
-it('keeps the old behaviour as a setting: a single click shows the first slide at once',()=>{
- usePreferences.getState().setOrderOfServiceClick('present');act(()=>usePresentation.getState().setOnAir(true));const goLive=vi.spyOn(usePresentation.getState(),'goLive');
- render(<OrderOfService canEdit onTake={vi.fn()}/>);fireEvent.click(row('Lesung'),{detail:1});
- expect(goLive).toHaveBeenCalledWith(item('Lesung').id,item('Lesung').slides[0].id);
 });
 
 it('selects a range with Shift+click',()=>{

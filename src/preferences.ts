@@ -77,14 +77,12 @@ export interface PreferencesState {
   quickScreens:QuickScreenConfig[];
   showServiceCountdown:boolean;
   /** Single click in the running order while ON AIR: only jump to the element (Proclaim default) or show its first slide at once (old behaviour). */
-  orderOfServiceClick:'scroll'|'present';
   /** Slide strip at the bottom: every slide of the service (Proclaim) or only the selected element. */
   filmstripScope?:'service'|'item';
   setFilmstripScope:(value:'service'|'item')=>void;
   /** Show expected start times in the running order (Proclaim "Target Start Times"). */
   showTargetTimes?:boolean;
   setShowTargetTimes:(value:boolean)=>void;
-  setOrderOfServiceClick:(value:'scroll'|'present')=>void;
   weatherWarningsEnabled:boolean;
   /** CCLI mode: song credits (title, authors, copyright, CCLI song and licence number) on song slides. */
   ccli?:import('./songCcli').CcliSettings;
@@ -225,7 +223,6 @@ export const usePreferences=create<PreferencesState>()(persist(set=>({
   videoInputSources:[],
   quickScreens:defaultQuickScreens,
   showServiceCountdown:false,
-  orderOfServiceClick:'scroll',
   filmstripScope:'service',
   showTargetTimes:false,
   weatherWarningsEnabled:true,
@@ -238,7 +235,6 @@ export const usePreferences=create<PreferencesState>()(persist(set=>({
   setShowServiceCountdown:showServiceCountdown=>set({showServiceCountdown}),
   setFilmstripScope:filmstripScope=>set({filmstripScope:filmstripScope==='item'?'item':'service'}),
   setShowTargetTimes:showTargetTimes=>set({showTargetTimes}),
-  setOrderOfServiceClick:orderOfServiceClick=>set({orderOfServiceClick:orderOfServiceClick==='present'?'present':'scroll'}),
   keyboardShortcuts:defaultKeyboardShortcuts,
   defaultFont:'Inter',
   defaultFontSize:72,

@@ -6,7 +6,7 @@ import {usePreferences} from './preferences';
 
 beforeEach(()=>{
  vi.stubGlobal('IntersectionObserver',class{observe(){}unobserve(){}disconnect(){}});vi.stubGlobal('ResizeObserver',class{observe(){}unobserve(){}disconnect(){}});
- usePreferences.setState({language:'de',germanRegion:null,orderOfServiceClick:'scroll',showTargetTimes:false});
+ usePreferences.setState({language:'de',germanRegion:null,showTargetTimes:false});
  usePresentation.getState().newDocument('Ablauf','2026-12-27');
  for(const title of ['Lied 1','Lied 2','Gebet'])usePresentation.getState().addItem('content',{title,section:'',sectionId:'service',body:'Text'});
  usePresentation.setState({mode:'edit'});
