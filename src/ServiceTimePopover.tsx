@@ -1,3 +1,4 @@
+import {normalizeServiceTimes} from './store';
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {useI18n} from './i18n';
 import {usePresentation} from './store';
@@ -120,6 +121,15 @@ export function ServiceTimePopover({
             }}
           />
         </div>
+      </div>
+      <div className="service-time-extra">
+        <b>{tx("Weitere Gottesdienste am selben Tag")}</b>
+        <small>{tx("Wie in Proclaim: Nach dem Nachprogramm beginnt vor der nächsten Zeit automatisch wieder das Vorprogramm.")}</small>
+        {(state.extraServiceTimes??[]).map((value,index)=><div key={index} className="service-time-extra-row">
+          <input type="time" step="60" aria-label={tx("Weitere Servicezeit {value1}",{value1:String(index+1)})} value={value} disabled={saving} onChange={(event)=>{const next=[...(state.extraServiceTimes??[])];next[index]=event.target.value;state.updatePresentation({extraServiceTimes:normalizeServiceTimes(next,draft)})}}/>
+          <button type="button" disabled={saving} onClick={()=>state.updatePresentation({extraServiceTimes:(state.extraServiceTimes??[]).filter((_,position)=>position!==index)})}>{tx("Entfernen")}</button>
+        </div>)}
+        {(state.extraServiceTimes??[]).length<4&&<button type="button" className="service-time-extra-add" disabled={saving||!valid} onClick={()=>{const [h,m]=draft.split(":").map(Number),last=(state.extraServiceTimes??[]).at(-1),base=last?last.split(":").map(Number):[h,m],total=Math.min(23*60+59,base[0]*60+base[1]+90);state.updatePresentation({extraServiceTimes:normalizeServiceTimes([...(state.extraServiceTimes??[]),`${String(Math.floor(total/60)).padStart(2,"0")}:${String(total%60).padStart(2,"0")}`],draft)})}}>{tx("Weitere Zeit hinzufügen")}</button>}
       </div>
       {event && valid && (
         <div className="service-delay-summary">

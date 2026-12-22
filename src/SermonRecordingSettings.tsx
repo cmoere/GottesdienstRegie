@@ -1,10 +1,11 @@
 import {useEffect,useState} from 'react';
 import {useI18n} from './i18n';
+import {SermonTranscriptDialog} from './SermonTranscript';
 import type {SermonRecordingSettings as Settings,SermonRecordingStatus} from '../electron/SermonRecordingService';
 
 /** Settings for recording the sermon (PC audio input and MAIN picture) and its automatic private upload to YouTube or GitHub. */
 export function SermonRecordingSettings(){
- const {tx}=useI18n(),api=window.desktop?.sermonRecording,[status,setStatus]=useState<SermonRecordingStatus>(),[devices,setDevices]=useState<MediaDeviceInfo[]>([]),[repository,setRepository]=useState(''),[busy,setBusy]=useState(false),[actionError,setActionError]=useState<string>();
+ const {tx}=useI18n(),api=window.desktop?.sermonRecording,[status,setStatus]=useState<SermonRecordingStatus>(),[devices,setDevices]=useState<MediaDeviceInfo[]>([]),[repository,setRepository]=useState(''),[busy,setBusy]=useState(false),[transcriptOpen,setTranscriptOpen]=useState(false),[actionError,setActionError]=useState<string>();
  useEffect(()=>{if(!api)return;let active=true;const refresh=()=>void api.status().then(next=>{if(active){setStatus(next);setRepository(current=>current||next.settings.repository)}}).catch(()=>{});refresh();const timer=setInterval(refresh,5000);return()=>{active=false;clearInterval(timer)}},[api]);
  useEffect(()=>{void navigator.mediaDevices?.enumerateDevices?.().then(list=>setDevices(list.filter(device=>device.kind==='audioinput'&&device.deviceId!=='default'))).catch(()=>{})},[]);
  if(!api||!status)return null;
@@ -17,6 +18,8 @@ export function SermonRecordingSettings(){
   <p className="settings-hint">{tx('Aufgenommen werden das MAIN-Bild, das Mikrofon und alles, was der PC abspielt (Videos, Radio, Musik, Ansagen). Ist der MAIN-Bildschirm kleiner als die gewählte Qualität, wird das Bild auf diese Größe hochgerechnet; echte 4K-Schärfe entsteht nur mit einem 4K-Bildschirm für MAIN. Unter macOS muss GottesdienstRegie dafür die Bildschirmaufnahme erlauben (Systemeinstellungen → Datenschutz & Sicherheit).')}</p>
   <label>{tx('Audioeingang')}<select value={status.settings.audioDeviceId} onChange={event=>save({audioDeviceId:event.currentTarget.value})}><option value="">{tx('Systemstandard')}</option>{devices.map(device=><option key={device.deviceId} value={device.deviceId}>{device.label||device.deviceId.slice(0,12)}</option>)}</select></label>
   <div className="sermon-recording-folder"><span>{tx('Speicherordner')}</span><code title={status.settings.folder}>{status.settings.folder}</code><button type="button" onClick={()=>void api.chooseFolder().then(setStatus).catch(()=>{})}>{tx('Ordner wählen')}</button></div>
+  {window.desktop?.sermonTranscript&&<div className="sermon-transcript-entry"><button type="button" onClick={()=>setTranscriptOpen(true)}>{tx('Predigt-Abschrift erstellen …')}</button><small>{tx('Schreibt eine Aufnahme lokal auf diesem PC als Text und Untertitel auf.')}</small></div>}
+  {transcriptOpen&&<SermonTranscriptDialog close={()=>setTranscriptOpen(false)}/>}
   <div className="sermon-recording-destination"><span id="sermon-destination-label">{tx('Ziel der Aufnahme')}</span>
    <div className="segmented-switch" role="radiogroup" aria-labelledby="sermon-destination-label">
     {([['local',tx('PC')],['cloud',status.settings.target==='github'?'GitHub':'YouTube'],['both',tx('Beides')]] as const).map(([value,label])=><button key={value} type="button" role="radio" aria-checked={status.settings.destination===value} className={status.settings.destination===value?'active':''} onClick={()=>save({destination:value})}>{label}</button>)}

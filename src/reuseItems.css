@@ -1,0 +1,13 @@
+.reuse-backdrop{position:fixed;inset:0;z-index:5000;background:#0008;display:grid;place-items:center;padding:16px;backdrop-filter:blur(5px)}
+.reuse-dialog{width:min(760px,95vw);max-height:88vh;display:flex;flex-direction:column;gap:10px;padding:20px;background:var(--operator-surface,#fafbfc);color:var(--operator-text,#20292f);border:1px solid var(--operator-divider,#b6bec3);border-radius:16px;box-shadow:var(--operator-shadow,0 20px 60px #0005);box-sizing:border-box}
+.reuse-dialog header{display:flex;align-items:center;justify-content:space-between}.reuse-dialog h2{margin:0}
+.reuse-close{width:34px;height:34px;border-radius:50%;font-size:24px;line-height:1;color:inherit}
+.reuse-dialog input[type=search]{padding:9px 12px;font-size:14px}
+.reuse-status{margin:0;font-size:12px;color:var(--operator-secondary,#5f6b72)}
+.reuse-error{margin:0;color:#b3261e}
+.reuse-results{list-style:none;margin:0;padding:0;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.reuse-results button{width:100%;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;padding:6px;border-radius:8px;text-align:left;color:inherit}
+.reuse-results button:hover,.reuse-results button:focus-visible{background:color-mix(in srgb,var(--operator-accent,#63a5ad) 16%,transparent)}
+.reuse-thumb{display:block;width:96px;aspect-ratio:16/9;container-type:size;position:relative;overflow:hidden;border-radius:4px;background:#000;pointer-events:none}
+.reuse-copy{display:flex;flex-direction:column;gap:2px;min-width:0}.reuse-copy b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.reuse-copy small{color:var(--operator-secondary,#5f6b72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reuse-empty{padding:16px;color:var(--operator-secondary,#5f6b72)}

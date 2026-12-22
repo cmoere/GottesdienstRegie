@@ -2,9 +2,13 @@ import fs from 'node:fs/promises';
 import {createReadStream} from 'node:fs';
 import path from 'node:path';
 import {createHash,randomUUID} from 'node:crypto';
-export type SlideModelDescriptor={model:string;revision:string;previousRevisions?:string[];licenseText?:string;files:Array<{name:string;size:number;sha256:string}>};
+export type SlideModelDescriptor={model:string;revision:string;previousRevisions?:string[];licenseText?:string;files:Array<{name:string;size:number;sha256?:string;/** Small files kept in git: the git blob id (sha1 of "blob <size>\0<content>"). */gitSha1?:string}>};
 export type SlidePackStatus={state:'missing'|'downloading'|'ready'|'error';downloadedBytes:number;totalBytes:number};
 type Request=(url:string,init?:RequestInit)=>Promise<Response>;
+type ModelFile=SlideModelDescriptor['files'][number];
+/** sha256 of the content, or for small git files the git blob id (sha1 over "blob <size>\0" and the content). */
+const fileHash=(file:ModelFile)=>{if(file.sha256)return createHash('sha256');const hash=createHash('sha1');hash.update(`blob ${file.size}\0`);return hash};
+const hashMatches=(file:ModelFile,digest:string)=>file.sha256?digest===file.sha256:digest===file.gitSha1;
 export class SlideModelPack{
  private controller?:AbortController;
  private progress=0;
@@ -14,7 +18,7 @@ export class SlideModelPack{
  constructor(root:string,private readonly descriptor:SlideModelDescriptor,private readonly request:Request=fetch){
   this.root=path.resolve(root);
   if(descriptor.previousRevisions?.some(revision=>!/^[a-f0-9]{40}$/.test(revision)||revision===descriptor.revision))throw Error('SLIDE_MODEL_DESCRIPTOR_INVALID');
-  if(!/^[a-f0-9]{40}$/.test(descriptor.revision)||!descriptor.files.length||descriptor.files.some(file=>!/^([a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+$/.test(file.name)||file.name.split('/').some(part=>part==='.'||part==='..')||!Number.isSafeInteger(file.size)||file.size<1||!/^[a-f0-9]{64}$/.test(file.sha256)))throw Error('SLIDE_MODEL_DESCRIPTOR_INVALID');
+  if(!/^[a-f0-9]{40}$/.test(descriptor.revision)||!descriptor.files.length||descriptor.files.some(file=>!/^([a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+$/.test(file.name)||file.name.split('/').some(part=>part==='.'||part==='..')||!Number.isSafeInteger(file.size)||file.size<1||!(/^[a-f0-9]{64}$/.test(file.sha256??'')||/^[a-f0-9]{40}$/.test(file.gitSha1??''))))throw Error('SLIDE_MODEL_DESCRIPTOR_INVALID');
   this.directory=path.join(this.root,descriptor.revision);
  }
  private get total(){return this.descriptor.files.reduce((sum,file)=>sum+file.size,0)}
@@ -31,7 +35,7 @@ export class SlideModelPack{
  async verifiedDirectory(signal?:AbortSignal){
   const check=()=>{if(signal?.aborted)throw Error('SLIDE_MODEL_CANCELLED')};check();
   if((await this.status()).state!=='ready')throw Error('SLIDE_MODEL_MISSING');
-  for(const file of this.descriptor.files){check();const hash=createHash('sha256');for await(const chunk of createReadStream(path.join(this.directory,file.name))){check();hash.update(chunk)}if(hash.digest('hex')!==file.sha256)throw Error('SLIDE_MODEL_CORRUPT')}
+  for(const file of this.descriptor.files){check();const hash=fileHash(file);for await(const chunk of createReadStream(path.join(this.directory,file.name))){check();hash.update(chunk)}if(!hashMatches(file,hash.digest('hex')))throw Error('SLIDE_MODEL_CORRUPT')}
   check();
   return this.directory;
  }
@@ -67,9 +71,9 @@ export class SlideModelPack{
     const target=path.join(temporary,file.name);await fs.mkdir(path.dirname(target),{recursive:true});
     const response=await this.request('https://huggingface.co/'+this.descriptor.model+'/resolve/'+this.descriptor.revision+'/'+file.name,{signal:controller.signal});
     if(!response.ok||!response.body)throw Error('SLIDE_MODEL_DOWNLOAD_FAILED');
-    const handle=await fs.open(target,'wx'),hash=createHash('sha256'),reader=response.body.getReader();let size=0;
+    const handle=await fs.open(target,'wx'),hash=fileHash(file),reader=response.body.getReader();let size=0;
     try{for(;;){const part=await reader.read();if(part.done)break;const chunk=part.value;if(controller.signal.aborted)throw Error('SLIDE_MODEL_CANCELLED');size+=chunk.byteLength;if(size>file.size)throw Error('SLIDE_MODEL_CORRUPT');await handle.write(chunk);hash.update(chunk);this.progress+=chunk.byteLength}}finally{await reader.cancel().catch(()=>{});reader.releaseLock();await handle.close()}
-    if(size!==file.size||hash.digest('hex')!==file.sha256)throw Error('SLIDE_MODEL_CORRUPT');
+    if(size!==file.size||!hashMatches(file,hash.digest('hex')))throw Error('SLIDE_MODEL_CORRUPT');
    }
    if(controller.signal.aborted)throw Error('SLIDE_MODEL_CANCELLED');
    if(this.descriptor.licenseText)await fs.writeFile(path.join(temporary,'LICENSE.txt'),this.descriptor.licenseText);

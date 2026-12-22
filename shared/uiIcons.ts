@@ -1,5 +1,6 @@
 import {
   Activity,
+  Baby,
   AlignCenter,
   AlignCenterHorizontal,
   AlignCenterVertical,
@@ -224,6 +225,7 @@ export const uiIcons: Record<string, IconNode> = {
   bug_report: Bug,
   cake: Cake,
   campaign: Megaphone,
+  child_care: Baby,
   cancel: CircleX,
   cast: Cast,
   cast_connected: Cast,

@@ -86,6 +86,9 @@ interface ImportedSong {
         body: string;
     }>;
     fileName: string;
+    copyright?: string;
+    ccli?: string;
+    songSelect?: boolean;
 }
 interface Window {
     desktop?: {
@@ -109,6 +112,7 @@ interface Window {
         sendServiceDelay?:(state:import('../shared/serviceDelay').ServiceDelaySnapshot|null)=>Promise<boolean>;
         saveReportPdf?:(html:string,name:string)=>Promise<string|null>;
         sendStageMessage?:(state:{revision:number;text:string;sentAtMs:number}|null)=>Promise<boolean>;
+        sendParentCall?:(state:import('../shared/parentCall').ParentCallState|null)=>Promise<boolean>;
         sendLobbyProgram?:(slide:unknown|null)=>Promise<boolean>;
         sendWeatherWarnings?:(state:import('../shared/weatherWarnings').WeatherWarningState|null)=>Promise<boolean>;
         sendAnnotations?:(state:import('../shared/liveAnnotations').AnnotationState|null)=>Promise<boolean>;
@@ -143,6 +147,7 @@ interface Window {
             reportPreview?: (receipt: import('../shared/outputTiming').OutputPaintReceipt) => Promise<boolean>;
             get: () => Promise<import('../shared/outputTiming').OutputTimingSummary[]>;
         };
+        sermonTranscript?: {status:()=>Promise<import('../electron/SermonTranscriptService').SermonTranscriptStatus>;download:()=>Promise<import('../electron/SermonTranscriptService').SermonTranscriptStatus>;cancelDownload:()=>Promise<boolean>;remove:()=>Promise<import('../electron/SermonTranscriptService').SermonTranscriptStatus>;pick:()=>Promise<{name:string;bytes:Uint8Array}|null>;run:(samples:Float32Array)=>Promise<import('../shared/sermonTranscript').TranscriptSegment[]>;cancel:()=>Promise<boolean>;save:(value:{text:string;format:'txt'|'srt';name:string})=>Promise<string|null>;onProgress:(callback:(progress:import('../shared/sermonTranscript').TranscriptProgress)=>void)=>()=>void;onDownloadProgress:(callback:(status:import('../electron/localSlides/SlideModelPack').SlidePackStatus)=>void)=>()=>void};
         sermonRecording?: {armCapture?:()=>Promise<boolean>;status:()=>Promise<import('../electron/SermonRecordingService').SermonRecordingStatus>;configure:(settings:import('../electron/SermonRecordingService').SermonRecordingSettings)=>Promise<import('../electron/SermonRecordingService').SermonRecordingStatus>;chooseFolder:()=>Promise<import('../electron/SermonRecordingService').SermonRecordingStatus>;source:()=>Promise<string|null>;begin:(input:{date:string;title?:string;container?:'mp4'|'webm';startedAtMs:number})=>Promise<{file:string}>;append:(chunk:Uint8Array)=>Promise<{full:boolean}>;finish:()=>Promise<{file:string}|null>;youtubeImport:()=>Promise<import('../electron/SermonRecordingService').SermonRecordingStatus>;youtubeConnect:()=>Promise<import('../electron/SermonRecordingService').SermonRecordingStatus>};
         localTiming?: {estimate:(request:import('../shared/localTimingEstimate').TimingEstimateRequest)=>Promise<Record<string,number>>;cancel:()=>Promise<void>};
         localSlides?: {

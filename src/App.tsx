@@ -62,6 +62,7 @@ import {
   useMemo,
   useRef,
   useState,
+  Fragment,
   type KeyboardEvent as ReactKeyboardEvent,
   useSyncExternalStore,
 } from "react";
@@ -106,6 +107,12 @@ import {
 } from "./store";
 import { SlideRenderer } from "./SlideRenderer";
 import {insertNoticeSlide} from "./noticeSlides";
+import {MultiItemStylePanel} from "./MultiItemStylePanel";
+import {MultiServiceController} from "./MultiServiceController";
+import {ReuseItemDialog} from "./ReuseItemDialog";
+import {ParentCallButton,ParentCallOverlay} from "./ParentCall";
+import {slidePartBadge} from "./slidePartLabel";
+import {formatClock,targetStatus,targetTimes,type TargetTime} from "./targetTimes";
 import {isNoticeDesignId,isNoticeTopicId} from "../shared/noticeSlideIds";
 import { canPlaceItem, isLoopItemType, isLoopSection, loopDurationMs, WEATHER_SCREEN_URL, type LoopItemType } from "./loopDomain";
 import {isPostProgramSystemItem,isSystemLoopItem,isWeatherWarningSystemItem} from './postProgramSystemSlide';
@@ -1186,7 +1193,9 @@ function SortableItem({
   onAudio,
   canEdit,
   audioTimeline,
+  target,
 }: {
+  target?: {label:string;status?:'on-time'|'behind';late?:string;custom:boolean;estimated:boolean};
   item: ServiceItem;
   active: boolean;
   live: boolean;
@@ -1309,7 +1318,7 @@ function SortableItem({
       role="button"
       tabIndex={0}
       aria-selected={active}
-      className={`service-item ${active ? "active" : ""} ${live ? "live-item" : ""} ${!item.enabled ? "disabled-slide" : ""} ${isDragging ? "dragging" : ""}`}
+      className={`service-item ${active ? "active" : ""} ${live ? "live-item" : ""} ${!item.enabled ? "disabled-slide" : ""} ${isDragging ? "dragging" : ""} ${target ? "with-target" : ""}`}
       title={(audioTimeline?tx("{value1} · Start: {value2}",{value1:String((audioTimeline.state === "stops"?tx("Background Audio endet"):tx("Background Audio läuft"))),value2:String(audioTimeline.sourceTitle)}):undefined)}
       onClick={onSelect}
       onDoubleClick={onTake}
@@ -1321,6 +1330,7 @@ function SortableItem({
       <span className="drag" {...attributes} {...listeners}>
         <Icon name={isSystemLoopItem(item)?'lock':'drag_indicator'} />
       </span>
+      {target&&<time className={`service-target ${target.custom?"custom":""} ${target.status??""}`} title={target.status==='behind'?tx("{value1} hinter dem Plan",{value1:String(target.late)}):target.status==='on-time'?tx("Im Plan gestartet"):target.custom?tx("Eigene Zielzeit"):tx("Erwarteter Beginn")}>{target.status&&<i aria-hidden="true"/>}{target.label}</time>}
       <span className="service-thumb">
         {item.slides[0] && <LazyThumbnail slide={item.slides[0]} />}
       </span>
@@ -1374,12 +1384,25 @@ function SortableItem({
             setEditingDuration(true);
           }}
         >
-          {formatDuration(itemDurationSeconds(item))}
+          {target?.estimated?"~":""}{formatDuration(itemDurationSeconds(item))}
         </button>
       )}
       {live && <i className="live-dot" />}
     </div>
   );
+}
+
+/** Proclaim-style group heading in the running order: triangle, name (double-click renames), loop switch. */
+function ServiceGroupHeader({title,count,seconds,open,loop,canEdit,selected,onToggle,onSelect,onRename,onLoop}:{title:string;count:number;seconds:number;open:boolean;loop:boolean;canEdit:boolean;selected:boolean;onToggle:()=>void;onSelect:()=>void;onRename:(title:string)=>void;onLoop:(value:boolean)=>void}){
+  const {tx}=useI18n();const [editing,setEditing]=useState(false),[value,setValue]=useState(title);
+  const commit=()=>{if(value.trim()&&value.trim()!==title)onRename(value);setEditing(false)};
+  return <div className={`service-group-header ${selected?"active":""}`} role="group" aria-label={tx("Gruppe {value1}",{value1:title})}>
+    <button type="button" className="service-group-toggle" aria-expanded={open} title={open?tx("Gruppe einklappen"):tx("Gruppe aufklappen")} onClick={onToggle}><Icon name={open?"arrow_drop_down":"arrow_right"}/></button>
+    {editing?<input className="service-title-editor" autoFocus aria-label={tx("Gruppenname")} value={value} maxLength={120} onChange={event=>setValue(event.target.value)} onBlur={commit} onKeyDown={event=>{event.stopPropagation();if(event.key==="Enter")commit();if(event.key==="Escape")setEditing(false)}}/>:
+    <button type="button" className="service-group-title" title={canEdit?tx("Klick wählt die ganze Gruppe aus, Doppelklick benennt sie um"):undefined} onClick={onSelect} onDoubleClick={event=>{if(!canEdit)return;event.preventDefault();setValue(title);setEditing(true)}}>{title}</button>}
+    <small>{tx("{value1} Elemente",{value1:String(count)})} · {formatDuration(seconds)}</small>
+    <button type="button" className={`service-group-loop ${loop?"on":""}`} disabled={!canEdit} aria-pressed={loop} title={loop?tx("Gruppe läuft als Schleife – ausschalten"):tx("Gruppe als Schleife abspielen")} onClick={()=>onLoop(!loop)}><Icon name="repeat"/></button>
+  </div>;
 }
 
 function addConfiguredVideoInput(sectionId: string, close: () => void) {
@@ -1576,7 +1599,7 @@ export function AddPopover({
   close: () => void;
   targetSectionId?: string;
 }) {
-  const [aiOpen,setAiOpen]=useState(false);
+  const [aiOpen,setAiOpen]=useState(false),[reuseOpen,setReuseOpen]=useState(false);
   const [timeOpen,setTimeOpen]=useState(false);
   const [query,setQuery]=useState("");
   const [category,setCategory]=useState<"all"|"standard"|"loop">("all");
@@ -1591,7 +1614,7 @@ export function AddPopover({
     [quizOpen, setQuizOpen] = useState(false),
     [biblePassageOpen, setBiblePassageOpen] = useState(false),
     popoverRef = useRef<HTMLDivElement>(null);
-  useEffect(()=>{if(aiOpen)return;const onPointer=(event:PointerEvent)=>{if(!popoverRef.current?.contains(event.target as Node))close()};window.addEventListener('pointerdown',onPointer);return()=>window.removeEventListener('pointerdown',onPointer)},[close,aiOpen]);
+  useEffect(()=>{if(aiOpen||reuseOpen)return;const onPointer=(event:PointerEvent)=>{if(!popoverRef.current?.contains(event.target as Node))close()};window.addEventListener('pointerdown',onPointer);return()=>window.removeEventListener('pointerdown',onPointer)},[close,aiOpen,reuseOpen]);
   const options: {
     type: ItemType;
     label: string;
@@ -1954,6 +1977,7 @@ export function AddPopover({
   const matches=(label:string)=>terms.every(term=>normalizeSearch(label).includes(term));
   const aiLabel=tx("Folien mit KI erstellen");
   const showAi=category!=="loop"&&aiEnabled&&matches(aiLabel);
+  const reuseLabel=tx("Element wiederverwenden"),showReuse=category!=="loop"&&matches([reuseLabel,tx("Aus früheren Präsentationen")].join(" "));
   const optionMatches=(option:(typeof options)[number])=>matches([option.label,...addElementAliases(option.type).map(label=>tx(label))].join(" "));
   const visibleOptions=category==="loop"?[]:options.filter(option=>catalogGroups[0].entries.some(e=>e.type===option.type)&&optionMatches(option));
   // Meldung also belongs to "Gottesdienst & allgemein": in the service it shows one fixed message.
@@ -1976,7 +2000,7 @@ export function AddPopover({
   );
   return (
     <>
-      {!aiOpen&&<div className="popover add-content-popover" ref={popoverRef} onKeyDown={event=>{
+      {!aiOpen&&!reuseOpen&&<div className="popover add-content-popover" ref={popoverRef} onKeyDown={event=>{
         if(event.key==="Escape"){event.stopPropagation();close()}
       }}>
         <div className="add-content-toolbar">
@@ -1994,8 +2018,9 @@ export function AddPopover({
         </div>}
         </div>
         {timeOpen?<TimeElementDialog sectionId={category==="loop"&&!loopAvailable?(state.sections.find(s=>s.id==="pre"||s.id==="post")?.id??sectionId):sectionId} onAdded={close} onCancel={()=>setTimeOpen(false)}/>:<>
-        {(showAi||visibleOptions.length>0||standardAnnouncement)&&<div className="add-popover-loop-group add-popover-standard-group"><strong>{tx("Gottesdienst & allgemein")}</strong>
+        {(showAi||showReuse||visibleOptions.length>0||standardAnnouncement)&&<div className="add-popover-loop-group add-popover-standard-group"><strong>{tx("Gottesdienst & allgemein")}</strong>
         {showAi&&<button onClick={()=>setAiOpen(true)}><Icon name="auto_awesome"/><span>{aiLabel}</span></button>}
+        {showReuse&&<button onClick={()=>setReuseOpen(true)}><Icon name="history"/><span>{reuseLabel}</span></button>}
         {standardAnnouncement&&<button key="standard-announcement" onClick={()=>addLoopElement(standardAnnouncement)}><Icon name={standardAnnouncement.icon}/><span>{standardAnnouncement.label}</span></button>}
         {visibleOptions.map((option) => (
           <button
@@ -2023,10 +2048,11 @@ export function AddPopover({
           </button>
         ))}</div>}
         {visibleLoops.length>0&&loopGroup}
-        {!showAi&&!visibleOptions.length&&!visibleLoops.length&&<p className="add-content-empty" role="status">{tx("Keine passenden Elemente gefunden.")}</p>}
+        {!showAi&&!showReuse&&!standardAnnouncement&&!visibleOptions.length&&!visibleLoops.length&&<p className="add-content-empty" role="status">{tx("Keine passenden Elemente gefunden.")}</p>}
         </>}
       </div>}
       {aiOpen&&<LocalSlideDraftDialog sectionId={sectionId} close={close}/>}
+      {reuseOpen&&<ReuseItemDialog sectionId={sectionId} close={close}/>}
       {biblePassageOpen&&<BiblePassageDialog initialTranslation={DEFAULT_OSB_SETTINGS.defaultBibleTranslationId} close={()=>{setBiblePassageOpen(false);close()}} onCreate={value=>{createBibleItem(value,sectionId);setBiblePassageOpen(false);close()}}/>}
       {quizOpen && (
         <QuizCreateDialog
@@ -2291,7 +2317,7 @@ export function OrderOfService({
   canEdit: boolean;
   onTake: (itemId: string, slideId: string) => void;
 }) {
-  const {t, language, tx} = useI18n(),
+  const {t, language, tx, locale} = useI18n(),
     state = usePresentation(),
     items = state.items,
     selected = state.selectedItemId,
@@ -2320,6 +2346,9 @@ export function OrderOfService({
       y: number;
       configured: boolean;
     } | null>(null),
+    [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({}),
+    showTargets = usePreferences((value)=>value.showTargetTimes===true),
+    liveStarts = useRef<Record<string, number>>({}),
     [collapsed, setCollapsed] = useState<Record<string, boolean>>(() => {
       try {
         return JSON.parse(
@@ -2467,6 +2496,9 @@ export function OrderOfService({
     items,
     serviceShortcuts.renameServiceItem,
   ]);
+  const plannedTimes=useMemo(()=>showTargets?targetTimes({date:state.date,serviceTime:state.serviceTime,sections:state.sections,items:state.items}):new Map<string,TargetTime>(),[showTargets,state.date,state.serviceTime,state.sections,state.items]);
+  useEffect(()=>{if(!state.onAir){liveStarts.current={};return}if(state.liveItemId&&!liveStarts.current[state.liveItemId])liveStarts.current[state.liveItemId]=AppClock.now().getTime()},[state.onAir,state.liveItemId]);
+  const targetFor=(id:string)=>{const planned=plannedTimes.get(id);if(!planned)return undefined;const actual=liveStarts.current[id],status=actual?targetStatus(planned.atMs,actual):undefined;return{label:formatClock(planned.atMs,locale),custom:planned.custom,estimated:planned.estimated,...(status?{status,late:formatDuration(Math.max(0,(actual-planned.atMs)/1000))}:{})}};
   function selectItem(
     event: React.MouseEvent | React.KeyboardEvent,
     item: ServiceItem,
@@ -2634,6 +2666,7 @@ export function OrderOfService({
       <PresentationEventHeader />
       <header>
         <b>{t("orderOfService")}</b>
+        <button type="button" className={`icon-button target-times-toggle ${showTargets?"active":""}`} aria-pressed={showTargets} title={showTargets?tx("Zielzeiten ausblenden"):tx("Zielzeiten anzeigen")} onClick={()=>usePreferences.getState().setShowTargetTimes(!showTargets)}><Icon name="schedule"/></button>
         <button
           className="icon-button"
           disabled={!canEdit}
@@ -2734,7 +2767,7 @@ export function OrderOfService({
                             onClick={openTimes}
                           >
                             <Icon name="schedule" />
-                            <span>{formatServiceTime(state.serviceTime,tx)}</span>
+                            <span>{formatServiceTime(state.serviceTime,tx)}{state.extraServiceTimes?.length?` · ${state.extraServiceTimes.join(' · ')}`:''}</span>
                           </button>
                           {timeEditor && (
                             <ServiceTimePopover
@@ -2754,8 +2787,16 @@ export function OrderOfService({
                   </div>
                   {isCollapsed&&<ServiceDropTarget sectionId={section.id} disabled={!canEdit||!draggingId||!canInsertItem(items.find(item=>item.id===draggingId)!,section)}><span className="service-section-drop-label">{(draggingId?tx("Hier am Abschnittsende einfügen"):tx("{value1} Elemente",{value1:String(sectionItems.length)}))}</span></ServiceDropTarget>}
                   {!isCollapsed &&
-                    sectionItems.map((item) => (
-                      <div className="service-drop-row" key={item.id}>
+                    sectionItems.map((item, itemIndex) => {
+                      const group=item.groupId,startsGroup=Boolean(group)&&sectionItems[itemIndex-1]?.groupId!==group,members=group?sectionItems.filter(entry=>entry.groupId===group):[];
+                      const groupOpen=!group||!collapsedGroups[group]||members.some(entry=>entry.id===live||entry.id===selected);
+                      return <Fragment key={item.id}>
+                      {startsGroup&&group&&<ServiceGroupHeader title={String(item.metadata.groupTitle??'')||tx('Gruppe')} count={members.length} seconds={members.reduce((sum,entry)=>sum+itemDurationSeconds(entry),0)} open={groupOpen} loop={item.metadata.groupLoop===true} canEdit={canEdit} selected={members.every(entry=>state.selectedServiceItemIds.includes(entry.id))}
+                        onToggle={()=>setCollapsedGroups(value=>({...value,[group]:groupOpen}))}
+                        onSelect={()=>state.selectServiceItems(members.map(entry=>entry.id),members[0].id)}
+                        onRename={title=>state.renameGroup(group,title)}
+                        onLoop={value=>state.setGroupLoop(group,value)}/>}
+                      {groupOpen&&<div className={`service-drop-row ${item.groupId?"in-group":""}`} key={item.id}>
                       <ServiceDropTarget row sectionId={section.id} anchorId={item.id} position="before" disabled={!canEdit||!draggingId||draggingId===item.id||isSystemLoopItem(item)||!canInsertItem(items.find(entry=>entry.id===draggingId)!,section)}/>
                       <ServiceDropTarget row sectionId={section.id} anchorId={item.id} position="after" disabled={!canEdit||!draggingId||draggingId===item.id||!canInsertItem(items.find(entry=>entry.id===draggingId)!,section)}/>
                       <SortableItem
@@ -2768,6 +2809,7 @@ export function OrderOfService({
                         live={live === item.id}
                         canEdit={canEdit}
                         audioTimeline={audioTimeline[item.id]}
+                        target={showTargets?targetFor(item.id):undefined}
                         onSelect={(event) => selectItem(event, item)}
                         onTake={()=>{if(markSermonBoundary(item))return;const first=item.slides.find(slide=>slide.enabled);if(state.onAir&&first)state.goLive(item.id,first.id)}}
                         onAudio={(event) =>
@@ -2780,8 +2822,9 @@ export function OrderOfService({
                         }
                         onContext={(event) => openContext(event, item)}
                       />
-                      </div>
-                    ))}
+                      </div>}
+                      </Fragment>;
+                    })}
                   {!isCollapsed&&<ServiceDropTarget sectionId={section.id} disabled={!canEdit||!draggingId||!canInsertItem(items.find(item=>item.id===draggingId)!,section)}>{sectionItems.length===0&&<span className="service-section-drop-label">{draggingId?tx("Hier einfügen"):tx("Leerer Abschnitt")}</span>}</ServiceDropTarget>}
                 </section>
               );
@@ -3352,6 +3395,7 @@ function Workspace({
 function Inspector({ canEdit }: { canEdit: boolean }) {
   const {t, tx} = useI18n(),
     state = usePresentation(),
+    showTargetTimes = usePreferences((value)=>value.showTargetTimes===true),
     [tab, setTab] = useState<"properties" | "layers">("properties"),
     item = state.items.find((entry) => entry.id === state.selectedItemId),
     slide = item?.slides.find((entry) => entry.id === state.selectedSlideId),
@@ -3384,6 +3428,7 @@ function Inspector({ canEdit }: { canEdit: boolean }) {
       </header>
       {tab === "properties" ? (
         <div className="fields">
+          <MultiItemStylePanel canEdit={canEdit}/>
           {item && (
             <>
               <label>{tx("Elementname")}<input
@@ -3394,6 +3439,7 @@ function Inspector({ canEdit }: { canEdit: boolean }) {
                   }
                 />
               </label>
+              {showTargetTimes&&!isSystemLoopItem(item)&&<label>{tx("Zielzeit (geplanter Beginn)")}<input type="time" disabled={!canEdit} value={typeof item.metadata.targetStart==='string'?item.metadata.targetStart:''} onChange={(e)=>{const {targetStart:_old,...rest}=item.metadata;state.updateItem(item.id,{metadata:e.target.value?{...rest,targetStart:e.target.value}:rest})}}/><small>{tx("Leer lassen, dann wird die Zeit aus den Dauern davor berechnet.")}</small></label>}
               <label>{tx("Abschnitt")}<select
                   disabled={!canEdit}
                   value={item.sectionId}
@@ -3787,9 +3833,24 @@ function SortableSlide({
     </button>
   );
 }
+/** Proclaim: one strip with every slide of the service, grouped by element, song parts marked in colour. */
+function ServiceSlideStrip(){
+  const {tx}=useI18n(),state=usePresentation(),strip=useRef<HTMLDivElement>(null);
+  const ordered=state.sections.slice().sort((a,b)=>a.order-b.order).flatMap(section=>state.items.filter(item=>item.sectionId===section.id&&!isSermonRecordingMarker(item)).sort((a,b)=>a.order-b.order));
+  useEffect(()=>{const target=strip.current?.querySelector<HTMLElement>(state.onAir&&state.liveSlideId?`[data-slide-id="${state.liveSlideId}"]`:`[data-slide-id="${state.selectedSlideId}"]`);target?.scrollIntoView?.({block:'nearest',inline:'nearest'})},[state.selectedSlideId,state.liveSlideId,state.onAir]);
+  return <div className="service-slide-strip" ref={strip} role="list" aria-label={tx("Alle Folien des Gottesdienstes")}>
+    {ordered.map(item=><section key={item.id} className={`service-slide-strip-item ${item.id===state.selectedItemId?'active':''}`} role="listitem" aria-label={item.title}>
+      <header title={item.title}>{item.title}</header>
+      <div>{item.slides.slice().sort((a,b)=>a.order-b.order).map((slide,index)=>{const badge=slidePartBadge(slide.title,index,item.type==='song');const live=state.onAir&&slide.id===state.liveSlideId;return <button type="button" key={slide.id} data-slide-id={slide.id} className={`${slide.id===state.selectedSlideId?'active':''} ${live?'live-slide':''} ${!slide.enabled?'disabled-slide':''}`} title={slide.title||tx("Folie {value1}",{value1:String(index+1)})} onClick={()=>state.select(item.id,slide.id)} onDoubleClick={()=>{if(state.onAir&&slide.enabled)state.goLive(item.id,slide.id)}}>
+        <LazyThumbnail slide={slide}/><span className={`slide-part-badge part-${badge.kind}`}>{badge.label}</span>{live&&<b className="slide-live-badge">LIVE</b>}
+      </button>})}</div>
+    </section>)}
+  </div>;
+}
 function Filmstrip() {
   const {t, tx} = useI18n(),
     state = usePresentation(),
+    scope = usePreferences((value) => value.filmstripScope ?? 'service'),
     item = state.items.find((entry) => entry.id === state.selectedItemId);
   function end(event: DragEndEvent) {
     if (event.over && event.active.id !== event.over.id)
@@ -3799,6 +3860,10 @@ function Filmstrip() {
     <div className="filmstrip">
       <header>
         <b>{t("slides")}</b>
+        <div className="filmstrip-scope" role="group" aria-label={tx("Folienleiste")}>
+          <button type="button" aria-pressed={scope==='service'} className={scope==='service'?'active':''} onClick={()=>usePreferences.getState().setFilmstripScope('service')}>{tx("Ganzer Gottesdienst")}</button>
+          <button type="button" aria-pressed={scope==='item'} className={scope==='item'?'active':''} onClick={()=>usePreferences.getState().setFilmstripScope('item')}>{tx("Dieses Element")}</button>
+        </div>
         <div className="slide-actions">
           <button onClick={state.addSlide} title={tx("Neue Folie")}>
             <Icon name="add" />
@@ -3834,7 +3899,7 @@ function Filmstrip() {
           </button>
         </div>
       </header>
-      <DndContext collisionDetection={closestCenter} onDragEnd={end}>
+      {scope==='service'?<ServiceSlideStrip/>:<DndContext collisionDetection={closestCenter} onDragEnd={end}>
         <SortableContext items={item?.slides.map((slide) => slide.id) ?? []}>
           <div>
             {item?.slides.map((slide, index) => (
@@ -3847,7 +3912,7 @@ function Filmstrip() {
             ))}
           </div>
         </SortableContext>
-      </DndContext>
+      </DndContext>}
     </div>
   );
 }
@@ -8239,7 +8304,9 @@ export function AppShell({
         body: sections[0]?.body ?? song.lyrics,
         metadata: {
           author: song.author ?? "",
-          source: "Import aus der Songbibliothek",
+          source: song.songSelect ? "SongSelect" : "Import aus der Songbibliothek",
+          ...(song.copyright ? { copyright: song.copyright } : {}),
+          ...(song.ccli ? { ccli: song.ccli, ccliLicensed: true } : {}),
         },
       });
       for (const section of sections.slice(1)) {
@@ -9159,6 +9226,7 @@ export function AppShell({
       <AnnouncementBannerController quick={previewQuick}/>
       <AutomaticAnnouncements quick={previewQuick}/>
       <WeatherWarningsController quick={previewQuick}/>
+      <MultiServiceController/>
       <ServiceDelayController showOperatorNotice={false} quick={previewQuick} canSync={can('presentationLive')&&!session.localEmergency&&appMode.mode==='normal'}/>
       <TimingReportDialog/>
       <MidiController/>
@@ -9268,6 +9336,7 @@ export function AppShell({
         </button>
         <UpdateQuickButton />
         <StageMessageButton />
+        <ParentCallButton />
         <SecondProgramButton />
         <div className={`sync-control ${syncProgress.state}`}>
           <button
@@ -9521,6 +9590,7 @@ function Output() {
   const [outputBanner,setOutputBanner]=useState<BannerOutputState|null>(null);
   const [outputAnnotations,setOutputAnnotations]=useState<import('../shared/liveAnnotations').AnnotationState|null>(null);
   const [outputServiceDelay,setOutputServiceDelay]=useState<import('../shared/serviceDelay').ServiceDelaySnapshot|null>(null);
+  const [outputParentCall,setOutputParentCall]=useState<import('../shared/parentCall').ParentCallState|null>(null);
   const [outputWeatherWarnings,setOutputWeatherWarnings]=useState<import('../shared/weatherWarnings').WeatherWarningState|null>(null);
   const [outputStageMessage,setOutputStageMessage]=useState<StageMessage>(null);
   const stateRevisionRef=useRef(-1);
@@ -9554,6 +9624,7 @@ function Output() {
         if(changed.serviceDelay)setOutputServiceDelay(state.serviceDelay??null);
         if(changed.weatherWarnings)setOutputWeatherWarnings(state.weatherWarnings??null);
         if(changed.stageMessage)setOutputStageMessage(state.stageMessage??null);
+        if(changed.parentCall)setOutputParentCall(state.parentCall??null);
         if(changed.appMode)setOutputAppMode(state.appMode);
       };
       const off=bridge.onOutputState(apply);
@@ -9582,6 +9653,7 @@ function Output() {
       className={`output ${quick?.type === "noText" ? "quick-no-text" : ""}`}
     >
       <OutputComposition serviceDelay={role==='main'&&outputAppMode.onAir?outputServiceDelay:null} hideServiceDelay={Boolean(quick&&quick.type!=='countdown')} sectionInfo={role==="main"&&(!quick||quick.type==="countdown")?(slide as import("./liveOutputPreview").LiveOutputSlide|null)?.sectionInfo:undefined} annotations={quick?null:outputAnnotations} announcementActive={announcementActive} weatherWarnings={role==='main'&&(!quick||quick.type==='countdown')?outputWeatherWarnings:null} hideCountdown={Boolean(quick)} serviceCountdownAtMs={role==='main'?(slide as import('./liveOutputPreview').LiveOutputSlide|null)?._serviceCountdownAtMs:undefined} banner={role==='main'&&quick?.type!=='screenTest'?outputBanner:null} testOverlay={<TestModeWatermark role={role} visible={outputAppMode.mode==='test'}/> }>
+      {role==='main'&&outputAppMode.onAir&&<ParentCallOverlay value={outputParentCall}/>}
       {role==='livestream'&&<LowerThirdOverlay value={(slide as (Slide&{_lowerThird?:import('./lowerThird').LowerThird})|null)?._lowerThird}/>}
       {role==='stage' && readStagePacket((slide as (Slide&{_stage?:unknown})|null)?._stage) ? <StageView packet={readStagePacket((slide as (Slide&{_stage?:unknown})|null)?._stage)} message={outputStageMessage} layout={readStageLayout(((slide as (Slide&{_stage?:unknown})|null)?._stage as {layout?:unknown}).layout)} language={String(((slide as (Slide&{_stage?:unknown})|null)?._stage as {language?:unknown}).language??'de')}/> : slide && role==='stage' && songOutput ? <div className="stage-song-shell"><header className="stage-song-header"><span>STAGE</span><strong>{slide.title}</strong></header><section className="stage-song-current"><small>JETZT</small>{songOutput.showChords && songOutput.stageRows?.length ? <div className="stage-song-rows">{songOutput.stageRows.map((row,index)=><div className="stage-song-row" key={`${index}-${row.lyrics}`}><span className="stage-song-chords">{row.chords}</span><span>{row.lyrics}</span></div>)}</div> : <div className="stage-song-lyrics">{slide.body}</div>}</section>{songOutput.currentNext && <section className="stage-song-next"><small>ALS NÄCHSTES</small><div>{songOutput.next || '—'}</div></section>}</div> : renderedSlide && (
         lyricScroll && role==='main' ? <LyricScrollRenderer packet={lyricScroll} live/> : <TransitionStage

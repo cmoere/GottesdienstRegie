@@ -1,6 +1,6 @@
 // Recovery contains editable document data only. Runtime output/audio state is
 // deliberately excluded even when a caller passes the entire store by mistake.
-const documentKeys=['linkedEventKey','lyricScrolling','presentationId','title','date','createdAt','updatedAt','archived','trashed','eventId','eventLink','templateId','serviceTime','serviceTimes','createdBy','editHistory','restorePoints','transitionDefault','sections','items','selectedItemId','selectedSlideId','previewItemId','previewSlideId'] as const;
+const documentKeys=['linkedEventKey','lyricScrolling','presentationId','title','date','createdAt','updatedAt','archived','trashed','eventId','eventLink','templateId','serviceTime','serviceTimes','extraServiceTimes','createdBy','editHistory','restorePoints','transitionDefault','sections','items','selectedItemId','selectedSlideId','previewItemId','previewSlideId'] as const;
 
 export function sanitizeRecoveryDocument(input:unknown):Record<string,any>|null{
   if(!input||typeof input!=='object')return null;

@@ -16679,6 +16679,240 @@
       "context": "BinaryExpression",
       "text": "End",
       "reason": "Keyboard key name compared in the key handler; never shown."
+    },
+    "source.23b7319a85129dcda4d9.5": {
+      "source": "src/App.tsx",
+      "context": "BinaryExpression",
+      "text": "Enter",
+      "reason": "Keyboard key name compared in the key handler; never shown."
+    },
+    "source.131d94507da9af55115f.1": {
+      "source": "src/App.tsx",
+      "context": "ConditionalExpression",
+      "text": "· {expression1}",
+      "reason": "Separator around already translated values."
+    },
+    "source.01e0fdd8f028b61e32eb.3": {
+      "source": "src/App.tsx",
+      "context": "jsx-text:b",
+      "text": "LIVE",
+      "reason": "LIVE badge, the same broadcast term in every language like ON AIR."
+    },
+    "source.7f397a664f142bf6dcca.1": {
+      "source": "src/App.tsx",
+      "context": "ConditionalExpression",
+      "text": "Import aus der Songbibliothek",
+      "reason": "Stored song metadata value (existing data format), not interface text."
+    },
+    "source.060792baecd55200b6c8.12": {
+      "source": "src/App.tsx",
+      "context": "BinaryExpression",
+      "text": "Escape",
+      "reason": "Keyboard key name compared in the key handler; never shown."
+    },
+    "source.51c07941b0665ecce72f.1": {
+      "source": "src/MultiItemStylePanel.tsx",
+      "context": "ConditionalExpression",
+      "text": "{expression1} %",
+      "reason": "Number with percent sign; language-neutral."
+    },
+    "source.911f3667b77f4edc5565.1": {
+      "source": "src/ParentCall.tsx",
+      "context": "BinaryExpression",
+      "text": "Enter",
+      "reason": "Keyboard key name compared in the key handler; never shown."
+    },
+    "source.4401597fa212b319a132.1": {
+      "source": "src/ParentCall.tsx",
+      "context": "BinaryExpression",
+      "text": "Escape",
+      "reason": "Keyboard key name compared in the key handler; never shown."
+    },
+    "source.c62ddda1ee765c2d28d0.1": {
+      "source": "src/ReuseItemDialog.tsx",
+      "context": "CallExpression",
+      "text": "NFKD",
+      "reason": "Unicode normalization form for search; never shown."
+    },
+    "source.876c2121bf0af2aa31c4.1": {
+      "source": "src/ReuseItemDialog.tsx",
+      "context": "CallExpression",
+      "text": "ß",
+      "reason": "Character folded for search; never shown."
+    },
+    "source.040026d94b71f57e7061.1": {
+      "source": "src/ReuseItemDialog.tsx",
+      "context": "CallExpression",
+      "text": "{expression1} {expression2}",
+      "reason": "Search haystack built from titles; never shown."
+    },
+    "source.abba7a42f8b5c4e78775.1": {
+      "source": "src/ReuseItemDialog.tsx",
+      "context": "BinaryExpression",
+      "text": "Escape",
+      "reason": "Keyboard key name compared in the key handler; never shown."
+    },
+    "source.33a31cae97160c08497d.1": {
+      "source": "src/ReuseItemDialog.tsx",
+      "context": "ConditionalExpression",
+      "text": "· {expression1}",
+      "reason": "Separator around already translated values."
+    },
+    "source.97d112611e6400f26020.1": {
+      "source": "src/SermonTranscript.tsx",
+      "context": "CallExpression",
+      "text": "TRANSCRIPT_ON_AIR",
+      "reason": "Error code thrown to the renderer and mapped to translated messages; never shown."
+    },
+    "source.7479632f18578f261fd3.1": {
+      "source": "src/SermonTranscript.tsx",
+      "context": "CallExpression",
+      "text": "TRANSCRIPT_FILE_TOO_LARGE",
+      "reason": "Error code thrown to the renderer and mapped to translated messages; never shown."
+    },
+    "source.94b1eb48a737391a5038.1": {
+      "source": "src/SermonTranscript.tsx",
+      "context": "CallExpression",
+      "text": "TRANSCRIPT_TOO_LONG",
+      "reason": "Error code thrown to the renderer and mapped to translated messages; never shown."
+    },
+    "source.a751667de60a0d4a8faa.1": {
+      "source": "src/SermonTranscript.tsx",
+      "context": "CallExpression",
+      "text": "TRANSCRIPT_NO_AUDIO",
+      "reason": "Error code thrown to the renderer and mapped to translated messages; never shown."
+    },
+    "source.8da612596de5c4beaec0.1": {
+      "source": "src/SermonTranscript.tsx",
+      "context": "BinaryExpression",
+      "text": "Escape",
+      "reason": "Keyboard key name compared in the key handler; never shown."
+    },
+    "source.5ea824e9dd9e82693c4d.1": {
+      "source": "src/store.ts",
+      "context": "property:groupTitle",
+      "text": "Gruppe",
+      "reason": "Stored default group title; the interface shows it through tx() as a fallback."
+    },
+    "source.249416e5ab27d85f1481.1": {
+      "source": "electron/SermonTranscriptService.ts",
+      "context": "CallExpression",
+      "text": "TRANSCRIPT_CANCELLED",
+      "reason": "Error code thrown to the renderer and mapped to translated messages; never shown."
+    },
+    "source.249416e5ab27d85f1481.2": {
+      "source": "electron/SermonTranscriptService.ts",
+      "context": "CallExpression",
+      "text": "TRANSCRIPT_CANCELLED",
+      "reason": "Error code thrown to the renderer and mapped to translated messages; never shown."
+    },
+    "source.d651b2e69b13da583aa4.1": {
+      "source": "electron/SermonTranscriptService.ts",
+      "context": "CallExpression",
+      "text": "TRANSCRIPT_TIMEOUT",
+      "reason": "Error code thrown to the renderer and mapped to translated messages; never shown."
+    },
+    "source.c5347400c00bee6101e7.1": {
+      "source": "electron/SermonTranscriptService.ts",
+      "context": "CallExpression",
+      "text": "TRANSCRIPT_FAILED",
+      "reason": "Error code thrown to the renderer and mapped to translated messages; never shown."
+    },
+    "source.c5347400c00bee6101e7.2": {
+      "source": "electron/SermonTranscriptService.ts",
+      "context": "CallExpression",
+      "text": "TRANSCRIPT_FAILED",
+      "reason": "Error code thrown to the renderer and mapped to translated messages; never shown."
+    },
+    "source.c5347400c00bee6101e7.3": {
+      "source": "electron/SermonTranscriptService.ts",
+      "context": "CallExpression",
+      "text": "TRANSCRIPT_FAILED",
+      "reason": "Error code thrown to the renderer and mapped to translated messages; never shown."
+    },
+    "source.56b157f0590f3867040f.1": {
+      "source": "electron/SermonTranscriptService.ts",
+      "context": "CallExpression",
+      "text": "TRANSCRIPT_BUSY",
+      "reason": "Error code thrown to the renderer and mapped to translated messages; never shown."
+    },
+    "source.56b157f0590f3867040f.2": {
+      "source": "electron/SermonTranscriptService.ts",
+      "context": "CallExpression",
+      "text": "TRANSCRIPT_BUSY",
+      "reason": "Error code thrown to the renderer and mapped to translated messages; never shown."
+    },
+    "source.c75cb68b5ebb68c092ee.1": {
+      "source": "electron/SermonTranscriptService.ts",
+      "context": "CallExpression",
+      "text": "TRANSCRIPT_ON_AIR",
+      "reason": "Error code thrown to the renderer and mapped to translated messages; never shown."
+    },
+    "source.6a28be0f0aefdef2f782.1": {
+      "source": "electron/SermonTranscriptService.ts",
+      "context": "CallExpression",
+      "text": "TRANSCRIPT_NO_AUDIO",
+      "reason": "Error code thrown to the renderer and mapped to translated messages; never shown."
+    },
+    "source.3a1badf5147551368804.1": {
+      "source": "electron/SermonTranscriptService.ts",
+      "context": "CallExpression",
+      "text": "TRANSCRIPT_TOO_LONG",
+      "reason": "Error code thrown to the renderer and mapped to translated messages; never shown."
+    },
+    "source.9066c7eba4b1d0a81b9a.1": {
+      "source": "electron/SermonTranscriptService.ts",
+      "context": "CallExpression",
+      "text": "TRANSCRIPT_MODEL_MISSING",
+      "reason": "Error code thrown to the renderer and mapped to translated messages; never shown."
+    },
+    "source.8c51af30c855611a88dd.1": {
+      "source": "electron/localSlides/SlideModelPack.ts",
+      "context": "CallExpression",
+      "text": "blob {expression1}\u0000",
+      "reason": "Git blob header for checksum verification; never shown."
+    },
+    "source.04de5556fb19f4c3b9ee.1": {
+      "source": "electron/main.ts",
+      "context": "CallExpression",
+      "text": "TRANSCRIPT_FILE_TOO_LARGE",
+      "reason": "Error code thrown to the renderer and mapped to translated messages; never shown."
+    },
+    "source.84e49d22d8baa6ed6d85.1": {
+      "source": "electron/main.ts",
+      "context": "CallExpression",
+      "text": "TRANSCRIPT_INVALID",
+      "reason": "Error code thrown to the renderer and mapped to translated messages; never shown."
+    },
+    "source.3f6db48ae0e4d9f2b057.1": {
+      "source": "electron/main.ts",
+      "context": "ConditionalExpression",
+      "text": "SRT",
+      "reason": "File format name in the save dialog filter."
+    },
+    "source.02a6dae455ba6b63bcda.1": {
+      "source": "electron/main.ts",
+      "context": "ConditionalExpression",
+      "text": "TXT",
+      "reason": "File format name in the save dialog filter."
+    },
+    "source.aa22048515bf2b9e77fd.1": {
+      "source": "electron/sermonTranscriptWorker.ts",
+      "context": "CallExpression",
+      "text": "INVALID",
+      "reason": "Error code thrown to the renderer and mapped to translated messages; never shown."
+    },
+    "source.89ec5e3d4c6c22521647.1": {
+      "source": "electron/main.ts",
+      "context": "ConditionalExpression",
+      "text": "Predigt",
+      "reason": "Default file name for saved transcripts on a German-language PC; the user can change it in the save dialog."
+    },
+    "source.26663311446889e9d863.1": {
+      "source": "electron/main.ts",
+      "context": "BinaryExpression",
+      "text": "Predigt",
+      "reason": "Default file name for saved transcripts on a German-language PC; the user can change it in the save dialog."
     }
   },
   "reviewedTechnicalFiles": {
@@ -17185,6 +17419,14 @@
     "src/NoticeSlideBrowser.tsx": {
       "sha256": "af79ab6cf389be6220c3368fcb04fa1166c756a5b3d60e9051a479184bc7ebe4",
       "reason": "2026-12-22 (0.99.65): notice slide library in the media window; operator texts through tx() (templates v9965), default font name and section id are technical."
+    },
+    "electron/SermonTranscriptService.ts": {
+      "sha256": "e6a51b0d7ad675ae2d33d7c33a704dca13cf7f45fc4f1733e1af270d8c71ce61",
+      "reason": "Runs the local Whisper worker; only error codes, never shown text."
+    },
+    "electron/sermonTranscriptWorker.ts": {
+      "sha256": "57eeee223128e092b26e66975c158a6b260c167b986d5f73d81cfd58ced3c873",
+      "reason": "Utility-process worker for local speech recognition; only protocol tokens."
     }
   }
 }

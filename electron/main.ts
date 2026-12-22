@@ -19,6 +19,8 @@ import localImageModel from '../shared/localImageModel.json';
 import {LocalModelManager,type LocalModelId} from './localSlides/LocalModelManager';
 import {LocalImageService} from './localSlides/LocalImageService';
 import {createImageRunner} from './localSlides/runImageWorker';
+import {SermonTranscriptService} from './SermonTranscriptService';
+import sermonTranscriptModel from '../shared/sermonTranscriptModel.json';
 import {getLocalTlsIdentity} from './LocalTlsIdentity';
 import {readShareDescription} from './ScreenShareBroker';
 import {localizeImportWarning} from './importReportText';
@@ -38,6 +40,8 @@ import{copySlideImage}from'./slideClipboard';
 import path from 'node:path';
 import {countdownMediaSelection,type CountdownMediaContext} from './countdownMediaSelection';
 import {noticeMediaSelection} from './noticeMediaSelection';
+import {readParentCall} from '../shared/parentCall';
+import {isSongSelectFile,parseSongSelect} from '../shared/songSelectImport';
 import {createAnnouncementSettingsAccess} from './announcements/SettingsAccess';
 import {AdvertisingService} from './advertising/service';
 import {readAdSelection} from '../shared/advertising';
@@ -458,6 +462,32 @@ app.whenReady().then(async() => {
   );
   const localModels=new LocalModelManager(path.join(app.getPath('userData'),'local-model-settings.json'),[{id:'text',pack:slideModelPack},{id:'live',pack:liveSlideModelPack},{id:'liveImage',pack:liveImageModelPack},{id:'image',pack:imageModelPack}],()=>draftingBlocked()||textDraftBusy()||localImageService.busy);
   await localModels.initialize();startLocalModels=()=>localModels.start();
+  const sermonTranscriptPack=new SlideModelPack(path.join(app.getPath('userData'),'local-transcript-models'),sermonTranscriptModel);
+  const sermonTranscripts=new SermonTranscriptService(sermonTranscriptPack,undefined,draftingBlocked);
+  app.once('will-quit',()=>{sermonTranscripts.cancel();sermonTranscripts.cancelDownload()});
+  const transcriptDownloadProgress=(sender:Electron.WebContents)=>{const timer=setInterval(()=>void sermonTranscriptPack.status().then(status=>{if(!sender.isDestroyed())sender.send('sermon-transcript:download-progress',status);if(status.state!=='downloading')clearInterval(timer)}),700);return timer};
+  ipcMain.handle('sermon-transcript:status',event=>{requireLocalControl(event);return sermonTranscripts.status()});
+  ipcMain.handle('sermon-transcript:download',async event=>{requireLocalControl(event);const timer=transcriptDownloadProgress(event.sender);try{await sermonTranscripts.download()}finally{clearInterval(timer)}return sermonTranscripts.status()});
+  ipcMain.handle('sermon-transcript:cancel-download',event=>{requireLocalControl(event);sermonTranscripts.cancelDownload();return true});
+  ipcMain.handle('sermon-transcript:remove',async event=>{requireLocalControl(event);await sermonTranscripts.remove();return sermonTranscripts.status()});
+  // The operator picks the recording; only that file is read, and only for decoding in the control window.
+  ipcMain.handle('sermon-transcript:pick',async event=>{
+    requireLocalControl(event);if(!controlWindow||controlWindow.isDestroyed())return null;
+    const status=sermonRecording.status(),defaultPath=status.lastFile??status.settings.folder;
+    const picked=await dialog.showOpenDialog(controlWindow,{defaultPath,properties:['openFile'],filters:[{name:'Audio/Video',extensions:['webm','mp4','m4a','mp3','wav','ogg','opus']}]});
+    const file=picked.canceled?undefined:picked.filePaths[0];if(!file)return null;
+    const stat=await fs.stat(file);if(!stat.isFile())return null;if(stat.size>1536*1024*1024)throw Error('TRANSCRIPT_FILE_TOO_LARGE');
+    return{name:path.basename(file),bytes:new Uint8Array(await fs.readFile(file))};
+  });
+  ipcMain.handle('sermon-transcript:run',async(event,samples:unknown)=>{requireLocalControl(event);const sender=event.sender;return sermonTranscripts.transcribe(samples,progress=>{if(!sender.isDestroyed())sender.send('sermon-transcript:progress',progress)})});
+  ipcMain.handle('sermon-transcript:cancel',event=>{requireLocalControl(event);sermonTranscripts.cancel();return true});
+  ipcMain.handle('sermon-transcript:save',async(event,value:{text?:unknown;format?:unknown;name?:unknown})=>{
+    requireLocalControl(event);if(!controlWindow||controlWindow.isDestroyed())return null;
+    const format=value?.format==='srt'?'srt':'txt',text=typeof value?.text==='string'&&value.text.length<=8*1024*1024?value.text:null;if(text===null)throw Error('TRANSCRIPT_INVALID');
+    const base=(typeof value?.name==='string'?value.name:'Predigt').replace(/\.[^.]+$/,'').replace(/[^\p{L}\p{N} ._-]+/gu,' ').trim().slice(0,120)||'Predigt';
+    const picked=await dialog.showSaveDialog(controlWindow,{defaultPath:path.join(sermonRecording.status().settings.folder,`${base}.${format}`),filters:[{name:format==='srt'?'SRT':'TXT',extensions:[format]}]});
+    if(picked.canceled||!picked.filePath)return null;await fs.writeFile(picked.filePath,(format==='txt'?'\ufeff':'')+text,'utf8');return picked.filePath;
+  });
   app.once('will-quit',()=>{localSlideService.cancel();liveSlideService.cancel();localImageService.discard();localModels.dispose()});
   stopPresentationOutputs=()=>outputManager.stop();
   ipcMain.handle('spelling:set-language',(event,language:string)=>applySpellCheckerLanguage(event.sender,String(language||'de')));
@@ -677,14 +707,15 @@ app.whenReady().then(async() => {
   ipcMain.handle('slide-export:save',async(event,dataUrl:string,suggestedName:string,format:'png'|'jpeg'='png')=>{const owner=BrowserWindow.fromWebContents(event.sender)??controlWindow!,extension=format==='jpeg'?'jpg':'png',picked=await dialog.showSaveDialog(owner,{title:nativeText('saveSlideTitle'),defaultPath:`${suggestedName.replace(/[<>:"/\\|?*]/g,'-')}.${extension}`,filters:[{name:format==='jpeg'?nativeText('jpegImage'):nativeText('pngImage'),extensions:[extension]}]});if(picked.canceled||!picked.filePath)return null;const image=nativeImage.createFromDataURL(dataUrl);if(image.isEmpty())throw new Error('SLIDE_RENDER_FAILED');await fs.writeFile(picked.filePath,format==='jpeg'?image.toJPEG(94):image.toPNG());return picked.filePath});
   ipcMain.handle('presentation:import',async(_event,kind:'office'|'text'|'gottesdienstregie'|'all'='all')=>{const groups={office:{name:nativeText('officeFormats'),extensions:['pptx','key','odp','one','onepkg']},text:{name:nativeText('textFormats'),extensions:['txt','md']},gottesdienstregie:{name:'GottesdienstRegie',extensions:['json','grpresentation','grbackup']}},selected=kind==='all'?{name:nativeText('presentationFormats'),extensions:['pptx','key','odp','one','onepkg','txt','md','json','grpresentation','grbackup']}:groups[kind];const picked=await dialog.showOpenDialog(controlWindow!,{title:nativeText('importPresentationTitle'),properties:['openFile'],filters:[selected,{name:nativeText('allSupportedFormats'),extensions:['pptx','key','odp','one','onepkg','txt','md','json','grpresentation','grbackup']}]});if(picked.canceled||!picked.filePaths[0])return null;try{const document=await presentationRepository.importDocument(picked.filePaths[0]);if(document.importReport)await dialog.showMessageBox(controlWindow!,{type:'info',title:nativeText('importReportTitle'),message:nativeText('importReportSummary',{sourceSlides:document.importReport.sourcePages,generatedSlides:document.importReport.generatedSlides}),detail:document.importReport.warnings.map((warning:string)=>localizeImportWarning(warning,nativeText)).join('\n')});return document}catch(error){void dialog.showMessageBox(controlWindow!,{type:'error',title:nativeText('importPresentationErrorTitle'),message:nativeText('importPresentationErrorMessage'),detail:error instanceof Error&&error.message==='KEYNOTE_PREVIEW_NOT_FOUND'?nativeText('keynotePreviewMissing'):nativeText('importPresentationErrorHelp')});return null}});
   ipcMain.handle('songs:import',async(event)=>{
-    const owner=BrowserWindow.fromWebContents(event.sender)??controlWindow!,picked=await dialog.showOpenDialog(owner,{title:nativeText('importSongsTitle'),properties:['openFile','multiSelections'],filters:[{name:nativeText('songTextFormats'),extensions:['txt','md','song','csv','json']},{name:nativeText('allFiles'),extensions:['*']}]});
+    const owner=BrowserWindow.fromWebContents(event.sender)??controlWindow!,picked=await dialog.showOpenDialog(owner,{title:nativeText('importSongsTitle'),properties:['openFile','multiSelections'],filters:[{name:nativeText('songTextFormats'),extensions:['txt','md','song','csv','json','usr','cho','chordpro','chopro']},{name:nativeText('allFiles'),extensions:['*']}]});
     if(picked.canceled)return [];
-    const imported:Array<{title:string;author:string;lyrics:string;sections:Array<{title:string;body:string}>;fileName:string}>=[];
+    const imported:Array<{title:string;author:string;lyrics:string;sections:Array<{title:string;body:string}>;fileName:string;copyright?:string;ccli?:string;songSelect?:boolean}>=[];
     for(const file of picked.filePaths){
       try{
         const extension=path.extname(file).toLowerCase(),fileName=path.basename(file),raw=(await fs.readFile(file,'utf8')).replace(/^\uFEFF/,'').trim();
         if(!raw)continue;
         let title=path.basename(file,extension),author='',lyrics=raw,sections:Array<{title:string;body:string}> = [];
+        if(isSongSelectFile(raw,extension)){const song=parseSongSelect(raw,extension,title);if(song.sections.length){imported.push({title:song.title,author:song.author,lyrics:song.sections[0].body,sections:song.sections,fileName,copyright:song.copyright,ccli:song.ccli,songSelect:true});continue}}
         if(extension==='.json'){
           const parsed=JSON.parse(raw) as any,entry=Array.isArray(parsed)?parsed[0]:parsed;
           title=String(entry?.title??entry?.name??title);author=String(entry?.author??entry?.artist??'');lyrics=String(entry?.lyrics??entry?.body??'');
@@ -823,6 +854,7 @@ app.whenReady().then(async() => {
   ipcMain.handle('outputs:send-service-delay',(event,payload:unknown)=>{if(!controlWindow||controlWindow.isDestroyed()||event.sender.id!==controlWindow.webContents.id||event.senderFrame!==event.sender.mainFrame)return false;const state=readServiceDelaySnapshot(payload);return state===undefined?false:outputManager.setServiceDelay(state)});
   ipcMain.handle('outputs:send-weather-warnings',(event,payload:unknown)=>{if(!controlWindow||controlWindow.isDestroyed()||event.sender.id!==controlWindow.webContents.id||event.senderFrame!==event.sender.mainFrame)return false;const state=payload===null?null:readWeatherWarningState(payload);return payload!==null&&!state?false:outputManager.setWeatherWarnings(state)});
   ipcMain.handle('outputs:send-stage-message',(event,payload:unknown)=>{if(!controlWindow||controlWindow.isDestroyed()||event.sender.id!==controlWindow.webContents.id||event.senderFrame!==event.sender.mainFrame)return false;const state=readStageMessage(payload);return state===undefined?false:outputManager.setStageMessage(state)});
+  ipcMain.handle('outputs:send-parent-call',(event,payload:unknown)=>{if(!controlWindow||controlWindow.isDestroyed()||event.sender.id!==controlWindow.webContents.id||event.senderFrame!==event.sender.mainFrame)return false;const state=readParentCall(payload);return state===undefined?false:outputManager.setParentCall(state)});
   ipcMain.handle('outputs:lobby-program',(event,payload:unknown)=>{if(!controlWindow||controlWindow.isDestroyed()||event.sender.id!==controlWindow.webContents.id||event.senderFrame!==event.sender.mainFrame)return false;if(payload!==null&&(!payload||typeof payload!=='object'||Array.isArray(payload)))return false;return outputManager.setLobbyProgram(payload)});
   ipcMain.handle('outputs:send-annotations',(event,payload:unknown)=>{if(!controlWindow||controlWindow.isDestroyed()||event.sender.id!==controlWindow.webContents.id||event.senderFrame!==event.sender.mainFrame)return false;const state=readAnnotationState(payload);return state===undefined?false:outputManager.setAnnotations(state)});
   ipcMain.handle('outputs:set-app-mode',(_event,state:{mode:'normal'|'test';onAir:boolean})=>{if(state.onAir){if(!outputManager.getAppMode().onAir){localSlideService.cancel();localImageService.cancel()}localModels.pause()}else localModels.resume();return outputManager.setAppMode(state)});

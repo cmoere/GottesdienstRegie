@@ -70,6 +70,8 @@ export class OutputWindowManager{
   setServiceDelay(serviceDelay:ServiceDelaySnapshot|null){this.update('main',{serviceDelay});return true}
   setWeatherWarnings(weatherWarnings:WeatherWarningState|null){this.update('main',{weatherWarnings});return true}
   setStageMessage(stageMessage:{revision:number;text:string;sentAtMs:number}|null){this.update('stage',{stageMessage});return true}
+  /** Parent call: only on MAIN in the hall, never on livestream, stage or lobby. */
+  setParentCall(parentCall:import('../shared/parentCall').ParentCallState|null){this.update('main',{parentCall});return true}
   private lobbyProgram=false;
   /** A second presentation on the LOBBY output (e.g. children's room); null hands LOBBY back to the main programme. */
   setLobbyProgram(slide:unknown|null){if(slide===null){this.lobbyProgram=false;this.update('lobby',{slide:this.states.get('main')?.slide??null});return true}this.lobbyProgram=true;this.update('lobby',{slide});return Boolean(this.outputs.get('lobby')&&!this.outputs.get('lobby')!.window.isDestroyed())}
