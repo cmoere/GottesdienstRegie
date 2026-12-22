@@ -220,6 +220,7 @@ import {LowerThirdOverlay,LowerThirdSettingsPanel,lowerThirdFor} from './lowerTh
 import {BiblePassageDialog} from './bible/BiblePassageDialog';
 import {createBibleItem} from './bible/createBibleItem';
 import {SongTimingController} from './songTimings';
+import {deviceLocation,subscribeDeviceLocation} from './deviceLocation';
 import {ServiceLogController} from './serviceReport';
 import {SecondProgramButton,SecondProgramController} from './secondProgram';
 import {buildStagePacket,readStageLayout,readStagePacket,StageLayoutSettings,StageMessageButton,StageView,type StageMessage} from './stageLayout';
@@ -7162,7 +7163,10 @@ export function AppShell({
   const [loopForecast,setLoopForecast]=useState<{revision:number;target:LiveTarget|undefined;dueAtMs?:number}>();
   const announcementController=useRef(new AnnouncementLiveController());
   const externalController=useRef(new ExternalLoopController(request=>window.desktop?.externalLoop?.read(request)??Promise.resolve({snapshot:null,status:'unavailable'}),()=>AppClock.now().getTime()));
-  useEffect(()=>startExternalLoopDemand(externalController.current,state.items),[state.items,state.presentationId]);
+  // The PC location arrives a moment after start (and may change); weather requests depend on it, so the demand is
+  // restarted with it. Otherwise data would be prepared only for the fallback place and the weather item skipped.
+  const deviceLocationValue=useSyncExternalStore(subscribeDeviceLocation,deviceLocation);
+  useEffect(()=>startExternalLoopDemand(externalController.current,state.items),[state.items,state.presentationId,deviceLocationValue]);
   useEffect(()=>{const dispose=()=>externalController.current.dispose();window.addEventListener('beforeunload',dispose);return()=>window.removeEventListener('beforeunload',dispose)},[]);
   const [protectedSlideOpen,setProtectedSlideOpen]=useState(false);
   useEffect(()=>{const show=()=>setProtectedSlideOpen(true);window.addEventListener('gottesdienstregie:protected-slide',show);return()=>window.removeEventListener('gottesdienstregie:protected-slide',show)},[]);
@@ -9001,6 +9005,7 @@ export function AppShell({
         )
         .filter(Boolean),
     },tx);
+    await externalController.current.prepareForPreflight(state.items);
     preflight.warnings.push(...warnings,...externalController.current.preflightWarnings(state.items,tx));
     if (!slide || !enabledSlides.some(entry => entry.id === slide.id)) {
       preflight.ok = false;

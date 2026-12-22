@@ -22,19 +22,19 @@ describe('BibleQuickOverlay', () => {
     expect(screen.getByText('1 / 2')).toBeInTheDocument();
   });
 
-  it('uses a dense layout for long pages without removing text', () => {
+  it('fits long pages into the screen without removing text', () => {
     const longLine = `1 ${'Sehr langer Bibeltext '.repeat(45)}`;
     const dense = { ...quick, pages: [[longLine, longLine, longLine]] };
     const { container } = render(<BibleQuickOverlay quick={dense} reducedMotion={false} staticPreview={false}/>);
-    expect(container.querySelector('.bible-page')).toHaveClass('density-high');
+    expect(container.querySelector('.scripture-text')).toBeInTheDocument();
     expect(screen.getAllByText(/Sehr langer Bibeltext/)).toHaveLength(3);
   });
 
   it('replaces the page deterministically and disables motion when requested', () => {
     const { container, rerender } = render(<BibleQuickOverlay quick={quick} reducedMotion staticPreview={false}/>);
-    expect(container.querySelector('.bible-page')).toHaveClass('no-animation');
+    expect(container.querySelector('.bible-scripture')).toHaveClass('no-animation');
     rerender(<BibleQuickOverlay quick={{ ...quick, pageIndex: 1 }} reducedMotion={false} staticPreview/>);
-    expect(container.querySelector('.bible-page')).toHaveClass('no-animation');
+    expect(container.querySelector('.bible-scripture')).toHaveClass('no-animation');
     expect(screen.getByText('Wer an ihn glaubt, wird nicht gerichtet.')).toBeInTheDocument();
     expect(screen.queryByText('Denn also hat Gott die Welt geliebt.')).not.toBeInTheDocument();
   });

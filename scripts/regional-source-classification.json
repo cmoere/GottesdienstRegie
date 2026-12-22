@@ -16727,8 +16727,8 @@
       "reason": "Manually read in full 2026-10-19: Public announcement marquee and accessibility label; supplied announcement text is displayed unchanged. Any source content change revokes this exact review."
     },
     "src/BibleQuickOverlay.tsx": {
-      "sha256": "61ac2a0e1c6d2c469c2e2a007ed36d0bc89337f0bf43b2d5b33c434888802600",
-      "reason": "Manually read in full 2026-10-19: Public OSB/Bible output; supplied reference/translation/verses, technical style tokens and page numbering must remain unchanged. Any source content change revokes this exact review. 2026-12-21 (0.99.55): source line \"Die Bibel\" at the bottom of Bible insertions (visitor content, German like the Bible text) and full book names in the reference."
+      "sha256": "4e6f2d89e9d1d7d2c131b323d1aed0e36f1fa67feb42fd5be24e7d9167f2cfe6",
+      "reason": "Manually read in full 2026-10-19: Public OSB/Bible output; supplied reference/translation/verses, technical style tokens and page numbering must remain unchanged. Any source content change revokes this exact review. 2026-12-21 (0.99.55): source line \"Die Bibel\" at the bottom of Bible insertions (visitor content, German like the Bible text) and full book names in the reference. 2026-12-22 (0.99.59): scripture on MAIN in the style of presentation software; source line „Die Bibel“ is visitor content in German like all Bible insertions."
     },
     "electron/PowerPointFrameReceiver.ts": {
       "sha256": "e67d2f32addcbd2aa082f57bf1c20d2158d332045073838c322d9c71736ba565",
@@ -17109,6 +17109,10 @@
     "src/serviceReport.ts": {
       "sha256": "e9ae95ce3d525fffeb45f09775c90d2e152b30ad7e75aff9e65277ece9682a02",
       "reason": "Service report for the church leadership: a German document (like printed orders of service); HTML/CSS markup is technical."
+    },
+    "src/DesignSection.tsx": {
+      "sha256": "2bb4c77c39dbbe9ff8ed2f6d6f79271a123ba69bdf2553c5407f710071186113",
+      "reason": "Collapsible design area; its title goes through tx() (template v9959), the stored open state uses a technical key."
     }
   }
 }

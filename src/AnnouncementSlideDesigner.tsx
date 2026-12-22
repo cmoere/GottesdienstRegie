@@ -1,3 +1,4 @@
+import {DesignSection} from './DesignSection';
 import {usePresentation,type ServiceItem} from './store';
 import {ANNOUNCEMENT_DESIGNS,announcementDesign} from './announcementDesign';
 import {ANNOUNCEMENT_CATEGORIES,announcementSettings} from './announcementSettings';
@@ -38,7 +39,7 @@ export function AnnouncementSlideDesigner({item,canEdit}:{item:ServiceItem;canEd
   // Save the item-wide preference and every loop element in one history operation.
   state.updateItem(item.id,{metadata:{...current.metadata,...patch},slides:current.slides.map(slide=>({...slide,elements:slide.elements.map(element=>element.type==='loop'?{...element,properties:{...element.properties,...patch}}:element)}))});
  }
- return <section className="announcement-slide-designer"><h4>{t('announcementDesignHeading')}</h4><div className="announcement-design-cards">{ANNOUNCEMENT_DESIGNS.map(design=><button type="button" key={design} disabled={!canEdit} aria-pressed={selected===design} onClick={()=>update({announcementDesign:design})}><span className={`announcement-design-preview announcement-design-${design}`}><strong>Meldung</strong><i/><i/><i/>{settings.qrEnabled&&<b/>}</span><small>{t(designKeys[design])}</small></button>)}</div>
+ return <section className="announcement-slide-designer"><DesignSection id="announcements" title={t('announcementDesignHeading')} current={t(designKeys[selected])}><div className="announcement-design-cards">{ANNOUNCEMENT_DESIGNS.map(design=><button type="button" key={design} disabled={!canEdit} aria-pressed={selected===design} onClick={()=>update({announcementDesign:design})}><span className={`announcement-design-preview announcement-design-${design}`}><strong>Meldung</strong><i/><i/><i/>{settings.qrEnabled&&<b/>}</span><small>{t(designKeys[design])}</small></button>)}</div></DesignSection>
   {isFixedAnnouncement(current)&&<FixedAnnouncementPicker item={current} canEdit={canEdit} update={update}/>}
   <fieldset className="announcement-loop-settings" disabled={!canEdit}><legend>{t('announcementLoopHeading')}</legend>
    <label className="announcement-setting-check"><input type="checkbox" checked={settings.qrEnabled} onChange={event=>update({announcementQrEnabled:event.target.checked})}/>{t('announcementQrEnabled')}</label>

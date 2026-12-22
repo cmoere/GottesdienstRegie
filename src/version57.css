@@ -177,3 +177,43 @@ html[data-theme="dark"] .recommended-duration{color:#9fd0ff}
 .media-library-grid img,.media-library-motion-preview{display:block;width:100%;aspect-ratio:16/9;border-radius:5px;object-fit:cover;position:relative;overflow:hidden;background:#000}
 .media-library-dialog footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
 .media-library-dialog footer>div{display:flex;flex-wrap:wrap;gap:6px}
+
+/* 0.99.59: scripture on MAIN like church presentation software (large fitted text, reference below) */
+.quick-overlay.bible{padding:0;background:radial-gradient(ellipse at 50% 0%,#20343c 0,#0f1b20 55%,#070c0e 100%)}
+.bible-scripture{position:absolute;inset:0;box-sizing:border-box;display:flex;flex-direction:column;padding:6.5cqh 7cqw 5cqh;color:#fff;font-family:Inter,"Segoe UI",sans-serif;container-type:size}
+.bible-scripture .scripture-text{--scripture-scale:1;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:1.1cqh;overflow:hidden}
+.bible-scripture .scripture-text p{margin:0;font-size:calc(7.2cqh * var(--scripture-scale));line-height:1.28;font-weight:600;text-wrap:pretty;text-shadow:0 .2cqh .8cqh rgba(0,0,0,.45);animation:scripture-in calc(.6s * var(--osb-speed,1)) ease-out both;animation-delay:calc(var(--verse-delay,0s) * var(--osb-speed,1))}
+.bible-scripture .scripture-text sup{font-size:.5em;font-weight:700;color:var(--osb-accent);margin-right:.25em;vertical-align:.7em}
+.bible-scripture .scripture-footer{flex:none;display:flex;justify-content:space-between;align-items:flex-end;gap:3cqw;margin-top:3cqh;padding-top:2cqh;border-top:.35cqh solid var(--osb-accent)}
+.bible-scripture .scripture-reference{display:flex;flex-direction:column;gap:.4cqh}
+.bible-scripture .scripture-reference strong{font-size:4.2cqh;font-weight:700;letter-spacing:.01em}
+.bible-scripture .scripture-reference span{font-size:2.5cqh;color:rgba(255,255,255,.72)}
+.bible-scripture .scripture-source{display:flex;gap:2cqw;font-size:2.3cqh;color:rgba(255,255,255,.6);letter-spacing:.06em}
+.bible-scripture.scripture-reference-top-left .scripture-footer,.bible-scripture.scripture-reference-top-right .scripture-footer{order:-1;margin:0 0 3cqh;padding:0 0 2cqh;border-top:0;border-bottom:.35cqh solid var(--osb-accent);align-items:flex-start}
+.bible-scripture.scripture-reference-bottom-right .scripture-footer,.bible-scripture.scripture-reference-top-right .scripture-footer{flex-direction:row-reverse}
+.bible-scripture.scripture-reference-bottom-right .scripture-reference,.bible-scripture.scripture-reference-top-right .scripture-reference{align-items:flex-end;text-align:right}
+.bible-scripture.scripture-style-focus .scripture-text,.bible-scripture.scripture-style-modern .scripture-text{text-align:center;align-items:center}
+.bible-scripture.scripture-style-column .scripture-text{padding:0 12cqw}
+.bible-scripture.scripture-style-minimal .scripture-footer{border-color:transparent}
+.bible-scripture.scripture-style-book .scripture-text p{font-family:Georgia,"Times New Roman",serif;font-weight:500}
+.bible-scripture.scripture-style-modern{background:linear-gradient(135deg,color-mix(in srgb,var(--osb-accent) 38%,#081014) 0,#081014 70%)}
+.bible-scripture.no-animation .scripture-text p{animation:none}
+@keyframes scripture-in{from{opacity:0;transform:translateY(1.2cqh)}to{opacity:1;transform:none}}
+
+/* 0.99.59: page controls of the Bible quick screen and "MAIN-Folie wiederherstellen" button */
+.production-app .quick-screens-panel>div.bible-page-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;grid-template-columns:none}
+.production-app .quick-screens-panel>div.bible-page-controls>button{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border:1px solid var(--operator-border,#4a4853);border-radius:7px;background:var(--operator-surface,#26252c);color:var(--operator-text,#e6e5ea);font-size:12px;font-weight:600;text-align:center}
+.production-app .quick-screens-panel>div.bible-page-controls>button:disabled{opacity:.4;cursor:default}
+.production-app .quick-screens-panel>div.bible-page-controls>span{font-size:12px;font-variant-numeric:tabular-nums;color:var(--operator-secondary,#aaa8b1)}
+.production-app .quick-screens-panel .restore-last{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;box-sizing:border-box;margin-top:12px;padding:9px 12px;border:1px solid #d44b52;border-radius:8px;background:rgba(212,75,82,.14);color:var(--operator-text,#f2f1f4);font-size:12.5px;font-weight:650;letter-spacing:.02em;line-height:1.2;text-align:center;white-space:normal;cursor:pointer}
+.production-app .quick-screens-panel .restore-last:hover{background:rgba(212,75,82,.26)}
+.production-app .quick-screens-panel .restore-last .ui-icon{flex:none;font-size:16px;width:16px;height:16px}
+.design-section{border:1px solid var(--operator-border,rgba(127,127,127,.35));border-radius:8px;margin:8px 0;background:var(--operator-surface,transparent)}
+.design-section>summary{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;list-style:none;user-select:none}
+.design-section>summary::-webkit-details-marker{display:none}
+.design-section-title{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.design-section-current{flex:1;min-width:0;font-size:12px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.design-section-chevron{margin-left:auto;transition:transform .15s ease;font-size:12px}
+.design-section:not([open]) .design-section-chevron{transform:rotate(-90deg)}
+.design-section-body{padding:0 10px 10px}
+.design-section-body>h4:first-child{margin-top:0}

@@ -51,7 +51,16 @@ export class ExternalLoopController{
  }
  hasEligible(item:ServiceItem):boolean{const request=requestForExternalItem(item),snapshot=request?this.peek(request).snapshot:null;return Boolean(snapshot&&externalHasContent(snapshot,externalSettingsForItem(item)))}
  forkPreview(){const copy=new ExternalLoopController(this.read,this.now);for(const [key,reply]of this.prepared)copy.prepared.set(key,structuredClone(reply));copy.newsCursor=new Map(this.newsCursor);return copy}
+ /** Prepares every external item before the preflight looks at them (waits at most `timeoutMs`). */
+ async prepareForPreflight(items:ServiceItem[],timeoutMs=6000){
+  const requests=new Map<string,ExternalRequest>();for(const item of items){if(item.enabled===false||item.disabled===true)continue;const request=requestForExternalItem(item);if(request)requests.set(externalRequestKey(request),request)}
+  if(!requests.size)return;
+  await Promise.race([Promise.allSettled([...requests.values()].map(request=>this.prepare(request))),new Promise(resolve=>setTimeout(resolve,timeoutMs))]);
+ }
  preflightWarnings(items:ServiceItem[],copy=sourceCopy):string[]{
+  return [...new Set(this.preflightWarningList(items,copy))];
+ }
+ private preflightWarningList(items:ServiceItem[],copy=sourceCopy):string[]{
   return items.flatMap(item=>{if(item.type==='losung')return[];if(item.enabled===false||item.disabled===true)return[];const request=requestForExternalItem(item);if(!request)return[];const reply=this.peek(request),label=item.title|| (request.kind==='news'?copy('Nachrichten'):copy('Fußball'));if(!reply.snapshot||!this.hasEligible(item))return[copy("{value1}: derzeit keine gültigen Inhalte vorbereitet; dieses optionale Loop-Element wird übersprungen.",{value1:label})];if(reply.status==='stale')return[copy("{value1}: Offline-Ausfallreserve · letzter Stand {value2} Uhr.",{value1:label,value2:new Date(reply.snapshot.fetchedAt).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})})];return[]});
  }
  invalidate(request:ExternalRequest){this.prepared.delete(externalRequestKey(request));this.version++;for(const listener of this.listeners)listener()}

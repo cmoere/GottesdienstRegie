@@ -1,3 +1,4 @@
+import {DesignSection} from './DesignSection';
 import {useI18n} from './i18n';
 import type { ServiceItem } from "./store";
 import {useEffect,useState} from 'react';
@@ -34,6 +35,7 @@ export function EventSlideDesigner({
   return (
     <section className="event-slide-designer">
       <label>{tx('Ansicht')}<select disabled={!canEdit} value={String(scope)} onChange={event=>change({eventScope:event.target.value})}><option value="upcoming">{tx('Nächste Termine')}</option><option value="today">{tx('Heute bei uns')}</option></select></label>
+      <DesignSection id="events" current={designLabels[settings.design]}>
       <h4>{tx("DESIGN")}</h4>
       <p className="field-hint">{tx("Tabelle ist die empfohlene Übersicht. Gespeicherte Layouts bleiben auswählbar.")}</p>
       <div className="event-design-cards">
@@ -54,6 +56,7 @@ export function EventSlideDesigner({
           </button>
         ))}
       </div>
+      </DesignSection>
       {settings.design==="table"&&<label><input type="checkbox" disabled={!canEdit} checked={item.metadata.eventHeaderVisible!==false} onChange={event=>change({eventHeaderVisible:event.target.checked})}/>{t("eventOverviewHeaderVisible")}</label>}
       <label>
         {tx("Anzahl Veranstaltungen")}<input

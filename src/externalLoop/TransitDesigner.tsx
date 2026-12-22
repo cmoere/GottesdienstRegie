@@ -1,3 +1,4 @@
+import {DesignSection} from '../DesignSection';
 import {useI18n} from '../i18n';
 import {useRef,useState} from 'react';
 import {TRANSIT_DESIGNS,TRANSIT_LINES,TRANSIT_STOP_NAME,type TransitSettings,type TransitStop} from '../../shared/transit';
@@ -24,11 +25,11 @@ export function TransitDesigner({settings,canEdit,onChange}:{settings:TransitSet
    <label>{tx('Nur diese Linien anzeigen (durch Komma getrennt, leer = alle)')}<input maxLength={300} defaultValue={settings.lines.join(', ')} key={settings.stopId} onBlur={event=>onChange({transitLines:event.target.value.split(',').map(line=>line.trim()).filter(Boolean).join(',')})}/></label>
    <p>{tx('Abfahrten aller Verkehrsmittel in Deutschland kommen aus dem öffentlichen Fahrplan der Deutschen Bahn. Verkehrsmeldungen gibt es nur für Beckhausstraße.')}</p>
   </>}
-  <div className="transit-design-grid" role="group" aria-label={tx('Design auswählen')}>
+  <DesignSection id="transit" current={tx(TRANSIT_DESIGN_LABELS[settings.design])}>  <div className="transit-design-grid" role="group" aria-label={tx('Design auswählen')}>
    {TRANSIT_DESIGNS.map(design=><button type="button" aria-pressed={settings.design===design} key={design} onClick={()=>onChange({transitDesign:design})}>
     <span className="transit-design-swatch" data-design={design} aria-hidden="true"><i/><i/><i/><i/></span>{tx(TRANSIT_DESIGN_LABELS[design])}
    </button>)}
-  </div>
+  </div></DesignSection>
   <label>{tx('Anzahl Abfahrten')}<input type="number" min="4" max="24" value={settings.limit} onChange={event=>onChange({transitLimit:Math.max(4,Math.min(24,Number(event.target.value)||4))})}/></label>
   {settings.design!=='focus'&&<label>{tx('Abfahrten pro Seite')}<select value={settings.rows} onChange={event=>onChange({transitRows:Number(event.target.value)})}>{[4,5,6].map(n=><option key={n} value={n}>{n}</option>)}</select></label>}
   {settings.design==='focus'&&<p>{tx('Die Großanzeige zeigt zwei Abfahrten pro Seite.')}</p>}

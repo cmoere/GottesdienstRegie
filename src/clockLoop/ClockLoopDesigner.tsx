@@ -1,3 +1,4 @@
+import {DesignSection} from '../DesignSection';
 import {useI18n} from "../i18n";
 import {usePresentation,type ServiceItem} from '../store';
 import {CLOCK_DESIGNS,normalizeClockSettings,clockSettingsPatch,type ClockSettings} from './model';
@@ -12,7 +13,7 @@ export function ClockLoopDesigner({item,canEdit}:{item:ServiceItem;canEdit:boole
   const metadata={...item.metadata,...clockSettingsPatch({...settings,...patch})};
   usePresentation.getState().updateItem(item.id,{metadata,slides:item.slides.map(slide=>({...slide,elements:slide.elements.map(element=>element.type==='loop'?{...element,properties:{...element.properties,...metadata}}:element)}))});
  };
- return <section className="clock-loop-designer"><h4>{tx("Uhrdesign")}</h4><div className="clock-design-cards">{CLOCK_DESIGNS.map((design,i)=><button type="button" key={design} aria-label={names[i]} aria-pressed={settings.design===design} disabled={!canEdit} onClick={()=>change({design})}><span className="clock-design-tile" aria-hidden="true"><ClockLoopView settings={{...settings,design}} now={previewDate}/></span><small>{names[i]}</small></button>)}</div>
+ return <section className="clock-loop-designer"><DesignSection id="clock" title={tx("Uhrdesign")} current={names[CLOCK_DESIGNS.indexOf(settings.design)]}><div className="clock-design-cards">{CLOCK_DESIGNS.map((design,i)=><button type="button" key={design} aria-label={names[i]} aria-pressed={settings.design===design} disabled={!canEdit} onClick={()=>change({design})}><span className="clock-design-tile" aria-hidden="true"><ClockLoopView settings={{...settings,design}} now={previewDate}/></span><small>{names[i]}</small></button>)}</div></DesignSection>
   <fieldset disabled={!canEdit}><legend>{tx("Darstellung")}</legend>
    <label>{tx("Zeitformat")}<select value={settings.hourCycle} onChange={event=>change({hourCycle:event.target.value as ClockSettings['hourCycle']})}><option value="24">{tx("24 Stunden")}</option><option value="12">{tx("12 Stunden (AM / PM)")}</option></select></label>
    <label><input type="checkbox" checked={settings.showSeconds} onChange={event=>change({showSeconds:event.target.checked})}/>{tx("Sekunden anzeigen")}</label>

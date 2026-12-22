@@ -1,3 +1,4 @@
+import {canPlaceItem} from './loopDomain';
 import {formatRegionalTemplate as sourceCopy} from '../shared/regional/validation';
 import type { AnnouncementPlacement, PublicAnnouncement } from './loopData';
 import { AnnouncementService as DomainAnnouncementService, type RawAnnouncement } from './community/AnnouncementService';
@@ -52,7 +53,8 @@ export function loopPreflight(items: ServiceItem[], sections: ServiceSection[],c
   const sectionMap = new Map(sections.map((section) => [section.id, section]));
   for (const item of items.filter((entry) => entry.itemCategory === 'loop')) {
     const section = sectionMap.get(item.sectionId);
-    if (!section?.supportsLoopItems) warnings.push(copy("Loop-Element „{value1}“ befindet sich in einem nicht unterstützten Bereich.",{value1:String(item.title)}));
+    // Same rule as inserting and playing: e.g. announcements (Meldungen) are allowed in the service section too.
+    if (!canPlaceItem(item, section)) warnings.push(copy("Loop-Element „{value1}“ befindet sich in einem nicht unterstützten Bereich.",{value1:String(item.title)}));
     if (item.type === 'weather') {
       if (!Number.isFinite(Number(item.plannedDuration)) || Number(item.plannedDuration) < 1_000) warnings.push(copy("Wetter benötigt eine Anzeigedauer von mindestens 1 Sekunde."));
       if (String(item.metadata.weatherScreenUrl ?? '') !== 'https://weather.crbnm06.workers.dev') warnings.push(copy("Wetterquelle wird auf den festen Systemwert zurückgesetzt."));

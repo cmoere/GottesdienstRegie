@@ -1,3 +1,4 @@
+import {DesignSection} from './DesignSection';
 import {useI18n} from './i18n';
 import type { ServiceItem } from "./store";
 import { usePresentation } from "./store";
@@ -60,6 +61,7 @@ export function NowPlayingDesigner({
   };
   return (
     <section className="now-playing-designer" aria-label={tx("Läuft-gerade-Design")}>
+      <DesignSection id="nowPlaying" current={designLabels[settings.design]}>
       <h4>{tx("DESIGN")}</h4>
       <div className="now-playing-design-cards">
         {NOW_PLAYING_DESIGNS.map((design) => (
@@ -96,6 +98,7 @@ export function NowPlayingDesigner({
           </button>
         ))}
       </div>
+      </DesignSection>
       <div className="now-playing-controls">
         <label>
           {tx("Hintergrundfarbe")}<input
