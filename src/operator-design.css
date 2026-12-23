@@ -477,3 +477,12 @@
 .preview-sermon-marker.start{color:#d14a4a}.preview-sermon-marker.start .preview-sermon-marker-label{background:rgba(224,90,90,.12);border:1px solid rgba(224,90,90,.5)}
 .preview-sermon-marker.end{color:var(--operator-secondary,#7b878c)}.preview-sermon-marker.end .preview-sermon-marker-label{background:rgba(182,190,195,.14);border:1px solid rgba(182,190,195,.6)}
 .quick-screen-thumb>.alarm-quick-screen{position:absolute;inset:0;overflow:hidden;text-shadow:none}
+/* 0.99.72: start and end of the sermon recording are both red – the start pill filled, the end pill outlined. */
+.preview-sermon-marker.end{color:#d14a4a}.preview-sermon-marker.end .preview-sermon-marker-label{background:transparent;border:1px solid rgba(209,74,74,.65)}
+.service-item.sermon-marker-end{color:#e05a5a}.service-item.sermon-marker-end .sermon-marker-label{background:transparent;border:1px solid rgba(224,90,90,.6)}
+.sermon-cue-icon{display:inline-grid;place-items:center;flex:none;width:14px!important;height:14px!important;font-size:14px!important}
+.sermon-cue-icon svg{width:100%;height:100%;display:block}
+.quick-countdown-times{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.quick-countdown-times>div{display:grid;gap:2px;padding:8px 10px;border-radius:9px;background:var(--input,#ffffff0d);border:1px solid var(--border)}
+.quick-countdown-times dt{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#9aa)}
+.quick-countdown-times dd{margin:0;font-size:18px;font-weight:650;font-variant-numeric:tabular-nums}

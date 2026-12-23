@@ -12,6 +12,7 @@ import communityLogo from '../assets/logo-community.png';
 const WIDTH=1920,HEIGHT=1080;
 /** The „Veranstaltungen“ slide lays out on a slightly smaller canvas, so its content shows about 6 % larger. */
 const SAAL_WIDTH=1812,SAAL_HEIGHT=1019;
+const BOTTOM_LAYERS='.service-delay-layer,.output-banner-layer,.section-info-layer';
 /**
  * Room notice after the service („Ihre nächsten Veranstaltungen“): the Saalscreen rows and logic in the
  * notice's own look – black background, white text, coloured header bar. The table is shown inverted
@@ -65,11 +66,31 @@ export function SaalscreenSlide({properties,live,staticPreview,reduced,variant={
  const [ownData,setData]=useState<SaalscreenData|null>(()=>fixedData?null:live?readSaalscreenData(properties.saalscreenJson):currentSaalscreenData());
  useEffect(()=>{if(fixedData)return;if(live){setData(readSaalscreenData(properties.saalscreenJson));return}return subscribeSaalscreenData(()=>setData(currentSaalscreenData()))},[live,properties.saalscreenJson,fixedData]);
  const data=fixedData??ownData,variantKey=JSON.stringify(variant);
+ const [bottomInset,setBottomInset]=useState(0);
  useLayoutEffect(()=>{
   const element=host.current;if(!element)return;
-  const measure=()=>setScale(element.clientWidth/(variant.kind==='saal'?SAAL_WIDTH:WIDTH));measure();
+  const width=variant.kind==='saal'?SAAL_WIDTH:WIDTH;
+  const measure=()=>{
+   const factor=element.clientWidth/width;setScale(factor);
+   // Overlays on the output (delay notice, message band, section info) cover the bottom of the slide.
+   // The table only gets the height that stays visible, so the last row on a page is always complete.
+   const composition=element.closest('.output-composition'),box=element.getBoundingClientRect();let covered=0;
+   if(composition&&factor>0)for(const layer of composition.querySelectorAll<HTMLElement>(BOTTOM_LAYERS)){
+    if(layer.contains(element))continue;
+    const rect=layer.getBoundingClientRect();
+    if(rect.height<1||rect.width<1||rect.bottom<box.top+box.height/2||rect.top>=box.bottom)continue;
+    covered=Math.max(covered,box.bottom-rect.top);
+   }
+   const inset=factor>0?Math.min(Math.round(covered/factor),Math.round(HEIGHT*.6)):0;
+   setBottomInset(previous=>Math.abs(previous-inset)>2?inset:previous);
+  };
+  measure();
   const observer=typeof ResizeObserver==='undefined'?undefined:new ResizeObserver(measure);observer?.observe(element);
-  return()=>observer?.disconnect();
+  const composition=element.closest('.output-composition');
+  const mutations=composition&&typeof MutationObserver!=='undefined'?new MutationObserver(()=>requestAnimationFrame(measure)):undefined;
+  mutations?.observe(composition!,{attributes:true,childList:true});
+  const timer=composition?window.setInterval(measure,2000):undefined;
+  return()=>{observer?.disconnect();mutations?.disconnect();if(timer)window.clearInterval(timer)};
  // eslint-disable-next-line react-hooks/exhaustive-deps
  },[variant.kind]);
  useLayoutEffect(()=>{
@@ -86,8 +107,8 @@ export function SaalscreenSlide({properties,live,staticPreview,reduced,variant={
   return()=>{instance.destroy();engine.current=null;if(clockTimer)window.clearInterval(clockTimer)};
   // eslint-disable-next-line react-hooks/exhaustive-deps
  },[startedAtMs,staticPreview,reduced,headerHidden,live,variantKey,banner]);
- useEffect(()=>{if(data)engine.current?.update(data)},[data,startedAtMs,staticPreview,reduced,headerHidden,live,variantKey]);
+ useEffect(()=>{if(data)engine.current?.update(data)},[data,startedAtMs,staticPreview,reduced,headerHidden,live,variantKey,bottomInset]);
  return <div ref={host} className="saalscreen-slide" style={{position:'absolute',inset:0,overflow:'hidden',background:variant.kind==='saal'?'#fff':'#000'}}>
-  <iframe ref={frame} sandbox="allow-same-origin" title="Saalscreen" tabIndex={-1} aria-hidden="true" scrolling="no" style={{position:'absolute',left:0,top:0,width:variant.kind==='saal'?SAAL_WIDTH:WIDTH,height:variant.kind==='saal'?SAAL_HEIGHT:HEIGHT,border:0,transformOrigin:'0 0',transform:`scale(${scale})`,pointerEvents:'none',visibility:scale?'visible':'hidden'}}/>
+  <iframe ref={frame} sandbox="allow-same-origin" title="Saalscreen" tabIndex={-1} aria-hidden="true" scrolling="no" style={{position:'absolute',left:0,top:0,width:variant.kind==='saal'?SAAL_WIDTH:WIDTH,height:(variant.kind==='saal'?SAAL_HEIGHT:HEIGHT)-bottomInset,border:0,transformOrigin:'0 0',transform:`scale(${scale})`,pointerEvents:'none',visibility:scale?'visible':'hidden'}}/>
  </div>;
 }

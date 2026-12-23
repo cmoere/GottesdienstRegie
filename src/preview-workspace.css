@@ -92,7 +92,7 @@
 .quick-overlay.alarm{display:grid!important;place-items:center!important;background:var(--quick-bg)!important;overflow:hidden;container-type:inline-size}
 .alarm-quick-screen{box-sizing:border-box;position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4.5cqw;width:100%;height:100%;padding:5cqw 6cqw 7cqw;text-align:left;font-family:Inter,"Segoe UI",system-ui,sans-serif}
 .alarm-sign{display:grid;place-items:center}
-.alarm-fire .alarm-sign{width:30cqw;aspect-ratio:3/2;background:#fff;color:#00804a;border-radius:1.2cqw;padding:2cqw;box-sizing:border-box}
+.alarm-fire .alarm-sign{width:30cqw;aspect-ratio:8/5;background:#fff;color:#00804a;border-radius:1.2cqw;padding:2cqw;box-sizing:border-box}
 .alarm-fire .alarm-sign svg{width:100%;height:100%}
 .alarm-amok .alarm-sign{width:15cqw;aspect-ratio:1;color:#f2b632}
 .alarm-amok .alarm-sign svg{width:100%;height:100%}

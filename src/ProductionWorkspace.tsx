@@ -16,6 +16,7 @@ import {operatorSectionTitle} from '../shared/operatorTypography';
 import {useLiveViewRevision} from './liveViewRecovery';
 import {UiIcon} from './icons/UiIcon';
 import {AlarmQuickScreen} from './AlarmQuickScreen';
+import {SermonCueIcon} from './SermonCueIcon';
 import {subscribeWeatherWarningPresent,weatherWarningPresent} from './weatherWarnings/availability';
 import {SiteMapDesigner} from './SiteMapDesigner';
 import {ScreenSharingMirror} from './ScreenSharing';
@@ -3882,7 +3883,7 @@ function PreviewCenter({
                 // Sermon recording cue: a slim divider across the grid, not an empty slide card.
                 <div key={entry.id} className={`preview-sermon-marker ${entry.type==="sermonRecordingStart"?"start":"end"}`} role="separator" data-preview-item={entry.id} aria-label={entry.type==="sermonRecordingStart"?tx("Predigt-Aufnahme beginnt"):tx("Predigt-Aufnahme endet")}>
                   <span className="preview-sermon-marker-line" aria-hidden="true"/>
-                  <span className="preview-sermon-marker-label"><Icon name={entry.type==="sermonRecordingStart"?"record_voice_over":"stop_circle"}/>{entry.type==="sermonRecordingStart"?tx("Predigt-Aufnahme beginnt"):tx("Predigt-Aufnahme endet")}</span>
+                  <span className="preview-sermon-marker-label"><SermonCueIcon kind={entry.type==="sermonRecordingStart"?"start":"end"}/>{entry.type==="sermonRecordingStart"?tx("Predigt-Aufnahme beginnt"):tx("Predigt-Aufnahme endet")}</span>
                   <span className="preview-sermon-marker-line" aria-hidden="true"/>
                 </div>
               ) : (

@@ -16973,6 +16973,18 @@
       "context": "property:section",
       "text": "NACHPROGRAMM",
       "reason": "Stored title/section of a canonical system loop item in the presentation document (German, like the other system items); shown as item data, not interface text."
+    },
+    "source.70f1e7b1ec1770e2e24a.1": {
+      "source": "src/announcements/AnnouncementPlayer.ts",
+      "context": "CallExpression",
+      "text": "Durchsage wegen Alarm gestoppt.",
+      "reason": "Internal error message of the announcement player when an alarm silences it; logged, like the other player errors."
+    },
+    "source.70f1e7b1ec1770e2e24a.2": {
+      "source": "src/announcements/AnnouncementPlayer.ts",
+      "context": "CallExpression",
+      "text": "Durchsage wegen Alarm gestoppt.",
+      "reason": "Internal error message of the announcement player when an alarm silences it; logged, like the other player errors."
     }
   },
   "reviewedTechnicalFiles": {
@@ -17361,8 +17373,8 @@
       "reason": "CCLI credit line on song slides (visitor content, fixed German credit format with the CCLI terms \"CCLI-Liednummer\"/\"CCLI-Lizenz\"); element name, font and CSS shadow are technical."
     },
     "src/AlarmQuickScreen.tsx": {
-      "sha256": "5ac80c3adeb2e1afe5b5db26bd89a8f4e926f329166f77fdf971566a9101e725",
-      "reason": "2026-12-21 (0.99.56): emergency screens for visitors with fixed German/English wording that alternates every 8 s (like the alarm defaults); SVG path data of the pictograms is technical."
+      "sha256": "78e2dfca1c15c3c8a2059b653796f0544e44e7c7106adb731fade4242e09b8c2",
+      "reason": "2026-12-21 (0.99.56): emergency screens for visitors with fixed German/English wording that alternates every 8 s (like the alarm defaults); SVG path data of the pictograms is technical. 2026-12-23 (0.99.72): redrawn exit pictogram (SVG path data only); alarm texts unchanged, bilingual DE/EN on MAIN by design."
     },
     "src/motionBackgrounds.tsx": {
       "sha256": "bbb820ecf4a32f1f9beb153dd03c53d926ef886d37d8caf4e15dcc51c9ca98b0",
@@ -17493,7 +17505,7 @@
       "reason": "Reviewed entire module 2026-12-22 (0.99.69): the church's Saalscreen (screen.js v231) ported 1:1 for the visitor \"Veranstaltungen\" slide. Its texts (Datum, Uhrzeit, entfällt, Seite x/y, Nächste Seite in …, auch am …, Veranstaltungsaushänge beachten!) are visitor output in German exactly like the hall screen, independent of the operator language; no operator controls."
     },
     "src/saalscreen/SaalscreenSlide.tsx": {
-      "sha256": "560937936b6dee8c749dea5477fe76bbed3522024b78d547740bd927f2491679",
+      "sha256": "d38bff4dd3698d281bef30cbd827685858f4c34eab195a126d551e5bc332914b",
       "reason": "Reviewed entire module 2026-12-22 (0.99.69): host page of the Saalscreen slide (iframe skeleton, CSS, fonts); visitor output in German like the hall screen; no operator controls."
     },
     "src/saalscreen/data.ts": {

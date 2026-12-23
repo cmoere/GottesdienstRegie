@@ -10,6 +10,7 @@ import {operatorSectionTitle} from '../shared/operatorTypography';
 import {BackgroundAudioController} from './BackgroundAudioController';
 import {LiveViewResetSettings} from './LiveViewResetSettings';
 import {UiIcon} from './icons/UiIcon';
+import {SermonCueIcon} from './SermonCueIcon';
 import { UpdateQuickButton } from "./UpdateQuickButton";
 import {NextPreviewOutput} from './NextPreviewOutput';
 import {EditorModeControl} from './EditorModeControl';
@@ -195,6 +196,8 @@ import {SermonRecorder,SermonRecordingIndicator} from './SermonRecorder';
 import {OfflineNotice,SystemMuteNotice} from './OfflineNotice';
 import {useSpeechStatus} from './announcements/AnnouncementIndicator';
 import {isAlarmQuickScreen} from './quickScreenUi';
+import {setEmergencySilence,silenceMediaElements} from './emergencySilence';
+import {stopAnnouncementTest,stopSpecialAnnouncement} from './announcements/AnnouncementTestRequests';
 import {SermonRecordingSettings} from './SermonRecordingSettings';
 import {MidiSettings} from './midi/MidiSettings';
 import {openTestPresentation} from './testPresentation';
@@ -1305,7 +1308,7 @@ function SortableItem({
       >
         <span className="drag" {...attributes} {...listeners}><Icon name="drag_indicator" /></span>
         <span className="sermon-marker-line" aria-hidden="true" />
-        <span className="sermon-marker-label"><Icon name={start ? "record_voice_over" : "stop_circle"} />{start ? tx("Predigt-Aufnahme beginnt") : tx("Predigt-Aufnahme endet")}</span>
+        <span className="sermon-marker-label"><SermonCueIcon kind={start ? "start" : "end"} />{start ? tx("Predigt-Aufnahme beginnt") : tx("Predigt-Aufnahme endet")}</span>
         <span className="sermon-marker-line" aria-hidden="true" />
         {live && <i className="live-dot" />}
       </div>
@@ -7312,6 +7315,13 @@ export function AppShell({
   useEffect(()=>{if(!settingsOpen)setSettingsUpdatesRequest(0)},[settingsOpen]);
   const screenTestBridge=useMemo<ScreenTestBridge|undefined>(()=>{const bridge=window.desktop as any;return bridge?.screenTest?.onResult&&bridge.screenTest.restore?{sendQuick:(roles,quick)=>bridge.sendQuick(roles,quick),restore:(runId,quick)=>bridge.screenTest.restore(runId,quick),onResult:callback=>bridge.screenTest.onResult(callback)}:undefined},[]);
   const screenTest=useScreenTest({current:previewQuick,onAir:state.onAir,setQuick:setPreviewQuick,bridge:screenTestBridge});
+  // Fire or threat alarm on MAIN: stop music, announcements, gongs and all media sound at once.
+  const emergencyAlarmOn=state.onAir&&isAlarmQuickScreen(previewQuick);
+  useEffect(()=>{
+    setEmergencySilence(emergencyAlarmOn);
+    if(emergencyAlarmOn){void backgroundAudioEngine.stop(0);stopAnnouncementTest();stopSpecialAnnouncement()}
+  },[emergencyAlarmOn]);
+  useEffect(()=>()=>setEmergencySilence(false),[]);
   useEffect(()=>{void (window.desktop as any)?.deviceSettings?.readOsb?.().then((value:unknown)=>setOsbSettings(normalizeOsbSettings(value,[...BIBLE_TRANSLATIONS])))},[]);
   useMediaWarmup(useMemo(()=>upcomingMedia(state.items,state.onAir?state.liveSlideId:state.previewSlideId||state.selectedSlideId,state.sections.map(section=>section.id)),[state.items,state.onAir,state.liveSlideId,state.previewSlideId,state.selectedSlideId,state.sections]));
   const [checkpointError,setCheckpointError]=useState(false);
@@ -9632,6 +9642,9 @@ function Output() {
       disposed=true;
     };
   }, []);
+  // Output windows: while a fire or threat alarm is shown, no video or audio on this screen makes a sound.
+  const outputAlarm=isAlarmQuickScreen(quick);
+  useEffect(()=>{if(!outputAlarm)return;silenceMediaElements();const timer=window.setInterval(()=>silenceMediaElements(),400);return()=>window.clearInterval(timer)},[outputAlarm]);
   const songOutput=(slide as (Slide & {songOutput?:{chords:string;stageRows?:{chords:string;lyrics:string}[];showChords:boolean;currentNext:boolean;next:string;lowerThird:boolean}})|null)?.songOutput;
   const lyricScroll=(slide as (Slide & {lyricScroll?:LyricScrollPacket})|null)?.lyricScroll;
   const postProgramRoomNotice=(slide as (Slide&{postProgramRoomNotice?:PostProgramRoomNoticeSnapshot})|null)?.postProgramRoomNotice;

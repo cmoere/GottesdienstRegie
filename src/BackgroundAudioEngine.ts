@@ -1,3 +1,4 @@
+import {emergencySilenceActive} from './emergencySilence';
 import type {
   BackgroundAudioConfig,
   BackgroundAudioTrack,
@@ -275,6 +276,7 @@ export class BackgroundAudioEngine {
     sectionId = "",
   ) {
     if (!config.tracks.length) return;
+    if (emergencySilenceActive()) { await this.stop(0); return; }
     if (this.sourceKey === sourceKey && this.audio.src) return;
     await this.stop(0);
     this.sourceKey = sourceKey;
@@ -291,6 +293,8 @@ export class BackgroundAudioEngine {
     item: ServiceItem | undefined,
     section: ServiceSection | undefined,
   ) {
+    // A fire or threat alarm on MAIN keeps the music off until the alarm is taken down.
+    if (emergencySilenceActive()) { await this.stop(0); return; }
     if (!item || !section) {
       await this.stop();
       return;
@@ -383,6 +387,7 @@ export class BackgroundAudioEngine {
     this.publish();
   }
   async resume() {
+    if (emergencySilenceActive()) return;
     this.state.error=undefined;await this.route.apply(this.outputDevice);
     await this.audio.play().catch(() => {this.state.error='Audio konnte nicht fortgesetzt werden.'});
     this.publish();

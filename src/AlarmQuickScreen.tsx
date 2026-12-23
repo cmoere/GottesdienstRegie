@@ -2,14 +2,25 @@ import type {QuickScreenConfig} from './preferences';
 import {technicalIssueLanguage} from './technicalIssueLanguage';
 import {fireAlarmQuickScreen,amokAlarmQuickScreen} from './preferences';
 
-/** Emergency-exit pictogram in the style of escape-route signs: person running through a door, direction arrow. */
+/** Emergency-exit pictogram after the escape-route sign (ISO 7010 E001 style): a running person heading
+ *  into an open door, with a direction arrow. Drawn with rounded strokes so it stays crisp at any size. */
 function ExitPictogram(){
- return <svg viewBox="0 0 120 80" aria-hidden="true" focusable="false">
-  <rect x="2" y="2" width="116" height="76" rx="4" fill="none" stroke="currentColor" strokeWidth="4"/>
-  <path d="M74 12h30v56H74" fill="none" stroke="currentColor" strokeWidth="5" strokeLinejoin="round"/>
-  <circle cx="54" cy="17" r="6.5" fill="currentColor"/>
-  <path d="M46 27l14-2 8 12 9 2-1 5-12-3-5-6-4 12 9 8 3 16h-6l-3-13-9-7-5 11-12 6-2-5 10-6 6-15 2-10-6 2-5 9-5-2 6-12z" fill="currentColor"/>
-  <path d="M8 40h22M8 40l9-9M8 40l9 9" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
+ return <svg viewBox="0 0 160 100" aria-hidden="true" focusable="false" className="alarm-exit-sign">
+  <rect x="3" y="3" width="154" height="94" rx="8" fill="none" stroke="currentColor" strokeWidth="5"/>
+  {/* door: frame with the open leaf */}
+  <path d="M104 86V16h40v70" fill="none" stroke="currentColor" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round"/>
+  <path d="M104 16l18 7v70l-18-7" fill="currentColor" opacity=".28"/>
+  {/* running person */}
+  <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+   <circle cx="88" cy="21" r="7.5" fill="currentColor" stroke="none"/>
+   <path d="M84 33L74 55" strokeWidth="9"/>
+   <path d="M83 36l12 8 9-3" strokeWidth="6.5"/>
+   <path d="M81 37l-12 2-7 9" strokeWidth="6.5"/>
+   <path d="M74 55l13 9 2 18" strokeWidth="7.5"/>
+   <path d="M74 55l-7 13-14 5" strokeWidth="7.5"/>
+  </g>
+  {/* arrow */}
+  <path d="M14 50h32M46 50L33 37M46 50L33 63" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"/>
  </svg>;
 }
 function ShelterPictogram(){

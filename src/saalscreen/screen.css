@@ -667,3 +667,5 @@ body.footer-banner-active .main{margin-bottom:5.8rem;}
   box-sizing:border-box;}
 .events-table tbody td.event-space-borrow > .pgb-saal-rotator{width:var(--event-content-wide-width) !important;
   max-width:var(--event-content-wide-width) !important;}
+/* GottesdienstRegie: „auch am …“ sits a little closer under the title. */
+.subdates{line-height:1.12;margin-top:-.32rem;}

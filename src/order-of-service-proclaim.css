@@ -120,3 +120,30 @@
 .production-app .service-list .service-item.live-item .live-dot,.production-app .service-list .service-item.live-item:hover .live-dot{display:none!important}
 .production-app .service-list .service-item.live-item{box-shadow:inset 4px 0 0 #ed424b!important;background:color-mix(in srgb,#ed424b 9%,transparent)!important}
 .production-app .service-list .service-item.live-item.active{background:color-mix(in srgb,#ed424b 15%,transparent)!important}
+/* 0.99.72: sermon recording cues in the running order – a centred pill between two lines that stays
+   inside its own 30px row instead of overlapping the neighbouring items. */
+.production-app .service-list .service-item.sermon-marker{grid-template-columns:minmax(12px,1fr) auto minmax(12px,1fr)!important;gap:8px!important;padding:0 12px 0 26px!important;height:30px!important;min-height:30px!important;overflow:hidden;box-sizing:border-box}
+.production-app .service-list .service-item.sermon-marker .sermon-marker-line{display:block;height:1px;min-width:12px;background:currentColor;opacity:.4}
+.production-app .service-list .service-item.sermon-marker .sermon-marker-label{box-sizing:border-box;height:20px;max-height:20px;line-height:18px;padding:0 9px;font-size:10.5px;gap:5px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.production-app .service-list .service-item.sermon-marker .sermon-marker-label .ui-icon{font-size:13px!important;width:13px;height:13px;line-height:13px;flex:none}
+.production-app .service-list .service-item.sermon-marker.live-item{background:transparent!important;box-shadow:none!important}
+/* 0.99.72: „Veranstaltung verknüpfen“ fits inside the sidebar. It used to be wider than the sidebar,
+   which scrolled the whole sidebar sideways and cut off its left edge. */
+.production-app .presentation-event-header{overflow:visible}
+.production-app .event-picker{left:8px!important;right:8px!important;width:auto!important;max-width:none!important;box-sizing:border-box;padding:12px 12px 0!important;border-radius:10px;overflow-x:hidden!important;overflow-y:auto}
+.production-app .event-picker header{margin:0 0 10px}
+.production-app .event-picker header b{font-size:13px;font-weight:700}
+.production-app .event-picker header button{display:grid;place-items:center;width:26px;height:26px;border-radius:6px}
+.production-app .event-picker label{gap:6px;padding:0 9px;height:34px;border-radius:7px;border:1px solid var(--border);box-sizing:border-box}
+.production-app .event-picker label:focus-within{border-color:var(--accent)}
+.production-app .event-picker input{min-width:0;padding:0;height:100%;outline:0}
+.production-app .linked-event-actions{flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.production-app .linked-event-actions button{padding:5px 9px;border-radius:6px;font-size:10px;font-weight:600;letter-spacing:.02em}
+.production-app .event-results{margin:4px -4px 0}
+.production-app .event-results>div>b{margin:12px 8px 4px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.production-app .event-results button{padding:8px 10px;border-radius:7px;min-width:0}
+.production-app .event-results button strong{min-width:0;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.production-app .event-results button small{font-size:11.5px}
+.production-app .event-picker>footer{bottom:0!important;margin:10px -12px 0!important;padding:10px 12px!important}
+.production-app .event-picker>footer button{flex:1;padding:8px 10px;border-radius:7px;font-weight:600}
+.production-app .event-picker>footer .primary:disabled{opacity:.45}

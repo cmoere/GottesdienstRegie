@@ -1,0 +1,54 @@
+/* 0.99.72: „Läuft gerade“ designs reworked – clear hierarchy (label, title, artist, album), left-aligned
+   copy beside the cover, larger readable sizes for the room, and a real look for each design. */
+.now-playing-slide{grid-template-columns:36% minmax(0,1fr)!important;gap:5.5%!important;padding:6.5% 7%!important;text-align:left}
+.now-playing-copy{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:0!important;text-align:left;min-width:0}
+.now-playing-copy small{display:inline-flex;align-items:center;gap:.7cqw;margin:0 0 1.6cqw;padding:.45cqw 1cqw .45cqw .8cqw;border-radius:99cqw;background:color-mix(in srgb,var(--now-accent,#7fd3dd) 18%,transparent);border:1px solid color-mix(in srgb,var(--now-accent,#7fd3dd) 55%,transparent);color:var(--now-accent,#7fd3dd);font-size:1.4cqw!important;font-weight:800;letter-spacing:.16em;line-height:1}
+.now-playing-copy small::before{content:"";width:.7cqw;height:.7cqw;border-radius:50%;background:currentColor;box-shadow:0 0 0 .3cqw color-mix(in srgb,currentColor 25%,transparent)}
+.now-playing-slide.is-idle .now-playing-copy small::before{opacity:.45;box-shadow:none}
+.now-playing-copy strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-width:100%;font-size:6cqw!important;font-weight:800;line-height:1.06!important;letter-spacing:-.015em;text-overflow:ellipsis;padding-block:.06em}
+.now-playing-copy span{margin-top:1.1cqw;font-size:3cqw!important;font-weight:500;line-height:1.2;opacity:.94;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.now-playing-copy em{margin-top:.7cqw;font-size:1.95cqw!important;font-style:normal;line-height:1.25;color:inherit!important;opacity:.66;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.now-playing-art{border-radius:1.2cqw;border:0!important;box-shadow:0 2.2cqw 5cqw rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.12)}
+.now-playing-art .ui-icon{opacity:.55}
+
+/* Cover hero: the cover becomes a soft, blurred backdrop; the copy sits centred on top. */
+.design-cover-hero{grid-template-columns:1fr!important;justify-items:center}
+.design-cover-hero .now-playing-art{position:absolute!important;inset:-8%!important;width:auto!important;aspect-ratio:auto!important;border-radius:0;opacity:.6!important;filter:blur(3.2cqw) saturate(1.25);box-shadow:none}
+.design-cover-hero::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.15),rgba(0,0,0,.62))}
+.design-cover-hero .now-playing-copy{position:relative;z-index:1;align-items:center;text-align:center}
+.design-cover-hero .now-playing-copy strong{font-size:6.6cqw!important;text-align:center}
+
+/* Minimal: no cover, centred, calm. */
+.design-minimal{grid-template-columns:1fr!important}
+.design-minimal .now-playing-copy{align-items:center;text-align:center}
+.design-minimal .now-playing-copy strong{font-size:6.2cqw!important;text-align:center}
+
+/* Vinyl: a record with grooves and label hole. */
+.design-vinyl .now-playing-art{position:relative;border-radius:50%!important;box-shadow:0 2.2cqw 5cqw rgba(0,0,0,.5)}
+.design-vinyl .now-playing-art img{clip-path:circle(31% at 50% 50%)}
+.design-vinyl .now-playing-art::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#121212 0 .22cqw,#1d1d1d .22cqw .44cqw);-webkit-mask:radial-gradient(circle,transparent 31%,#000 31.4%);mask:radial-gradient(circle,transparent 31%,#000 31.4%);z-index:1}
+.design-vinyl .now-playing-art::after{content:"";position:absolute;left:50%;top:50%;width:4.5%;height:4.5%;margin:-2.25% 0 0 -2.25%;border-radius:50%;background:#0b0b0b;box-shadow:0 0 0 .25cqw rgba(255,255,255,.18);z-index:2}
+
+/* Radio: on-air look. */
+.design-radio .now-playing-copy small{background:#e2483d;border-color:#e2483d;color:#fff}
+.design-radio .now-playing-art{border-radius:1.6cqw}
+
+/* Typography: big type on paper, readable album line. */
+.design-typography{grid-template-columns:1fr!important;padding-inline:9%!important}
+.design-typography .now-playing-copy strong{font-size:8cqw!important;letter-spacing:-.03em;-webkit-line-clamp:2}
+.design-typography .now-playing-copy span{font-size:3.1cqw!important}
+.design-typography .now-playing-copy em{opacity:.72;color:#5f5148!important}
+.design-typography .now-playing-copy small{color:#9a3e2b;background:transparent;border-color:#9a3e2b88}
+
+/* Stage: tilted cover under a spotlight. */
+.design-stage .now-playing-art{transform:rotate(-3deg);box-shadow:0 3cqw 6cqw rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.14)}
+
+/* Split card: full-height cover on the left, copy with generous room. */
+.design-split-card{padding:0!important;gap:0!important;grid-template-columns:42% minmax(0,1fr)!important}
+.design-split-card .now-playing-art{height:100%;border-radius:0;box-shadow:none}
+.design-split-card .now-playing-copy{padding:0 8% 0 7%!important}
+.design-split-card .now-playing-copy small{color:#ad5e3d;background:#ad5e3d18;border-color:#ad5e3d66}
+
+/* Neon: glowing label instead of a solid bar. */
+.design-neon .now-playing-copy small{background:transparent!important;border-color:#ff63d8;color:#ff63d8!important;box-shadow:0 0 1.2cqw #ff63d866,inset 0 0 .8cqw #ff63d844;text-shadow:0 0 .8cqw #ff63d8}
+.design-neon .now-playing-art{border:2px solid #51e5ff!important;box-shadow:0 0 2.8cqw #4fe4ff77}

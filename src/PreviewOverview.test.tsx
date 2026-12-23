@@ -57,3 +57,12 @@ it('shows the real fire and threat alarm screens as quick screen previews',async
  expect(container.querySelector('.quick-screen-thumb>.alarm-quick-screen.alarm-fire')).not.toBeNull();
  expect(container.querySelector('.quick-screen-thumb>.alarm-quick-screen.alarm-amok')).not.toBeNull();
 });
+it('marks start and end of the sermon recording with record and stop icons',()=>{
+ vi.stubGlobal('ResizeObserver',class{observe(){}unobserve(){}disconnect(){}});Element.prototype.scrollIntoView=()=>{};
+ usePreferences.setState({language:'de',germanRegion:null});
+ const content=createServiceItem('content',{sectionId:'service'}),start={...createServiceItem('content',{sectionId:'service'}),type:'sermonRecordingStart',slides:[]} as any,end={...createServiceItem('content',{sectionId:'service'}),type:'sermonRecordingEnd',slides:[]} as any;
+ start.order=0;content.order=1;end.order=2;
+ usePresentation.setState({items:[start,content,end],mode:'preview',previewLayout:'grid',onAir:false,previewItemId:content.id,previewSlideId:content.slides[0].id});
+ const {container}=render(<ProductionWorkspace canEdit/>);
+ expect([...container.querySelectorAll('.preview-sermon-marker [data-icon]')].map(icon=>icon.getAttribute('data-icon'))).toEqual(['sermon-record','sermon-stop']);
+});
