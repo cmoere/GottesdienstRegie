@@ -30,3 +30,20 @@ it('keeps assets in a draft until every requested platform has succeeded',()=>{
  expect(script).toContain('scripts/current-release-notes.cjs');
  expect(script).toContain('--notes-file current-release-notes.md');
 });
+it('releases Windows and Linux as soon as they are verified and adds macOS afterwards, for every platform',async()=>{
+ const workflow=yaml.load(readFileSync('.github/workflows/release.yml','utf8')),early=workflow.jobs['publish-early'];
+ expect(early.needs).toEqual(['prepare','verify','windows','linux']);
+ expect(early.if).toContain("needs.verify.result == 'success'");expect(early.if).toContain("needs.windows.result == 'success'");expect(early.if).toContain("needs.linux.result == 'success'");
+ const names=early.steps.filter(step=>step.uses?.startsWith('actions/download-artifact@')).map(step=>step.with?.name);
+ expect(names).toEqual(['release-windows','release-linux']);
+ const script=early.steps.map(step=>step.run??'').join('\n');
+ expect(script.indexOf('check-release-assets.cjs')).toBeLessThan(script.indexOf('--draft=false'));
+ expect(script).toContain('--early');expect(script).toContain('latest-mac.yml');
+ // The final job still uploads every platform, checks all assets and keeps the release as latest.
+ expect(workflow.jobs.publish.needs).toEqual(expect.arrayContaining(['macos','publish-early']));
+ const {assertEarlyReleaseAssets,assertReleaseAssets}=createRequire(import.meta.url)('../scripts/check-release-assets.cjs');
+ const asset=(name:string)=>({name,size:10}),v='1.2.3',early1=['GottesdienstRegie-Setup-1.2.3.exe','GottesdienstRegie-Setup-1.2.3.exe.blockmap','latest.yml','latest-linux.yml','GottesdienstRegie-1.2.3-x86_64.AppImage','GottesdienstRegie-1.2.3-amd64.deb'].map(asset);
+ expect(()=>assertEarlyReleaseAssets(early1,v)).not.toThrow();
+ expect(()=>assertEarlyReleaseAssets(early1.slice(1),v)).toThrow();
+ expect(()=>assertReleaseAssets(early1,v)).toThrow();
+});

@@ -206,8 +206,48 @@ jobs:
             release/GottesdienstRegie-*.AppImage
             release/GottesdienstRegie-*.deb
             release/latest-linux.yml
+  # Windows and Linux go out as soon as their packages are verified; macOS follows in "publish".
+  # Until then the new release carries the previous macOS update manifest, so Macs simply see
+  # "no update" instead of an error and get the update as soon as their packages arrive.
+  publish-early:
+    needs: [prepare, verify, windows, linux]
+    if: ${{ always() && github.event.inputs.windows_only != 'true' && needs.verify.result == 'success' && needs.windows.result == 'success' && needs.linux.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-windows
+          path: release
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-linux
+          path: release
+      - name: Windows und Linux sofort freigeben
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ needs.prepare.outputs.tag }}
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          node scripts/current-release-notes.cjs "${RELEASE_TAG#v}" > current-release-notes.md
+          previous=$(gh release view --json tagName -q .tagName 2>/dev/null || true)
+          if [ -n "$previous" ] && [ "$previous" != "$RELEASE_TAG" ] && ! gh release view "$RELEASE_TAG" --json assets -q '.assets[].name' 2>/dev/null | grep -qx 'GottesdienstRegie-'"${RELEASE_TAG#v}"'-arm64.zip'; then
+            gh release download "$previous" --pattern latest-mac.yml --dir release --clobber || true
+            # The previous files stay downloadable from their own release.
+            if [ -f release/latest-mac.yml ]; then
+              sed -i -E "s#^(\s*-?\s*(url|path): )(GottesdienstRegie-)#\1https://github.com/${GH_REPO}/releases/download/${previous}/\3#" release/latest-mac.yml
+            fi
+          fi
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" --target "$RELEASE_SHA" --draft --title "$RELEASE_TAG" --notes-file current-release-notes.md
+          fi
+          gh release upload "$RELEASE_TAG" release/* --clobber
+          gh release view "$RELEASE_TAG" --json assets > release-assets.json
+          node scripts/check-release-assets.cjs release-assets.json "${RELEASE_TAG#v}" --early
+          gh release edit "$RELEASE_TAG" --draft=false --latest
   publish:
-    needs: [prepare, verify, windows, macos, linux]
+    needs: [prepare, verify, windows, macos, linux, publish-early]
     if: ${{ always() && needs.verify.result == 'success' && needs.windows.result == 'success' && (needs.macos.result == 'success' || needs.macos.result == 'skipped') && (needs.linux.result == 'success' || needs.linux.result == 'skipped') }}
     runs-on: ubuntu-latest
     steps:
