@@ -16,7 +16,7 @@ it('loads its actual bold font and remeasures at a safe cycle after the font arr
  finally{cleanup();usePresentation.setState(saved,true);if(descriptor)Object.defineProperty(document,'fonts',descriptor);else delete (document as unknown as {fonts?:unknown}).fonts}
 });
 it('measures the same symmetric separator rendered between full banner messages',()=>{
-  vi.spyOn(HTMLCanvasElement.prototype,'getContext').mockReturnValue({font:'',measureText:(text:string)=>({width:text==='Willkommen zum Gottesdienst'?600:text==='                ·                '?340:32})} as any);
+  vi.spyOn(HTMLCanvasElement.prototype,'getContext').mockReturnValue({font:'',measureText:(text:string)=>({width:text==='Willkommen zum Gottesdienst'?600:text==='                ++                '?340:32})} as any);
   const saved=usePresentation.getState(),item=createServiceItem('content',{sectionId:'pre'});
   usePresentation.setState({onAir:true,items:[item]});useLiveOutputPreview.setState({slide:{...item.slides[0],bannerContext:{liveSection:'pre',countdownActive:false}} as any});
   try{

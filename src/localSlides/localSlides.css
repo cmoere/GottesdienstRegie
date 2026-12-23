@@ -84,3 +84,18 @@
 .local-slide-bible-hints{position:absolute;z-index:5;left:0;right:0;top:100%;margin-top:-8px;display:flex;flex-direction:column;background:#50505b;border:1px solid #292932;border-radius:3px;box-shadow:0 8px 25px #0008;max-height:220px;overflow:auto}
 .local-slide-bible-hints button{padding:7px 10px;text-align:left;font-size:12px}
 .local-slide-bible-hints button:hover,.local-slide-bible-hints button:focus-visible{background:#62626f}
+/* 0.99.70: steady progress row – the changing status text gets its own line below, so the bar never jumps. */
+.local-slide-actions{flex-wrap:wrap;row-gap:10px}
+.local-slide-actions>button:first-child:disabled{opacity:1;background:color-mix(in srgb,#608f9a 55%,var(--operator-field,#fff));color:#08191e}
+.local-slide-progress{flex:1 1 320px;min-width:240px}
+.local-slide-progress output{flex:none;width:8.5em;min-width:0;white-space:nowrap;color:var(--operator-secondary,#5f6b72)}
+.local-slide-progress progress{-webkit-appearance:none;appearance:none;height:10px;border:0;border-radius:999px;overflow:hidden;background:color-mix(in srgb,#608f9a 18%,var(--operator-field,#fff));accent-color:#608f9a}
+.local-slide-progress progress::-webkit-progress-bar{background:color-mix(in srgb,#608f9a 18%,var(--operator-field,#fff));border-radius:999px}
+.local-slide-progress progress::-webkit-progress-value{background:#608f9a;border-radius:999px;transition:width .4s ease}
+.local-slide-actions>.ai-thinking{flex:1 0 100%;order:9;min-width:0;margin:0}
+.local-slide-actions>.ai-thinking .ai-thinking-line{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ai-thinking-dots i{background:#608f9a}
+.local-slide-progress progress:indeterminate{background:linear-gradient(90deg,color-mix(in srgb,#608f9a 18%,var(--operator-field,#fff)) 0 35%,#608f9a 50%,color-mix(in srgb,#608f9a 18%,var(--operator-field,#fff)) 65% 100%);background-size:240% 100%;animation:local-slide-indeterminate 1.6s linear infinite}
+.local-slide-progress progress:indeterminate::-webkit-progress-bar{background:transparent}
+@keyframes local-slide-indeterminate{from{background-position:100% 0}to{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.local-slide-progress progress:indeterminate{animation:none}}

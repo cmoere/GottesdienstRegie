@@ -47,7 +47,7 @@ ${notice?NOTICE_CSS:''}
 ${notice?`<header class="notice-header" style="background:${variant.headerColor}"><span>Ihre nächsten Veranstaltungen</span><time id="notice-clock"></time></header>`:`<header class="header"><div class="header__top"><img src="${absolute(communityLogo)}" alt="Philippus Gemeinde Logo" class="header__logo"><div id="date-time" class="header__datetime" aria-live="polite"></div></div></header>`}
 <main class="main"><table class="events-table" aria-label="Saalscreen Veranstaltungsübersicht"><colgroup><col class="col-date"><col class="col-time"><col class="col-title"><col class="col-room"></colgroup>
 <thead><tr><th scope="col">Datum</th><th scope="col">Uhrzeit</th><th scope="col">Veranstaltung</th><th scope="col">${notice?'Raum':'Ort/Raum'}</th></tr></thead><tbody id="events-body"></tbody></table></main>
-<footer class="footer"><div class="footer-row" id="footer-row"><div id="page-indicator" class="page-indicator"></div><div id="next-page" class="next-page"></div></div></footer>
+<footer class="footer"><div class="footer-row" id="footer-row"><div id="page-indicator" class="page-indicator"></div><div id="next-page" class="next-page"></div></div>${notice?'':'<div id="meldung-banner-extra" class="meldung-banner-footer meldung-banner-footer--extra" hidden><div class="meldung-banner-footer__inner"><span class="meldung-banner-footer__icon" aria-hidden="true"><i class="fa-solid fa-circle-exclamation"></i></span><span id="meldung-banner-extra-text" class="meldung-banner-footer__text" aria-live="polite"></span></div></div><div id="meldung-banner-footer" class="meldung-banner-footer" hidden><div class="meldung-banner-footer__inner"><span class="meldung-banner-footer__icon" aria-hidden="true"><i class="fa-solid fa-circle-exclamation"></i></span><span id="meldung-banner-footer-text" class="meldung-banner-footer__text" aria-live="polite"></span></div></div>'}</footer>
 </body></html>`;
 }
 
@@ -55,7 +55,7 @@ ${notice?`<header class="notice-header" style="background:${variant.headerColor}
  * The "Veranstaltungen" slide as the Saalscreen: the original page runs in a same-origin iframe
  * at 1920×1080 and is scaled to the slide, so all measurements match the real screen.
  */
-export function SaalscreenSlide({properties,live,staticPreview,reduced,variant={kind:'saal'},fixedData}:{properties:Record<string,unknown>;live:boolean;staticPreview:boolean;reduced:boolean;variant?:SaalscreenVariant;fixedData?:SaalscreenData}){
+export function SaalscreenSlide({properties,live,staticPreview,reduced,variant={kind:'saal'},fixedData,banner=false}:{properties:Record<string,unknown>;live:boolean;staticPreview:boolean;reduced:boolean;variant?:SaalscreenVariant;fixedData?:SaalscreenData;/** Message lines at the bottom: only the „Veranstaltungen“ slide. */banner?:boolean}){
  const host=useRef<HTMLDivElement>(null),frame=useRef<HTMLIFrameElement>(null),engine=useRef<SaalscreenEngine|null>(null);
  const [scale,setScale]=useState(0);
  const [startedAt]=useState(()=>AppClock.now().getTime());
@@ -77,12 +77,12 @@ export function SaalscreenSlide({properties,live,staticPreview,reduced,variant={
   doc.documentElement.classList.toggle('saal-no-header',headerHidden);
   // Rank-and-file badges come from rrcenter.de like on the Saalscreen; offline they stay hidden.
   doc.addEventListener('error',event=>{const target=event.target as HTMLElement;if(target?.tagName==='IMG'&&!target.classList.contains('header__logo'))target.setAttribute('data-flag-broken','')},true);
-  const instance=createSaalscreenEngine(win,{now:()=>AppClock.now().getTime(),startedAtMs,static:staticPreview,reduced,singlePage:variant.kind==='room-notice',onPages:pages=>{if(!live&&!staticPreview&&variant.kind==='saal')setSaalscreenPages(pages)}});
+  const instance=createSaalscreenEngine(win,{now:()=>AppClock.now().getTime(),startedAtMs,static:staticPreview,reduced,singlePage:variant.kind==='room-notice',banner:banner&&variant.kind==='saal',onPages:pages=>{if(!live&&!staticPreview&&variant.kind==='saal')setSaalscreenPages(pages)}});
   engine.current=instance;
   if(import.meta.env.DEV)(iframe as HTMLIFrameElement&{saalscreen?:SaalscreenEngine}).saalscreen=instance;
   return()=>{instance.destroy();engine.current=null;if(clockTimer)window.clearInterval(clockTimer)};
   // eslint-disable-next-line react-hooks/exhaustive-deps
- },[startedAtMs,staticPreview,reduced,headerHidden,live,variantKey]);
+ },[startedAtMs,staticPreview,reduced,headerHidden,live,variantKey,banner]);
  useEffect(()=>{if(data)engine.current?.update(data)},[data,startedAtMs,staticPreview,reduced,headerHidden,live,variantKey]);
  return <div ref={host} className="saalscreen-slide" style={{position:'absolute',inset:0,overflow:'hidden',background:variant.kind==='saal'?'#fff':'#000'}}>
   <iframe ref={frame} sandbox="allow-same-origin" title="Saalscreen" tabIndex={-1} aria-hidden="true" scrolling="no" style={{position:'absolute',left:0,top:0,width:WIDTH,height:HEIGHT,border:0,transformOrigin:'0 0',transform:`scale(${scale})`,pointerEvents:'none',visibility:scale?'visible':'hidden'}}/>

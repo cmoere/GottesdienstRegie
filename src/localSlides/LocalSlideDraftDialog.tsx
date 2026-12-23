@@ -2,7 +2,7 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import {useI18n} from '../i18n';
 import {usePresentation} from '../store';
 import {SlideRenderer} from '../SlideRenderer';
-import {buildDraftItem,estimateDraftSeconds,insertDraftItem,DRAFT_LAYOUTS,type DraftLayout} from './draftInsertion';
+import {buildDraftItem,estimateDraftSeconds,insertDraftItemResult,DRAFT_LAYOUTS,type DraftLayout} from './draftInsertion';
 import {formatDuration} from '../store';
 import {DRAFT_MAX_SLIDES,type ReviseInstruction,type SlideAudience,type SlideDraft,type SlideDraftContext,type SlideTone} from '../../shared/localSlideDraft';
 import type {SlidePackStatus} from '../../electron/localSlides/SlideModelPack';
@@ -67,7 +67,8 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
   return()=>{active=false;clearInterval(timer);generation.current++;imageRun.current++;void api?.cancel().catch(()=>{});void imageApi?.discard().catch(()=>{});previous?.focus()};
  },[api,imageApi]);
  useEffect(()=>{if(onAir){setWithImages(false);setImages({});imageRun.current++;void imageApi?.discard().catch(()=>{})}},[onAir,imageApi]);
- const draftTopic=topic.trim()||notes.trim().split('\n',1)[0].replace(/[<>]/g,'').slice(0,120).trim()||(bibleReference.trim()?expandBibleReference(bibleReference.trim()).slice(0,120):'')||sourceName.replace(/\.[a-z0-9]+$/i,'').slice(0,120);
+ // Without a topic (e.g. „Ich habe keine Ahnung“: the AI chose one) the first slide title names the element.
+ const draftTopic=topic.trim()||notes.trim().split('\n',1)[0].replace(/[<>]/g,'').slice(0,120).trim()||(bibleReference.trim()?expandBibleReference(bibleReference.trim()).slice(0,120):'')||sourceName.replace(/\.[a-z0-9]+$/i,'').slice(0,120)||(drafts[0]?.title??'').replace(/[<>]/g,'').slice(0,120).trim();
  const options=useMemo(()=>({...(lowerThird&&draftTopic?{lowerThird:{title:draftTopic,subtitle:source||bibleReference.trim()?tx('Predigt'):undefined}}:{}),translations:english,panelOpacity}),[lowerThird,draftTopic,source,bibleReference,english,panelOpacity,tx]);
  const item=useMemo(()=>drafts.length?buildDraftItem(draftTopic,drafts,sectionId,layout,Object.fromEntries(Object.entries(images).map(([key,value])=>[key,value.preview])),options):null,[draftTopic,drafts,sectionId,layout,images,options]);
  const serviceContext=():SlideDraftContext|undefined=>{
@@ -166,7 +167,8 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
    if(entries.length&&imageApi){const urls=await imageApi.accept(entries.map(([,image])=>image.id));accepted=buildDraftItem(draftTopic,drafts,sectionId,layout,Object.fromEntries(entries.map(([index],order)=>[index,urls[order]])),options)}
    if(generation.current!==revision)return;
    const before=new Set(usePresentation.getState().items.map(entry=>entry.id));
-   if(!insertDraftItem(accepted,presentationId.current,sectionId,anchorId.current)){setError('Die Präsentation oder der Betriebszustand wurde geändert. Bitte den Entwurf erneut öffnen.');return}
+   const result=insertDraftItemResult(accepted,presentationId.current,sectionId,anchorId.current);
+   if(result!=='ok'){setError(result==='empty'?tx('Jede Folie braucht einen Titel und einen Text. Bitte leere Felder ausfüllen.'):result==='presentation'?tx('Inzwischen ist eine andere Präsentation geöffnet. Bitte den Entwurf dort erneut erstellen.'):tx('Die Folien konnten an dieser Stelle nicht eingefügt werden. Bitte im Ablauf einen Bereich im Gottesdienst auswählen.'));return}
    // Mentioned Bible passages the user ticked follow right after the new item.
    const insertedId=usePresentation.getState().items.find(entry=>!before.has(entry.id))?.id;
    for(const reference of insertedId&&!usePresentation.getState().onAir?mentioned.filter(entry=>extraBible[entry.label]):[]){
@@ -260,7 +262,7 @@ export function LocalSlideDraftDialog({sectionId,close}:{sectionId:string;close:
      <div className="local-slide-revise">{api?.revise&&drafts[index].kind!=='scripture'&&reviseButtons.map(([instruction,label])=><button type="button" key={instruction} disabled={revising!==null||busy} onClick={()=>void revise(index,instruction)}>{revising===index?'…':label}</button>)}<button type="button" disabled={drafts.length<=1||revising!==null||busy} onClick={()=>removeDraft(index)}>{tx('Löschen')}</button></div>
     </article>)}</div>
     {mentioned.length>0&&<fieldset className="local-slide-bible"><legend>{tx('Erwähnte Bibelstellen als Bibelfolien danach einfügen')}</legend>{mentioned.map(reference=><label key={reference.label}><input type="checkbox" checked={Boolean(extraBible[reference.label])} onChange={event=>setExtraBible(current=>({...current,[reference.label]:event.target.checked}))}/> {reference.label}</label>)}</fieldset>}
-    <footer><button disabled={busy||revising!==null||!draftTopic||drafts.some(draft=>!draft.title.trim()||!draft.body.trim())} onClick={accept}>{tx('In den Ablauf übernehmen')}</button>{imageStatus&&<small>{tx('Noch fehlende Bilder werden nicht übernommen.')}</small>}</footer>
+    <footer><button disabled={busy||revising!==null||!draftTopic} title={!draftTopic?tx('Bitte oben ein Thema eingeben.'):undefined} onClick={()=>void accept()}>{tx('In den Ablauf übernehmen')}</button>{!busy&&revising===null&&!draftTopic&&<small>{tx('Bitte oben ein Thema eingeben.')}</small>}{imageStatus&&<small>{tx('Noch fehlende Bilder werden nicht übernommen.')}</small>}</footer>
    </>}
   </div>
  </div>;

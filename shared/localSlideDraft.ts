@@ -137,8 +137,21 @@ export function wrapDraftLines(body:string,width=DRAFT_MAX_LINE_CHARS){
 }
 /** Keeps every slide large and readable: at most six lines of about 40 characters. Longer slides are split at
  *  sentence or line boundaries into continuation slides with the same title ("… (2)"). */
+const EMOJI=/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{1F000}-\u{1F2FF}]/gu;
+/** Clean model output: no markdown, bullets, emojis or numbering; German typography; titles without a full stop.
+ *  Bible quotations keep their words (only spacing is tidied). */
+export function polishSlideDraft(draft:SlideDraft):SlideDraft{
+ const scripture=draft.kind==='scripture';
+ const typography=(text:string)=>scripture?text:text
+  .replace(/\.\.\./g,'…').replace(/ - /g,' – ').replace(/"([^"\n]{1,200})"/g,'„$1“').replace(/(\S)\s+([,.;:!?])(?=\s|$)/g,'$1$2');
+ const line=(text:string)=>typography(text.replace(EMOJI,'').replace(/\*\*|__|`/g,'').replace(/^\s*(?:[-*•–·▪︎]|\d{1,2}[.)])\s+/,'').replace(/^#+\s*/,'').replace(/[ \t]{2,}/g,' ').trim());
+ const body=draft.body.split(/\r?\n/).map(line).filter(Boolean).join('\n')||draft.body.trim();
+ let title=line(draft.title.replace(/\n/g,' ')).replace(/^(?:folie|slide)\s*\d+\s*[:.–-]\s*/i,'').replace(/[.:;]+$/,'').trim();
+ return{...draft,title:title||draft.title.trim(),body};
+}
 export function tidySlideDrafts(drafts:SlideDraft[],maxSlides=DRAFT_MAX_SLIDES*2):SlideDraft[]{
  const out:SlideDraft[]=[];
+ drafts=drafts.map(polishSlideDraft);
  for(const draft of drafts){
   if(draft.kind==='scripture'||wrapDraftLines(draft.body).length<=DRAFT_MAX_LINES){out.push(draft);continue}
   const units=draft.body.includes('\n')?draft.body.split(/\r?\n/).map(line=>line.trim()).filter(Boolean):(draft.body.match(/[^.!?]+[.!?]+["“”»«)]*|[^.!?]+$/g)??[draft.body]).map(part=>part.trim()).filter(Boolean);

@@ -2,7 +2,7 @@ import {EventService} from './community/EventService';
 import {PostProgramRoomNoticeController,PostProgramRoomNoticeService} from './community/PostProgramRoomNoticeService';
 import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 import {usePresentation} from './store';
-import {POST_PROGRAM_SYSTEM_ID} from './postProgramSystemSlide';
+import {POST_PROGRAM_EVENTS_ID,POST_PROGRAM_SYSTEM_ID} from './postProgramSystemSlide';
 import {liveProtectionRemainingMs,extendPostProgramProtection} from './store';
 import {releaseUnavailablePostProgramTake} from './store';
 import {useLiveOutputPreview} from './liveOutputPreview';
@@ -26,14 +26,14 @@ it('blocks direct takes and NEXT during the first 60 seconds',()=>{
  usePresentation.getState().goLive(item.id,item.slides[0].id);
  expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_SYSTEM_ID);
  vi.advanceTimersByTime(1);usePresentation.getState().nextLive();
- expect(usePresentation.getState().liveItemId).toBe(item.id);
+ expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_EVENTS_ID);
 });
 it('does not restart protection when the same live page is taken again',()=>{
  vi.advanceTimersByTime(30000);
  const state=usePresentation.getState();state.goLive(state.liveItemId,state.liveSlideId);
  expect(usePresentation.getState().liveTransitionRevision).toBe(state.liveTransitionRevision);
  vi.advanceTimersByTime(30100);usePresentation.getState().nextLive();
- expect(usePresentation.getState().liveItemId).toBe(target().id);
+ expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_EVENTS_ID);
 });
 it('always allows OFF AIR and does not lock non-live preview takes',()=>{
  usePresentation.getState().setOnAir(false);
@@ -84,7 +84,7 @@ it('does not enforce the mandatory take during a test session',()=>{
 });
 
 it('continues with the requested post-program element after the mandatory notice',()=>{
- usePresentation.getState().setOnAir(false);usePresentation.getState().addItem('content',{title:'Gewünschtes Ziel',sectionId:'post',section:'NACHPROGRAMM',body:''});const selected=usePresentation.getState().items.find(i=>i.title==='Gewünschtes Ziel')!;usePresentation.getState().goLive(selected.id,selected.slides[0].id);usePresentation.getState().setOnAir(true);expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_SYSTEM_ID);vi.advanceTimersByTime(60100);usePresentation.getState().nextLive();expect(usePresentation.getState().liveItemId).toBe(selected.id);expect(usePresentation.getState().postProgramPendingTarget).toBeUndefined();
+ usePresentation.getState().setOnAir(false);usePresentation.getState().addItem('content',{title:'Gewünschtes Ziel',sectionId:'post',section:'NACHPROGRAMM',body:''});const selected=usePresentation.getState().items.find(i=>i.title==='Gewünschtes Ziel')!;usePresentation.getState().goLive(selected.id,selected.slides[0].id);usePresentation.getState().setOnAir(true);expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_SYSTEM_ID);vi.advanceTimersByTime(60100);usePresentation.getState().nextLive();expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_EVENTS_ID);expect(usePresentation.getState().postProgramPendingTarget?.itemId).toBe(selected.id);vi.advanceTimersByTime(35100);usePresentation.getState().nextLive();expect(usePresentation.getState().liveItemId).toBe(selected.id);expect(usePresentation.getState().postProgramPendingTarget).toBeUndefined();
 });
 
 it('extends the mandatory take when the complete event notice requires more than sixty seconds',()=>{extendPostProgramProtection(120000);vi.advanceTimersByTime(60100);const next=target();usePresentation.getState().goLive(next.id,next.slides[0].id);expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_SYSTEM_ID);vi.advanceTimersByTime(60000);usePresentation.getState().goLive(next.id,next.slides[0].id);expect(usePresentation.getState().liveItemId).toBe(next.id)});
@@ -111,4 +111,14 @@ it('always allows going back, and the notice starts its minute again when it ret
  vi.advanceTimersByTime(45000);
  const item=target();usePresentation.getState().goLive(item.id,item.slides[0].id);
  expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_SYSTEM_ID);
+});
+
+it('shows „Veranstaltungen“ once completely after the notice: forward stays locked for the whole pass, back is always allowed',()=>{
+ vi.advanceTimersByTime(60100);usePresentation.getState().nextLive();
+ expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_EVENTS_ID);
+ const item=target();
+ vi.advanceTimersByTime(30000);usePresentation.getState().nextLive();usePresentation.getState().goLive(item.id,item.slides[0].id);
+ expect(usePresentation.getState().liveItemId).toBe(POST_PROGRAM_EVENTS_ID);
+ vi.advanceTimersByTime(5100);usePresentation.getState().nextLive();
+ expect(usePresentation.getState().liveItemId).toBe(item.id);
 });

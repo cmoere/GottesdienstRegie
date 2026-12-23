@@ -111,3 +111,41 @@ it('sends only upcoming records and their group members to the outputs',()=>{
  expect(readSaalscreenData(JSON.stringify(data))?.events).toHaveLength(2);
  expect(readSaalscreenData('kaputt')).toBeNull();
 });
+
+const BANNERS=`<div id="meldung-banner-extra" class="meldung-banner-footer" hidden><div class="meldung-banner-footer__inner"><span class="meldung-banner-footer__icon"></span><span id="meldung-banner-extra-text" class="meldung-banner-footer__text"></span></div></div>
+<div id="meldung-banner-footer" class="meldung-banner-footer" hidden><div class="meldung-banner-footer__inner"><span class="meldung-banner-footer__icon"></span><span id="meldung-banner-footer-text" class="meldung-banner-footer__text"></span></div></div>`;
+const message=(id:string,text:string,extra:Record<string,unknown>={})=>({messageId:id,status:'öffentlich',showMeldungBanner:true,titel:text,bannerTextMode:'titel',...extra});
+async function showBanners(messages:unknown[],banner=true,settings:Record<string,unknown>={saalEvents:true}){
+ document.body.innerHTML=SKELETON.replace('</footer>',BANNERS+'</footer>');
+ engine=createSaalscreenEngine(window,{now:()=>NOW,startedAtMs:NOW,static:true,banner});
+ engine.update({events:[event('a','Bibelstunde','2026-12-23','19:30','21:00')],rooms,settings,holiday:null,messages});
+ await new Promise(resolve=>setTimeout(resolve,0));
+ const line=(id:string)=>document.getElementById(id) as HTMLElement;
+ return{extra:line('meldung-banner-extra'),regular:line('meldung-banner-footer')};
+}
+it('puts messages with bannerExtraLine only into the extra line, ordered by bannerExtraLineQueuedAt',async()=>{
+ const {extra,regular}=await showBanners([message('r','Parkplatz gesperrt'),message('x2','Fundsache',{bannerExtraLine:true,bannerExtraLineQueuedAt:2000}),message('x1','Kollekte für die Jugendfreizeit',{bannerExtraLine:true,bannerExtraLineQueuedAt:1000}),message('x3','Neu hinten',{bannerExtraLine:true})]);
+ expect(regular.hidden).toBe(false);expect(regular.textContent).toContain('Parkplatz gesperrt');expect(regular.textContent).not.toContain('Fundsache');
+ expect(extra.hidden).toBe(false);expect(extra.textContent).not.toContain('Parkplatz');
+ const order=['Kollekte für die Jugendfreizeit','Fundsache','Neu hinten'].map(text=>extra.textContent!.indexOf(text));
+ expect(order.every(index=>index>=0)).toBe(true);expect(order).toEqual([...order].sort((a,b)=>a-b));
+ // several messages in the extra line run as a marquee with ++ between them (also between passes)
+ expect(extra.classList.contains('is-marquee')).toBe(true);expect(extra.querySelectorAll('.meldung-banner-separator').length).toBeGreaterThan(2);
+});
+it('shows a single short message statically and hides empty lines completely',async()=>{
+ const {extra,regular}=await showBanners([message('x','Fundsache',{bannerExtraLine:true,bannerExtraLineQueuedAt:1})]);
+ expect(extra.hidden).toBe(false);expect(extra.classList.contains('is-marquee')).toBe(false);expect(extra.textContent).toBe('Fundsache');
+ expect(regular.hidden).toBe(true);
+ expect(document.body.classList.contains('footer-banner-active')).toBe(true);
+});
+it('keeps the existing filters (public, valid, not in the trash, switched on in the settings)',async()=>{
+ let lines=await showBanners([message('a','Intern',{status:'intern'}),message('b','Abgelaufen',{giltBis:'2026-12-01'}),message('c','Gelöscht',{papierkorb:true}),message('d','Später',{bannerUseShowFrom:true,showFrom:'2026-12-24'})]);
+ expect(lines.extra.hidden&&lines.regular.hidden).toBe(true);expect(document.body.classList.contains('footer-banner-active')).toBe(false);
+ engine?.destroy();
+ lines=await showBanners([message('a','Parkplatz gesperrt')],true,{saalEvents:true,saalAnnouncements:false});
+ expect(lines.regular.hidden).toBe(true);
+});
+it('shows no message lines on slides other than „Veranstaltungen“',async()=>{
+ const {extra,regular}=await showBanners([message('r','Parkplatz gesperrt'),message('x','Fundsache',{bannerExtraLine:true})],false);
+ expect(extra.hidden&&regular.hidden).toBe(true);
+});

@@ -16919,6 +16919,60 @@
       "context": "PropertyAccessExpression",
       "text": "auth:login auth:2fa:verify auth:2fa:cancel auth:restore auth:logout auth:connection auth:local-status auth:local-start\npresentation:list presentation:load presentation:recovery presentation:session-start presentation:mark-clean\ndevice:get window-preferences:get window:toggle-fullscreen window:fullscreen-state window:control platform:appearance\nservice-reminder:show service-reminder:close community:quiz-read community:start community:sermons-read community:saalscreen-extras community:delay-reasons weather-warnings:read external-loop:read external-loop:weather-locations\nannouncements:settings-read announcements:engine-status announcements:indicator-get announcements:cancel announcements:indicator-set\nregional:selection-read spelling:set-language device-settings:osb-read device-settings:banner-position-read device-settings:output-displays-read\nmedia:list media:mark-used media:legacy-list media:cloud-list media:online-list media:online-status media-window:open media-window:close media-window:select media-window:select-audio media-window:select-countdown media-window:select-notice media-window:select-advertising\nradio:metadata-start radio:metadata-stop advertising:read spotify:resolve spotify:open spotify:status\ntranslation-packs:list storage:snapshot history-window:open history-window:close service-context:open slide-export:copy slide-export:save screen-test:export\nremote:get remote:next-get remote:next-ready remote:next-thumbnail remote:share-output-ready remote:share-relay\noutputs:off-air outputs:get-state outputs:get-app-mode outputs:paint-report outputs:preview-paint-report outputs:timings outputs:screen-test-report outputs:screen-test-restore\npowerpoint:thumbnail powerpoint:stop powerpoint:receiver-boot local-slides:status local-slides:cancel local-images:status local-images:discard local-models:status\nupdates:current-version updates:status updates:metadata updates:check updates:download updates:cancel-download updates:previous external:open displays:list",
       "reason": "List of read-only IPC channel names allowed in local emergency mode; never shown."
+    },
+    "source.1952e2d39537e73afbc1.1": {
+      "source": "src/postProgramSystemSlide.ts",
+      "context": "property:title",
+      "text": "Wetterwarnung (automatisch)",
+      "reason": "Stored title/section of a canonical system loop item in the presentation document (German, like the other system items); shown as item data, not interface text."
+    },
+    "source.421ff3d7282365032f82.1": {
+      "source": "src/postProgramSystemSlide.ts",
+      "context": "ConditionalExpression",
+      "text": "VORPROGRAMM",
+      "reason": "Stored title/section of a canonical system loop item in the presentation document (German, like the other system items); shown as item data, not interface text."
+    },
+    "source.003ed932c47459fdaced.1": {
+      "source": "src/postProgramSystemSlide.ts",
+      "context": "ConditionalExpression",
+      "text": "NACHPROGRAMM",
+      "reason": "Stored title/section of a canonical system loop item in the presentation document (German, like the other system items); shown as item data, not interface text."
+    },
+    "source.1e7d4f91ae32270bfdf5.1": {
+      "source": "src/postProgramSystemSlide.ts",
+      "context": "property:title",
+      "text": "Amtliche Wetterwarnung",
+      "reason": "Stored title/section of a canonical system loop item in the presentation document (German, like the other system items); shown as item data, not interface text."
+    },
+    "source.e0f2cbd24f32248240eb.1": {
+      "source": "src/postProgramSystemSlide.ts",
+      "context": "property:name",
+      "text": "Wetterwarnung",
+      "reason": "Stored title/section of a canonical system loop item in the presentation document (German, like the other system items); shown as item data, not interface text."
+    },
+    "source.72ff4212eb260cf3947d.1": {
+      "source": "src/postProgramSystemSlide.ts",
+      "context": "property:title",
+      "text": "Veranstaltungen (automatisch)",
+      "reason": "Stored title/section of a canonical system loop item in the presentation document (German, like the other system items); shown as item data, not interface text."
+    },
+    "source.8f034309ede998a810bb.1": {
+      "source": "src/postProgramSystemSlide.ts",
+      "context": "property:title",
+      "text": "Veranstaltungen",
+      "reason": "Stored title/section of a canonical system loop item in the presentation document (German, like the other system items); shown as item data, not interface text."
+    },
+    "source.f70f6bdb8a06e65abe2f.1": {
+      "source": "src/postProgramSystemSlide.ts",
+      "context": "property:name",
+      "text": "Veranstaltungen",
+      "reason": "Stored title/section of a canonical system loop item in the presentation document (German, like the other system items); shown as item data, not interface text."
+    },
+    "source.cdf28d73aaecd1303151.2": {
+      "source": "src/postProgramSystemSlide.ts",
+      "context": "property:section",
+      "text": "NACHPROGRAMM",
+      "reason": "Stored title/section of a canonical system loop item in the presentation document (German, like the other system items); shown as item data, not interface text."
     }
   },
   "reviewedTechnicalFiles": {
@@ -16971,8 +17025,8 @@
       "reason": "Manually read in full 2026-10-16: output renderer for supplied song and translation content, excluded from regional UI rewriting. Its authored strings are CSS/layout/element identities, not operator labels. Any source change revokes this exact review. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/AnnouncementBannerController.tsx": {
-      "sha256": "75d022f306b244b046f954140f5e558122ef45029dc7d1148d08864a297abb34",
-      "reason": "Manually read in full 2026-10-16: controller transports normalized public announcement content unchanged; sole text candidate is the technical canvas font definition. No operator prose. Any source change revokes this exact review. Reviewed 2026-12-07 diff: banner measuring font raised from 44px to 48px (canvas font and letter-spacing tokens, font load descriptor); no operator-visible text. 2026-12-08: Measurement font is Inter (slides now use Inter); no new text."
+      "sha256": "0df8b8e370ce7f4c2492d53cb1e61d3f5cd6acb3341bed3d2ba6ee4271b609cf",
+      "reason": "Manually read in full 2026-10-16: controller transports normalized public announcement content unchanged; sole text candidate is the technical canvas font definition. No operator prose. Any source change revokes this exact review. Reviewed 2026-12-07 diff: banner measuring font raised from 44px to 48px (canvas font and letter-spacing tokens, font load descriptor); no operator-visible text. 2026-12-08: Measurement font is Inter (slides now use Inter); no new text. 2026-12-23 (0.99.70): two independent message lines (extra line for bannerExtraLine); no new visible texts."
     },
     "src/eventPagination.ts": {
       "sha256": "0f17e36ea56c574a497ea9e635272a6899efce75c361a281b4c2d681f317526f",
@@ -17091,8 +17145,8 @@
       "reason": "Reviewed entire module: visitor announcement scroll composition, supplied public content and geometry only. No settings or other operator controls in this module. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/SlideRenderer.tsx": {
-      "sha256": "928377ffce80d636e77e73a8aa674cb65c898e91c4c2504055472062998d94f2",
-      "reason": "Reviewed 0.99.26 additions: typed visitor loop dispatch for sermons and PGB mottos only. Existing visitor content, geometry and media tokens retain their canonical presentation purpose; no operator controls were added here. Reviewed 2026-12-06 diff: only the local SocialNetworksView import and loop dispatch were added; no renderer-owned literal or geometry changed. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. Reviewed 2026-12-07 diff: only the text-runs import, a textDecoration style value and the ImportedTextContent wrapper that renders imported PowerPoint text runs; no operator-visible text was added. Reviewed 2026-12-07 diff: entrance-animation style (withEntrance, keyframe names), cssDropShadow conversion, ImageElement with crop/shape/outline and the vector-image hook; CSS tokens and identifiers only, no operator-visible text. 2026-12-08: Event table design now pages six rows per page instead of scrolling; only paging wiring changed, no new operator text. 2026-12-08b: Notice objects get a coloured text background, donation slide rendering added; no new operator text (visitor slide content and technical CSS only). 2026-12-08c: Song cover falls back to the symbol when the image cannot be loaded; no new text. 2026-12-08d: Default slide font is Inter; no new text. 2026-12-09: dispatch for the communion and service overview visitor slides only. 2026-12-21: typed dispatch of the automatic weather warning slide. 2026-12-21 (0.99.55): overlay elements (CCLI credit) render beside the body fallback; no new text. 2026-12-21 (0.99.56): fill-in blanks and moving backgrounds; no new text. 2026-12-21 (0.99.56): Shazam QR on now-playing, event pages held at the end of a take; no new text. 2026-12-22 (0.99.58): image zoom, crop and darkening of backgrounds; no new text. 2026-12-22 (0.99.69): „Veranstaltungen“ (loop type event, table design) now renders the Saalscreen slide; no new visible texts."
+      "sha256": "6e7f0545af562a7c788ee26540b026a117b56486c88db9caf3398785201c88d7",
+      "reason": "Reviewed 0.99.26 additions: typed visitor loop dispatch for sermons and PGB mottos only. Existing visitor content, geometry and media tokens retain their canonical presentation purpose; no operator controls were added here. Reviewed 2026-12-06 diff: only the local SocialNetworksView import and loop dispatch were added; no renderer-owned literal or geometry changed. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. Reviewed 2026-12-07 diff: only the text-runs import, a textDecoration style value and the ImportedTextContent wrapper that renders imported PowerPoint text runs; no operator-visible text was added. Reviewed 2026-12-07 diff: entrance-animation style (withEntrance, keyframe names), cssDropShadow conversion, ImageElement with crop/shape/outline and the vector-image hook; CSS tokens and identifiers only, no operator-visible text. 2026-12-08: Event table design now pages six rows per page instead of scrolling; only paging wiring changed, no new operator text. 2026-12-08b: Notice objects get a coloured text background, donation slide rendering added; no new operator text (visitor slide content and technical CSS only). 2026-12-08c: Song cover falls back to the symbol when the image cannot be loaded; no new text. 2026-12-08d: Default slide font is Inter; no new text. 2026-12-09: dispatch for the communion and service overview visitor slides only. 2026-12-21: typed dispatch of the automatic weather warning slide. 2026-12-21 (0.99.55): overlay elements (CCLI credit) render beside the body fallback; no new text. 2026-12-21 (0.99.56): fill-in blanks and moving backgrounds; no new text. 2026-12-21 (0.99.56): Shazam QR on now-playing, event pages held at the end of a take; no new text. 2026-12-22 (0.99.58): image zoom, crop and darkening of backgrounds; no new text. 2026-12-22 (0.99.69): „Veranstaltungen“ (loop type event, table design) now renders the Saalscreen slide; no new visible texts. 2026-12-23 (0.99.70): messages run in the app message band, not inside the events slide; no new texts."
     },
     "src/languageCatalog.ts": {
       "sha256": "f01c17273e48b2e62eabca71cd1a3f7b5c7d7fe69cc0c8a042f5df36006e7a31",
@@ -17299,8 +17353,8 @@
       "reason": "Question deck selection for the screen quiz. Only technical log tags (console error codes); questions come from community data or are generated at runtime from World Bank open data. 2026-12-21 (0.99.56): take duration stored with the quiz take; ids only."
     },
     "src/localSlides/draftInsertion.ts": {
-      "sha256": "c208535ba4fdb79065ecacf569954c4aa609d454a9fd2d627f7b7672058d3d29",
-      "reason": "2026-12-21 (0.99.55): names of decorative shapes in new fixed layouts (editor layer names like the existing \"Kopfbereich\"). 2026-12-22 (0.99.60): AI slide insertion; element names (Band, Kopfbereich, Seitenleiste) as before, language code of the English second language. 2026-12-22 (0.99.63): AI slide insertion; element names (Band, Kopfbereich, Seitenleiste) as before, language code of the English second language."
+      "sha256": "6e07059b14de21b60297ef88f142c459e33cdf60a0567b4161f460ca83decf88",
+      "reason": "2026-12-21 (0.99.55): names of decorative shapes in new fixed layouts (editor layer names like the existing \"Kopfbereich\"). 2026-12-22 (0.99.60): AI slide insertion; element names (Band, Kopfbereich, Seitenleiste) as before, language code of the English second language. 2026-12-22 (0.99.63): AI slide insertion; element names (Band, Kopfbereich, Seitenleiste) as before, language code of the English second language. 2026-12-23 (0.99.70): cleaner insertion of edited drafts; no new visible texts."
     },
     "src/songCcli.ts": {
       "sha256": "eee89360847db972927ca8981f69468e6c4adda6a663c5d0ce121ba0b82a2522",
@@ -17403,8 +17457,8 @@
       "reason": "2026-12-22 (0.99.60): AI design compositions; no new visible text."
     },
     "src/localSlides/LocalSlideDraftDialog.tsx": {
-      "sha256": "34ea9c93a64b660827293d4412745e094d9e5fbc19872c4a23a09911bdfec3a2",
-      "reason": "2026-12-22 (0.99.60): AI slide dialog; operator texts through tx() with v9960 templates, error codes, Bible reference example and slide titles built from references. 2026-12-22 (0.99.62): AI slide dialog with thinking lines; operator texts through tx() with v9960/v9962 templates, error codes, Bible reference example and slide titles built from references. 2026-12-22 (0.99.63): AI slide dialog with close confirmation, progress bar, retry and layout previews; operator texts through tx() (templates v9960–v9963), error codes, seconds unit and Bible reference example. 2026-12-22 (0.99.64): topic ideas, several Bible passages with suggestions, more tones, singular button label; operator texts through tx() (templates v9960–v9964), error codes, passage header in square brackets for the model, placeholder with Bible reference examples."
+      "sha256": "1fce540d4266e0a37672335c077f3cfeb2c7481f41335575976106313558c60f",
+      "reason": "2026-12-22 (0.99.60): AI slide dialog; operator texts through tx() with v9960 templates, error codes, Bible reference example and slide titles built from references. 2026-12-22 (0.99.62): AI slide dialog with thinking lines; operator texts through tx() with v9960/v9962 templates, error codes, Bible reference example and slide titles built from references. 2026-12-22 (0.99.63): AI slide dialog with close confirmation, progress bar, retry and layout previews; operator texts through tx() (templates v9960–v9963), error codes, seconds unit and Bible reference example. 2026-12-22 (0.99.64): topic ideas, several Bible passages with suggestions, more tones, singular button label; operator texts through tx() (templates v9960–v9964), error codes, passage header in square brackets for the model, placeholder with Bible reference examples. 2026-12-23 (0.99.70): steadier progress row, clearer insertion errors (regional templates v9970); no other new texts."
     },
     "src/localSlides/AiReviseMenu.tsx": {
       "sha256": "b3c77878db17764efdfb5cd62eed99408caa551798613831e5fc0ee5e26ffcd8",
@@ -17435,15 +17489,15 @@
       "reason": "Utility-process worker for local speech recognition; only protocol tokens."
     },
     "src/saalscreen/engine.ts": {
-      "sha256": "1c917784efdde854bc8697be4b5d6bcd8733b6570ff2f68be7ad345dfae94501",
+      "sha256": "2070db946420f75450ac9fc90004842e2500d76967cc905ad3e286bee83bec83",
       "reason": "Reviewed entire module 2026-12-22 (0.99.69): the church's Saalscreen (screen.js v231) ported 1:1 for the visitor \"Veranstaltungen\" slide. Its texts (Datum, Uhrzeit, entfällt, Seite x/y, Nächste Seite in …, auch am …, Veranstaltungsaushänge beachten!) are visitor output in German exactly like the hall screen, independent of the operator language; no operator controls."
     },
     "src/saalscreen/SaalscreenSlide.tsx": {
-      "sha256": "5cb4cdf8445f4320a5dd79fde1106196b64387a6f9d261ce47b258b9b78484f2",
+      "sha256": "68bcb00fb0835bfbe5b2370af04f005ac7b12747be47268b797509eea40a39da",
       "reason": "Reviewed entire module 2026-12-22 (0.99.69): host page of the Saalscreen slide (iframe skeleton, CSS, fonts); visitor output in German like the hall screen; no operator controls."
     },
     "src/saalscreen/data.ts": {
-      "sha256": "940b2f326b723b2bed1bc81a455ffec4ce98054cea302c7e9d45427af6783c0c",
+      "sha256": "87454b3982887813418c5ba0272a431351274381d5fb762c70903cb909d7a6c2",
       "reason": "Data preparation for the Saalscreen slide; no visible text. Data preparation for the Saalscreen slide and room notice; no visible text."
     }
   }

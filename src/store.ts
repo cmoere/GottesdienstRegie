@@ -9,7 +9,8 @@ import {synchronizeSermonItem} from './sermons/model';
 import type {ServiceSession} from '../shared/serviceDelay';
 import {updateSlideTextBindings,boundElementTextFields,cloneUnboundElement} from './slideContentBindings';
 import {compactSlideHistoryEntry} from '../shared/editHistoryPayload';
-import {ensurePostProgramSystemSlide,ensurePostProgramSection,isPostProgramSystemItem,isSystemLoopItem,isWeatherWarningSystemItem,POST_PROGRAM_SYSTEM_ID} from './postProgramSystemSlide';
+import {ensurePostProgramSystemSlide,ensurePostProgramSection,isPostProgramSystemItem,isPostProgramEventsItem,isSystemLoopItem,isWeatherWarningSystemItem,POST_PROGRAM_SYSTEM_ID} from './postProgramSystemSlide';
+import {SAALSCREEN_PAGE_MS,saalscreenPages} from './saalscreen/data';
 import type {PostProgramTestScenario} from './community/PostProgramRoomNoticeService';
 import type { LyricScrollingSettings } from './lyricScrolling';
 import { create } from 'zustand';
@@ -161,7 +162,9 @@ export function nextLiveTarget(state:State,automatic?:{items:ServiceItem[];atMs:
  if(automatic){const candidates=new Set(automatic.items.map(item=>item.id));automatic={...automatic,items:state.items.filter(item=>candidates.has(item.id)&&isLoopCandidateAvailable(item)&&canPlaceItem(item,state.sections.find(section=>section.id===item.sectionId)))}}
  const all=activeSlides(state),index=all.findIndex(entry=>entry.slideId===state.liveSlideId);
  const current=state.items.find(item=>item.id===state.liveItemId),round=state.liveLoopRound??1;
- if(isPostProgramSystemItem(current)&&state.postProgramPendingTarget){const pending=state.postProgramPendingTarget,target=(automatic?.items??state.items).find(item=>item.id===pending.itemId&&item.sectionId==='post'&&isLoopCandidateAvailable(item));if(target?.slides.some(slide=>slide.id===pending.slideId&&slide.enabled))return pending}
+ // After the room notice always comes „Veranstaltungen“ (one complete pass), then the operator's chosen target.
+ if(isPostProgramSystemItem(current)){const events=(automatic?.items??state.items).find(item=>isPostProgramEventsItem(item)&&isLoopCandidateAvailable(item)),slide=events?.slides.find(entry=>entry.enabled);if(events&&slide)return {itemId:events.id,slideId:slide.id}}
+ if((isPostProgramSystemItem(current)||isPostProgramEventsItem(current))&&state.postProgramPendingTarget){const pending=state.postProgramPendingTarget,target=(automatic?.items??state.items).find(item=>item.id===pending.itemId&&item.sectionId==='post'&&isLoopCandidateAvailable(item));if(target?.slides.some(slide=>slide.id===pending.slideId&&slide.enabled))return pending}
  if(automatic){
   const scheduled=scheduledServiceTarget(state,automatic.atMs);
   if(scheduled)return scheduled;
@@ -414,11 +417,14 @@ selectServiceItems:(ids,primary)=>set(state=>{const selectedServiceItemIds=[...n
     // independent output controls and remain available during this minimum take.
     // The automatic room notice cannot be skipped, in the test mode either.
     // Going back (to the pre-service, warm-up or service sections) is always allowed; the notice starts again from the beginning when it returns.
-    if(state.onAir&&isPostProgramSystemItem(state.items.find(item=>item.id===state.liveItemId))&&now<(state.liveProtectedUntilMs??0)&&target.sectionId==='post')return state;
+    const liveNow=state.items.find(item=>item.id===state.liveItemId);
+    if(state.onAir&&(isPostProgramSystemItem(liveNow)||isPostProgramEventsItem(liveNow))&&now<(state.liveProtectedUntilMs??0)&&target.sectionId==='post')return state;
     let workingItems=state.items,pending=state.postProgramPendingTarget;const requested=state.items.find(item=>item.id===liveItemId),previous=state.items.find(item=>item.id===state.liveItemId);
     if(state.onAir&&!state.testPostProgramScenario&&requested?.sectionId==='post'&&previous?.sectionId!=='post'){workingItems=state.items.some(isPostProgramSystemItem)?state.items:ensurePostProgramSystemSlide(state.items);const gate=workingItems.find(isPostProgramSystemItem);if(gate){if(!isPostProgramSystemItem(requested))pending={itemId:liveItemId,slideId:liveSlideId};liveItemId=gate.id;liveSlideId=gate.slides[0].id}}
     const finalSameTake=state.liveItemId===liveItemId&&state.liveSlideId===liveSlideId;
-    if(!isPostProgramSystemItem(workingItems.find(item=>item.id===liveItemId)))pending=undefined;
+    const takenItem=workingItems.find(item=>item.id===liveItemId);
+    // The chosen post target survives the notice and the fixed „Veranstaltungen“ pass that follows it.
+    if(!isPostProgramSystemItem(takenItem)&&!(isPostProgramEventsItem(takenItem)&&isPostProgramSystemItem(previous)))pending=undefined;
     const sectionId=workingItems.find(item=>item.id===liveItemId)?.sectionId;
     const previousSection=state.items.find(item=>item.id===state.liveItemId)?.sectionId;
     const serviceAt=state.serviceSession?.plannedAtMs??state.serviceSession?.scheduledAtMs??new Date(state.date+'T'+state.serviceTime.padStart(5,'0')+':00').getTime();
@@ -428,7 +434,7 @@ selectServiceItems:(ids,primary)=>set(state=>{const selectedServiceItemIds=[...n
     const deferred=!automatic&&state.onAir&&(returnedToPre?Number.isFinite(serviceAt)&&now>=serviceAt:!state.serviceSession?.started&&sectionId==='pre'&&(previousSection==='warmup'||previousSection==='service'||previous?.type==='countdown'||previous?.type==='loopCountdown')&&Number.isFinite(serviceAt)&&now>=serviceAt);
     const serviceSession=returnedToPre?{...state.serviceSession,started:false,startedAtMs:undefined,deferred,delayEpoch:(state.serviceSession?.delayEpoch??0)+1,countdownComplete:false}:deferred?{...state.serviceSession,deferred:true}:state.onAir&&sectionId==='warmup'&&previousSection!=='warmup'&&state.serviceSession?.countdownComplete?{...state.serviceSession,countdownComplete:false}:state.serviceSession;
     const liveLoopRound=sectionId==='pre'||sectionId==='post'?loopRound??(sectionId===previousSection?state.liveLoopRound??1:loopRoundInterval(workingItems.find(item=>item.id===liveItemId)!)):undefined;
-    return {serviceSession,postProgramPendingTarget:pending,...(workingItems!==state.items?{items:workingItems}:{}),liveItemId,liveSlideId,liveLoopRound,liveTransitionRevision:(state.liveTransitionRevision??0)+1,liveRevealStep:0,liveTakenAtMs:now+100,liveTimerPausedSlideId:undefined,liveProtectedUntilMs:finalSameTake?state.liveProtectedUntilMs:state.onAir&&!state.testPostProgramScenario&&isPostProgramSystemItem(workingItems.find(item=>item.id===liveItemId))?now+60100:undefined};
+    return {serviceSession,postProgramPendingTarget:pending,...(workingItems!==state.items?{items:workingItems}:{}),liveItemId,liveSlideId,liveLoopRound,liveTransitionRevision:(state.liveTransitionRevision??0)+1,liveRevealStep:0,liveTakenAtMs:now+100,liveTimerPausedSlideId:undefined,liveProtectedUntilMs:finalSameTake?state.liveProtectedUntilMs:state.onAir&&!state.testPostProgramScenario&&isPostProgramSystemItem(workingItems.find(item=>item.id===liveItemId))?now+60100:state.onAir&&isPostProgramEventsItem(workingItems.find(item=>item.id===liveItemId))?now+Math.max(1,saalscreenPages())*SAALSCREEN_PAGE_MS+100:undefined};
   }),setLiveTimerPaused:liveTimerPausedSlideId=>set({liveTimerPausedSlideId}),
   nextLive:()=>{
     if(interceptPowerPointNavigation('next'))return;

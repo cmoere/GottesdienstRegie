@@ -35,3 +35,14 @@ it('offers nine fixed layouts, each with editable title and text',()=>{
   expect(slide.background,layout).toMatch(/^#/);
  }
 });
+
+import {insertDraftItemResult} from './draftInsertion';
+it('cleans edited text instead of rejecting it and names the reason when insertion is impossible',()=>{
+ usePresentation.getState().newDocument('Test');const state=usePresentation.getState();
+ const item=buildDraftItem('Hoffnung',[{title:'Hoffnung <3',body:'Gott ist treu -> heute\\tund morgen.'}],'service','light');
+ item.slides[0].body+='\u0007';
+ expect(insertDraftItemResult(item,state.presentationId,'service')).toBe('ok');
+ const empty=buildDraftItem('Hoffnung',[{title:'Titel',body:'Text'}],'service','light');empty.slides[0].body='  ';
+ expect(insertDraftItemResult(empty,state.presentationId,'service')).toBe('empty');
+ expect(insertDraftItemResult(item,'andere','service')).toBe('presentation');
+});

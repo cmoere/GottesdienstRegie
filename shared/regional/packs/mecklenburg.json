@@ -3764,7 +3764,11 @@
     "v9966_70dcb41ba4ac": "Weitere Servicezeit {value1}",
     "v9966_b367c070c857": "Weitere Zeit hinzufügen",
     "v9969_d425d5e9adeb": "Zeilen wie beim Saalscreen, nur eine Seite ohne Seitenwechsel: Veranstaltungen in diesem Raum in den nächsten 120 Minuten oder seit höchstens 15 Minuten begonnen; entfallene und bald endende nie.",
-    "v9969_e2611c6fb0ed": "Zurückschalten geht jederzeit, Weiterschalten erst nach einer Minute. Kommt die Folie wieder, beginnt die Minute von vorn."
+    "v9969_e2611c6fb0ed": "Zurückschalten geht jederzeit, Weiterschalten erst nach einer Minute. Kommt die Folie wieder, beginnt die Minute von vorn.",
+    "v9970_0e82f6bc0f70": "Jede Folie braucht einen Titel und einen Text. Bitte leere Felder ausfüllen.",
+    "v9970_ac7bf7127944": "Inzwischen ist eine andere Präsentation geöffnet. Bitte den Entwurf dort erneut erstellen.",
+    "v9970_873e7100832a": "Die Folien konnten an dieser Stelle nicht eingefügt werden. Bitte im Ablauf einen Bereich im Gottesdienst auswählen.",
+    "v9970_bac653361f81": "Bitte oben ein Thema eingeben."
   },
   "native": {
     "updateAvailableTitle": "Niege Verschoon tau krigen",

@@ -36,7 +36,7 @@ function latestDay(event:Record<string,unknown>){
  * their groups (base event for the Lord's Supper rhythm and row colours). Old history stays out
  * so the slide data sent to the outputs stays small.
  */
-export function buildSaalscreenData(snapshot:{events:unknown[];rooms:unknown},extra:Extras=extras,now=AppClock.now()):SaalscreenData{
+export function buildSaalscreenData(snapshot:{events:unknown[];rooms:unknown;announcements?:unknown[]},extra:Extras=extras,now=AppClock.now()):SaalscreenData{
  const records=snapshot.events.filter((event):event is Record<string,unknown>=>Boolean(event)&&typeof event==='object');
  const yesterday=dayKey(new Date(now.getTime()-86_400_000));
  const upcoming=records.filter(event=>latestDay(event)>=yesterday);
@@ -45,11 +45,13 @@ export function buildSaalscreenData(snapshot:{events:unknown[];rooms:unknown},ex
  const rooms:Record<string,unknown>={};
  if(Array.isArray(snapshot.rooms))for(const room of snapshot.rooms){const value=room as Record<string,unknown>;const id=text(value?.roomId);if(id)rooms[id]=value}
  else if(snapshot.rooms&&typeof snapshot.rooms==='object')Object.assign(rooms,snapshot.rooms);
- return{events,rooms,settings:extra.settings,holiday:extra.holiday};
+ // Message lines: only records that ask for the banner travel to the outputs.
+ const messages=(Array.isArray((snapshot as {announcements?:unknown[]}).announcements)?(snapshot as {announcements:unknown[]}).announcements:[]).filter((message):message is Record<string,unknown>=>Boolean(message)&&typeof message==='object'&&[true,1,'true','1','yes','ja'].includes((message as Record<string,unknown>).showMeldungBanner as never));
+ return{events,rooms,settings:extra.settings,holiday:extra.holiday,messages};
 }
 export function currentSaalscreenData(){return buildSaalscreenData(getCommunityRuntimeSnapshot())}
 export function readSaalscreenData(value:unknown):SaalscreenData|null{
- try{const data=typeof value==='string'?JSON.parse(value):value;if(!data||typeof data!=='object'||!Array.isArray(data.events))return null;return{events:data.events,rooms:data.rooms&&typeof data.rooms==='object'?data.rooms:{},settings:data.settings??null,holiday:data.holiday??null}}catch{return null}
+ try{const data=typeof value==='string'?JSON.parse(value):value;if(!data||typeof data!=='object'||!Array.isArray(data.events))return null;return{events:data.events,rooms:data.rooms&&typeof data.rooms==='object'?data.rooms:{},settings:data.settings??null,holiday:data.holiday??null,messages:Array.isArray(data.messages)?data.messages:[]}}catch{return null}
 }
 
 type NoticeRow={id:string;title:string;start:string;end?:string;room:string;status?:string;plannedStart?:string;plannedEnd?:string;plannedRoom?:string;cancelled?:boolean;reason?:string};

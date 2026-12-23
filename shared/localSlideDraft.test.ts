@@ -83,3 +83,12 @@ describe('strict retry prompt',()=>{
   expect(system.content).toContain('"slides"');expect(system.content).toContain('Write 3 short German presentation slides');expect(system.content).not.toContain('kind is one of');
  });
 });
+
+import {polishSlideDraft} from './localSlideDraft';
+it('polishes model output: no markdown, bullets or emojis, German typography, titles without a full stop',()=>{
+ const draft=polishSlideDraft({title:'Folie 2: **Gott bleibt treu.**',body:'- Er hält, was er verspricht 🙏\n* Auch heute ...\n\n1. Er sagt: "Fürchte dich nicht"'});
+ expect(draft.title).toBe('Gott bleibt treu');
+ expect(draft.body).toBe('Er hält, was er verspricht\nAuch heute …\nEr sagt: „Fürchte dich nicht“');
+ const scripture=polishSlideDraft({title:'Psalm 23',body:'Der HERR ist mein Hirte...',kind:'scripture'});
+ expect(scripture.body).toBe('Der HERR ist mein Hirte...');
+});

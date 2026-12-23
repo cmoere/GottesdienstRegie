@@ -557,7 +557,7 @@ function RenderElement({
 function EventLoopElement({style,properties,live=false,staticPreview=false}:{style:CSSProperties;properties:Record<string,string|number|boolean>;live?:boolean;staticPreview?:boolean}){
   const [reducedMotion,setReducedMotion]=useState(()=>window.matchMedia?.("(prefers-reduced-motion: reduce)").matches??false);
   useEffect(()=>{const query=window.matchMedia?.("(prefers-reduced-motion: reduce)");const update=()=>setReducedMotion(query?.matches??false);query?.addEventListener("change",update);return()=>query?.removeEventListener("change",update)},[]);
-  if((properties.loopType==='event'||properties.loopType==='nextEvents')&&normalizeEventSlideSettings(properties).design==='table')return <div className="slide-renderer-element loop-surface event-loop-surface event-design-saalscreen" style={{...style,background:'#ffffff',color:'#000000',overflow:'hidden'}}><SaalscreenSlide properties={properties} live={live} staticPreview={staticPreview} reduced={reducedMotion}/></div>;
+  if((properties.loopType==='event'||properties.loopType==='nextEvents')&&normalizeEventSlideSettings(properties).design==='table')return <div className="slide-renderer-element loop-surface event-loop-surface event-design-saalscreen" style={{...style,background:'#ffffff',color:'#000000',overflow:'hidden'}}><SaalscreenSlide properties={properties} live={live} staticPreview={staticPreview} reduced={reducedMotion} /></div>;
   return <EventListLoopElement style={style} properties={properties} live={live}/>;
 }
 

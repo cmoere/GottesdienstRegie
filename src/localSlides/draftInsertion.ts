@@ -1,6 +1,6 @@
 import {createServiceItem,usePresentation,type ServiceItem,type SlideElement} from '../store';
 import {usePreferences} from '../preferences';
-import {parseSlideDraft,type SlideDraft} from '../../shared/localSlideDraft';
+import {type SlideDraft} from '../../shared/localSlideDraft';
 import {designDraft} from './draftDesign';
 export type DraftLayout='light'|'dark'|'accent'|'ai'|'centered'|'sidebar'|'quote'|'band'|'minimal'|'split';
 /** Fixed layouts besides the AI design (labels in the dialog). */
@@ -44,9 +44,21 @@ export function buildDraftItem(topic:string,drafts:SlideDraft[],sectionId:string
  item.slides=item.slides.map((slide,index)=>({...slide,timing:{...slide.timing,durationSeconds:estimateDraftSeconds(checked[index]??slide)}}));
  return item;
 }
-export function insertDraftItem(item:ServiceItem,presentationId:string,sectionId:string,afterId?:string){
+export type DraftInsertResult='ok'|'empty'|'presentation'|'section';
+const CONTROL=/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g;
+/**
+ * Inserts the accepted drafts. Text the operator edited is cleaned (control characters) instead of being
+ * rejected by the strict model-output parser; a section that cannot take content falls back to the service.
+ */
+export function insertDraftItemResult(item:ServiceItem,presentationId:string,sectionId:string,afterId?:string):DraftInsertResult{
+ const slides=item.slides.map(slide=>({...slide,title:String(slide.title??'').replace(CONTROL,'').trim().slice(0,180),body:String(slide.body??'').replace(CONTROL,'').trim()}));
  // Every slide needs its own title and text (edited fields may be empty in the preview, but not on insertion).
- if(item.slides.some(slide=>!slide.title.trim()||!slide.body.trim()))return false;
- try{parseSlideDraft(JSON.stringify({slides:item.slides.map(slide=>({title:slide.title,body:slide.body}))}),item.slides.length)}catch{return false}
- return usePresentation.getState().insertDraftContent(item,presentationId,sectionId,afterId);
+ if(!slides.length||slides.some(slide=>!slide.title||!slide.body))return 'empty';
+ const store=usePresentation.getState();if(store.presentationId!==presentationId)return 'presentation';
+ const clean={...item,slides};
+ if(store.insertDraftContent(clean,presentationId,sectionId,afterId))return 'ok';
+ // A loop section (pre/post) cannot take content slides: they go to the service section instead.
+ if(sectionId!=='service'&&store.sections.some(section=>section.id===sectionId)&&usePresentation.getState().insertDraftContent(clean,presentationId,'service'))return 'ok';
+ return 'section';
 }
+export function insertDraftItem(item:ServiceItem,presentationId:string,sectionId:string,afterId?:string){return insertDraftItemResult(item,presentationId,sectionId,afterId)==='ok'}

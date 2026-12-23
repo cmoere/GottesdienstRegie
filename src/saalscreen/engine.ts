@@ -10,11 +10,11 @@
  * Data (veranstaltungen, rooms, settings, feiertage) comes from GottesdienstRegie via update().
  * `new Date()` / `Date.now()` use the app clock (AppClock) so simulations work.
  */
-export type SaalscreenData={events:unknown[];rooms:Record<string,unknown>;settings?:Record<string,unknown>|null;holiday?:{key:string;name?:string;localName?:string}|null};
+export type SaalscreenData={events:unknown[];rooms:Record<string,unknown>;settings?:Record<string,unknown>|null;holiday?:{key:string;name?:string;localName?:string}|null;messages?:unknown[]};
 /** One event judged with the Saalscreen rules (effective times with delays, cancellation, replacement location, reasons). */
 export type SaalscreenEventFacts={eventKey:string;title:string;start:Date;end:Date;plannedStart:Date;plannedEnd:Date;cancelled:boolean;delayed:boolean;roomId:string;room:string;plannedRoomId:string;plannedRoom:string;roomChanged:boolean;reason:string;timeLabel:string};
 export type SaalscreenEngine={update(data:SaalscreenData):void;relayout():void;pages():number;pageTitles():string[][];facts():SaalscreenEventFacts[];load(data:SaalscreenData):void;destroy():void};
-export function createSaalscreenEngine(window:Window,options:{now:()=>number;startedAtMs:number;static?:boolean;reduced?:boolean;onlyToday?:boolean;singlePage?:boolean;onPages?:(pages:number)=>void}):SaalscreenEngine{
+export function createSaalscreenEngine(window:Window,options:{now:()=>number;startedAtMs:number;static?:boolean;reduced?:boolean;onlyToday?:boolean;singlePage?:boolean;banner?:boolean;onPages?:(pages:number)=>void}):SaalscreenEngine{
 const document=window.document;
 const __RealDate=globalThis.Date;
 class Date extends __RealDate{constructor(...args){if(args.length===0)super(options.now());else super(...args)}static now(){return options.now()}}
@@ -28,7 +28,7 @@ const clearInterval=id=>{__host_window.clearInterval(id);__intervals.delete(id)}
 const requestAnimationFrame=fn=>__host_window.requestAnimationFrame(fn);
 const console={log(){},warn(){},error(){}};
 const eventsMap={};
-const __host={static:Boolean(options.static),reduced:Boolean(options.reduced),holiday:null};
+const __host={static:Boolean(options.static),reduced:Boolean(options.reduced),holiday:null,banner:Boolean(options.banner)};
 function __pageSlot(){
   const period=PAGE_DURATION_SECONDS*1000,start=Number.isFinite(options.startedAtMs)?options.startedAtMs:0;
   const slot=Math.max(0,Math.floor((Date.now()-start)/period));
@@ -1542,6 +1542,501 @@ function isPrivateVisibility(ev){
 
 function isVisibleForScreen(ev){
   return !isPrivateVisibility(ev);
+}
+
+
+// 0c) Meldungsbanner – only on the "Veranstaltungen" slide (GottesdienstRegie option banner:true)
+//////////////////////////////
+// 0c) Meldungsfilter / Saalscreen-Banner
+//////////////////////////////
+
+function parseMessageDate(value, mode = "start"){
+  const raw = String(value || "").trim();
+
+  if(!raw) return null;
+
+  if(raw === "Bis auf Weiteres"){
+    return mode === "end" ? new Date(8640000000000000) : null;
+  }
+
+  if(/^\d{4}-\d{2}-\d{2}$/.test(raw)){
+    return new Date(
+      `${raw}T${mode === "end" ? "23:59:59" : "00:00:00"}`
+    );
+  }
+
+  return new Date(raw);
+}
+
+function isNowInMessageValidity(message, now = new Date()){
+  const start = parseMessageDate(message.giltAb, "start");
+  const end = parseMessageDate(message.giltBis, "end");
+
+  if(start && !isNaN(start) && now < start) return false;
+  if(end && !isNaN(end) && now > end) return false;
+
+  return true;
+}
+
+function bannerUsesShowFrom(message){
+  return !!(
+    message.bannerUseShowFrom ||
+    message.bannerUseZeigenAb ||
+    message.zeigenAbChannels?.meldungsscreenBanner
+  );
+}
+
+function isBannerShowFromReached(message, now = new Date()){
+  if(!bannerUsesShowFrom(message)) return true;
+
+  const showFrom = parseMessageDate(message.showFrom, "start");
+
+  if(!showFrom || isNaN(showFrom)) return true;
+
+  return now >= showFrom;
+}
+
+function isPublicStatus(message){
+  const status = String(message.status || "").trim().toLowerCase();
+
+  return (
+    status === "öffentlich" ||
+    status === "öffentlich" ||
+    status === "oeffentlich" ||
+    status === "public"
+  );
+}
+
+function isMessageTrashed(message){
+  if(!message) return false;
+
+  return (
+    message.trash === true ||
+    message.papierkorb === true ||
+    message.Papierkorb === true ||
+    message.deleted === true ||
+    message.geloescht === true ||
+    message["gelöscht"] === true
+  );
+}
+
+// v202: Erlaubte Iconify-Icons aus Meldungen in Saalscreen-Bannern anzeigen.
+function pgbSafeIconifyBannerUrlV202(src){
+  const value=String(src||"").trim();
+  return /^https:\/\/api\.iconify\.design\/[a-z0-9-]{1,55}\/[a-z0-9-]{1,100}\.svg\?height=24$/.test(value)
+    ? value : "";
+}
+
+function pgbBannerRichInlineV202(raw){
+  const tpl=document.createElement("template");
+  tpl.innerHTML=String(raw||"");
+  const blocked=new Set(["SCRIPT","STYLE","IFRAME","OBJECT","EMBED","SVG","MATH","TEMPLATE","FORM","META","LINK"]);
+  const parts=[];
+  function visit(node){
+    if(node.nodeType===3){parts.push(escapeHtml(node.textContent||""));return;}
+    if(node.nodeType!==1)return;
+    const tag=node.tagName;
+    if(blocked.has(tag))return;
+    if(tag==="IMG"){
+      const url=pgbSafeIconifyBannerUrlV202(node.getAttribute("src"));
+      if(url)parts.push(`<img class="pgb-banner-icon" src="${escapeHtml(url)}" width="24" height="24" alt="Icon" referrerpolicy="no-referrer">`);
+      return;
+    }
+    if(tag==="BR" || ["P","DIV","LI"].includes(tag))parts.push(" ");
+    Array.from(node.childNodes).forEach(visit);
+    if(["P","DIV","LI"].includes(tag))parts.push(" ");
+  }
+  Array.from(tpl.content.childNodes).forEach(visit);
+  return parts.join("").replace(/[ \t\r\n]{2,}/g," ").trim();
+}
+
+function pgbMeldungBannerHtmlV202(message){
+  if(!message || typeof message!=="object")return "";
+  const title=stripHtmlToText(message.titel || message.title || "");
+  const rawDesc=String(message.beschreibung || message.descriptionHtml || message.description || "");
+  const desc=pgbBannerRichInlineV202(rawDesc);
+  const mode=String(message.bannerTextMode||"").trim().toLowerCase().replace(/[\s-]+/g,"_");
+  const saved=String(message.textBanner||"");
+  const manual=String(message.textBannerManual||"");
+  if(["title","titel","only_title","nur_titel","ohne_beschreibung"].includes(mode))return escapeHtml(title);
+  if(["title_description","titel_beschreibung","mit_beschreibung","title_and_description"].includes(mode))
+    return title ? escapeHtml(title)+(desc ? " – "+desc : "") : desc;
+  if(["description","beschreibung","only_description","nur_beschreibung"].includes(mode))return desc || escapeHtml(title);
+  if(["manual","manuell"].includes(mode))return pgbBannerRichInlineV202(manual||saved||title);
+  if(manual)return pgbBannerRichInlineV202(manual);
+  if(saved){
+    // Falls ein alter automatisch gespeicherter Bannertext der Beschreibung entspricht,
+    // die Icons aus der originalen Rich-Text-Beschreibung verwenden.
+    return stripHtmlToText(saved)===stripHtmlToText(rawDesc) && desc
+      ? desc : pgbBannerRichInlineV202(saved);
+  }
+  return desc || escapeHtml(title);
+}
+
+function pgbEnsureBannerIconStylesV202(){
+  if(document.getElementById("pgb-banner-icon-styles-v202"))return;
+  const style=document.createElement("style");
+  style.id="pgb-banner-icon-styles-v202";
+  style.textContent=`
+    .meldung-banner-message__content img.pgb-banner-icon{
+      width:1.15em!important;height:1.15em!important;display:inline-block!important;
+      vertical-align:-.2em!important;margin:0 .1em!important;
+      object-fit:contain!important;max-width:none!important;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+/* v200: Jede Meldung bestimmt ihre Banner-Inhalte selbst. */
+function getMeldungBannerText(message){
+  if(!message || typeof message !== "object") return "";
+  const title = stripHtmlToText(message.titel || "");
+  const description = stripHtmlToText(message.beschreibung || "");
+  const mode = String(message.bannerTextMode || "").trim().toLowerCase().replace(/[\s-]+/g, "_");
+  const saved = stripHtmlToText(message.textBanner || "");
+  const manual = stripHtmlToText(message.textBannerManual || "");
+
+  // Explizite Auswahl hat Vorrang vor alten, bereits gespeicherten Bannertexten.
+  // Eine andere Meldung kann gleichzeitig eine andere Auswahl nutzen.
+  if(["title", "titel", "only_title", "nur_titel", "ohne_beschreibung"].includes(mode)){
+    return title;
+  }
+  if(["title_description", "titel_beschreibung", "mit_beschreibung", "title_and_description"].includes(mode)){
+    if(!title) return description;
+    return description ? title + " – " + description : title;
+  }
+  if(["description", "beschreibung", "only_description", "nur_beschreibung"].includes(mode)){
+    return description || title;
+  }
+  if(["manual", "manuell"].includes(mode)){
+    return manual || saved || title;
+  }
+
+  // Abwärtskompatibilität für Meldungen ohne gespeicherten Modus.
+  if(manual) return manual;
+  if(saved) return saved;
+  return description || title;
+}
+
+function shouldShowOnMeldungBanner(message, now = new Date()){
+  if(!message) return false;
+
+  if(IS_SAALSCREEN && !screenAnnouncementsEnabled) return false;
+  if(isMessageTrashed(message)) return false;
+  if(!isPublicStatus(message)) return false;
+  if(!hasFlag(message.showMeldungBanner)) return false;
+  if(!isNowInMessageValidity(message, now)) return false;
+  if(!isBannerShowFromReached(message, now)) return false;
+
+  return getMeldungBannerText(message).length > 0;
+}
+
+function getSortedBannerMessages(messages){
+  const now = new Date();
+
+  return messages
+    .filter(message => shouldShowOnMeldungBanner(message, now))
+    .sort((a, b) => {
+      const prioA = Number(a.priority || 0);
+      const prioB = Number(b.priority || 0);
+
+      if(prioA !== prioB) return prioB - prioA;
+
+      const startA = parseMessageDate(a.giltAb, "start")?.getTime() || 0;
+      const startB = parseMessageDate(b.giltAb, "start")?.getTime() || 0;
+
+      return startB - startA;
+    });
+}
+
+function ensureMeldungBannerMarqueeStyles(){
+  let style = document.getElementById("meldung-banner-marquee-js-style");
+
+  if(!style){
+    style = document.createElement("style");
+    style.id = "meldung-banner-marquee-js-style";
+    document.head.appendChild(style);
+  }
+
+  style.textContent = `
+    .meldung-banner-footer.is-marquee .meldung-banner-footer__text{
+      overflow:hidden !important;
+      text-overflow:clip !important;
+      display:flex !important;
+      align-items:center !important;
+    }
+
+    .meldung-banner-footer.is-marquee .meldung-banner-footer__text > .meldung-banner-marquee-track{
+      display:inline-flex !important;
+      align-items:center !important;
+      width:max-content !important;
+      max-width:none !important;
+      margin-left:50% !important;
+      padding-left:0 !important;
+      white-space:nowrap !important;
+      will-change:transform;
+      animation:meldungBannerLoopStable var(--meldung-banner-duration, 90s) linear infinite !important;
+      line-height:1.08 !important;
+      padding-top:0 !important;
+      padding-bottom:0 !important;
+    }
+
+    .meldung-banner-marquee-item{
+      flex:0 0 auto;
+      display:inline-flex;
+      align-items:center;
+      white-space:nowrap;
+      line-height:1.08 !important;
+      padding-top:0 !important;
+      padding-bottom:0 !important;
+    }
+
+    .meldung-banner-marquee-gap{
+      flex:0 0 auto;
+      width:var(--meldung-banner-gap, 14rem);
+    }
+    /* Übergang zum nächsten Durchlauf: Pause gleichmäßig vor/nach dem Punkt. */
+    .meldung-banner-marquee-gap--half{
+      width:var(--meldung-banner-half-gap, 7rem);
+    }
+
+    .meldung-banner-message{
+      flex:0 0 auto;
+      display:inline-flex;
+      align-items:center;
+      white-space:nowrap;
+    }
+
+    /* Nur die Schrift horizontal verdichten, nicht die Zeilenhöhe. */
+    .meldung-banner-message__content{
+      display:inline-block;
+      flex:0 0 auto;
+      width:max-content;
+      white-space:nowrap;
+      transform-origin:left center;
+    }
+
+    .meldung-banner-separator{
+      flex:0 0 auto;
+      display:inline-flex;
+      align-items:center;
+      margin:0 var(--meldung-banner-separator-gap, 3.5em);
+    }
+
+    @keyframes meldungBannerLoopStable{
+      from{ transform:translateX(0); }
+      to{ transform:translateX(-50%); }
+    }
+  `;
+}
+
+/*
+ * v76: Sehr lange Meldungslaufbänder horizontal komprimieren.
+ * Für jede Meldung wird die tatsächlich sichtbare Breite reduziert,
+ * damit keine unsichtbaren Lücken entstehen. Der Laufband-Track und
+ * seine nahtlose Animation bleiben unverändert.
+ */
+function squeezeMeldungBannerText(textEl, charCount, messageCount){
+  const sample = textEl.querySelector(".meldung-banner-marquee-item");
+  if(!sample) return;
+
+  const labels = Array.from(sample.querySelectorAll(".meldung-banner-message__content"));
+  const separators = Array.from(sample.querySelectorAll(".meldung-banner-separator"));
+  if(!labels.length) return;
+
+  // scrollWidth berücksichtigt die untransformierte Textbreite.
+  const naturalTextWidth = labels.reduce((sum, el) => sum + el.scrollWidth, 0);
+  const separatorsWidth = separators.reduce((sum, el) => sum + el.getBoundingClientRect().width, 0);
+  const naturalCycleWidth = naturalTextWidth + separatorsWidth;
+  const availableWidth = Math.max(320, textEl.clientWidth);
+
+  // Erst bei größerem Textumfang sichtbar verdichten, maximal um 25 %.
+  const amountFactor = 1
+    - Math.max(0, Number(charCount) - 130) * 0.00085
+    - Math.max(0, Number(messageCount) - 3) * 0.015;
+  const widthFactor = naturalCycleWidth > 0
+    ? (availableWidth * 1.55) / naturalCycleWidth
+    : 1;
+  const factor = Math.max(0.75, Math.min(1, amountFactor, widthFactor));
+
+  textEl.querySelectorAll(".meldung-banner-message").forEach(message => {
+    const label = message.querySelector(".meldung-banner-message__content");
+    if(!label) return;
+
+    // Auch den Platzbedarf reduzieren; scaleX() allein lässt Lücken.
+    if(factor < 0.995){
+      message.style.width = `${Math.ceil(label.scrollWidth * factor)}px`;
+      label.style.transform = `scaleX(${factor.toFixed(3)})`;
+    }else{
+      message.style.removeProperty("width");
+      label.style.removeProperty("transform");
+    }
+  });
+}
+
+let meldungBannerSqueezeResizeBound = false;
+function bindMeldungBannerSqueezeResize(){
+  if(meldungBannerSqueezeResizeBound) return;
+  meldungBannerSqueezeResizeBound = true;
+
+  window.addEventListener("resize", () => {
+    for(const [bannerId, textId] of [["meldung-banner-footer","meldung-banner-footer-text"],["meldung-banner-extra","meldung-banner-extra-text"]]){
+      const banner = document.getElementById(bannerId);
+      const textEl = document.getElementById(textId);
+      if(!banner?.classList.contains("is-marquee") || !textEl) continue;
+      squeezeMeldungBannerText(textEl, Number(textEl.dataset.meldungCharCount || 0), Number(textEl.dataset.meldungCount || 0));
+    }
+  });
+}
+
+function renderMeldungBanner(messages, bannerId = "meldung-banner-footer", textId = "meldung-banner-footer-text", extraLine = false){
+  const banner = document.getElementById(bannerId);
+  const textEl = document.getElementById(textId);
+
+  if(!banner || !textEl) return;
+
+  const list = Array.isArray(messages) ? messages : [];
+
+  const entries=list.map(message=>({
+    text:stripHtmlToText(getMeldungBannerText(message)),
+    html:pgbMeldungBannerHtmlV202(message)
+  })).filter(item=>item.text || /<img\b/i.test(item.html));
+  const texts=entries.map(item=>item.text);
+
+  if(!entries.length){
+    if(banner.dataset.bannerKey === "__hidden__") return;
+
+    banner.dataset.bannerKey = "__hidden__";
+    banner.hidden = true;
+    textEl.textContent = "";
+    textEl.style.removeProperty("--meldung-banner-duration");
+    textEl.style.removeProperty("--meldung-banner-gap");
+    textEl.style.removeProperty("--meldung-banner-half-gap");
+    textEl.style.removeProperty("--meldung-banner-separator-gap");
+    delete textEl.dataset.meldungCharCount;
+    delete textEl.dataset.meldungCount;
+    banner.classList.remove("is-marquee");
+    return;
+  }
+
+  banner.hidden = false;
+
+  pgbEnsureBannerIconStylesV202();
+  const plainText = texts.join("    ++    ");
+
+  const messagesHTML = entries
+    .map(item =>
+      `<span class="meldung-banner-message"><span class="meldung-banner-message__content">${item.html}</span></span>`
+    )
+    .join(
+      '<span class="meldung-banner-separator" aria-hidden="true">++</span>'
+    );
+  /* GottesdienstRegie: the extra line also runs for several messages; a single short one stays static. */
+  const useMarquee = plainText.length > 70 || (extraLine && entries.length > 1);
+
+  const durationSeconds = Math.min(
+    160,
+    Math.max(80, Math.ceil(plainText.length / 1.25))
+  );
+
+  const gap = "14rem";
+  const halfGap = "7rem";
+  const separatorGap = plainText.length > 220 ? "2.3em" : "3.5em";
+
+  textEl.style.setProperty(
+    "--meldung-banner-separator-gap",
+    separatorGap
+  );
+
+  const bannerKey = JSON.stringify({
+    text: plainText,
+    richHtml: entries.map(item=>item.html),
+    marquee: useMarquee,
+    duration: durationSeconds,
+    gap,
+    separatorGap
+  });
+
+  if(banner.dataset.bannerKey === bannerKey) return;
+
+  banner.dataset.bannerKey = bannerKey;
+  banner.classList.toggle("is-marquee", useMarquee);
+
+  if(useMarquee){
+    ensureMeldungBannerMarqueeStyles();
+    bindMeldungBannerSqueezeResize();
+    textEl.dataset.meldungCharCount = String(plainText.length);
+    textEl.dataset.meldungCount = String(texts.length);
+
+    textEl.style.setProperty(
+      "--meldung-banner-duration",
+      `${durationSeconds}s`
+    );
+    textEl.style.setProperty("--meldung-banner-gap", gap);
+    textEl.style.setProperty("--meldung-banner-half-gap", halfGap);
+
+    const oneItem = `
+      <span class="meldung-banner-marquee-item">${messagesHTML}</span>
+      <span class="meldung-banner-marquee-gap meldung-banner-marquee-gap--half" aria-hidden="true"></span>
+      <span class="meldung-banner-separator" aria-hidden="true">++</span>
+      <span class="meldung-banner-marquee-gap meldung-banner-marquee-gap--half" aria-hidden="true"></span>
+    `;
+
+    textEl.innerHTML = `
+      <span class="meldung-banner-marquee-track">
+        ${oneItem}
+        ${oneItem}
+        ${oneItem}
+        ${oneItem}
+      </span>
+    `;
+
+    // Die Komprimierung wird anhand der realen Schriftbreite berechnet.
+    const applySqueeze = () => {
+      if(banner.dataset.bannerKey !== bannerKey) return;
+      squeezeMeldungBannerText(textEl, plainText.length, texts.length);
+    };
+    applySqueeze();
+    if(document.fonts?.ready) document.fonts.ready.then(applySqueeze);
+  }else{
+    textEl.style.removeProperty("--meldung-banner-duration");
+    textEl.style.removeProperty("--meldung-banner-gap");
+
+    textEl.innerHTML = messagesHTML;
+  }
+}
+
+let allMeldungenForBanner = [];
+
+/* GottesdienstRegie: two lines. Messages with bannerExtraLine:true appear only in the extra line above the regular
+   banner, in the order they were queued (bannerExtraLineQueuedAt, new ones at the end); empty lines are hidden. */
+function __queuedAt(message){
+  const raw = message?.bannerExtraLineQueuedAt;
+  const value = typeof raw === "number" ? raw : Date.parse(String(raw || ""));
+  return Number.isFinite(value) ? value : Number.MAX_SAFE_INTEGER;
+}
+function updateMeldungBanner(){
+  if(!__host.banner) return;
+  const visible = getSortedBannerMessages(allMeldungenForBanner);
+  const extra = visible.filter(message => hasFlag(message.bannerExtraLine))
+    .map((message, index) => ({ message, index }))
+    .sort((a, b) => (__queuedAt(a.message) - __queuedAt(b.message)) || (a.index - b.index))
+    .map(entry => entry.message);
+  renderMeldungBanner(visible.filter(message => !hasFlag(message.bannerExtraLine)), "meldung-banner-footer", "meldung-banner-footer-text", false);
+  renderMeldungBanner(extra, "meldung-banner-extra", "meldung-banner-extra-text", true);
+  __layoutBanners();
+}
+/* The event table gives up exactly the room the visible message lines need. */
+let __bannerSpace = -1;
+function __layoutBanners(){
+  const footer = document.querySelector(".footer");
+  const lines = [...document.querySelectorAll(".meldung-banner-footer")].filter(line => !line.hidden);
+  document.body.classList.toggle("footer-banner-active", lines.length > 0);
+  const space = lines.length && footer ? Math.ceil(footer.getBoundingClientRect().height) + 8 : 0;
+  if(space === __bannerSpace) return;
+  __bannerSpace = space;
+  if(mainEl){ if(space) mainEl.style.marginBottom = space + "px"; else mainEl.style.removeProperty("margin-bottom"); }
+  scheduleRender();
 }
 
 
@@ -4169,6 +4664,8 @@ return{
     roomsMap=data?.rooms&&typeof data.rooms==="object"?data.rooms:{};
     applyScreenSettings(data?.settings&&typeof data.settings==="object"?data.settings:{});
     __host.holiday=data?.holiday??null;
+    allMeldungenForBanner=Array.isArray(data?.messages)?data.messages:[];
+    updateMeldungBanner();
     void loadHolidayToday().then(()=>{if(__host.static)render();else scheduleRender()});
   },
   /** Sets the data without drawing (for facts()). */

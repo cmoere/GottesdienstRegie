@@ -15,7 +15,9 @@ it('renders „Veranstaltungen“ as the Saalscreen in a script-free sandboxed f
  expect(frame.getAttribute('sandbox')).toBe('allow-same-origin');
  const doc=frame.contentDocument!;
  expect(doc.querySelector('.events-table thead')!.textContent).toMatch(/Datum.*Uhrzeit.*Veranstaltung.*Ort\/Raum/s);
- expect(doc.querySelector('#meldung-banner-footer,#durchsage-live-icon,.header__ticker,#ad-container')).toBeNull();
+ expect(doc.querySelector('#durchsage-live-icon,.header__ticker,#ad-container')).toBeNull();
+ // messages run in the app's own message band below the slide, never inside it
+ expect((doc.getElementById('meldung-banner-footer') as HTMLElement).hidden).toBe(true);expect((doc.getElementById('meldung-banner-extra') as HTMLElement).hidden).toBe(true);
 });
 it('shows „Nächste Termine“ as the Saalscreen too, but keeps „Heute“ on its own layout',()=>{
  const {container}=render(<SlideRenderer slide={slide('nextEvents')} mode="live"/>);

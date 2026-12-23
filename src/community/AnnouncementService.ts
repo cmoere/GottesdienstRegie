@@ -89,6 +89,15 @@ export class AnnouncementService {
       return [{id:raw.messageId,text,priority:priorities.has(priority)?priority:'normal' as AnnouncementPriority,validFrom:date(truthy(raw.saalscreenUseShowFrom)&&raw.showFrom?raw.showFrom:raw.giltAb)?.toISOString(),validUntil:date(raw.giltBis)?.toISOString()}];
     }).sort((a,b)=>rank[a.priority]-rank[b.priority]||(a.id<b.id?-1:a.id>b.id?1:0));
   }
+  /** Two message lines: bannerExtraLine:true goes only into the extra line above the regular banner, in the order
+   *  of bannerExtraLineQueuedAt (new ones at the end); everything else stays in the regular line. */
+  getBannerLines(records:RawAnnouncement[],now:Date):{regular:PublicBannerAnnouncement[];extra:PublicBannerAnnouncement[]}{
+    const all=this.getBanners(records,now),byId=new Map(records.map(raw=>[raw.messageId,raw]));
+    const queuedAt=(raw:RawAnnouncement|undefined)=>{const value=raw?.bannerExtraLineQueuedAt;const time=typeof value==='number'?value:Date.parse(String(value??''));return Number.isFinite(time)?time:Number.MAX_SAFE_INTEGER};
+    const isExtra=(item:PublicBannerAnnouncement)=>truthy(byId.get(item.id)?.bannerExtraLine);
+    const extra=all.filter(isExtra).map((item,index)=>({item,index})).sort((a,b)=>queuedAt(byId.get(a.item.id))-queuedAt(byId.get(b.item.id))||a.index-b.index).map(entry=>entry.item);
+    return{regular:all.filter(item=>!isExtra(item)),extra};
+  }
   getForPlacement(records:RawAnnouncement[],now=new Date(),placement:AnnouncementPlacement):PublicAnnouncement[]{
     return records.filter(raw=>this.isEligible(raw,now,placement)).map(raw=>this.toPublic(raw)).sort((a,b)=>{
       const rank={urgent:0,important:1,normal:2}; return rank[a.priority]-rank[b.priority]||a.title.localeCompare(b.title,'de');

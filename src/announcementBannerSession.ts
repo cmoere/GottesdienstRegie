@@ -2,7 +2,8 @@ import type {PublicBannerAnnouncement} from './community/AnnouncementService';
 import type {BannerPosition} from './announcementBannerModel';
 import {bannerCycleDurationMs,bannerScrollSpeedPxPerS} from './announcementBannerModel';
 import type {BannerOutputState} from './outputState';
-export const BANNER_SEPARATOR='                ·                ';
+/** „++“ with generous space, also between the last and the first message of the next pass. */
+export const BANNER_SEPARATOR='                ++                ';
 /** Long messages are condensed horizontally (up to 72 %) so more text fits into one pass. */
 export const bannerTextScale=(items:readonly unknown[])=>{
   if(items.length>1)return .72;
@@ -20,6 +21,13 @@ export function bannerTextPages(text:string):string[]{
     const characters=Array.from(word);while(characters.length>38)pages.push(characters.splice(0,38).join(''));page=characters.join('');
   }
   if(page)pages.push(page);return pages.length?pages:[''];
+}
+/** A single message that fits into the line stands still; several messages or a longer text run. */
+export const BANNER_STATIC_MAX_WIDTH=1920-2*1.5*19.2;
+export function bannerIsStatic(state:Pick<BannerOutputState,'items'|'textWidth'>){
+  if(state.items.length!==1)return false;
+  const text=state.items[0].text.trim(),width=Math.max(0,(state.textWidth??Array.from(text).length*24)-(Array.from(BANNER_SEPARATOR).length*12));
+  return width*bannerTextScale(state.items)<=BANNER_STATIC_MAX_WIDTH;
 }
 export function bannerDisplayDuration(state:BannerOutputState):number{
   const text=bannerRibbonText(state.items);

@@ -351,7 +351,7 @@ app.whenReady().then(async() => {
     const base='https://philippusgemeindebie-default-rtdb.europe-west1.firebasedatabase.app/';
     const read=async(path:string)=>{try{const response=await fetch(base+path+'.json',{signal:AbortSignal.timeout(8000),cache:'no-store'});return response.ok?await response.json():undefined}catch{return undefined}};
     const [settings,holiday]=await Promise.all([read('settings'),read('feiertage/NW/'+day)]);
-    const value={settings:settings&&typeof settings==='object'&&!Array.isArray(settings)?{saalEvents:(settings as Record<string,unknown>).saalEvents}:cached?(cached.value as {settings:unknown}).settings:null,holiday:holiday&&typeof holiday==='object'&&((holiday as Record<string,unknown>).name||(holiday as Record<string,unknown>).localName)?{key:day,name:String((holiday as Record<string,unknown>).name??(holiday as Record<string,unknown>).localName).slice(0,120)}:null};
+    const value={settings:settings&&typeof settings==='object'&&!Array.isArray(settings)?{saalEvents:(settings as Record<string,unknown>).saalEvents,saalAnnouncements:(settings as Record<string,unknown>).saalAnnouncements}:cached?(cached.value as {settings:unknown}).settings:null,holiday:holiday&&typeof holiday==='object'&&((holiday as Record<string,unknown>).name||(holiday as Record<string,unknown>).localName)?{key:day,name:String((holiday as Record<string,unknown>).name??(holiday as Record<string,unknown>).localName).slice(0,120)}:null};
     saalscreenExtrasCache.clear();saalscreenExtrasCache.set(day,{at:Date.now(),value});return value;
   });
   ipcMain.handle('community:sermons-read',()=>{sermonCatalog.start();return sermonCatalog.read()});

@@ -1,5 +1,5 @@
 import {ServiceDelayNotice,useVisibleServiceDelay} from './ServiceDelayNotice';
-import {useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
+import {useEffect,useLayoutEffect,useRef,useState,type ReactNode,type CSSProperties} from 'react';
 import type {BannerOutputState} from './outputState';
 import {AnnouncementBanner} from './AnnouncementBanner';
 import {LiveAnnotationOverlay,useLiveAnnotations} from './LiveAnnotations';
@@ -22,9 +22,10 @@ export function OutputComposition({children,banner,testOverlay,serviceCountdownA
   const [now,setNow]=useState(()=>AppClock.now().getTime());
   useEffect(()=>{if(!banner?.reserved)return;let frame=0;const tick=()=>{setNow(AppClock.now().getTime());frame=requestAnimationFrame(tick)};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame)},[banner?.reserved]);
   const info=sectionInfo&&(sectionInfo.showTime||sectionInfo.showDate||sectionInfo.showTitle&&sectionInfo.title)?sectionInfo:undefined;
-  return <div className="output-composition" data-service-delay={Boolean(delay)} data-section-info={info?.position} data-banner-position={banner?.reserved?banner.position:'none'}>
+  const bannerRows=banner?.reserved?(banner.items.length?1:0)+(banner.extra?.items.length?1:0):0;
+  return <div className="output-composition" data-service-delay={Boolean(delay)} data-section-info={info?.position} data-banner-position={banner?.reserved&&bannerRows?banner.position:'none'} data-banner-rows={bannerRows||undefined} style={bannerRows>1?{'--banner-rows':bannerRows} as CSSProperties:undefined}>
     <div ref={area} className="output-content-area"><div ref={fit} className="output-content-fit"><WeatherWarningContext.Provider value={weatherWarnings}>{children}</WeatherWarningContext.Provider></div></div>
-    {banner?.reserved&&<div className="output-banner-layer"><AnnouncementBanner state={banner} nowMs={now} reducedMotion={banner.reducedMotion??false}/></div>}
+    {banner?.reserved&&bannerRows>0&&<div className="output-banner-layer">{banner.extra?.items.length?<div className="output-banner-row output-banner-row--extra"><AnnouncementBanner state={banner.extra} nowMs={now} reducedMotion={banner.extra.reducedMotion??false}/></div>:null}{banner.items.length?<div className="output-banner-row"><AnnouncementBanner state={banner} nowMs={now} reducedMotion={banner.reducedMotion??false}/></div>:null}</div>}
     {delay&&<ServiceDelayNotice notice={delay}/>}
     {info&&<SectionInfoStrip info={info}/>}
     {!hideCountdown&&!delay&&<ServiceCountdownBadge startsAtMs={serviceCountdownAtMs}/>}

@@ -23,11 +23,11 @@ it('rejects loop items dropped into service without adding history',()=>{
  expect(usePresentation.getState().items.find(i=>i.id==='loop')?.sectionId).toBe('pre');
  expect(usePresentation.getState().history).toHaveLength(0);
 });
-it('keeps the protected system item first when dropping before it',()=>{
+it('keeps the protected system items (notice, then „Veranstaltungen“) first when dropping before them',()=>{
  usePresentation.setState({items:ensurePostProgramSystemSlide([item('a'),item('b'),item('post','post','infoCard')])});
  const system=usePresentation.getState().items.find(i=>i.metadata.automaticRoomNotice)!;
  move('a',system.id,'post','before');
- expect(usePresentation.getState().items.filter(i=>i.sectionId==='post').map(i=>i.id).slice(0,2)).toEqual([system.id,'a']);
+ expect(usePresentation.getState().items.filter(i=>i.sectionId==='post').map(i=>i.id).slice(0,3)).toEqual([system.id,'system-post-program-events','a']);
  const before=usePresentation.getState().history.length;
  move(system.id,'b','service','after');
  expect(usePresentation.getState().history).toHaveLength(before);
