@@ -74,13 +74,25 @@ export function SaalscreenSlide({properties,live,staticPreview,reduced,variant={
    const factor=element.clientWidth/width;setScale(factor);
    // Overlays on the output (delay notice, message band, section info) cover the bottom of the slide.
    // The table only gets the height that stays visible, so the last row on a page is always complete.
-   const composition=element.closest('.output-composition'),box=element.getBoundingClientRect();let covered=0;
+   // Everything below the visible part is taken away from the table, so the last row on a page is always complete:
+   // the slide box itself or a parent may be shorter than 16:9 (delay notice, message band and section info make
+   // room on the output), and overlays may lie on top of the slide's lower edge.
+   const composition=element.closest('.output-composition'),box=element.getBoundingClientRect();
+   const designBottom=box.top+(variant.kind==='saal'?SAAL_HEIGHT:HEIGHT)*factor;
+   let visibleBottom=Math.min(box.bottom>box.top?box.bottom:designBottom,designBottom);
+   for(let parent=element.parentElement;parent&&parent!==document.body;parent=parent.parentElement){
+    const style=getComputedStyle(parent);
+    if(style.overflow==='visible'&&style.overflowY==='visible')continue;
+    const rect=parent.getBoundingClientRect();if(rect.height>0)visibleBottom=Math.min(visibleBottom,rect.bottom);
+    if(parent===composition)break;
+   }
    if(composition&&factor>0)for(const layer of composition.querySelectorAll<HTMLElement>(BOTTOM_LAYERS)){
     if(layer.contains(element))continue;
     const rect=layer.getBoundingClientRect();
-    if(rect.height<1||rect.width<1||rect.bottom<box.top+box.height/2||rect.top>=box.bottom)continue;
-    covered=Math.max(covered,box.bottom-rect.top);
+    if(rect.height<1||rect.width<1||rect.bottom<box.top+(designBottom-box.top)/2||rect.top>=visibleBottom)continue;
+    visibleBottom=Math.min(visibleBottom,rect.top);
    }
+   const covered=Math.max(0,designBottom-visibleBottom);
    const inset=factor>0?Math.min(Math.round(covered/factor),Math.round(HEIGHT*.6)):0;
    setBottomInset(previous=>Math.abs(previous-inset)>2?inset:previous);
   };
