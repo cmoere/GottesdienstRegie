@@ -116,3 +116,7 @@
 .production-app .mode-switch.editor-mode-toggle>button.mode-toggle.on{background:var(--operator-accent,#63a5ad)!important;border-color:var(--operator-accent,#63a5ad)!important}
 .production-app .mode-switch.editor-mode-toggle>button.mode-toggle i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0006;transition:transform .16s ease}
 .production-app .mode-switch.editor-mode-toggle>button.mode-toggle.on i{transform:translateX(18px)}
+/* 0.99.71: ON AIR row – only the red bar on the left and a faint red tint, no dot. */
+.production-app .service-list .service-item.live-item .live-dot,.production-app .service-list .service-item.live-item:hover .live-dot{display:none!important}
+.production-app .service-list .service-item.live-item{box-shadow:inset 4px 0 0 #ed424b!important;background:color-mix(in srgb,#ed424b 9%,transparent)!important}
+.production-app .service-list .service-item.live-item.active{background:color-mix(in srgb,#ed424b 15%,transparent)!important}

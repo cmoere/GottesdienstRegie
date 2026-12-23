@@ -469,3 +469,11 @@
 .service-item.sermon-marker{cursor:default}.service-item.sermon-marker:hover{background:transparent}
 /* A shared screen covers the slide completely (black letterbox, above every slide object). */
 .screen-share-output[data-active=true]{background:#000;z-index:2147483000}
+/* Sermon recording cues in the slide overview: a slim divider across the whole row instead of an empty card. */
+.production-grid .preview-section-items>.preview-sermon-marker{grid-column:1/-1;display:grid;grid-template-columns:minmax(12px,1fr) auto minmax(12px,1fr);align-items:center;gap:10px;min-height:28px;margin:-4px 0}
+.preview-sermon-marker-line{height:1px;background:currentColor;opacity:.45}
+.preview-sermon-marker-label{display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.preview-sermon-marker-label .ui-icon{width:14px;height:14px}
+.preview-sermon-marker.start{color:#d14a4a}.preview-sermon-marker.start .preview-sermon-marker-label{background:rgba(224,90,90,.12);border:1px solid rgba(224,90,90,.5)}
+.preview-sermon-marker.end{color:var(--operator-secondary,#7b878c)}.preview-sermon-marker.end .preview-sermon-marker-label{background:rgba(182,190,195,.14);border:1px solid rgba(182,190,195,.6)}
+.quick-screen-thumb>.alarm-quick-screen{position:absolute;inset:0;overflow:hidden;text-shadow:none}

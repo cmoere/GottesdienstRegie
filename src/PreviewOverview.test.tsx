@@ -19,3 +19,41 @@ it('groups single-slide elements in a shared section grid while keeping multi-sl
  const {container}=render(<ProductionWorkspace canEdit/>),groups=container.querySelectorAll('.preview-section-items>.preview-item-group');
  expect(groups).toHaveLength(4);expect(groups[0]).toHaveAttribute('data-multi-slide','false');expect(groups[3]).toHaveAttribute('data-multi-slide','true');expect(groups[3].querySelectorAll('.preview-item-slides>.preview-slide-card')).toHaveLength(2);
 });
+it('shows sermon recording cues as slim dividers instead of empty slide cards',()=>{
+ vi.stubGlobal('ResizeObserver',class{observe(){}unobserve(){}disconnect(){}});Element.prototype.scrollIntoView=()=>{};
+ usePreferences.setState({language:'de',germanRegion:null});
+ const content=createServiceItem('content',{sectionId:'service'}),start={...createServiceItem('content',{sectionId:'service'}),type:'sermonRecordingStart',slides:[]} as any,end={...createServiceItem('content',{sectionId:'service'}),type:'sermonRecordingEnd',slides:[]} as any;
+ start.order=0;content.order=1;end.order=2;
+ usePresentation.setState({items:[start,content,end],mode:'preview',previewLayout:'grid',onAir:false,previewItemId:content.id,previewSlideId:content.slides[0].id});
+ const {container}=render(<ProductionWorkspace canEdit/>);
+ const markers=[...container.querySelectorAll('.preview-section-items>.preview-sermon-marker')];
+ expect(markers.map(marker=>marker.textContent)).toEqual(['Predigt-Aufnahme beginnt','Predigt-Aufnahme endet']);
+ expect(container.querySelectorAll('.preview-section-items>.preview-item-group')).toHaveLength(1);
+});
+it('lists the automatic weather warning in the overview only while a warning is really shown',async()=>{
+ vi.stubGlobal('ResizeObserver',class{observe(){}unobserve(){}disconnect(){}});Element.prototype.scrollIntoView=()=>{};
+ usePreferences.setState({language:'de',germanRegion:null});
+ const {weatherWarningPreItem}=await import('./postProgramSystemSlide') as any;
+ const {setWeatherWarningPresent}=await import('./weatherWarnings/availability');
+ const {act}=await import('@testing-library/react');
+ const warning=weatherWarningPreItem?weatherWarningPreItem():{...createServiceItem('content',{id:'system-weather-warning-pre',sectionId:'pre'}),title:'Wetterwarnung (automatisch)'};
+ const content=createServiceItem('content',{sectionId:'pre'});warning.order=0;content.order=1;
+ setWeatherWarningPresent(false);
+ usePresentation.setState({items:[warning,content],mode:'preview',previewLayout:'grid',onAir:false,previewItemId:content.id,previewSlideId:content.slides[0].id});
+ const {container}=render(<ProductionWorkspace canEdit/>);
+ expect(container.querySelector(`[data-preview-item="${warning.id}"]`)).toBeNull();
+ act(()=>setWeatherWarningPresent(true));
+ expect(container.querySelector(`[data-preview-item="${warning.id}"]`)).not.toBeNull();
+ act(()=>setWeatherWarningPresent(false));
+});
+it('shows the real fire and threat alarm screens as quick screen previews',async()=>{
+ vi.stubGlobal('ResizeObserver',class{observe(){}unobserve(){}disconnect(){}});Element.prototype.scrollIntoView=()=>{};
+ const {fireAlarmQuickScreen,amokAlarmQuickScreen}=await import('./preferences');
+ usePreferences.setState({language:'de',germanRegion:null});
+ const quickScreens=[{...fireAlarmQuickScreen,enabled:true,order:0},{...amokAlarmQuickScreen,enabled:true,order:1}] as any;
+ const content=createServiceItem('content',{sectionId:'service'});
+ usePresentation.setState({items:[content],mode:'preview',previewLayout:'grid',onAir:false,previewItemId:content.id,previewSlideId:content.slides[0].id});
+ const {container}=render(<ProductionWorkspace canEdit quickScreens={quickScreens}/>);
+ expect(container.querySelector('.quick-screen-thumb>.alarm-quick-screen.alarm-fire')).not.toBeNull();
+ expect(container.querySelector('.quick-screen-thumb>.alarm-quick-screen.alarm-amok')).not.toBeNull();
+});

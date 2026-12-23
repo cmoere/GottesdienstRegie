@@ -10,6 +10,8 @@ import faSolid from './fonts/fa-solid-900.woff2?url';
 import communityLogo from '../assets/logo-community.png';
 
 const WIDTH=1920,HEIGHT=1080;
+/** The „Veranstaltungen“ slide lays out on a slightly smaller canvas, so its content shows about 6 % larger. */
+const SAAL_WIDTH=1812,SAAL_HEIGHT=1019;
 /**
  * Room notice after the service („Ihre nächsten Veranstaltungen“): the Saalscreen rows and logic in the
  * notice's own look – black background, white text, coloured header bar. The table is shown inverted
@@ -65,10 +67,11 @@ export function SaalscreenSlide({properties,live,staticPreview,reduced,variant={
  const data=fixedData??ownData,variantKey=JSON.stringify(variant);
  useLayoutEffect(()=>{
   const element=host.current;if(!element)return;
-  const measure=()=>setScale(element.clientWidth/WIDTH);measure();
+  const measure=()=>setScale(element.clientWidth/(variant.kind==='saal'?SAAL_WIDTH:WIDTH));measure();
   const observer=typeof ResizeObserver==='undefined'?undefined:new ResizeObserver(measure);observer?.observe(element);
   return()=>observer?.disconnect();
- },[]);
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ },[variant.kind]);
  useLayoutEffect(()=>{
   const iframe=frame.current,win=iframe?.contentWindow,doc=iframe?.contentDocument;if(!iframe||!win||!doc)return;
   doc.open();doc.write(skeleton(variant));doc.close();
@@ -85,6 +88,6 @@ export function SaalscreenSlide({properties,live,staticPreview,reduced,variant={
  },[startedAtMs,staticPreview,reduced,headerHidden,live,variantKey,banner]);
  useEffect(()=>{if(data)engine.current?.update(data)},[data,startedAtMs,staticPreview,reduced,headerHidden,live,variantKey]);
  return <div ref={host} className="saalscreen-slide" style={{position:'absolute',inset:0,overflow:'hidden',background:variant.kind==='saal'?'#fff':'#000'}}>
-  <iframe ref={frame} sandbox="allow-same-origin" title="Saalscreen" tabIndex={-1} aria-hidden="true" scrolling="no" style={{position:'absolute',left:0,top:0,width:WIDTH,height:HEIGHT,border:0,transformOrigin:'0 0',transform:`scale(${scale})`,pointerEvents:'none',visibility:scale?'visible':'hidden'}}/>
+  <iframe ref={frame} sandbox="allow-same-origin" title="Saalscreen" tabIndex={-1} aria-hidden="true" scrolling="no" style={{position:'absolute',left:0,top:0,width:variant.kind==='saal'?SAAL_WIDTH:WIDTH,height:variant.kind==='saal'?SAAL_HEIGHT:HEIGHT,border:0,transformOrigin:'0 0',transform:`scale(${scale})`,pointerEvents:'none',visibility:scale?'visible':'hidden'}}/>
  </div>;
 }

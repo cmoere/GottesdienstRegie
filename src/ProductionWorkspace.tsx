@@ -15,6 +15,8 @@ import {useServiceDelay} from './ServiceDelayController';
 import {operatorSectionTitle} from '../shared/operatorTypography';
 import {useLiveViewRevision} from './liveViewRecovery';
 import {UiIcon} from './icons/UiIcon';
+import {AlarmQuickScreen} from './AlarmQuickScreen';
+import {subscribeWeatherWarningPresent,weatherWarningPresent} from './weatherWarnings/availability';
 import {SiteMapDesigner} from './SiteMapDesigner';
 import {ScreenSharingMirror} from './ScreenSharing';
 import {usePreviewOptions} from './PreviewOverviewControls';
@@ -26,6 +28,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  useSyncExternalStore,
 } from "react";
 import QRCode from "qrcode";
 import {MOTION_BACKGROUNDS,type MotionBackgroundId} from "./motionBackgrounds";
@@ -62,6 +65,7 @@ import {
   canAdvanceLive,
   formatDuration,
   itemDurationSeconds,
+  isSermonRecordingMarker,
   nextLiveTarget, loopRoundInterval, type LiveTarget,
   usePresentation,
   type ServiceItem,
@@ -122,7 +126,7 @@ import{useWeatherWarnings}from'./weatherWarnings/controller';
 import {useAnnouncementBanner} from './AnnouncementBannerController';
 import {PostProgramRoomNoticeView} from './PostProgramRoomNotice';
 import {PostProgramNoticeOverview} from './PostProgramNoticeOverview';
-import {isPostProgramSystemItem} from './postProgramSystemSlide';
+import {isPostProgramSystemItem,isWeatherWarningSystemItem} from './postProgramSystemSlide';
 
 const Icon = ({ name }: { name: string }) => (
   <UiIcon name={name} aria-hidden="true" />
@@ -3630,6 +3634,7 @@ function PreviewCenter({
   const output = useLiveOutputPreview(s=>s.slide);
   const banner=useAnnouncementBanner(s=>s.banner);
   const weatherWarnings=useWeatherWarnings(s=>s.state);
+  const weatherWarningShown=useSyncExternalStore(subscribeWeatherWarningPresent,weatherWarningPresent);
   const serviceDelay=useServiceDelay(state=>state.state);
   const state = usePresentation(),
     root = useRef<HTMLDivElement>(null),
@@ -3860,7 +3865,8 @@ function PreviewCenter({
       }}
     >
       {[...state.sections].sort((a,b)=>a.order-b.order).map((section) => {
-        const entries = state.items.filter(entry=>entry.sectionId===section.id).sort((a,b)=>a.order-b.order),
+        // The automatic weather warning only appears in the overview while a DWD warning is really active.
+        const entries = state.items.filter(entry=>entry.sectionId===section.id&&(weatherWarningShown||!isWeatherWarningSystemItem(entry))).sort((a,b)=>a.order-b.order),
           duration = entries.reduce(
             (sum, entry) => sum + itemDurationSeconds(entry),
             0,
@@ -3872,7 +3878,14 @@ function PreviewCenter({
               <small>{formatDuration(duration)}</small>
             </h2>
             {entries.length ? (
-              <div className="preview-section-items">{entries.map((entry) => (
+              <div className="preview-section-items">{entries.map((entry) => isSermonRecordingMarker(entry) ? (
+                // Sermon recording cue: a slim divider across the grid, not an empty slide card.
+                <div key={entry.id} className={`preview-sermon-marker ${entry.type==="sermonRecordingStart"?"start":"end"}`} role="separator" data-preview-item={entry.id} aria-label={entry.type==="sermonRecordingStart"?tx("Predigt-Aufnahme beginnt"):tx("Predigt-Aufnahme endet")}>
+                  <span className="preview-sermon-marker-line" aria-hidden="true"/>
+                  <span className="preview-sermon-marker-label"><Icon name={entry.type==="sermonRecordingStart"?"record_voice_over":"stop_circle"}/>{entry.type==="sermonRecordingStart"?tx("Predigt-Aufnahme beginnt"):tx("Predigt-Aufnahme endet")}</span>
+                  <span className="preview-sermon-marker-line" aria-hidden="true"/>
+                </div>
+              ) : (
                 <div
                   className="preview-item-group"
                   data-preview-item={entry.id}
@@ -3921,7 +3934,7 @@ function QuickScreenThumb({ quick }: { quick: QuickScreenConfig }) {
     <div
       className="quick-screen-thumb"
     >
-      {quick.id==='technical-issue'&&quick.type==='custom'?<TechnicalIssueScreen quick={quick} staticPreview/>:quick.type==='screenTest'?<ScreenTestPattern pattern={quick.testPattern}/>:quick.type === "logo" ? (
+      {quick.type==='fireAlarm'||quick.type==='amokAlarm'?<AlarmQuickScreen quick={quick} staticPreview/>:quick.id==='technical-issue'&&quick.type==='custom'?<TechnicalIssueScreen quick={quick} staticPreview/>:quick.type==='screenTest'?<ScreenTestPattern pattern={quick.testPattern}/>:quick.type === "logo" ? (
         <img
           src={quick.imageUrl || logoWhite}
           alt="Philippus Gemeinde Bielefeld e. V."
