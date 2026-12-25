@@ -16985,6 +16985,30 @@
       "context": "CallExpression",
       "text": "Durchsage wegen Alarm gestoppt.",
       "reason": "Internal error message of the announcement player when an alarm silences it; logged, like the other player errors."
+    },
+    "source.69a491583770aa868720.2": {
+      "source": "src/BackgroundAudioEngine.ts",
+      "context": "BinaryExpression",
+      "text": "Audio konnte nicht fortgesetzt werden.",
+      "reason": "2026-10-30: Canonical audio error is displayed through App tx(audio.error), with explicit diagnostic templates for the quoted title cases. Captured track name remains literal, unknown messages remain verbatim; no audio engine/routing behavior changes. 2026-12-25: Same canonical error when music paused for an announcement cannot continue."
+    },
+    "source.442967418e6254f19fe7.1": {
+      "source": "src/announcements/settings.ts",
+      "context": "CallExpression",
+      "text": "Ungültige Einstellung für die Musik während einer Durchsage.",
+      "reason": "2026-12-25: Reviewed canonical status/error source: displayed via tx at render and resolved to its registered v98 template resource."
+    },
+    "source.14d5d4ae2b8e254083a8.1": {
+      "source": "src/announcements/settings.ts",
+      "context": "CallExpression",
+      "text": "Bitte eine Wartezeit für Videos von 0 bis 15 Minuten wählen.",
+      "reason": "2026-12-25: Reviewed canonical status/error source: displayed via tx at render and resolved to its registered v98 template resource."
+    },
+    "source.63507b5b3a0e81e13aad.1": {
+      "source": "electron/main.ts",
+      "context": "CallExpression",
+      "text": "Ungültige Medienpause.",
+      "reason": "2026-12-25: Main-process IPC argument guard for the announcement media pause; the control window catches it silently and never shows it."
     }
   },
   "reviewedTechnicalFiles": {
@@ -17157,8 +17181,8 @@
       "reason": "Reviewed entire module: visitor announcement scroll composition, supplied public content and geometry only. No settings or other operator controls in this module. Re-reviewed 2026-11-29: adaptive presentation geometry and removal of source/fetch-time captions; no new operator prose."
     },
     "src/SlideRenderer.tsx": {
-      "sha256": "6e7f0545af562a7c788ee26540b026a117b56486c88db9caf3398785201c88d7",
-      "reason": "Reviewed 0.99.26 additions: typed visitor loop dispatch for sermons and PGB mottos only. Existing visitor content, geometry and media tokens retain their canonical presentation purpose; no operator controls were added here. Reviewed 2026-12-06 diff: only the local SocialNetworksView import and loop dispatch were added; no renderer-owned literal or geometry changed. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. Reviewed 2026-12-07 diff: only the text-runs import, a textDecoration style value and the ImportedTextContent wrapper that renders imported PowerPoint text runs; no operator-visible text was added. Reviewed 2026-12-07 diff: entrance-animation style (withEntrance, keyframe names), cssDropShadow conversion, ImageElement with crop/shape/outline and the vector-image hook; CSS tokens and identifiers only, no operator-visible text. 2026-12-08: Event table design now pages six rows per page instead of scrolling; only paging wiring changed, no new operator text. 2026-12-08b: Notice objects get a coloured text background, donation slide rendering added; no new operator text (visitor slide content and technical CSS only). 2026-12-08c: Song cover falls back to the symbol when the image cannot be loaded; no new text. 2026-12-08d: Default slide font is Inter; no new text. 2026-12-09: dispatch for the communion and service overview visitor slides only. 2026-12-21: typed dispatch of the automatic weather warning slide. 2026-12-21 (0.99.55): overlay elements (CCLI credit) render beside the body fallback; no new text. 2026-12-21 (0.99.56): fill-in blanks and moving backgrounds; no new text. 2026-12-21 (0.99.56): Shazam QR on now-playing, event pages held at the end of a take; no new text. 2026-12-22 (0.99.58): image zoom, crop and darkening of backgrounds; no new text. 2026-12-22 (0.99.69): „Veranstaltungen“ (loop type event, table design) now renders the Saalscreen slide; no new visible texts. 2026-12-23 (0.99.70): messages run in the app message band, not inside the events slide; no new texts."
+      "sha256": "8cae0e6ecf39bbe72a9b6b79d05e9123fd5b511f5b518f5495f527e560d9f1f5",
+      "reason": "Reviewed 0.99.26 additions: typed visitor loop dispatch for sermons and PGB mottos only. Existing visitor content, geometry and media tokens retain their canonical presentation purpose; no operator controls were added here. Reviewed 2026-12-06 diff: only the local SocialNetworksView import and loop dispatch were added; no renderer-owned literal or geometry changed. Reviewed 2026-12-06 native-quiz/status diff: only public rendering and shared take properties changed; no operator labels introduced. Reviewed 2026-12-07 diff: only the text-runs import, a textDecoration style value and the ImportedTextContent wrapper that renders imported PowerPoint text runs; no operator-visible text was added. Reviewed 2026-12-07 diff: entrance-animation style (withEntrance, keyframe names), cssDropShadow conversion, ImageElement with crop/shape/outline and the vector-image hook; CSS tokens and identifiers only, no operator-visible text. 2026-12-08: Event table design now pages six rows per page instead of scrolling; only paging wiring changed, no new operator text. 2026-12-08b: Notice objects get a coloured text background, donation slide rendering added; no new operator text (visitor slide content and technical CSS only). 2026-12-08c: Song cover falls back to the symbol when the image cannot be loaded; no new text. 2026-12-08d: Default slide font is Inter; no new text. 2026-12-09: dispatch for the communion and service overview visitor slides only. 2026-12-21: typed dispatch of the automatic weather warning slide. 2026-12-21 (0.99.55): overlay elements (CCLI credit) render beside the body fallback; no new text. 2026-12-21 (0.99.56): fill-in blanks and moving backgrounds; no new text. 2026-12-21 (0.99.56): Shazam QR on now-playing, event pages held at the end of a take; no new text. 2026-12-22 (0.99.58): image zoom, crop and darkening of backgrounds; no new text. 2026-12-22 (0.99.69): „Veranstaltungen“ (loop type event, table design) now renders the Saalscreen slide; no new visible texts. 2026-12-23 (0.99.70): messages run in the app message band, not inside the events slide; no new texts. 2026-12-25: Live slide video/audio carries a data attribute so announcements can wait for or pause it; no visible text changed."
     },
     "src/languageCatalog.ts": {
       "sha256": "f01c17273e48b2e62eabca71cd1a3f7b5c7d7fe69cc0c8a042f5df36006e7a31",

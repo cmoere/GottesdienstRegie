@@ -647,7 +647,14 @@
     "v9970_873e7100832a": "Die Folien konnten an dieser Stelle nicht eingefügt werden. Bitte im Ablauf einen Bereich im Gottesdienst auswählen.",
     "v9970_bac653361f81": "Bitte oben ein Thema eingeben.",
     "v9972_43c73f447cc5": "Jetzt",
-    "v9972_3547c88d6fa7": "Endet um"
+    "v9972_3547c88d6fa7": "Endet um",
+    "v9974_874c419b09c5": "Hintergrundmusik während einer Durchsage",
+    "v9974_c8c1e9fc6050": "Musik absenken",
+    "v9974_98b99d69bf27": "Musik anhalten und danach fortsetzen",
+    "v9974_a5ff1b06d28e": "Auf laufende Videos höchstens warten (Minuten)",
+    "v9974_1f5a73e05e1c": "Videos und Audio auf Folien werden für jede Durchsage vollständig angehalten und danach an derselben Stelle fortgesetzt. Automatische Durchsagen warten, bis ein Video endet, wenn es innerhalb dieser Zeit zu Ende ist. Läuft es länger oder in Dauerschleife, wird es für die Durchsage angehalten. Bei 0 wird sofort angehalten.",
+    "v9974_72444032f07b": "Ungültige Einstellung für die Musik während einer Durchsage.",
+    "v9974_d8d51ef6e57b": "Bitte eine Wartezeit für Videos von 0 bis 15 Minuten wählen."
   },
   "native": {},
   "en": {
@@ -1298,7 +1305,14 @@
     "v9970_873e7100832a": "The slides could not be inserted here. Please choose a place in the service section of the running order.",
     "v9970_bac653361f81": "Please enter a topic above.",
     "v9972_43c73f447cc5": "Now",
-    "v9972_3547c88d6fa7": "Ends at"
+    "v9972_3547c88d6fa7": "Ends at",
+    "v9974_874c419b09c5": "Background music during an announcement",
+    "v9974_c8c1e9fc6050": "Lower the music",
+    "v9974_98b99d69bf27": "Pause the music and continue afterwards",
+    "v9974_a5ff1b06d28e": "Wait for a running video at most (minutes)",
+    "v9974_1f5a73e05e1c": "Videos and audio on slides are paused completely for every announcement and then continue from the same point. Automatic announcements wait for a video to end if it finishes within this time. If it runs longer or loops, it is paused for the announcement. At 0 it is paused right away.",
+    "v9974_72444032f07b": "Invalid setting for music during an announcement.",
+    "v9974_d8d51ef6e57b": "Please choose a video waiting time from 0 to 15 minutes."
   },
   "documentation": {
     "helpTitle": "Lokale KI: Modelle, Gestaltung und Bilder",

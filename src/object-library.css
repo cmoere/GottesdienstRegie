@@ -17,3 +17,6 @@
 .emoji-object-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px}
 .emoji-object-choice{font-size:26px;line-height:1;padding:6px 0;border-radius:8px;border:0;background:transparent;cursor:pointer;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .emoji-object-choice:hover{background:rgba(127,127,127,.18)}
+
+/* 300+ object previews: the browser skips layout and painting for cards outside the visible scroll area. */
+.object-library .shape-library-card{content-visibility:auto;contain-intrinsic-size:auto calc(var(--object-preview-size, 72px) + 64px)}

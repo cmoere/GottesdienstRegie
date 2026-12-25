@@ -107,6 +107,7 @@ interface Window {
         };
         musicServices?:{open:(url:string)=>Promise<boolean>};
         announcementsExternalDuck?:(percent:number|null)=>Promise<void>;
+        announcementMedia?:{hold(held:boolean,resume:boolean):Promise<void>;onActivity(callback:(value:unknown)=>void):()=>void;report(value:unknown):void;onHold(callback:(value:unknown)=>void):()=>void};
         deviceLocation?:{read:()=>Promise<import('../shared/externalLoop').WeatherLocation|null>};
         weatherWarnings?:{read:(location:import('../shared/externalLoop').WeatherLocation)=>Promise<import('../shared/weatherWarnings').WeatherWarningReply>};
         sendServiceDelay?:(state:import('../shared/serviceDelay').ServiceDelaySnapshot|null)=>Promise<boolean>;

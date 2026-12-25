@@ -11,7 +11,7 @@ import {useServiceDelay} from '../ServiceDelayController';
 const translationBoundary=vi.hoisted(()=>({translate:vi.fn(async()=> 'English translation.')}));
 vi.mock('./translation',()=>({translateAnnouncement:translationBoundary.translate}));
 const boundary=vi.hoisted(()=>({events:[] as string[],urls:[] as string[],hold:false,signal:null as AbortSignal|null}));
-vi.mock('../BackgroundAudioEngine',()=>({backgroundAudioEngine:{setAnnouncementDucking:async(value:number|null)=>{boundary.events.push(`duck:${value}`)}}}));
+vi.mock('../BackgroundAudioEngine',()=>({backgroundAudioEngine:{setAnnouncementDucking:async(value:number|null)=>{boundary.events.push(`duck:${value}`)},setAnnouncementPause:async(value:boolean)=>{boundary.events.push(`pause:${value}`)}}}));
 vi.mock('./AnnouncementPlayer',()=>({playAnnouncementAudio:async(url:string,signal:AbortSignal,playing:()=>void)=>{if(url.endsWith('#pause'))return;boundary.urls.push(url);boundary.events.push(url.includes('gong')?'gong':'speech');playing();if(boundary.hold){boundary.signal=signal;await new Promise<void>((resolve,reject)=>signal.addEventListener('abort',()=>reject(Error('abort')),{once:true}))}}}));
 const saved=usePresentation.getState(),prefs=usePreferences.getState(),desktop=window.desktop;
 let messages:(records:any[])=>void,events:(records:any[])=>void,started=false;
@@ -240,4 +240,46 @@ it('alternates repeated delay notices with admin messages instead of only repeat
  render(<AutomaticAnnouncements quick={null}/>);await act(async()=>vi.advanceTimersByTimeAsync(20*60_000));
  const order=speech.filter(row=>row.language==='de').map(row=>row.text.includes('verzögert sich')?'D':row.text==='Bitte kommen.'?'M':'?');
  const first=order.indexOf('M');expect(first).toBeGreaterThan(0);expect(order.slice(first-1,first+5)).toEqual(['D','M','D','M','D','M']);
+});
+describe('music and slide media during announcements',()=>{
+ const withMedia=()=>{let report!:(value:unknown)=>void;const hold=vi.fn(async(held:boolean,resume:boolean)=>{boundary.events.push(`media:${held}:${resume}`)});
+  (window.desktop as any).announcementMedia={hold,onActivity:(callback:(value:unknown)=>void)=>{report=callback;return()=>{}},report:()=>{},onHold:()=>()=>{}};
+  return {hold,report:(value:unknown)=>report(value)}};
+ it('pauses background music instead of lowering it when set, and pauses slide media completely around the whole announcement',async()=>{
+  usePresentation.setState({onAir:false});window.desktop!.announcements!.readSettings=async()=>({...settings,enabled:false,musicMode:'pause'});withMedia();
+  render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});
+  await act(async()=>{await startSpecialAnnouncement({kind:'preset',id:'welcome'})});
+  expect(boundary.events).toEqual(['media:true:false','pause:true','gong','speech','speech','pause:false','media:false:true']);
+ });
+ it('lowers music by default and also holds media for manual announcements immediately',async()=>{
+  usePresentation.setState({onAir:false});window.desktop!.announcements!.readSettings=async()=>({...settings,enabled:false});const media=withMedia();
+  render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});
+  media.report({playing:true,loop:false,remainingSeconds:60});
+  await act(async()=>{await startSpecialAnnouncement({kind:'preset',id:'welcome'})});
+  expect(boundary.events).toEqual(['media:true:false','duck:20','gong','speech','speech','duck:null','media:false:true']);
+ });
+ it('lets automatic announcements wait for a video that ends within the allowed time, then speaks',async()=>{
+  const media=withMedia();const spoken:string[]=[];window.desktop!.announcements!.synthesize=async(text,language)=>{if(language!=='en')spoken.push(text);return new Uint8Array([1])};
+  render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});
+  const playing=()=>media.report({playing:true,loop:false,remainingSeconds:90});
+  for(let second=0;second<70;second++){playing();await act(async()=>{await vi.advanceTimersByTimeAsync(1000)})}
+  expect(spoken).toEqual([]);
+  media.report({playing:false,loop:false,remainingSeconds:null});
+  await act(async()=>{await vi.advanceTimersByTimeAsync(2000)});
+  expect(spoken).toEqual(['Bitte kommen.']);expect(boundary.events.slice(0,2)).toEqual(['media:true:false','duck:20']);
+ });
+ it('pauses a looping or long video instead of waiting, and continues it afterwards',async()=>{
+  const media=withMedia();const spoken:string[]=[];window.desktop!.announcements!.synthesize=async(text,language)=>{if(language!=='en')spoken.push(text);return new Uint8Array([1])};
+  render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});
+  for(let second=0;second<62;second++){media.report({playing:true,loop:true,remainingSeconds:20});await act(async()=>{await vi.advanceTimersByTimeAsync(1000)})}
+  expect(spoken).toEqual(['Bitte kommen.']);expect(boundary.events).toEqual(['media:true:false','duck:20','gong','speech','speech','duck:null','media:false:true']);
+ });
+ it('never continues media after an announcement that a fire or threat alarm cut off',async()=>{
+  const {setEmergencySilence}=await import('../emergencySilence');
+  usePresentation.setState({onAir:false});window.desktop!.announcements!.readSettings=async()=>({...settings,enabled:false});withMedia();boundary.hold=true;
+  render(<AutomaticAnnouncements quick={null}/>);await act(async()=>{});let pending!:Promise<void>;
+  await act(async()=>{pending=startSpecialAnnouncement({kind:'preset',id:'welcome'})});
+  setEmergencySilence(true);await act(async()=>{stopSpecialAnnouncement();await pending.catch(()=>{})});setEmergencySilence(false);
+  expect(boundary.events.at(-1)).toBe('media:false:false');
+ });
 });

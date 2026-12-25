@@ -93,7 +93,7 @@ import {
   watchLiveQuizSession,
   type LiveQuizAnswer,
   type LiveQuizSession,
-} from "./liveQuiz";
+} from "./liveQuizClient";
 import type { QuickScreenConfig } from "./preferences";
 import logoWhite from "./assets/logo-white.png";
 import { allEditorFonts as editorFonts, fontStack } from "./fonts";

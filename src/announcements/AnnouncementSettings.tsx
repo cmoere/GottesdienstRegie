@@ -3,7 +3,7 @@ import {correctGermanAnnouncementText} from '../../shared/germanSpeechCorrection
 import {useCallback, useEffect, useState,useRef} from 'react';
 import {AnnouncementService} from '../community/AnnouncementService';
 import {getCommunityAnnouncementRecords, getCommunityRuntimeSnapshot, subscribeCommunityRuntime} from '../community/communityRuntime';
-import {normalizeAnnouncementSettings, validateAnnouncementSettings,isBundledAnnouncementVoice,bundledAnnouncementVoice} from './settings';
+import {normalizeAnnouncementSettings, validateAnnouncementSettings,isBundledAnnouncementVoice,bundledAnnouncementVoice,announcementMusicMode,announcementMediaMaxWaitMinutes} from './settings';
 import type {AnnouncementSettings as Settings, AnnouncementSettingsBridge} from './settings';
 import type {SpokenAnnouncement} from './types';
 import {useI18n} from '../i18n';
@@ -31,6 +31,7 @@ export function AnnouncementSettings({bridge, rows}: {bridge?: AnnouncementSetti
   const [shared, setShared] = useState<SharedAnnouncementState|null>(null);
   const [interval, setIntervalValue] = useState('5');
   const [percent, setPercent] = useState('20');
+  const [mediaWait, setMediaWait] = useState('3');
   const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<TranslationKey|''>('');
@@ -65,11 +66,11 @@ export function AnnouncementSettings({bridge, rows}: {bridge?: AnnouncementSetti
       const settings = normalizeAnnouncementSettings(value);
       setSaved(settings);
       setIntervalValue(String(settings.intervalMinutes));
-      setPercent(String(settings.musicRemainingPercent));
+      setPercent(String(settings.musicRemainingPercent));setMediaWait(String(announcementMediaMaxWaitMinutes(settings)));
       setError('');setReady(true);
     }).catch(() => {if (active) setError('speechSettingsLoadError');});
     // Music level and languages changed on another PC (shared through GitHub): show the new values.
-    const offShared=native?.onSettingsChanged?.(()=>{window.dispatchEvent(new Event('gottesdienstregie:announcement-settings'));void native.readSettings().then(value=>{if(!active)return;const settings=normalizeAnnouncementSettings(value);setSaved(previous=>({...previous,musicRemainingPercent:settings.musicRemainingPercent,extraLanguages:settings.extraLanguages}));setPercent(String(settings.musicRemainingPercent))}).catch(()=>{})});
+    const offShared=native?.onSettingsChanged?.(()=>{window.dispatchEvent(new Event('gottesdienstregie:announcement-settings'));void native.readSettings().then(value=>{if(!active)return;const settings=normalizeAnnouncementSettings(value);setSaved(previous=>({...previous,musicRemainingPercent:settings.musicRemainingPercent,extraLanguages:settings.extraLanguages,musicMode:settings.musicMode,mediaMaxWaitMinutes:settings.mediaMaxWaitMinutes}));setPercent(String(settings.musicRemainingPercent));setMediaWait(String(announcementMediaMaxWaitMinutes(settings)))}).catch(()=>{})});
     void native?.sharedState?.().then(state=>{if(active)setShared(state)}).catch(()=>{});
     const offState=native?.onSharedState?.(state=>{if(active)setShared(state)});
     return () => {active = false;offShared?.();offState?.();};
@@ -137,9 +138,15 @@ export function AnnouncementSettings({bridge, rows}: {bridge?: AnnouncementSetti
     </fieldset>
     <label><input type="checkbox" checked={saved.duckExternalAudio!==false} disabled={!ready||busy} onChange={event=>{const next=event.target.checked;setSaved(value=>({...value,duckExternalAudio:next}));void save({duckExternalAudio:next})}}/>{tx('Andere Programme bei Durchsagen leiser stellen')}</label>
     <p>{tx('Unter Windows werden auch Spotify, Browser und andere Programme außerhalb von GottesdienstRegie während einer Durchsage auf den eingestellten Musikpegel abgesenkt und danach wiederhergestellt.')}</p>
-    <label>{t('speechSettingsMusicLevel')}<input className="settings-number-input" type="number" min="0" max="100" disabled={!ready || busy} value={percent} onChange={event => {setPercent(event.target.value);setMessage('');}}/></label>
+    <label>{tx('Hintergrundmusik während einer Durchsage')}<select value={announcementMusicMode(saved)} disabled={!ready||busy} onChange={event=>{const musicMode=event.target.value==='pause'?'pause' as const:'duck' as const;setSaved(value=>({...value,musicMode}));void save({musicMode})}}>
+      <option value="duck">{tx('Musik absenken')}</option>
+      <option value="pause">{tx('Musik anhalten und danach fortsetzen')}</option>
+    </select></label>
+    <label>{t('speechSettingsMusicLevel')}<input className="settings-number-input" type="number" min="0" max="100" disabled={!ready || busy || announcementMusicMode(saved)==='pause'} value={percent} onChange={event => {setPercent(event.target.value);setMessage('');}}/></label>
     <SharedSettingsNote state={shared}/>
     <p>{t('speechSettingsMusicHelp')}</p>
+    <label>{tx('Auf laufende Videos höchstens warten (Minuten)')}<input className="settings-number-input" type="number" min="0" max="15" step="1" disabled={!ready||busy} value={mediaWait} onChange={event=>{setMediaWait(event.target.value);setMessage('')}} onBlur={()=>{const minutes=Number(mediaWait);if(Number.isInteger(minutes)&&minutes>=0&&minutes<=15&&minutes!==announcementMediaMaxWaitMinutes(saved))void save({mediaMaxWaitMinutes:minutes})}}/></label>
+    <p>{tx('Videos und Audio auf Folien werden für jede Durchsage vollständig angehalten und danach an derselben Stelle fortgesetzt. Automatische Durchsagen warten, bis ein Video endet, wenn es innerhalb dieser Zeit zu Ende ist. Läuft es länger oder in Dauerschleife, wird es für die Durchsage angehalten. Bei 0 wird sofort angehalten.')}</p>
     <ReadingSettingsControls value={normalizeReadingSettings(saved.reading)} disabled={!ready||busy||testing||speaking||manual} german={german} onChange={reading=>{setSaved(value=>({...value,reading}));setMessage('')}}/>
     <button type="button" disabled={!ready || busy} onClick={() => {void save();}}>{t('speechSettingsSave')}</button>
     {message && <p role="status">{t(message)}</p>}

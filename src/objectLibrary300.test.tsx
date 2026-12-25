@@ -22,7 +22,7 @@ it('changes projected depth and direction without invalid or shared geometry',()
 it('filters the library to 3D objects and selects a canonical object',()=>{
  usePreferences.setState({language:'de',germanRegion:null});const selected:string[]=[];
  render(<ShapeGallery onSelect={kind=>selected.push(kind)}/>);fireEvent.click(screen.getByRole('button',{name:'Objekte'}));
- const dialog=screen.getByRole('dialog');fireEvent.change(within(dialog).getByLabelText('Darstellung'),{target:{value:'3d'}});
+ const dialog=screen.getByRole('dialog');fireEvent.change(within(dialog.querySelector('.shape-library-toolbar') as HTMLElement).getByLabelText('Darstellung'),{target:{value:'3d'}});
  expect(dialog.querySelectorAll('.shape-gallery-choice')).toHaveLength(73);
  fireEvent.click(dialog.querySelector('.shape-gallery-choice')!);expect(selected).toHaveLength(1);expect(screen.queryByRole('dialog')).toBeNull();
 },20000);

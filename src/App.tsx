@@ -197,6 +197,7 @@ import {OfflineNotice,SystemMuteNotice} from './OfflineNotice';
 import {useSpeechStatus} from './announcements/AnnouncementIndicator';
 import {isAlarmQuickScreen} from './quickScreenUi';
 import {setEmergencySilence,silenceMediaElements} from './emergencySilence';
+import {createMediaHold,measureMediaActivity} from './announcements/mediaHold';
 import {stopAnnouncementTest,stopSpecialAnnouncement} from './announcements/AnnouncementTestRequests';
 import {SermonRecordingSettings} from './SermonRecordingSettings';
 import {MidiSettings} from './midi/MidiSettings';
@@ -9579,6 +9580,17 @@ function Clock({ locale }: { locale: string }) {
     </span>
   );
 }
+/** Output window: reports audible slide videos/audio to the control window and pauses them during announcements. */
+function useAnnouncementMediaBridge(){
+  useEffect(()=>{
+    const bridge=window.desktop?.announcementMedia;if(!bridge)return;
+    const hold=createMediaHold();let last='';
+    const report=()=>{const value=measureMediaActivity(),key=JSON.stringify(value);if(key!==last||value.playing){last=key;bridge.report(value)}};
+    const timer=window.setInterval(report,1000);report();
+    const off=bridge.onHold(value=>{const raw=value as {held?:unknown;resume?:unknown}|null;if(raw?.held===true)hold.hold();else if(raw?.held===false)hold.release(raw.resume===true);report()});
+    return()=>{window.clearInterval(timer);off();hold.release(false)};
+  },[]);
+}
 function Output() {
   const [pendingPaint,setPendingPaint]=useState<PendingOutputPaint|null>(null);
   const reportPaint=useCallback((receipt:import('../shared/outputTiming').OutputPaintReceipt)=>{void window.desktop?.outputTiming?.report(receipt).catch(()=>{})},[]);
@@ -9604,6 +9616,7 @@ function Output() {
     );
   useMediaWarmup((slide as (Slide&{_mediaWarmup?:WarmupAsset[]})|null)?._mediaWarmup??[]);
   useOutputPaintReport(slide,pendingPaint,reportPaint);
+  useAnnouncementMediaBridge();
   useEffect(() => {
     const bridge=window.desktop as any;
     if(bridge?.getOutputState&&bridge?.onOutputState){

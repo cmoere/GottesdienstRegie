@@ -2,14 +2,15 @@ import { signInAnonymously } from 'firebase/auth';
 import { get, onValue, ref, remove, set, update, type Unsubscribe } from 'firebase/database';
 import { communityAuth, communityDatabase } from './firebase';
 import {assertCloudMutationAllowed} from './localEmergency/runtime';
+import {liveQuizSessionKey,quizJoinUrl,storedLiveQuizSessionId} from './liveQuizClient';
+export {quizJoinUrl,storedLiveQuizSessionId};
 
 export type LiveQuizPublicOption={id:string;text:string};
 export type LiveQuizPublicQuestion={id:string;type:string;question:string;options:LiveQuizPublicOption[];durationSeconds:number;points:number;allowAnswerChange:boolean;holdTextAnswers:boolean};
 export type LiveQuizSession={id:string;code:string;ownerUid:string;quizId:string;title:string;description:string;quizType:'quiz'|'poll';participation:'anonymous'|'name';status:'lobby'|'open'|'ended';activeQuestionId:string;questions:LiveQuizPublicQuestion[];questionPermissions:Record<string,{allowAnswerChange:boolean}>;createdAt:number;expiresAt:number};
 export type LiveQuizAnswer={questionId:string;participantId:string;displayName:string;answer:string|string[];submittedAt:number;held?:boolean};
 
-const JOIN_BASE='https://pgbielefeld.neocities.org/quiz';
-const sessionKey=(quizId:string)=>`gottesdienstregie.liveQuiz.${quizId}`;
+const sessionKey=liveQuizSessionKey;
 
 async function signedInUid(){
   if(communityAuth.currentUser)return communityAuth.currentUser.uid;
@@ -24,7 +25,6 @@ async function unusedCode(){
   throw new Error('Zurzeit konnte kein freier Teilnahmecode erzeugt werden. Bitte versuche es erneut.');
 }
 
-export function quizJoinUrl(code:string){return `${JOIN_BASE}?code=${encodeURIComponent(code)}`}
 
 export async function createLiveQuizSession(definition:{id:string;title:string;description:string;quizType:'quiz'|'poll';participation:'anonymous'|'name';questions:Array<{id:string;type:string;question:string;options:Array<{id:string;text:string}>;durationSeconds:number;points:number;allowAnswerChange:boolean;holdTextAnswers?:boolean;disabled:boolean}>}){
   assertCloudMutationAllowed();
@@ -37,7 +37,6 @@ export async function createLiveQuizSession(definition:{id:string;title:string;d
   return session;
 }
 
-export function storedLiveQuizSessionId(quizId:string){return sessionStorage.getItem(sessionKey(quizId))??''}
 
 export function watchLiveQuizSession(sessionId:string,listener:(session:LiveQuizSession|null)=>void):Unsubscribe{
   return onValue(ref(communityDatabase,`quizSessions/${sessionId}`),snapshot=>listener(snapshot.exists()?snapshot.val() as LiveQuizSession:null),()=>listener(null));

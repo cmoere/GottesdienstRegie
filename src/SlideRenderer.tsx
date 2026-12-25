@@ -148,6 +148,8 @@ function RoutedMedia({
     });
   }, [routingValue, route, mode, properties.volume, properties.muted]);
   const common = {
+    // Live slide media that announcements wait for or pause (never camera feeds or mirrors).
+    ...(mode === "live" ? {"data-announcement-media": ""} : {}),
     className: "slide-renderer-element media",
     style,
     src,

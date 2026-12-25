@@ -3770,7 +3770,14 @@
     "v9970_873e7100832a": "Die Folien konnten an dieser Stelle nicht eingefügt werden. Bitte im Ablauf einen Bereich im Gottesdienst auswählen.",
     "v9970_bac653361f81": "Bitte oben ein Thema eingeben.",
     "v9972_43c73f447cc5": "Jetzt",
-    "v9972_3547c88d6fa7": "Endet um"
+    "v9972_3547c88d6fa7": "Endet um",
+    "v9974_874c419b09c5": "Hintergrundmusik während einer Durchsage",
+    "v9974_c8c1e9fc6050": "Musik absenken",
+    "v9974_98b99d69bf27": "Musik anhalten und danach fortsetzen",
+    "v9974_a5ff1b06d28e": "Auf laufende Videos höchstens warten (Minuten)",
+    "v9974_1f5a73e05e1c": "Videos und Audio auf Folien werden für jede Durchsage vollständig angehalten und danach an derselben Stelle fortgesetzt. Automatische Durchsagen warten, bis ein Video endet, wenn es innerhalb dieser Zeit zu Ende ist. Läuft es länger oder in Dauerschleife, wird es für die Durchsage angehalten. Bei 0 wird sofort angehalten.",
+    "v9974_72444032f07b": "Ungültige Einstellung für die Musik während einer Durchsage.",
+    "v9974_d8d51ef6e57b": "Bitte eine Wartezeit für Videos von 0 bis 15 Minuten wählen."
   },
   "native": {
     "updateAvailableTitle": "Neui Version verfügbar",

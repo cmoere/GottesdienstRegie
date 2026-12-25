@@ -8,7 +8,9 @@ import {AnnouncementService} from '../community/AnnouncementService';
 import {AppClock} from '../community/AppClock';
 import {getCommunityAnnouncementRecords,getCommunityRuntimeSnapshot,subscribeCommunityRuntime} from '../community/communityRuntime';
 import {AnnouncementRun,AnnouncementScheduler,announcementFailure} from './AnnouncementRun';
-import {announcementGongPath,specialAnnouncementGongPath,delayAnnouncementGongPath,normalizeAnnouncementSettings,isBundledAnnouncementVoice,spokenAnnouncementLanguages} from './settings';
+import {announcementGongPath,specialAnnouncementGongPath,delayAnnouncementGongPath,normalizeAnnouncementSettings,isBundledAnnouncementVoice,spokenAnnouncementLanguages,announcementMusicMode,announcementMediaMaxWaitMinutes} from './settings';
+import {announcementMediaActivity,announcementMediaDecision,readMediaActivity,setAnnouncementMediaActivity} from './mediaHold';
+import {emergencySilenceActive} from '../emergencySilence';
 import {playAnnouncementAudio} from './AnnouncementPlayer';
 import {useSpeechStatus} from './AnnouncementIndicator';
 import {generalAnnouncementProbe,registerAnnouncementTestController,registerSpecialAnnouncementController,type SpecialAnnouncementSelection} from './AnnouncementTestRequests';
@@ -76,12 +78,29 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
    if(delay){const current=buildDelayAnnouncement(delayTimes(),AppClock.now().getTime());return delaySession()===delay.session&&manualKey()===delay.key&&Boolean(current&&(current.revision===delay.row.revision||current.text===delay.row.text&&current.englishText===delay.row.englishText))}
    return probe?probeAllowed()&&probeKey()===probe.key&&(probe.row===generalAnnouncementProbe||rows().some(row=>row.id===probe!.row.id&&row.revision===probe!.row.revision)):Boolean(context())&&settings.enabled&&key()===activeKey&&rows().some(row=>row.id===activeId&&row.revision===activeRevision);
   };
+  // Music is lowered or paused as set; videos and audio items on live slides are always paused completely and
+  // continue afterwards (not while a fire or threat alarm is up). The choice made at the start is also undone at the end.
+  let soundMode:'duck'|'pause'|null=null;
+  const soundDuring=async(percent:number|null)=>{
+   const media=window.desktop?.announcementMedia,external=(value:number|null)=>{if(settings.duckExternalAudio!==false||value===null)void window.desktop?.announcementsExternalDuck?.(value).catch(()=>{})};
+   if(percent!==null){
+    soundMode=announcementMusicMode(settings);
+    void media?.hold(true,false).catch(()=>{});
+    external(soundMode==='pause'?0:percent);
+    if(soundMode==='pause')await backgroundAudioEngine.setAnnouncementPause(true);else await backgroundAudioEngine.setAnnouncementDucking(percent);
+    return;
+   }
+   const mode=soundMode;soundMode=null;
+   external(null);
+   try{if(mode==='pause')await backgroundAudioEngine.setAnnouncementPause(false);else await backgroundAudioEngine.setAnnouncementDucking(null)}
+   finally{void media?.hold(false,!emergencySilenceActive()).catch(()=>{})}
+  };
   const indicator=(active:boolean)=>{useSpeechStatus.setState(active?{active}:{active,texts:undefined});void bridge.setIndicator!(active).catch(()=>{})};
   const run=new AnnouncementRun({
    translate:translateAnnouncement,extraLanguages:()=>settings.extraLanguages??[],baseLanguages:()=>{const spoken=spokenAnnouncementLanguages(settings);return {german:spoken.german,english:spoken.english}},
    extraFailed:()=>{if(!disposed)useSpeechStatus.setState({message:'Ansage in weiteren Sprachen nicht möglich. Internetverbindung beim ersten Laden prüfen.'})},
    synthesize:(text,language)=>bridge.synthesize!(text,language),cancelSynthesis:()=>{void bridge.cancel!().catch(()=>{})},
-   duck:percent=>{if(settings.duckExternalAudio!==false||percent===null)void window.desktop?.announcementsExternalDuck?.(percent).catch(()=>{});return backgroundAudioEngine.setAnnouncementDucking(percent)},indicator,texts:texts=>{if(!disposed)useSpeechStatus.setState({texts})},
+   duck:percent=>soundDuring(percent),indicator,texts:texts=>{if(!disposed)useSpeechStatus.setState({texts})},
    // Natural breath between two languages: a short silent clip through the same player (no extra timers).
    pause:async signal=>{if(!valid()||signal.aborted)return;const url=URL.createObjectURL(new Blob([silentWav(650)],{type:'audio/wav'}));try{await playAnnouncementAudio(url+'#pause',signal,()=>{},usePreferences.getState().audioRouting)}catch{/* a missing pause never stops the announcement */}finally{URL.revokeObjectURL(url)}},
    play:async(kind,data,signal,playing)=>{
@@ -92,11 +111,14 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
   });
   const tick=()=>{
    if(disposed)return;
-   const now=AppClock.now().getTime(),quiet=run.busy||now<quietUntil;
+   const now=AppClock.now().getTime();
+   // A video or audio item that ends within the allowed waiting time is not interrupted by automatic announcements.
+   const mediaWait=!run.busy&&announcementMediaDecision(announcementMediaActivity(),announcementMediaMaxWaitMinutes(settings))==='wait';
+   const quiet=run.busy||now<quietUntil||mediaWait;
    // Delay notices and messages from the admin take turns, and the pause counts from the end of the last announcement.
    // After a delay notice a waiting message goes first; the first notice of a new delay is spoken right away.
    let row=lastKind==='delay'?scheduler.next({now,context:context(),settings,rows:rows(),busy:quiet}):null;
-   const delayRow=row?null:delayGate.next(delaySession(),delayTimes(),now,run.busy||(quiet&&delaySpoken));
+   const delayRow=row?null:delayGate.next(delaySession(),delayTimes(),now,run.busy||mediaWait||(quiet&&delaySpoken));
    // Both schedulers must see OFF AIR even while a cancelled player is cleaning up.
    if(!row)row=scheduler.next({now,context:context(),settings,rows:rows(),busy:quiet||Boolean(delayRow)});
    if(run.busy&&!valid()){run.cancel();return}
@@ -150,8 +172,9 @@ export function AutomaticAnnouncements({quick}:{quick:QuickScreenConfig|null}){
   const offStore=usePresentation.subscribe(tick),offPrefs=usePreferences.subscribe(tick),offCommunity=subscribeCommunityRuntime(()=>{communityEvents=getCommunityRuntimeSnapshot().events;tick()});
   window.addEventListener('gottesdienstregie:announcement-settings',reload);const offSharedSettings=bridge.onSettingsChanged?.(reload);navigator.mediaDevices?.addEventListener('devicechange',deviceChanged);
   window.addEventListener('gottesdienstregie:announcement-stop',stopForEngineChange);
+  const offMedia=window.desktop?.announcementMedia?.onActivity(value=>{const activity=readMediaActivity(value);if(activity)setAnnouncementMediaActivity(activity)});
   const timer=window.setInterval(tick,1000);reload();
-  return()=>{disposed=true;offSharedSettings?.();tickRef.current=()=>{};clearInterval(timer);offStore();offPrefs();offCommunity();offTest();offSpecial();window.removeEventListener('gottesdienstregie:announcement-settings',reload);window.removeEventListener('gottesdienstregie:announcement-stop',stopForEngineChange);navigator.mediaDevices?.removeEventListener('devicechange',deviceChanged);run.cancel();indicator(false);useSpeechStatus.setState({testing:false,manual:false})};
+  return()=>{disposed=true;offMedia?.();offSharedSettings?.();tickRef.current=()=>{};clearInterval(timer);offStore();offPrefs();offCommunity();offTest();offSpecial();window.removeEventListener('gottesdienstregie:announcement-settings',reload);window.removeEventListener('gottesdienstregie:announcement-stop',stopForEngineChange);navigator.mediaDevices?.removeEventListener('devicechange',deviceChanged);run.cancel();indicator(false);useSpeechStatus.setState({testing:false,manual:false})};
  },[]);
  return null;
 }

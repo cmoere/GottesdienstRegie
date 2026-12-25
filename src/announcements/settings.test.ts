@@ -55,3 +55,15 @@ describe('extra announcement languages',()=>{
     expect(()=>validateAnnouncementSettings({extraLanguages:['nl','nl']})).toThrow();
   });
 });
+
+describe('music and media options',()=>{
+ const base={enabled:false,intervalMinutes:5,musicRemainingPercent:20,voiceId:'marytts:dfki-pavoque-neutral',speakerId:0,voiceAccepted:true};
+ it('keeps lowering music and a three-minute video wait as defaults; stores an explicit choice',async()=>{
+  const {normalizeAnnouncementSettings,validateAnnouncementSettings,announcementMusicMode,announcementMediaMaxWaitMinutes}=await import('./settings');
+  const plain=normalizeAnnouncementSettings(base);expect(announcementMusicMode(plain)).toBe('duck');expect(announcementMediaMaxWaitMinutes(plain)).toBe(3);
+  expect(validateAnnouncementSettings({...base,musicMode:'pause',mediaMaxWaitMinutes:0})).toMatchObject({musicMode:'pause',mediaMaxWaitMinutes:0});
+  expect(validateAnnouncementSettings({...base,musicMode:'duck'})).toMatchObject({musicMode:'duck'});
+  for(const bad of [{musicMode:'stop'},{mediaMaxWaitMinutes:16},{mediaMaxWaitMinutes:1.5},{mediaMaxWaitMinutes:'3'}])expect(()=>validateAnnouncementSettings({...base,...bad})).toThrow();
+  expect(normalizeAnnouncementSettings({...base,musicMode:'stop',mediaMaxWaitMinutes:99})).not.toHaveProperty('musicMode');
+ });
+});

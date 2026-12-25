@@ -64,6 +64,8 @@ export class BackgroundAudioEngine {
   private routingInitialized = false;
   private ducked = false;
   private readonly duckingClaims = new DuckingClaims();
+  /** Source that an announcement paused; resumed only if it is still the current one afterwards. */
+  private announcementHeld:string|null = null;
   private radioMetadataOff?: () => void;
   private radioSessionId?: string;
   private durationTimer?: number;
@@ -407,6 +409,7 @@ export class BackgroundAudioEngine {
     this.sourceKey = "";
     this.sourceSectionId = "";
     this.ducked = false;
+    this.announcementHeld = null;
     this.state = { ...emptyState };
     this.publish();
   }
@@ -439,6 +442,28 @@ export class BackgroundAudioEngine {
     if (percent === null) this.duckingClaims.delete('announcement');
     else this.duckingClaims.set('announcement', percent / 100);
     await this.fade(this.targetVolume(), percent === null ? .9 : .35);
+    this.publish();
+  }
+  /** Announcement with "pause music": fade out, pause, and later continue at the same position with a fade-in.
+   *  Music that was already paused, stopped or replaced in the meantime is left alone. */
+  async setAnnouncementPause(active: boolean): Promise<void> {
+    if (active) {
+      if (this.announcementHeld !== null || this.audio.paused || !this.audio.src) return;
+      this.announcementHeld = this.audio.src;
+      this.duckingClaims.set('announcement-pause', 0);
+      await this.fade(0, .35);
+      if (this.announcementHeld === this.audio.src) this.audio.pause();
+      this.publish();
+      return;
+    }
+    const held = this.announcementHeld;
+    this.announcementHeld = null;
+    this.duckingClaims.delete('announcement-pause');
+    if (held === null) return;
+    if (held !== this.audio.src || !this.config || emergencySilenceActive()) { this.audio.volume = this.targetVolume(); this.publish(); return; }
+    this.audio.volume = 0;
+    await this.audio.play().catch(() => {this.state.error = 'Audio konnte nicht fortgesetzt werden.'});
+    await this.fade(this.targetVolume(), .9);
     this.publish();
   }
 }

@@ -87,6 +87,7 @@ import type {OutputDisplayWriteOptions} from '../src/outputDisplayProfileTypes';
 import {createCommunityRealtimeAdapter,FirebaseGemeindeService} from './FirebaseGemeindeService';
 import {ExternalLoopService} from './externalLoop/service';
 import {handleExternalLoopRead,handleWeatherLocationSearch,handleTransitStopSearch} from './externalLoop/ipc';
+import {combineMediaActivity,readMediaActivity} from '../src/announcements/mediaHold';
 import {CommunitySnapshotCache} from './CommunitySnapshotCache';
 import {SermonCatalog} from '../shared/SermonCatalog';
 import {createSermonSource} from './SermonSource';
@@ -427,6 +428,20 @@ app.whenReady().then(async() => {
   ipcMain.handle('announcements:indicator-set',(event,value:unknown)=>{speechAccess.authorize(event);speechIndicator.set(value)});
   ipcMain.handle('announcements:indicator-get',()=>speechIndicator.snapshot());
   const externalDucking=new ExternalAudioDucking();externalDucking.prepare();app.on('will-quit',()=>externalDucking.dispose());
+  // Videos and audio items on live slides: output windows report what is audible, announcements pause and continue it.
+  const announcementMedia=new Map<number,{value:import('../src/announcements/mediaHold').AnnouncementMediaActivity;at:number}>();
+  const outputWebContents=()=>outputManager.getNativeCompositionWindows().map(entry=>entry.window).filter(window=>!window.isDestroyed()).map(window=>window.webContents);
+  ipcMain.on('outputs:media-activity',(event,value:unknown)=>{
+   if(event.senderFrame!==event.sender.mainFrame||!outputWebContents().some(contents=>contents.id===event.sender.id))return;
+   const activity=readMediaActivity(value);if(!activity)return;
+   const now=Date.now();announcementMedia.set(event.sender.id,{value:activity,at:now});
+   for(const [id,entry] of announcementMedia)if(now-entry.at>4000)announcementMedia.delete(id);
+   sendToLiveWindow(controlWindow,'announcements:media-activity',combineMediaActivity([...announcementMedia.values()].map(entry=>entry.value)));
+  });
+  ipcMain.handle('announcements:media-hold',(event,held:unknown,resume:unknown)=>{
+   speechAccess.authorize(event);if(typeof held!=='boolean'||typeof resume!=='boolean')throw Error('Ungültige Medienpause.');
+   for(const contents of outputWebContents())contents.send('outputs:media-hold',{held,resume});
+  });
   ipcMain.handle('announcements:external-duck',async(event,value:unknown)=>{speechAccess.authorize(event);await externalDucking.set(typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=100?value:null)});
   const regionalSettings=createRegionalSettingsAccess<import('electron').IpcMainInvokeEvent>(deviceSettings,event=>Boolean(controlWindow&&!controlWindow.isDestroyed()&&!controlWindow.webContents.isDestroyed()&&event.sender.id===controlWindow.webContents.id&&event.senderFrame===controlWindow.webContents.mainFrame));
   ipcMain.handle('regional:selection-read',event=>regionalSettings.read(event));

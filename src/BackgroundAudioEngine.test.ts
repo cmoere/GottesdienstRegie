@@ -168,3 +168,23 @@ it('always starts the bottom-bar volume at full level, whatever the element save
  expect(engine.getState().configuredVolume).toBe(100);
  await engine.stop(0);
 });
+
+describe('announcement with paused music',()=>{
+ it('fades out and pauses, then continues at the same position with the previous level',async()=>{
+  const {engine,audio}=await setupDucking();
+  audio.currentTime=42;
+  const hold=engine.setAnnouncementPause(true);await vi.advanceTimersByTimeAsync(400);await hold;
+  expect(audio.paused).toBe(true);expect(audio.volume).toBeCloseTo(0);
+  const release=engine.setAnnouncementPause(false);await vi.advanceTimersByTimeAsync(950);await release;
+  expect(audio.paused).toBe(false);expect(audio.currentTime).toBe(42);expect(audio.volume).toBeCloseTo(.8);
+  await engine.stop(0);
+ });
+ it('leaves music alone that was already paused or stopped in the meantime',async()=>{
+  const {engine,audio}=await setupDucking();
+  engine.pause();await engine.setAnnouncementPause(true);await engine.setAnnouncementPause(false);expect(audio.paused).toBe(true);
+  await engine.resume();
+  const hold=engine.setAnnouncementPause(true);await vi.advanceTimersByTimeAsync(400);await hold;
+  await engine.stop(0);
+  await engine.setAnnouncementPause(false);expect(audio.paused).toBe(true);
+ });
+});

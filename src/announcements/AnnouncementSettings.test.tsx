@@ -10,6 +10,19 @@ beforeEach(()=>usePreferences.setState({language:'de',germanRegion:null}));
 afterEach(()=>{cleanup();usePreferences.setState(savedPreferences,true)});
 
 describe('inactive announcement preparation settings',()=>{
+ it('switches between lowering and pausing music and saves the video waiting time',async()=>{
+  let stored:Settings={...initial,voiceAccepted:true,speakerId:0};
+  render(<AnnouncementSettings rows={[]} bridge={{readSettings:async()=>stored,writeSettings:async (value:Settings)=>{stored=value;return value},engineStatus:async()=>({ready:true,name:'Stimmen verfügbar'})} as never}/>);
+  const mode=await screen.findByLabelText('Hintergrundmusik während einer Durchsage');
+  await waitFor(()=>expect(mode).toBeEnabled());
+  expect(mode).toHaveValue('duck');
+  fireEvent.change(mode,{target:{value:'pause'}});
+  await waitFor(()=>expect(stored.musicMode).toBe('pause'));
+  expect(screen.getByRole('spinbutton',{name:/Musikpegel|Musik/})).toBeDisabled();
+  const wait=screen.getByLabelText('Auf laufende Videos höchstens warten (Minuten)');expect(wait).toHaveValue(3);
+  fireEvent.change(wait,{target:{value:'5'}});fireEvent.blur(wait);
+  await waitFor(()=>expect(stored.mediaMaxWaitMinutes).toBe(5));
+ });
  it('saves an extra announcement language at once and prepares its voice',async()=>{
   let stored:Settings={...initial,voiceAccepted:true,speakerId:0};
   const prepareLanguage=vi.fn(async()=>undefined);
