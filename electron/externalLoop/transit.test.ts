@@ -68,3 +68,25 @@ it('reads departures of any German stop with vehicle types and keeps the result 
  expect(parseDbStops([{type:'stop',id:'8000036',name:'Bielefeld Hbf'},{type:'location',id:'x',name:'Adresse'},{type:'station',id:'bad id!',name:'X'}])).toEqual([{id:'8000036',name:'Bielefeld Hbf'}]);
  expect([transitModeFrom('subway','U1'),transitModeFrom('','2'),transitModeFrom('','N8'),transitModeFrom('ferry','F1')]).toEqual(['subway','tram','bus','ferry']);
 });
+
+import {parseEfaDepartures,parseEfaStops,DbTransitAdapter} from './transit';
+it('finds VRR/NWL stops through the public EFA stop finder, best match first, and loads their departures there',async()=>{
+ expect(parseEfaStops({locations:[
+  {id:'de:05711:10203',name:'Bielefeld, Jahnplatz Nord',type:'stop',isBest:false,matchQuality:246},
+  {id:'de:05711:5272',name:'Bielefeld, Jahnplatz',type:'stop',isBest:true,matchQuality:888},
+  {id:'poi:1',name:'Rathaus',type:'poi'},{id:'de:05711:5272',name:'Bielefeld, Jahnplatz',type:'stop'}]}))
+  .toEqual([{id:'de:05711:5272',name:'Bielefeld, Jahnplatz'},{id:'de:05711:10203',name:'Bielefeld, Jahnplatz Nord'}]);
+ expect(parseEfaStops(null)).toEqual([]);
+ const now=Date.parse('2026-12-25T22:45:00Z'),event=(line:string,product:string,planned:string,estimated:string|undefined,extra:Record<string,unknown>={})=>({departureTimePlanned:planned,departureTimeEstimated:estimated,location:{disassembledName:'Gleis 2',properties:{platformName:'Gleis 2'}},transportation:{disassembledName:line,number:line,product:{name:product},destination:{name:'Bielefeld, Schildesche'}},...extra});
+ const raw={stopEvents:[event('1','Stadtbahn','2026-12-25T22:50:00Z','2026-12-25T22:52:12Z'),event('21','Stadtbus','2026-12-25T22:55:00Z',undefined,{isCancelled:true,infos:[{subtitle:'Fahrt fällt aus'}]}),event('2','Stadtbahn','2026-12-25T22:40:00Z','2026-12-25T22:40:00Z')]};
+ const {payload}=parseEfaDepartures(raw,{stopId:'de:05711:5272',stopName:'Bielefeld, Jahnplatz',walkMinutes:4},now);
+ expect(payload.departures.map(row=>[row.line,row.mode,row.delayMinutes,row.cancelled,row.platform,row.status])).toEqual([['1','tram',2,false,'Gleis 2',''],['21','bus',0,true,'Gleis 2','Fahrt fällt aus']]);
+ expect(validTransitPayload(payload,transitKeyForStop('de:05711:5272'))).toBe(true);
+ const urls:string[]=[];
+ const adapter=new DbTransitAdapter({cache:new ExternalCache(null,()=>now),now:()=>now,fetchText:async(url:string)=>{urls.push(url);return url.includes('STOPFINDER')?JSON.stringify({locations:[{id:'de:05711:5272',name:'Bielefeld, Jahnplatz',type:'stop',isBest:true}]}):JSON.stringify(raw)}});
+ expect(await adapter.search('Bielefeld Jahnplatz')).toEqual([{id:'de:05711:5272',name:'Bielefeld, Jahnplatz'}]);
+ const reply=await adapter.load({stopId:'de:05711:5272',stopName:'Bielefeld, Jahnplatz',walkMinutes:4});
+ expect(reply.status).toBe('ready');expect(reply.snapshot?.payload).toMatchObject({stopName:'Bielefeld, Jahnplatz',walkMinutes:4});
+ expect(urls.every(url=>url.startsWith('https://efa.vrr.de/standard/'))).toBe(true);
+ expect(new URL(urls[1]).searchParams.get('name_dm')).toBe('de:05711:5272');
+});

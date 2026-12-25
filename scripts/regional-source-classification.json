@@ -17529,8 +17529,8 @@
       "reason": "Reviewed entire module 2026-12-22 (0.99.69): the church's Saalscreen (screen.js v231) ported 1:1 for the visitor \"Veranstaltungen\" slide. Its texts (Datum, Uhrzeit, entfällt, Seite x/y, Nächste Seite in …, auch am …, Veranstaltungsaushänge beachten!) are visitor output in German exactly like the hall screen, independent of the operator language; no operator controls."
     },
     "src/saalscreen/SaalscreenSlide.tsx": {
-      "sha256": "87ea2c6d5a4c7741604fa022cd73b006aff235bfd659afa2233e6aa52df44449",
-      "reason": "Reviewed entire module 2026-12-22 (0.99.69): host page of the Saalscreen slide (iframe skeleton, CSS, fonts); visitor output in German like the hall screen; no operator controls."
+      "sha256": "480988bad444905bff920b88b5df890d05442131ac17751df7d80d12db816b12",
+      "reason": "Reviewed entire module 2026-12-22 (0.99.69): host page of the Saalscreen slide (iframe skeleton, CSS, fonts); visitor output in German like the hall screen; no operator controls. 2026-12-25: The frame page is sized to the frame (100%) instead of a fixed 1920×1080, so pagination uses the visible height; no visible text changed."
     },
     "src/saalscreen/data.ts": {
       "sha256": "87454b3982887813418c5ba0272a431351274381d5fb762c70903cb909d7a6c2",

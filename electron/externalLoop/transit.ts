@@ -101,6 +101,35 @@ export function parseDbDepartures(raw:unknown,stop:{stopId:string;stopName:strin
  const updated=record(raw)&&typeof raw.realtimeDataUpdatedAt==='number'?raw.realtimeDataUpdatedAt*1000:now,fetchedAt=Math.min(now,Number.isFinite(updated)&&updated>now-TRANSIT_MAX_AGE_MS?updated:now);
  return{payload:{kind:'transit',stopId:stop.stopId,stopName:stop.stopName.slice(0,120),walkMinutes:stop.walkMinutes,messagesUpdatedAt:fetchedAt,departures:departures.slice(0,24),messages:[]},fetchedAt};
 }
+const EFA_BASE='https://efa.vrr.de/standard/';
+/** VRR/NWL stop ids such as de:05711:5272 come from the public EFA interface, which also serves OWL (moBiel). */
+export const isEfaStopId=(stopId:string)=>/^de:\d{5}:\d{1,8}$/.test(stopId);
+/** Departures from the public EFA departure monitor (rapidJSON). Line notes and cancellations are kept; no messages. */
+export function parseEfaDepartures(raw:unknown,stop:{stopId:string;stopName:string;walkMinutes:number},now:number):{payload:TransitPayload;fetchedAt:number}{
+ if(!record(raw)||(raw.stopEvents!==undefined&&!Array.isArray(raw.stopEvents)))throw Error('invalid-transit');
+ const list=Array.isArray(raw.stopEvents)?raw.stopEvents:[];if(list.length>500)throw Error('invalid-transit');
+ const departures:TransitPayload['departures']=[];
+ for(const row of list){
+  if(!record(row))continue;
+  const transport=record(row.transportation)?row.transportation:{},product=record(transport.product)?transport.product:{},location=record(row.location)?row.location:{},properties=record(location.properties)?location.properties:{};
+  const name=plain(transport.disassembledName??transport.number,20),destination=plain(record(transport.destination)?transport.destination.name:'',2000);
+  const plannedAt=Date.parse(String(row.departureTimePlanned??'')),estimated=Date.parse(String(row.departureTimeEstimated??'')),cancelled=row.isCancelled===true;
+  if(!name||!destination||!Number.isFinite(plannedAt))continue;
+  const effectiveAt=Number.isFinite(estimated)?estimated:plannedAt;
+  if((cancelled?plannedAt:effectiveAt)<=now||effectiveAt>now+2*86400000||Math.abs(effectiveAt-plannedAt)>86400000)continue;
+  const notes=Array.isArray(row.infos)?row.infos.filter(record).map(info=>plain(info.subtitle??info.title??info.urlText,300)).filter(Boolean).slice(0,2):[];
+  departures.push({line:name,mode:transitModeFrom(product.name,name),destination,platform:plain(properties.platformName??location.disassembledName,300),plannedAt,effectiveAt,delayMinutes:Math.round((effectiveAt-plannedAt)/60000),cancelled,status:notes.join(' · ').slice(0,3000),via:[]});
+ }
+ departures.sort((a,b)=>(a.cancelled?a.plannedAt:a.effectiveAt)-(b.cancelled?b.plannedAt:b.effectiveAt));
+ return{payload:{kind:'transit',stopId:stop.stopId,stopName:stop.stopName.slice(0,120),walkMinutes:stop.walkMinutes,messagesUpdatedAt:now,departures:departures.slice(0,24),messages:[]},fetchedAt:now};
+}
+/** Stops from the public EFA stop finder, best matches first (no addresses or points of interest). */
+export function parseEfaStops(raw:unknown):TransitStop[]{
+ if(!record(raw)||!Array.isArray(raw.locations))return [];
+ const rows=raw.locations.slice(0,60).filter(record).filter(row=>row.type==='stop').sort((a,b)=>(b.isBest===true?1:0)-(a.isBest===true?1:0)||(Number(b.matchQuality)||0)-(Number(a.matchQuality)||0));
+ const seen=new Set<string>();
+ return rows.flatMap(row=>{const id=String(row.id??''),name=plain(row.name,120);if(!isEfaStopId(id)||!TRANSIT_STOP_ID_PATTERN.test(id)||!name||seen.has(id))return [];seen.add(id);return [{id,name}]}).slice(0,10);
+}
 export function parseDbStops(raw:unknown):TransitStop[]{
  if(!Array.isArray(raw))return [];
  const seen=new Set<string>();
@@ -122,9 +151,15 @@ export class DbTransitAdapter{
   if(last&&this.now()-last.at<30000)return last.failed?fallback():cached?{snapshot:cached,status:cached.stale?'stale':'ready'}:empty;
   this.attempted.set(key,{at:this.now(),failed:false});const controller=new AbortController();this.controllers.add(controller);
   try{
-   const query=new URLSearchParams({duration:'120',results:'40',remarks:'true',language:'de'});
-   const raw=JSON.parse(await this.dependencies.fetchText(`${DB_BASE}/stops/${encodeURIComponent(stop.stopId)}/departures?${query}`,controller.signal));
-   const parsed=parseDbDepartures(raw,stop,this.now());
+   // VRR/NWL stops (the stop finder's results) come from EFA; older saved DB stop numbers keep using transport.rest.
+   let parsed:{payload:TransitPayload;fetchedAt:number};
+   if(isEfaStopId(stop.stopId)){
+    const query=new URLSearchParams({outputFormat:'rapidJSON',type_dm:'any',name_dm:stop.stopId,mode:'direct',useRealtime:'1',limit:'40',depType:'stopEvents',includeCompleteStopSeq:'0'});
+    parsed=parseEfaDepartures(JSON.parse(await this.dependencies.fetchText(`${EFA_BASE}XML_DM_REQUEST?${query}`,controller.signal)),stop,this.now());
+   }else{
+    const query=new URLSearchParams({duration:'120',results:'40',remarks:'true',language:'de'});
+    parsed=parseDbDepartures(JSON.parse(await this.dependencies.fetchText(`${DB_BASE}/stops/${encodeURIComponent(stop.stopId)}/departures?${query}`,controller.signal)),stop,this.now());
+   }
    const snapshot:ExternalSnapshot={version:1,key,revision:createHash('sha256').update(JSON.stringify(parsed.payload)).digest('hex'),fetchedAt:parsed.fetchedAt,stale:false,payload:parsed.payload};
    if(!readExternalSnapshot(snapshot,key,this.now()))throw Error('invalid-transit');
    if(this.disposed||controller.signal.aborted)return empty;
@@ -132,8 +167,8 @@ export class DbTransitAdapter{
   }catch{this.attempted.set(key,{at:this.now(),failed:true});return this.disposed?empty:fallback()}finally{this.controllers.delete(controller)}
  }
  async search(query:string):Promise<TransitStop[]>{
-  const params=new URLSearchParams({query:query.trim().slice(0,100),results:'10',stops:'true',addresses:'false',poi:'false',fuzzy:'true',language:'de'});
-  return parseDbStops(JSON.parse(await this.dependencies.fetchText(`${DB_BASE}/locations?${params}`,AbortSignal.timeout(10000))));
+  const params=new URLSearchParams({outputFormat:'rapidJSON',type_sf:'any',name_sf:query.trim().slice(0,100),anyObjFilter_sf:'2',anyMaxSizeHitList:'20',SpEncId:'0'});
+  return parseEfaStops(JSON.parse(await this.dependencies.fetchText(`${EFA_BASE}XML_STOPFINDER_REQUEST?${params}`,AbortSignal.timeout(10000))));
  }
  dispose(){this.disposed=true;for(const controller of this.controllers)controller.abort()}
 }

@@ -42,7 +42,9 @@ function skeleton(variant:SaalscreenVariant){
 .material-symbols-outlined{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"liga"}
 ${fontAwesomeCss.replace('__FA_SOLID__',absolute(faSolid))}
 ${screenCss}
-html,body{width:${WIDTH}px;height:${HEIGHT}px;overflow:hidden}
+/* The page follows the iframe, which is the design size minus the part covered on the output: the table is
+   paginated for the visible height, so no row runs under the page line. */
+html,body{width:100%;height:100%;overflow:hidden}
 html.saal-no-header .header{display:none}
 img[data-flag-broken]{display:none!important}
 ${notice?NOTICE_CSS:''}

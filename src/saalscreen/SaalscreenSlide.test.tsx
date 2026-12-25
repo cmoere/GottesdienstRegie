@@ -45,3 +45,11 @@ it('keeps „Raum verlassen“ as before',async()=>{
  const {container}=render(<PostProgramRoomNoticeView snapshot={{sessionId:1,headerColor:'#608F9A',page:0,pageCount:1,notice:{type:'leave-room',text:'Wir bitten alle Besucher, den Raum zu verlassen.'}}}/>);
  expect(container.querySelector('iframe')).toBeNull();expect(container.textContent).toContain('Raum zu verlassen');
 });
+
+it('sizes the Saalscreen page to its frame, so a frame shortened by delay notice or message band paginates for the visible height',()=>{
+ const {container}=render(<SlideRenderer slide={slide('event')} mode="live"/>);
+ const doc=(container.querySelector('iframe[title="Saalscreen"]') as HTMLIFrameElement).contentDocument!;
+ const css=[...doc.querySelectorAll('style')].map(style=>style.textContent).join('\n');
+ expect(css).toContain('html,body{width:100%;height:100%;overflow:hidden}');
+ expect(css).not.toMatch(/html,body\{width:\d+px;height:\d+px/);
+});
