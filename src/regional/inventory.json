@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "complete": true,
-  "sourceFingerprint": "45dcd7d63f9c517a63d718053154db0ee30b65d1f41b0e82d6b4ae12a21befb9",
-  "note": "Natural Microsoft Azure announcement voice (free tier, encrypted key, cache, bundled fallback); complete 31-region resource audit.",
+  "sourceFingerprint": "acdb6b01ceeadfa9261306f45186a2637349c3f9b89357d8c4520ee86a3b2686",
+  "note": "Natural cloud announcement voice (ElevenLabs free plan or Microsoft Azure F0; encrypted key, cache, bundled fallback); complete 31-region resource audit.",
   "preserveLiteral": [
     "TESTBETRIEB",
     "GottesdienstRegie",
@@ -38158,24 +38158,24 @@
       "technicalReviewHash": "5ab1594359a86ac39b693ccce891b33b196284998bf5b73521196303589116ef"
     },
     {
-      "key": "source.5524a211d8bed963c383.1",
-      "text": "Keine Verbindung zu Microsoft. Bis zur nächsten Verbindung spricht die mitgelieferte Stimme.",
+      "key": "source.f60ddbed92735069f46d.1",
+      "text": "Keine Verbindung zum Anbieter. Bis zur nächsten Verbindung spricht die mitgelieferte Stimme.",
       "source": "src/announcements/CloudVoiceSettings.tsx",
       "line": 7,
       "context": "property:offline",
       "status": "excluded",
-      "exclusionReason": "2026-12-26: Reviewed canonical status/error source: displayed via tx at render and resolved to its registered v98 template resource.",
-      "technicalReviewHash": "24f9a220c72b031befa3c7c8fbefb5c708a774f87d186317f1db510386f42aae"
+      "exclusionReason": "2026-12-26: Reviewed canonical status/label source: displayed via tx at render and resolved to its registered v98 template resource.",
+      "technicalReviewHash": "14eb7d8388f55a74f5c4b486ad118ed81398457836275e8ec10f524fef857314"
     },
     {
-      "key": "source.6d25a6a0e84c1c464df5.1",
-      "text": "Der Zugangsschlüssel oder die Region passt nicht. Bitte beides im Azure-Portal prüfen.",
+      "key": "source.5bf20e2c480643da48a0.1",
+      "text": "Der Zugangsschlüssel passt nicht. Bitte beim Anbieter prüfen.",
       "source": "src/announcements/CloudVoiceSettings.tsx",
       "line": 8,
       "context": "property:key",
       "status": "excluded",
-      "exclusionReason": "2026-12-26: Reviewed canonical status/error source: displayed via tx at render and resolved to its registered v98 template resource.",
-      "technicalReviewHash": "1d8e41b28d9ba16117e1e14c52e74bde9d5efcaf164f2ebca0db660b6bd0c8c2"
+      "exclusionReason": "2026-12-26: Reviewed canonical status/label source: displayed via tx at render and resolved to its registered v98 template resource.",
+      "technicalReviewHash": "261cf755199e840b285cc7104c774ed79df31d2d73ad2f64feb1b58c95d9e162"
     },
     {
       "key": "source.d189ddeff2456fd97a72.1",
@@ -38188,52 +38188,123 @@
       "technicalReviewHash": "ab58963c2b1b32375900d4c66b519898ea0aa9c8a239ba4688714b6a722173ff"
     },
     {
-      "key": "source.67d1693bfc60940d91fe.1",
-      "text": "Microsoft hat die Ansage nicht erzeugt. Die mitgelieferte Stimme springt ein.",
+      "key": "source.62cfcee10d365164c5dc.1",
+      "text": "Der Anbieter hat die Ansage nicht erzeugt. Die mitgelieferte Stimme springt ein.",
       "source": "src/announcements/CloudVoiceSettings.tsx",
       "line": 10,
       "context": "property:failed",
       "status": "excluded",
-      "exclusionReason": "2026-12-26: Reviewed canonical status/error source: displayed via tx at render and resolved to its registered v98 template resource.",
-      "technicalReviewHash": "a0550726b851a05673f1e1a18b87fc613c23cfed7555fd8deacfb01d7f15cf20"
+      "exclusionReason": "2026-12-26: Reviewed canonical status/label source: displayed via tx at render and resolved to its registered v98 template resource.",
+      "technicalReviewHash": "dd743d7431686e7d4245bb4967ba4f054d4380a7fd88cfe0559b461f4f9c3d32"
+    },
+    {
+      "key": "source.a346e5391122868a2b89.1",
+      "text": "ElevenLabs (kostenlos ohne Kreditkarte)",
+      "source": "src/announcements/CloudVoiceSettings.tsx",
+      "line": 13,
+      "context": "property:label",
+      "status": "excluded",
+      "exclusionReason": "2026-12-26: Reviewed canonical status/label source: displayed via tx at render and resolved to its registered v98 template resource.",
+      "technicalReviewHash": "e754d31c027317bc75ea6d74c1691688f742c6b6c644779ec01c4f02caea6e3f"
+    },
+    {
+      "key": "source.ff5f7ab5103588a9371c.1",
+      "text": "Sehr natürliche Stimmen. Der kostenlose Tarif von ElevenLabs braucht nur ein Konto mit E-Mail-Adresse und enthält 10.000 Zeichen im Monat, das sind etwa 20 bis 30 neue Durchsagen; wiederholte Texte kosten nichts. Laut ElevenLabs ist der kostenlose Tarif nur für nicht-kommerzielle Nutzung mit Nennung von ElevenLabs gedacht.",
+      "source": "src/announcements/CloudVoiceSettings.tsx",
+      "line": 13,
+      "context": "property:text",
+      "status": "excluded",
+      "exclusionReason": "2026-12-26: Reviewed canonical status/label source: displayed via tx at render and resolved to its registered v98 template resource.",
+      "technicalReviewHash": "94f4783af6590242fa0650accc9fe2be4de8931c8157f4d36749817cc7a09e28"
+    },
+    {
+      "key": "source.2d53c5e4673bc5897477.1",
+      "text": "API-Schlüssel (ElevenLabs → Developers → API Keys)",
+      "source": "src/announcements/CloudVoiceSettings.tsx",
+      "line": 13,
+      "context": "property:key",
+      "status": "excluded",
+      "exclusionReason": "2026-12-26: Reviewed canonical status/label source: displayed via tx at render and resolved to its registered v98 template resource.",
+      "technicalReviewHash": "eb2d9501bcd80c3e1ada3ccf6d4ea1f798b5bd62eb9dc233e4a40c2e977ead9d"
+    },
+    {
+      "key": "source.7c04d1fc65b1621bf344.1",
+      "text": "Microsoft Azure (kostenlos, Abo nötig)",
+      "source": "src/announcements/CloudVoiceSettings.tsx",
+      "line": 14,
+      "context": "property:label",
+      "status": "excluded",
+      "exclusionReason": "2026-12-26: Reviewed canonical status/label source: displayed via tx at render and resolved to its registered v98 template resource.",
+      "technicalReviewHash": "fe9a700127020f1b6c60c07dff53d60fa7eb432a12558a03254bc01b64274ceb"
+    },
+    {
+      "key": "source.09681b7e4e87ff7304dc.1",
+      "text": "Kostenlos mit einem Microsoft-Azure-Abo im Tarif „Free F0“ (500.000 Zeichen im Monat). Für das Abo verlangt Microsoft eine Kreditkarte zur Prüfung.",
+      "source": "src/announcements/CloudVoiceSettings.tsx",
+      "line": 14,
+      "context": "property:text",
+      "status": "excluded",
+      "exclusionReason": "2026-12-26: Reviewed canonical status/label source: displayed via tx at render and resolved to its registered v98 template resource.",
+      "technicalReviewHash": "5d7f362e46855a9bf1f4be2ea020896eefab9fec74b0c25c425d360729827473"
+    },
+    {
+      "key": "source.95a99a50e0282def2502.1",
+      "text": "Zugangsschlüssel (Schlüssel 1 aus dem Azure-Portal)",
+      "source": "src/announcements/CloudVoiceSettings.tsx",
+      "line": 14,
+      "context": "property:key",
+      "status": "excluded",
+      "exclusionReason": "2026-12-26: Reviewed canonical status/label source: displayed via tx at render and resolved to its registered v98 template resource.",
+      "technicalReviewHash": "00fbe707c58c1374ce722845db2619f3e96e8c4aec11cacd028e93f77aec9e2c"
     },
     {
       "key": "source.5fa62892b694c98d8c5f.1",
       "text": "Der Schlüssel konnte nicht gespeichert werden.",
       "source": "src/announcements/CloudVoiceSettings.tsx",
-      "line": 20,
+      "line": 23,
       "context": "CallExpression",
       "status": "excluded",
       "exclusionReason": "2026-12-26: Reviewed canonical status/error source: displayed via tx at render and resolved to its registered v98 template resource.",
       "technicalReviewHash": "aac830127c007f1c7cc7c72e9b7c96ed66b3ca77180e114c0adb1e1eeef90a10"
     },
     {
-      "key": "source.102dd21cd2fd877efcd4.1",
-      "text": "Natürliche Stimme von Microsoft",
+      "key": "source.03cfb5550c54c3d7dca2.1",
+      "text": "Natürliche Cloud-Stimme",
       "source": "src/announcements/CloudVoiceSettings.tsx",
-      "line": 23,
+      "line": 27,
       "context": "operator-copy-resource",
       "status": "excluded",
-      "resourceKey": "ui.v9976_6f90a82fd8c1",
-      "exclusionReason": "Explicit operator-copy binding resolves canonical resource ui.v9976_6f90a82fd8c1; locale coverage is validated against that resource.",
-      "technicalReviewHash": "4b88168d4951b292468248ada59f4545859c9bed56d21df17afa3dbff2c8976c"
+      "resourceKey": "ui.v9976_98e004b37950",
+      "exclusionReason": "Explicit operator-copy binding resolves canonical resource ui.v9976_98e004b37950; locale coverage is validated against that resource.",
+      "technicalReviewHash": "e6a8418fe388326b49a711618c14309a371155e5e0b3db8357c0dcbba3bc727f"
     },
     {
-      "key": "source.0e00a9f6566ed0bac0ed.1",
-      "text": "Deutlich natürlicher als die mitgelieferten Stimmen. Kostenlos mit einem eigenen Microsoft-Azure-Zugang im Tarif „Free F0“ (500.000 Zeichen im Monat, das reicht für viele tausend Durchsagen). Der Durchsagetext wird dafür an Microsoft gesendet. Ohne Internet oder bei einem Fehler spricht automatisch die mitgelieferte Stimme. Bereits gesprochene Texte werden auf diesem PC gespeichert und kosten kein Kontingent mehr.",
+      "key": "source.ebca5197c98e97910438.1",
+      "text": "Deutlich natürlicher als die mitgelieferten Stimmen. Der Durchsagetext wird dafür an den Anbieter gesendet. Ohne Internet oder bei einem Fehler spricht automatisch die mitgelieferte Stimme. Bereits gesprochene Texte werden auf diesem PC gespeichert und kosten kein Kontingent mehr.",
       "source": "src/announcements/CloudVoiceSettings.tsx",
-      "line": 24,
+      "line": 28,
       "context": "operator-copy-resource",
       "status": "excluded",
-      "resourceKey": "ui.v9976_29d5b76fa5c5",
-      "exclusionReason": "Explicit operator-copy binding resolves canonical resource ui.v9976_29d5b76fa5c5; locale coverage is validated against that resource.",
-      "technicalReviewHash": "068b0e853614ffc7cc9bd79c670dd67c8cb986200294f32e57f95e7ef9754253"
+      "resourceKey": "ui.v9976_1f11888dbc04",
+      "exclusionReason": "Explicit operator-copy binding resolves canonical resource ui.v9976_1f11888dbc04; locale coverage is validated against that resource.",
+      "technicalReviewHash": "8124f9b3441c23a65f59d0abb00223143fab64a299ffd6bbcafb96465b13e152"
+    },
+    {
+      "key": "source.f71d012908b53cf5ded9.1",
+      "text": "Anbieter",
+      "source": "src/announcements/CloudVoiceSettings.tsx",
+      "line": 29,
+      "context": "operator-copy-resource",
+      "status": "excluded",
+      "resourceKey": "ui.v9976_9080a78b3e99",
+      "exclusionReason": "Explicit operator-copy binding resolves canonical resource ui.v9976_9080a78b3e99; locale coverage is validated against that resource.",
+      "technicalReviewHash": "b45e4a2950ea9a98d44043af1ca248d1f3c241bb6fd9f48b5d0ce7e4d4fd6234"
     },
     {
       "key": "source.6c34f87c4438d6f52213.1",
       "text": "Natürliche Stimme verwenden",
       "source": "src/announcements/CloudVoiceSettings.tsx",
-      "line": 25,
+      "line": 34,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.v9976_4e8e87b6ece5",
@@ -38244,7 +38315,7 @@
       "key": "source.133f44a467b98de6c229.1",
       "text": "Stimme",
       "source": "src/announcements/CloudVoiceSettings.tsx",
-      "line": 26,
+      "line": 35,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.v9976_b4d8672df1d6",
@@ -38255,7 +38326,7 @@
       "key": "source.3e847f671d2ef177f6ee.1",
       "text": "männlich",
       "source": "src/announcements/CloudVoiceSettings.tsx",
-      "line": 26,
+      "line": 35,
       "context": "ConditionalExpression",
       "status": "excluded",
       "exclusionReason": "2026-12-26: Reviewed canonical status/error source: displayed via tx at render and resolved to its registered v98 template resource.",
@@ -38265,7 +38336,7 @@
       "key": "source.e6b7eedee217c4680ba5.1",
       "text": "Azure-Region",
       "source": "src/announcements/CloudVoiceSettings.tsx",
-      "line": 27,
+      "line": 36,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.v9976_73624394e62c",
@@ -38276,7 +38347,7 @@
       "key": "source.713d81b049f33befe912.1",
       "text": "Zugangsschlüssel ist sicher gespeichert.",
       "source": "src/announcements/CloudVoiceSettings.tsx",
-      "line": 28,
+      "line": 37,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.v9976_12547f546e50",
@@ -38287,7 +38358,7 @@
       "key": "source.7c945613d81e1222313e.1",
       "text": "Noch kein Zugangsschlüssel gespeichert.",
       "source": "src/announcements/CloudVoiceSettings.tsx",
-      "line": 28,
+      "line": 37,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.v9976_820e7284a6bc",
@@ -38295,21 +38366,10 @@
       "technicalReviewHash": "da14effb73879bedb444f78e47e735f470d913b2c557e1779596a41889320332"
     },
     {
-      "key": "source.8a4c451657b3b676c293.1",
-      "text": "Zugangsschlüssel (Schlüssel 1 aus dem Azure-Portal)",
-      "source": "src/announcements/CloudVoiceSettings.tsx",
-      "line": 29,
-      "context": "operator-copy-resource",
-      "status": "excluded",
-      "resourceKey": "ui.v9976_853ba0edbaa9",
-      "exclusionReason": "Explicit operator-copy binding resolves canonical resource ui.v9976_853ba0edbaa9; locale coverage is validated against that resource.",
-      "technicalReviewHash": "fd724d4b8ab263e99a9b94ce63b18e58576f79f1899b991f3f7f485ab0457d6b"
-    },
-    {
       "key": "source.9332dea7b4c950c3bf89.1",
       "text": "Zugangsschlüssel gespeichert.",
       "source": "src/announcements/CloudVoiceSettings.tsx",
-      "line": 31,
+      "line": 40,
       "context": "CallExpression",
       "status": "excluded",
       "exclusionReason": "2026-12-26: Reviewed canonical status/error source: displayed via tx at render and resolved to its registered v98 template resource.",
@@ -38319,7 +38379,7 @@
       "key": "source.1288f175ab3a82b5a678.1",
       "text": "Schlüssel speichern",
       "source": "src/announcements/CloudVoiceSettings.tsx",
-      "line": 31,
+      "line": 40,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.v9976_453d5794814d",
@@ -38330,7 +38390,7 @@
       "key": "source.3607091dd2e0af6412c6.1",
       "text": "Verbindung erfolgreich. Die natürliche Stimme ist bereit.",
       "source": "src/announcements/CloudVoiceSettings.tsx",
-      "line": 32,
+      "line": 41,
       "context": "CallExpression",
       "status": "excluded",
       "exclusionReason": "2026-12-26: Reviewed canonical status/error source: displayed via tx at render and resolved to its registered v98 template resource.",
@@ -38340,7 +38400,7 @@
       "key": "source.81173285ec6ec82bfa78.1",
       "text": "Verbindung testen",
       "source": "src/announcements/CloudVoiceSettings.tsx",
-      "line": 32,
+      "line": 41,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.v9976_a5d6a6f03db1",
@@ -38351,7 +38411,7 @@
       "key": "source.abadc0a096d5ccaab966.1",
       "text": "Zugangsschlüssel entfernt.",
       "source": "src/announcements/CloudVoiceSettings.tsx",
-      "line": 33,
+      "line": 42,
       "context": "CallExpression",
       "status": "excluded",
       "exclusionReason": "2026-12-26: Reviewed canonical status/error source: displayed via tx at render and resolved to its registered v98 template resource.",
@@ -38361,7 +38421,7 @@
       "key": "source.ec47d56c07bee6525336.1",
       "text": "Schlüssel entfernen",
       "source": "src/announcements/CloudVoiceSettings.tsx",
-      "line": 33,
+      "line": 42,
       "context": "operator-copy-resource",
       "status": "excluded",
       "resourceKey": "ui.v9976_0091509fb6b0",
@@ -39063,104 +39123,164 @@
       "technicalReviewHash": "81c722e6dd507f4595885e96cbd7c8dd20024dee064f0742c0eab4f9d4d3a001"
     },
     {
+      "key": "source.2d108b1916d8a30ba7aa.1",
+      "text": "Sarah",
+      "source": "src/announcements/cloudVoices.ts",
+      "line": 11,
+      "context": "property:name",
+      "status": "excluded",
+      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft and ElevenLabs product voice names and ids, region codes), SSML markup template and internal validation errors; voice names are product names shown verbatim, no other operator text.",
+      "technicalReviewHash": "2ce613552dc2125fb7c71b580733d4458f4ca676c23ae4861d76047f83918fe4"
+    },
+    {
+      "key": "source.b85a01aa4f102d8eaecf.1",
+      "text": "Matilda",
+      "source": "src/announcements/cloudVoices.ts",
+      "line": 12,
+      "context": "property:name",
+      "status": "excluded",
+      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft and ElevenLabs product voice names and ids, region codes), SSML markup template and internal validation errors; voice names are product names shown verbatim, no other operator text.",
+      "technicalReviewHash": "2ce613552dc2125fb7c71b580733d4458f4ca676c23ae4861d76047f83918fe4"
+    },
+    {
+      "key": "source.a2cd203ff1664958ba97.1",
+      "text": "Charlotte",
+      "source": "src/announcements/cloudVoices.ts",
+      "line": 13,
+      "context": "property:name",
+      "status": "excluded",
+      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft and ElevenLabs product voice names and ids, region codes), SSML markup template and internal validation errors; voice names are product names shown verbatim, no other operator text.",
+      "technicalReviewHash": "2ce613552dc2125fb7c71b580733d4458f4ca676c23ae4861d76047f83918fe4"
+    },
+    {
+      "key": "source.f4ff7265dbb2d60afb04.1",
+      "text": "George",
+      "source": "src/announcements/cloudVoices.ts",
+      "line": 14,
+      "context": "property:name",
+      "status": "excluded",
+      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft and ElevenLabs product voice names and ids, region codes), SSML markup template and internal validation errors; voice names are product names shown verbatim, no other operator text.",
+      "technicalReviewHash": "2ce613552dc2125fb7c71b580733d4458f4ca676c23ae4861d76047f83918fe4"
+    },
+    {
+      "key": "source.9792e1a0b55cca1058b4.1",
+      "text": "Daniel",
+      "source": "src/announcements/cloudVoices.ts",
+      "line": 15,
+      "context": "property:name",
+      "status": "excluded",
+      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft and ElevenLabs product voice names and ids, region codes), SSML markup template and internal validation errors; voice names are product names shown verbatim, no other operator text.",
+      "technicalReviewHash": "2ce613552dc2125fb7c71b580733d4458f4ca676c23ae4861d76047f83918fe4"
+    },
+    {
+      "key": "source.d2397dabcc943d853ecc.1",
+      "text": "Brian",
+      "source": "src/announcements/cloudVoices.ts",
+      "line": 16,
+      "context": "property:name",
+      "status": "excluded",
+      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft and ElevenLabs product voice names and ids, region codes), SSML markup template and internal validation errors; voice names are product names shown verbatim, no other operator text.",
+      "technicalReviewHash": "2ce613552dc2125fb7c71b580733d4458f4ca676c23ae4861d76047f83918fe4"
+    },
+    {
       "key": "source.091ac0d8be5aadc5bfb0.1",
       "text": "Katja",
       "source": "src/announcements/cloudVoices.ts",
-      "line": 7,
+      "line": 21,
       "context": "property:name",
       "status": "excluded",
-      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft product voice names, region codes), SSML markup template and internal validation errors; the voice names are product names shown verbatim, no other operator text.",
-      "technicalReviewHash": "16edb604f4b307d9bf2cea87dfce6fdc7aeee89d85c78f0810f6190445cf456a"
+      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft and ElevenLabs product voice names and ids, region codes), SSML markup template and internal validation errors; voice names are product names shown verbatim, no other operator text.",
+      "technicalReviewHash": "2ce613552dc2125fb7c71b580733d4458f4ca676c23ae4861d76047f83918fe4"
     },
     {
       "key": "source.e7bc5ba6a291af974667.1",
       "text": "Conrad",
       "source": "src/announcements/cloudVoices.ts",
-      "line": 8,
+      "line": 22,
       "context": "property:name",
       "status": "excluded",
-      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft product voice names, region codes), SSML markup template and internal validation errors; the voice names are product names shown verbatim, no other operator text.",
-      "technicalReviewHash": "16edb604f4b307d9bf2cea87dfce6fdc7aeee89d85c78f0810f6190445cf456a"
+      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft and ElevenLabs product voice names and ids, region codes), SSML markup template and internal validation errors; voice names are product names shown verbatim, no other operator text.",
+      "technicalReviewHash": "2ce613552dc2125fb7c71b580733d4458f4ca676c23ae4861d76047f83918fe4"
     },
     {
       "key": "source.fb6b29d342b4fd980533.1",
       "text": "Seraphina",
       "source": "src/announcements/cloudVoices.ts",
-      "line": 9,
+      "line": 23,
       "context": "property:name",
       "status": "excluded",
-      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft product voice names, region codes), SSML markup template and internal validation errors; the voice names are product names shown verbatim, no other operator text.",
-      "technicalReviewHash": "16edb604f4b307d9bf2cea87dfce6fdc7aeee89d85c78f0810f6190445cf456a"
+      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft and ElevenLabs product voice names and ids, region codes), SSML markup template and internal validation errors; voice names are product names shown verbatim, no other operator text.",
+      "technicalReviewHash": "2ce613552dc2125fb7c71b580733d4458f4ca676c23ae4861d76047f83918fe4"
     },
     {
       "key": "source.a73614e76b15e79dc289.1",
       "text": "Florian",
       "source": "src/announcements/cloudVoices.ts",
-      "line": 10,
+      "line": 24,
       "context": "property:name",
       "status": "excluded",
-      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft product voice names, region codes), SSML markup template and internal validation errors; the voice names are product names shown verbatim, no other operator text.",
-      "technicalReviewHash": "16edb604f4b307d9bf2cea87dfce6fdc7aeee89d85c78f0810f6190445cf456a"
+      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft and ElevenLabs product voice names and ids, region codes), SSML markup template and internal validation errors; voice names are product names shown verbatim, no other operator text.",
+      "technicalReviewHash": "2ce613552dc2125fb7c71b580733d4458f4ca676c23ae4861d76047f83918fe4"
     },
     {
       "key": "source.c0903f87e94cc746365d.1",
       "text": "Amala",
       "source": "src/announcements/cloudVoices.ts",
-      "line": 11,
+      "line": 25,
       "context": "property:name",
       "status": "excluded",
-      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft product voice names, region codes), SSML markup template and internal validation errors; the voice names are product names shown verbatim, no other operator text.",
-      "technicalReviewHash": "16edb604f4b307d9bf2cea87dfce6fdc7aeee89d85c78f0810f6190445cf456a"
+      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft and ElevenLabs product voice names and ids, region codes), SSML markup template and internal validation errors; voice names are product names shown verbatim, no other operator text.",
+      "technicalReviewHash": "2ce613552dc2125fb7c71b580733d4458f4ca676c23ae4861d76047f83918fe4"
     },
     {
       "key": "source.98fe68b59ed919fb4652.1",
       "text": "Killian",
       "source": "src/announcements/cloudVoices.ts",
-      "line": 12,
+      "line": 26,
       "context": "property:name",
       "status": "excluded",
-      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft product voice names, region codes), SSML markup template and internal validation errors; the voice names are product names shown verbatim, no other operator text.",
-      "technicalReviewHash": "16edb604f4b307d9bf2cea87dfce6fdc7aeee89d85c78f0810f6190445cf456a"
+      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft and ElevenLabs product voice names and ids, region codes), SSML markup template and internal validation errors; voice names are product names shown verbatim, no other operator text.",
+      "technicalReviewHash": "2ce613552dc2125fb7c71b580733d4458f4ca676c23ae4861d76047f83918fe4"
     },
     {
       "key": "source.a3df5124841fd9e0551e.1",
       "text": "Ungültige Cloud-Stimme.",
       "source": "src/announcements/cloudVoices.ts",
-      "line": 42,
+      "line": 62,
       "context": "CallExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft product voice names, region codes), SSML markup template and internal validation errors; the voice names are product names shown verbatim, no other operator text.",
-      "technicalReviewHash": "16edb604f4b307d9bf2cea87dfce6fdc7aeee89d85c78f0810f6190445cf456a"
+      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft and ElevenLabs product voice names and ids, region codes), SSML markup template and internal validation errors; voice names are product names shown verbatim, no other operator text.",
+      "technicalReviewHash": "2ce613552dc2125fb7c71b580733d4458f4ca676c23ae4861d76047f83918fe4"
     },
     {
       "key": "source.a3df5124841fd9e0551e.2",
       "text": "Ungültige Cloud-Stimme.",
       "source": "src/announcements/cloudVoices.ts",
-      "line": 44,
+      "line": 64,
       "context": "CallExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft product voice names, region codes), SSML markup template and internal validation errors; the voice names are product names shown verbatim, no other operator text.",
-      "technicalReviewHash": "16edb604f4b307d9bf2cea87dfce6fdc7aeee89d85c78f0810f6190445cf456a"
+      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft and ElevenLabs product voice names and ids, region codes), SSML markup template and internal validation errors; voice names are product names shown verbatim, no other operator text.",
+      "technicalReviewHash": "2ce613552dc2125fb7c71b580733d4458f4ca676c23ae4861d76047f83918fe4"
     },
     {
       "key": "source.31bf3224262d2e5162fa.1",
       "text": "<break time=\"{expression1}ms\"/>",
       "source": "src/announcements/cloudVoices.ts",
-      "line": 59,
+      "line": 81,
       "context": "CallExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft product voice names, region codes), SSML markup template and internal validation errors; the voice names are product names shown verbatim, no other operator text.",
-      "technicalReviewHash": "16edb604f4b307d9bf2cea87dfce6fdc7aeee89d85c78f0810f6190445cf456a"
+      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft and ElevenLabs product voice names and ids, region codes), SSML markup template and internal validation errors; voice names are product names shown verbatim, no other operator text.",
+      "technicalReviewHash": "2ce613552dc2125fb7c71b580733d4458f4ca676c23ae4861d76047f83918fe4"
     },
     {
       "key": "source.35b85ad0d0392b5da7b4.1",
       "text": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"{expression1}\"><voice name=\"{expression2}\"><prosody rate=\"{expression3}{expression4}%\">{expression5}</prosody></voice></speak>",
       "source": "src/announcements/cloudVoices.ts",
-      "line": 60,
+      "line": 82,
       "context": "ReturnStatement",
       "status": "excluded",
-      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft product voice names, region codes), SSML markup template and internal validation errors; the voice names are product names shown verbatim, no other operator text.",
-      "technicalReviewHash": "16edb604f4b307d9bf2cea87dfce6fdc7aeee89d85c78f0810f6190445cf456a"
+      "exclusionReason": "2026-12-26: Cloud voice catalogue (Microsoft and ElevenLabs product voice names and ids, region codes), SSML markup template and internal validation errors; voice names are product names shown verbatim, no other operator text.",
+      "technicalReviewHash": "2ce613552dc2125fb7c71b580733d4458f4ca676c23ae4861d76047f83918fe4"
     },
     {
       "key": "source.a54d5d9df5f6a2ff060b.1",
@@ -85156,84 +85276,144 @@
       "technicalReviewHash": "d8e7ed9423653263a5fb3980e2bec0da8d0c4c1b86340412092d77726215800a"
     },
     {
+      "key": "source.a96a3c48b284447c3972.1",
+      "text": "RIFF",
+      "source": "electron/announcements/CloudSpeechService.ts",
+      "line": 16,
+      "context": "CallExpression",
+      "status": "excluded",
+      "exclusionReason": "2026-12-26: Main-process Azure Speech and ElevenLabs client: HTTP protocol tokens, WAV header tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; the renderer shows its own translated status.",
+      "technicalReviewHash": "c814b96e1cf8ecb7cdf58eef8b23ceac9a488a7d5ec1dda9626ee2bfa6b105d7"
+    },
+    {
+      "key": "source.935b7657168e9779c57b.1",
+      "text": "WAVE",
+      "source": "electron/announcements/CloudSpeechService.ts",
+      "line": 16,
+      "context": "CallExpression",
+      "status": "excluded",
+      "exclusionReason": "2026-12-26: Main-process Azure Speech and ElevenLabs client: HTTP protocol tokens, WAV header tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; the renderer shows its own translated status.",
+      "technicalReviewHash": "c814b96e1cf8ecb7cdf58eef8b23ceac9a488a7d5ec1dda9626ee2bfa6b105d7"
+    },
+    {
+      "key": "source.f3d8bc3626d93a636104.1",
+      "text": "fmt",
+      "source": "electron/announcements/CloudSpeechService.ts",
+      "line": 16,
+      "context": "CallExpression",
+      "status": "excluded",
+      "exclusionReason": "2026-12-26: Main-process Azure Speech and ElevenLabs client: HTTP protocol tokens, WAV header tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; the renderer shows its own translated status.",
+      "technicalReviewHash": "c814b96e1cf8ecb7cdf58eef8b23ceac9a488a7d5ec1dda9626ee2bfa6b105d7"
+    },
+    {
       "key": "source.84b338626dc362e24928.1",
       "text": "CLOUD_",
       "source": "electron/announcements/CloudSpeechService.ts",
-      "line": 20,
+      "line": 32,
       "context": "BinaryExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-26: Main-process Azure Speech client: HTTP protocol tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; renderer shows its own translated status.",
-      "technicalReviewHash": "c29dfcd041d3f47a4a778681fc218db4f91edb5b5b4b78cb75d0727c696383e4"
+      "exclusionReason": "2026-12-26: Main-process Azure Speech and ElevenLabs client: HTTP protocol tokens, WAV header tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; the renderer shows its own translated status.",
+      "technicalReviewHash": "c814b96e1cf8ecb7cdf58eef8b23ceac9a488a7d5ec1dda9626ee2bfa6b105d7"
+    },
+    {
+      "key": "source.7191767c6d5265a49814.1",
+      "text": "Ungültiger Anbieter.",
+      "source": "electron/announcements/CloudSpeechService.ts",
+      "line": 40,
+      "context": "CallExpression",
+      "status": "excluded",
+      "exclusionReason": "2026-12-26: Main-process Azure Speech and ElevenLabs client: HTTP protocol tokens, WAV header tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; the renderer shows its own translated status.",
+      "technicalReviewHash": "c814b96e1cf8ecb7cdf58eef8b23ceac9a488a7d5ec1dda9626ee2bfa6b105d7"
     },
     {
       "key": "source.2896fa5812432c546947.1",
       "text": "Ungültiger Zugangsschlüssel.",
       "source": "electron/announcements/CloudSpeechService.ts",
-      "line": 30,
+      "line": 42,
       "context": "CallExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-26: Main-process Azure Speech client: HTTP protocol tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; renderer shows its own translated status.",
-      "technicalReviewHash": "c29dfcd041d3f47a4a778681fc218db4f91edb5b5b4b78cb75d0727c696383e4"
+      "exclusionReason": "2026-12-26: Main-process Azure Speech and ElevenLabs client: HTTP protocol tokens, WAV header tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; the renderer shows its own translated status.",
+      "technicalReviewHash": "c814b96e1cf8ecb7cdf58eef8b23ceac9a488a7d5ec1dda9626ee2bfa6b105d7"
     },
     {
       "key": "source.a638e27c7ddaece20899.1",
       "text": "Der Schlüssel kann auf diesem PC nicht sicher gespeichert werden.",
       "source": "electron/announcements/CloudSpeechService.ts",
-      "line": 31,
+      "line": 43,
       "context": "CallExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-26: Main-process Azure Speech client: HTTP protocol tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; renderer shows its own translated status.",
-      "technicalReviewHash": "c29dfcd041d3f47a4a778681fc218db4f91edb5b5b4b78cb75d0727c696383e4"
+      "exclusionReason": "2026-12-26: Main-process Azure Speech and ElevenLabs client: HTTP protocol tokens, WAV header tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; the renderer shows its own translated status.",
+      "technicalReviewHash": "c814b96e1cf8ecb7cdf58eef8b23ceac9a488a7d5ec1dda9626ee2bfa6b105d7"
+    },
+    {
+      "key": "source.7191767c6d5265a49814.2",
+      "text": "Ungültiger Anbieter.",
+      "source": "electron/announcements/CloudSpeechService.ts",
+      "line": 50,
+      "context": "CallExpression",
+      "status": "excluded",
+      "exclusionReason": "2026-12-26: Main-process Azure Speech and ElevenLabs client: HTTP protocol tokens, WAV header tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; the renderer shows its own translated status.",
+      "technicalReviewHash": "c814b96e1cf8ecb7cdf58eef8b23ceac9a488a7d5ec1dda9626ee2bfa6b105d7"
     },
     {
       "key": "source.8746532e0e95ee215fa5.1",
       "text": "Verbindung erfolgreich.",
       "source": "electron/announcements/CloudSpeechService.ts",
-      "line": 37,
+      "line": 56,
       "context": "CallExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-26: Main-process Azure Speech client: HTTP protocol tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; renderer shows its own translated status.",
-      "technicalReviewHash": "c29dfcd041d3f47a4a778681fc218db4f91edb5b5b4b78cb75d0727c696383e4"
+      "exclusionReason": "2026-12-26: Main-process Azure Speech and ElevenLabs client: HTTP protocol tokens, WAV header tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; the renderer shows its own translated status.",
+      "technicalReviewHash": "c814b96e1cf8ecb7cdf58eef8b23ceac9a488a7d5ec1dda9626ee2bfa6b105d7"
+    },
+    {
+      "key": "source.301bba8063d4945a031f.1",
+      "text": "CLOUD_PROVIDER",
+      "source": "electron/announcements/CloudSpeechService.ts",
+      "line": 60,
+      "context": "CallExpression",
+      "status": "excluded",
+      "exclusionReason": "2026-12-26: Main-process Azure Speech and ElevenLabs client: HTTP protocol tokens, WAV header tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; the renderer shows its own translated status.",
+      "technicalReviewHash": "c814b96e1cf8ecb7cdf58eef8b23ceac9a488a7d5ec1dda9626ee2bfa6b105d7"
     },
     {
       "key": "source.d136e0baa4c91c16fb61.1",
       "text": "CLOUD_KEY_MISSING",
       "source": "electron/announcements/CloudSpeechService.ts",
-      "line": 40,
+      "line": 61,
       "context": "CallExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-26: Main-process Azure Speech client: HTTP protocol tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; renderer shows its own translated status.",
-      "technicalReviewHash": "c29dfcd041d3f47a4a778681fc218db4f91edb5b5b4b78cb75d0727c696383e4"
+      "exclusionReason": "2026-12-26: Main-process Azure Speech and ElevenLabs client: HTTP protocol tokens, WAV header tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; the renderer shows its own translated status.",
+      "technicalReviewHash": "c814b96e1cf8ecb7cdf58eef8b23ceac9a488a7d5ec1dda9626ee2bfa6b105d7"
     },
     {
       "key": "source.2082f4f2b7ba604d7a33.1",
       "text": "CLOUD_PAUSED",
       "source": "electron/announcements/CloudSpeechService.ts",
-      "line": 44,
+      "line": 65,
       "context": "CallExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-26: Main-process Azure Speech client: HTTP protocol tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; renderer shows its own translated status.",
-      "technicalReviewHash": "c29dfcd041d3f47a4a778681fc218db4f91edb5b5b4b78cb75d0727c696383e4"
+      "exclusionReason": "2026-12-26: Main-process Azure Speech and ElevenLabs client: HTTP protocol tokens, WAV header tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; the renderer shows its own translated status.",
+      "technicalReviewHash": "c814b96e1cf8ecb7cdf58eef8b23ceac9a488a7d5ec1dda9626ee2bfa6b105d7"
     },
     {
       "key": "source.712c5de5cab10768a49a.1",
       "text": "POST",
       "source": "electron/announcements/CloudSpeechService.ts",
-      "line": 47,
+      "line": 67,
       "context": "property:method",
       "status": "excluded",
-      "exclusionReason": "2026-12-26: Main-process Azure Speech client: HTTP protocol tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; renderer shows its own translated status.",
-      "technicalReviewHash": "c29dfcd041d3f47a4a778681fc218db4f91edb5b5b4b78cb75d0727c696383e4"
+      "exclusionReason": "2026-12-26: Main-process Azure Speech and ElevenLabs client: HTTP protocol tokens, WAV header tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; the renderer shows its own translated status.",
+      "technicalReviewHash": "c814b96e1cf8ecb7cdf58eef8b23ceac9a488a7d5ec1dda9626ee2bfa6b105d7"
     },
     {
       "key": "source.7566a12506dc31f160ba.1",
       "text": "RIFF",
       "source": "electron/announcements/CloudSpeechService.ts",
-      "line": 53,
+      "line": 77,
       "context": "BinaryExpression",
       "status": "excluded",
-      "exclusionReason": "2026-12-26: Main-process Azure Speech client: HTTP protocol tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; renderer shows its own translated status.",
-      "technicalReviewHash": "c29dfcd041d3f47a4a778681fc218db4f91edb5b5b4b78cb75d0727c696383e4"
+      "exclusionReason": "2026-12-26: Main-process Azure Speech and ElevenLabs client: HTTP protocol tokens, WAV header tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; the renderer shows its own translated status.",
+      "technicalReviewHash": "c814b96e1cf8ecb7cdf58eef8b23ceac9a488a7d5ec1dda9626ee2bfa6b105d7"
     },
     {
       "key": "source.fbd5a882703f5a3c3e19.1",
@@ -136289,20 +136469,6 @@
       "status": "app-owned"
     },
     {
-      "key": "ui.v9976_2422fcae37ec",
-      "text": "Keine Verbindung zu Microsoft. Bis zur nächsten Verbindung spricht die mitgelieferte Stimme.",
-      "source": "shared/regional/v98Templates.json",
-      "context": "regional-controls",
-      "status": "app-owned"
-    },
-    {
-      "key": "ui.v9976_ed4d3ff03039",
-      "text": "Der Zugangsschlüssel oder die Region passt nicht. Bitte beides im Azure-Portal prüfen.",
-      "source": "shared/regional/v98Templates.json",
-      "context": "regional-controls",
-      "status": "app-owned"
-    },
-    {
       "key": "ui.v9976_73096d1e1d5e",
       "text": "Das kostenlose Monatskontingent ist aufgebraucht. Bis zum Monatswechsel spricht die mitgelieferte Stimme.",
       "source": "shared/regional/v98Templates.json",
@@ -136310,29 +136476,8 @@
       "status": "app-owned"
     },
     {
-      "key": "ui.v9976_8ed697ed7410",
-      "text": "Microsoft hat die Ansage nicht erzeugt. Die mitgelieferte Stimme springt ein.",
-      "source": "shared/regional/v98Templates.json",
-      "context": "regional-controls",
-      "status": "app-owned"
-    },
-    {
       "key": "ui.v9976_bc012cd97d94",
       "text": "Der Schlüssel konnte nicht gespeichert werden.",
-      "source": "shared/regional/v98Templates.json",
-      "context": "regional-controls",
-      "status": "app-owned"
-    },
-    {
-      "key": "ui.v9976_6f90a82fd8c1",
-      "text": "Natürliche Stimme von Microsoft",
-      "source": "shared/regional/v98Templates.json",
-      "context": "regional-controls",
-      "status": "app-owned"
-    },
-    {
-      "key": "ui.v9976_29d5b76fa5c5",
-      "text": "Deutlich natürlicher als die mitgelieferten Stimmen. Kostenlos mit einem eigenen Microsoft-Azure-Zugang im Tarif „Free F0“ (500.000 Zeichen im Monat, das reicht für viele tausend Durchsagen). Der Durchsagetext wird dafür an Microsoft gesendet. Ohne Internet oder bei einem Fehler spricht automatisch die mitgelieferte Stimme. Bereits gesprochene Texte werden auf diesem PC gespeichert und kosten kein Kontingent mehr.",
       "source": "shared/regional/v98Templates.json",
       "context": "regional-controls",
       "status": "app-owned"
@@ -136424,6 +136569,83 @@
     {
       "key": "ui.v9976_73624394e62c",
       "text": "Azure-Region",
+      "source": "shared/regional/v98Templates.json",
+      "context": "regional-controls",
+      "status": "app-owned"
+    },
+    {
+      "key": "ui.v9976_cfc38e860cf8",
+      "text": "Keine Verbindung zum Anbieter. Bis zur nächsten Verbindung spricht die mitgelieferte Stimme.",
+      "source": "shared/regional/v98Templates.json",
+      "context": "regional-controls",
+      "status": "app-owned"
+    },
+    {
+      "key": "ui.v9976_c4e735f3869f",
+      "text": "Der Zugangsschlüssel passt nicht. Bitte beim Anbieter prüfen.",
+      "source": "shared/regional/v98Templates.json",
+      "context": "regional-controls",
+      "status": "app-owned"
+    },
+    {
+      "key": "ui.v9976_4dc90b3c19c1",
+      "text": "Der Anbieter hat die Ansage nicht erzeugt. Die mitgelieferte Stimme springt ein.",
+      "source": "shared/regional/v98Templates.json",
+      "context": "regional-controls",
+      "status": "app-owned"
+    },
+    {
+      "key": "ui.v9976_cfb1fa45c19c",
+      "text": "ElevenLabs (kostenlos ohne Kreditkarte)",
+      "source": "shared/regional/v98Templates.json",
+      "context": "regional-controls",
+      "status": "app-owned"
+    },
+    {
+      "key": "ui.v9976_3c8df5c49c8d",
+      "text": "Sehr natürliche Stimmen. Der kostenlose Tarif von ElevenLabs braucht nur ein Konto mit E-Mail-Adresse und enthält 10.000 Zeichen im Monat, das sind etwa 20 bis 30 neue Durchsagen; wiederholte Texte kosten nichts. Laut ElevenLabs ist der kostenlose Tarif nur für nicht-kommerzielle Nutzung mit Nennung von ElevenLabs gedacht.",
+      "source": "shared/regional/v98Templates.json",
+      "context": "regional-controls",
+      "status": "app-owned"
+    },
+    {
+      "key": "ui.v9976_18e3c1b06924",
+      "text": "API-Schlüssel (ElevenLabs → Developers → API Keys)",
+      "source": "shared/regional/v98Templates.json",
+      "context": "regional-controls",
+      "status": "app-owned"
+    },
+    {
+      "key": "ui.v9976_66bd466454bd",
+      "text": "Microsoft Azure (kostenlos, Abo nötig)",
+      "source": "shared/regional/v98Templates.json",
+      "context": "regional-controls",
+      "status": "app-owned"
+    },
+    {
+      "key": "ui.v9976_43c3b5226fe0",
+      "text": "Kostenlos mit einem Microsoft-Azure-Abo im Tarif „Free F0“ (500.000 Zeichen im Monat). Für das Abo verlangt Microsoft eine Kreditkarte zur Prüfung.",
+      "source": "shared/regional/v98Templates.json",
+      "context": "regional-controls",
+      "status": "app-owned"
+    },
+    {
+      "key": "ui.v9976_98e004b37950",
+      "text": "Natürliche Cloud-Stimme",
+      "source": "shared/regional/v98Templates.json",
+      "context": "regional-controls",
+      "status": "app-owned"
+    },
+    {
+      "key": "ui.v9976_1f11888dbc04",
+      "text": "Deutlich natürlicher als die mitgelieferten Stimmen. Der Durchsagetext wird dafür an den Anbieter gesendet. Ohne Internet oder bei einem Fehler spricht automatisch die mitgelieferte Stimme. Bereits gesprochene Texte werden auf diesem PC gespeichert und kosten kein Kontingent mehr.",
+      "source": "shared/regional/v98Templates.json",
+      "context": "regional-controls",
+      "status": "app-owned"
+    },
+    {
+      "key": "ui.v9976_9080a78b3e99",
+      "text": "Anbieter",
       "source": "shared/regional/v98Templates.json",
       "context": "regional-controls",
       "status": "app-owned"

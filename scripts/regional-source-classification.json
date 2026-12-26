@@ -16986,28 +16986,10 @@
       "text": "Ungültige Medienpause.",
       "reason": "2026-12-25: Main-process IPC argument guard for the announcement media pause; the control window catches it silently and never shows it."
     },
-    "source.5524a211d8bed963c383.1": {
-      "source": "src/announcements/CloudVoiceSettings.tsx",
-      "context": "property:offline",
-      "text": "Keine Verbindung zu Microsoft. Bis zur nächsten Verbindung spricht die mitgelieferte Stimme.",
-      "reason": "2026-12-26: Reviewed canonical status/error source: displayed via tx at render and resolved to its registered v98 template resource."
-    },
-    "source.6d25a6a0e84c1c464df5.1": {
-      "source": "src/announcements/CloudVoiceSettings.tsx",
-      "context": "property:key",
-      "text": "Der Zugangsschlüssel oder die Region passt nicht. Bitte beides im Azure-Portal prüfen.",
-      "reason": "2026-12-26: Reviewed canonical status/error source: displayed via tx at render and resolved to its registered v98 template resource."
-    },
     "source.d189ddeff2456fd97a72.1": {
       "source": "src/announcements/CloudVoiceSettings.tsx",
       "context": "property:quota",
       "text": "Das kostenlose Monatskontingent ist aufgebraucht. Bis zum Monatswechsel spricht die mitgelieferte Stimme.",
-      "reason": "2026-12-26: Reviewed canonical status/error source: displayed via tx at render and resolved to its registered v98 template resource."
-    },
-    "source.67d1693bfc60940d91fe.1": {
-      "source": "src/announcements/CloudVoiceSettings.tsx",
-      "context": "property:failed",
-      "text": "Microsoft hat die Ansage nicht erzeugt. Die mitgelieferte Stimme springt ein.",
       "reason": "2026-12-26: Reviewed canonical status/error source: displayed via tx at render and resolved to its registered v98 template resource."
     },
     "source.5fa62892b694c98d8c5f.1": {
@@ -17057,6 +17039,60 @@
       "context": "CallExpression",
       "text": "CLOUD_NOT_CONFIGURED",
       "reason": "2026-12-26: Internal main-process error code for the cloud voice test; the control window shows its own translated status instead."
+    },
+    "source.f60ddbed92735069f46d.1": {
+      "source": "src/announcements/CloudVoiceSettings.tsx",
+      "context": "property:offline",
+      "text": "Keine Verbindung zum Anbieter. Bis zur nächsten Verbindung spricht die mitgelieferte Stimme.",
+      "reason": "2026-12-26: Reviewed canonical status/label source: displayed via tx at render and resolved to its registered v98 template resource."
+    },
+    "source.5bf20e2c480643da48a0.1": {
+      "source": "src/announcements/CloudVoiceSettings.tsx",
+      "context": "property:key",
+      "text": "Der Zugangsschlüssel passt nicht. Bitte beim Anbieter prüfen.",
+      "reason": "2026-12-26: Reviewed canonical status/label source: displayed via tx at render and resolved to its registered v98 template resource."
+    },
+    "source.62cfcee10d365164c5dc.1": {
+      "source": "src/announcements/CloudVoiceSettings.tsx",
+      "context": "property:failed",
+      "text": "Der Anbieter hat die Ansage nicht erzeugt. Die mitgelieferte Stimme springt ein.",
+      "reason": "2026-12-26: Reviewed canonical status/label source: displayed via tx at render and resolved to its registered v98 template resource."
+    },
+    "source.a346e5391122868a2b89.1": {
+      "source": "src/announcements/CloudVoiceSettings.tsx",
+      "context": "property:label",
+      "text": "ElevenLabs (kostenlos ohne Kreditkarte)",
+      "reason": "2026-12-26: Reviewed canonical status/label source: displayed via tx at render and resolved to its registered v98 template resource."
+    },
+    "source.ff5f7ab5103588a9371c.1": {
+      "source": "src/announcements/CloudVoiceSettings.tsx",
+      "context": "property:text",
+      "text": "Sehr natürliche Stimmen. Der kostenlose Tarif von ElevenLabs braucht nur ein Konto mit E-Mail-Adresse und enthält 10.000 Zeichen im Monat, das sind etwa 20 bis 30 neue Durchsagen; wiederholte Texte kosten nichts. Laut ElevenLabs ist der kostenlose Tarif nur für nicht-kommerzielle Nutzung mit Nennung von ElevenLabs gedacht.",
+      "reason": "2026-12-26: Reviewed canonical status/label source: displayed via tx at render and resolved to its registered v98 template resource."
+    },
+    "source.2d53c5e4673bc5897477.1": {
+      "source": "src/announcements/CloudVoiceSettings.tsx",
+      "context": "property:key",
+      "text": "API-Schlüssel (ElevenLabs → Developers → API Keys)",
+      "reason": "2026-12-26: Reviewed canonical status/label source: displayed via tx at render and resolved to its registered v98 template resource."
+    },
+    "source.7c04d1fc65b1621bf344.1": {
+      "source": "src/announcements/CloudVoiceSettings.tsx",
+      "context": "property:label",
+      "text": "Microsoft Azure (kostenlos, Abo nötig)",
+      "reason": "2026-12-26: Reviewed canonical status/label source: displayed via tx at render and resolved to its registered v98 template resource."
+    },
+    "source.09681b7e4e87ff7304dc.1": {
+      "source": "src/announcements/CloudVoiceSettings.tsx",
+      "context": "property:text",
+      "text": "Kostenlos mit einem Microsoft-Azure-Abo im Tarif „Free F0“ (500.000 Zeichen im Monat). Für das Abo verlangt Microsoft eine Kreditkarte zur Prüfung.",
+      "reason": "2026-12-26: Reviewed canonical status/label source: displayed via tx at render and resolved to its registered v98 template resource."
+    },
+    "source.95a99a50e0282def2502.1": {
+      "source": "src/announcements/CloudVoiceSettings.tsx",
+      "context": "property:key",
+      "text": "Zugangsschlüssel (Schlüssel 1 aus dem Azure-Portal)",
+      "reason": "2026-12-26: Reviewed canonical status/label source: displayed via tx at render and resolved to its registered v98 template resource."
     }
   },
   "reviewedTechnicalFiles": {
@@ -17585,12 +17621,12 @@
       "reason": "Data preparation for the Saalscreen slide; no visible text. Data preparation for the Saalscreen slide and room notice; no visible text."
     },
     "src/announcements/cloudVoices.ts": {
-      "sha256": "16edb604f4b307d9bf2cea87dfce6fdc7aeee89d85c78f0810f6190445cf456a",
-      "reason": "2026-12-26: Cloud voice catalogue (Microsoft product voice names, region codes), SSML markup template and internal validation errors; the voice names are product names shown verbatim, no other operator text."
+      "sha256": "2ce613552dc2125fb7c71b580733d4458f4ca676c23ae4861d76047f83918fe4",
+      "reason": "2026-12-26: Cloud voice catalogue (Microsoft and ElevenLabs product voice names and ids, region codes), SSML markup template and internal validation errors; voice names are product names shown verbatim, no other operator text."
     },
     "electron/announcements/CloudSpeechService.ts": {
-      "sha256": "c29dfcd041d3f47a4a778681fc218db4f91edb5b5b4b78cb75d0727c696383e4",
-      "reason": "2026-12-26: Main-process Azure Speech client: HTTP protocol tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; renderer shows its own translated status."
+      "sha256": "c814b96e1cf8ecb7cdf58eef8b23ceac9a488a7d5ec1dda9626ee2bfa6b105d7",
+      "reason": "2026-12-26: Main-process Azure Speech and ElevenLabs client: HTTP protocol tokens, WAV header tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; the renderer shows its own translated status."
     }
   }
 }
