@@ -3,6 +3,7 @@ import {correctGermanAnnouncementText} from '../../shared/germanSpeechCorrection
 import {useCallback, useEffect, useState,useRef} from 'react';
 import {AnnouncementService} from '../community/AnnouncementService';
 import {getCommunityAnnouncementRecords, getCommunityRuntimeSnapshot, subscribeCommunityRuntime} from '../community/communityRuntime';
+import {CloudVoiceSettings as CloudVoicePanel} from './CloudVoiceSettings';
 import {normalizeAnnouncementSettings, validateAnnouncementSettings,isBundledAnnouncementVoice,bundledAnnouncementVoice,announcementMusicMode,announcementMediaMaxWaitMinutes} from './settings';
 import type {AnnouncementSettings as Settings, AnnouncementSettingsBridge} from './settings';
 import type {SpokenAnnouncement} from './types';
@@ -115,6 +116,7 @@ export function AnnouncementSettings({bridge, rows}: {bridge?: AnnouncementSetti
     {!native && <p>{t('speechSettingsDesktopOnly')}</p>}
     <label>{german?tx("Ansagenstimme"):'Announcement voice'}<select disabled={!ready||busy||!engine.ready||testing||speaking||manual} value={isBundledAnnouncementVoice(saved.voiceId)?saved.voiceId:bundledAnnouncementVoice} onChange={event=>{stopAnnouncementTest();setSaved(value=>({...value,voiceId:event.target.value,speakerId:0,voiceAccepted:true}));setMessage('')}}>{bundledVoices.map(voice=><option key={voice.id} value={voice.id}>{voice.name} ({voice.gender==='female'?'W':'M'}) · {german?tx("Deutsch"):'German'}</option>)}</select></label>
     <p>{german?tx("Die gespeicherte Stimme gilt auf diesem Regie-PC für alle Präsentationen und alle angemeldeten Benutzer. Alle fünf Stimmen sind enthalten. Nach dem Speichern verwendet auch die Tonprobe diese Auswahl."):'The saved voice applies to every presentation and signed-in operator on this control computer. All five voices are included. Save before testing the new selection.'}</p>
+    <CloudVoicePanel value={saved.cloudVoice} disabled={!ready||busy} onSave={async cloudVoice=>{setSaved(value=>({...value,cloudVoice}));return save({cloudVoice})}}/>
     <p>{t('speechSettingsGong')} · {t('speechGongClassic')}</p>
     <label><input type="checkbox" checked={saved.enabled} disabled={!ready||busy||(!saved.enabled&&!engine.ready)} onChange={event=>setSaved(value=>({...value,enabled:event.target.checked,...(event.target.checked?{voiceId:isBundledAnnouncementVoice(value.voiceId)?value.voiceId:bundledAnnouncementVoice,speakerId:0,voiceAccepted:true}:{})}))}/> {t('speechSettingsEnable')}</label>
     <label>{t('speechSettingsInterval')}<input className="settings-number-input" type="number" min="1" max="120" step="1" disabled={!ready || busy} value={interval} onChange={event => {setIntervalValue(event.target.value);setMessage('');}}/></label>

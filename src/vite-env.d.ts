@@ -107,6 +107,7 @@ interface Window {
         };
         musicServices?:{open:(url:string)=>Promise<boolean>};
         announcementsExternalDuck?:(percent:number|null)=>Promise<void>;
+        announcementCloud?:{status():Promise<import('../electron/announcements/CloudSpeechService').CloudSpeechStatus>;setKey(value:string|null):Promise<import('../electron/announcements/CloudSpeechService').CloudSpeechStatus>;test():Promise<import('../electron/announcements/CloudSpeechService').CloudSpeechStatus>};
         announcementMedia?:{hold(held:boolean,resume:boolean):Promise<void>;onActivity(callback:(value:unknown)=>void):()=>void;report(value:unknown):void;onHold(callback:(value:unknown)=>void):()=>void};
         deviceLocation?:{read:()=>Promise<import('../shared/externalLoop').WeatherLocation|null>};
         weatherWarnings?:{read:(location:import('../shared/externalLoop').WeatherLocation)=>Promise<import('../shared/weatherWarnings').WeatherWarningReply>};

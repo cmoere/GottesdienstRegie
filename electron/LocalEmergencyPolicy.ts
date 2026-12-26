@@ -3,7 +3,7 @@ const reads=new Set(`auth:login auth:2fa:verify auth:2fa:cancel auth:restore aut
 presentation:list presentation:load presentation:recovery presentation:session-start presentation:mark-clean
 device:get window-preferences:get window:toggle-fullscreen window:fullscreen-state window:control platform:appearance
 service-reminder:show service-reminder:close community:quiz-read community:start community:sermons-read community:saalscreen-extras community:delay-reasons weather-warnings:read external-loop:read external-loop:weather-locations
-announcements:settings-read announcements:engine-status announcements:indicator-get announcements:cancel announcements:indicator-set
+announcements:settings-read announcements:cloud-status announcements:engine-status announcements:indicator-get announcements:cancel announcements:indicator-set
 regional:selection-read spelling:set-language device-settings:osb-read device-settings:banner-position-read device-settings:output-displays-read
 media:list media:mark-used media:legacy-list media:cloud-list media:online-list media:online-status media-window:open media-window:close media-window:select media-window:select-audio media-window:select-countdown media-window:select-notice media-window:select-advertising
 radio:metadata-start radio:metadata-stop advertising:read spotify:resolve spotify:open spotify:status
@@ -17,7 +17,7 @@ const permissions:Record<string,string>={
  'presentation:rename':'presentationEdit','presentation:archive':'presentationEdit','presentation:trash':'presentationEdit','songs:import':'presentationEdit','presentation:export':'presentationView','presentation:backup':'presentationView',
  'media:import':'presentationEdit','media:save-generated':'presentationEdit','media:update':'presentationEdit','media:remove':'presentationEdit','media:set-remote-favorite':'presentationEdit',
  'outputs:on-air':'presentationLive','outputs:send-slide':'presentationLive','outputs:send-role':'presentationLive','outputs:send-quick':'presentationLive','outputs:send-banner':'presentationLive','outputs:send-service-delay':'presentationLive','outputs:send-parent-call':'presentationLive','outputs:send-weather-warnings':'presentationLive','outputs:send-annotations':'presentationLive','outputs:set-app-mode':'presentationLive','outputs:switch-main':'presentationLive',
- 'powerpoint:take':'presentationLive','powerpoint:command':'presentationLive','announcements:synthesize':'presentationLive','announcements:media-hold':'presentationLive',
+ 'powerpoint:take':'presentationLive','powerpoint:command':'presentationLive','announcements:synthesize':'presentationLive','announcements:media-hold':'presentationLive','announcements:cloud-key-set':'appSettings','announcements:cloud-test':'appSettings',
  'remote:update-live':'presentationLive','remote:share-control':'presentationLive','remote:create-session':'presentationLive','remote:revoke-session':'presentationLive','remote:save-monitor':'outputSettings','remote:remove-monitor':'outputSettings','remote:export-certificate':'outputSettings',
  'displays:identify':'outputSettings','outputs:preflight':'presentationLive','device-settings:output-displays-write':'outputSettings',
  'window-preferences:set':'appSettings','regional:selection-set':'appSettings','device-settings:banner-position-write':'appSettings','device-settings:osb-write':'appSettings','announcements:settings-write':'appSettings','announcements:engine-choose':'appSettings',

@@ -76,3 +76,5 @@
   .settings-modal>.modal-body{grid-template-columns:200px minmax(0,1fr)!important}
   .settings-modal .settings-content{padding:20px!important}
 }
+
+.announcement-cloud-voice{display:grid;gap:8px}.announcement-cloud-actions{display:flex;flex-wrap:wrap;gap:8px}

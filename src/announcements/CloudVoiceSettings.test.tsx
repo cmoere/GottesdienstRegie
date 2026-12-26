@@ -1,0 +1,27 @@
+import {afterEach,beforeEach,expect,it,vi} from 'vitest';
+import {cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react';
+import {CloudVoiceSettings} from './CloudVoiceSettings';
+import {usePreferences} from '../preferences';
+const saved=usePreferences.getState(),desktop=window.desktop;
+beforeEach(()=>usePreferences.setState({language:'de',germanRegion:null}));
+afterEach(()=>{cleanup();usePreferences.setState(saved,true);window.desktop=desktop});
+it('stores the key once without showing it again, saves the default voice and tests the connection',async()=>{
+ let configured=false;
+ const cloud={status:vi.fn(async()=>({configured,lastError:''})),setKey:vi.fn(async(value:string|null)=>{configured=value!==null;return{configured,lastError:''}}),test:vi.fn(async()=>({configured:true,lastError:'key'}))};
+ window.desktop={announcementCloud:cloud} as never;
+ const onSave=vi.fn(async()=>true);
+ const view=render(<CloudVoiceSettings disabled={false} onSave={onSave}/>);
+ expect(await screen.findByText('Noch kein Zugangsschlüssel gespeichert.')).toBeInTheDocument();
+ expect(screen.getByRole('checkbox',{name:'Natürliche Stimme verwenden'})).toBeDisabled();
+ const input=screen.getByLabelText(/Zugangsschlüssel \(Schlüssel 1/);
+ fireEvent.change(input,{target:{value:'a'.repeat(32)}});
+ fireEvent.click(screen.getByRole('button',{name:'Schlüssel speichern'}));
+ await waitFor(()=>expect(cloud.setKey).toHaveBeenCalledWith('a'.repeat(32)));
+ await waitFor(()=>expect(onSave).toHaveBeenCalledWith({enabled:false,voice:'katja',region:'germanywestcentral'}));
+ expect(input).toHaveValue('');expect(await screen.findByText('Zugangsschlüssel ist sicher gespeichert.')).toBeInTheDocument();
+ view.rerender(<CloudVoiceSettings disabled={false} value={{enabled:false,voice:'katja',region:'germanywestcentral'}} onSave={onSave}/>);
+ fireEvent.click(screen.getByRole('checkbox',{name:'Natürliche Stimme verwenden'}));
+ expect(onSave).toHaveBeenLastCalledWith({enabled:true,voice:'katja',region:'germanywestcentral'});
+ fireEvent.click(screen.getByRole('button',{name:'Verbindung testen'}));
+ expect(await screen.findByRole('alert')).toHaveTextContent('Zugangsschlüssel oder die Region passt nicht');
+});

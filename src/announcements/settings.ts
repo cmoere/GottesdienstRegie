@@ -2,6 +2,7 @@ import {normalizeReadingSettings,validateReadingSettings,type SpeechReadingSetti
 import {bundledVoices,type BundledVoiceId} from './voices';
 import {validateSpecialAnnouncements,type SpecialAnnouncement} from './specialTexts';
 import {validateExtraLanguages,type AnnouncementLanguage,type ExtraAnnouncementLanguage} from './languages';
+import {normalizeCloudVoice,validateCloudVoice,type CloudVoiceSettings} from './cloudVoices';
 export const announcementGongPath = 'audio/announcement-gong.wav';
 export const specialAnnouncementGongPath = 'audio/special-announcement-gong.wav';
 /** Two-tone gong for automatic delay and early-start announcements in the pre-programme loop. */
@@ -28,6 +29,8 @@ export interface AnnouncementSettings {
   musicMode?:AnnouncementMusicMode;
   /** Automatic announcements wait for an audible video or audio slide to end, at most this long; otherwise it is paused. */
   mediaMaxWaitMinutes?:number;
+  /** Natural Microsoft voice on this PC (the key is kept encrypted by the desktop app, never here). */
+  cloudVoice?:CloudVoiceSettings;
 }
 export type AnnouncementMusicMode='duck'|'pause';
 export const DEFAULT_MEDIA_MAX_WAIT_MINUTES=3;
@@ -52,7 +55,7 @@ export interface AnnouncementSettingsBridge {
   onSharedState?(callback:(state:SharedAnnouncementState)=>void):()=>void;
 }
 
-const fields=new Set(['enabled','intervalMinutes','musicRemainingPercent','voiceId','speakerId','voiceAccepted','reading','specialAnnouncements','delayAnnouncements','extraLanguages','germanEnabled','englishEnabled','duckExternalAudio','musicMode','mediaMaxWaitMinutes']);
+const fields=new Set(['enabled','intervalMinutes','musicRemainingPercent','voiceId','speakerId','voiceAccepted','reading','specialAnnouncements','delayAnnouncements','extraLanguages','germanEnabled','englishEnabled','duckExternalAudio','musicMode','mediaMaxWaitMinutes','cloudVoice']);
 const modelId='de_DE-mls-medium';
 const validSpeaker=(value:unknown):value is number=>typeof value==='number'&&Number.isInteger(value)&&value>=0&&value<236;
 export const bundledAnnouncementVoice='marytts:dfki-pavoque-neutral';
@@ -81,6 +84,7 @@ export function normalizeAnnouncementSettings(value:unknown):AnnouncementSetting
     ...(raw.duckExternalAudio===false?{duckExternalAudio:false}:{}),
     // Stored explicitly once chosen, so switching back to the default also reaches the other control PCs.
     ...(raw.musicMode==='pause'||raw.musicMode==='duck'?{musicMode:raw.musicMode}:{}),
+    ...(normalizeCloudVoice(raw.cloudVoice)?{cloudVoice:normalizeCloudVoice(raw.cloudVoice)}:{}),
     ...(Number.isInteger(raw.mediaMaxWaitMinutes)&&inRange(raw.mediaMaxWaitMinutes,0,15)?{mediaMaxWaitMinutes:raw.mediaMaxWaitMinutes as number}:{}),
     ...(raw.germanEnabled===false&&(raw.englishEnabled!==false||(Array.isArray(raw.extraLanguages)&&raw.extraLanguages.length>0))?{germanEnabled:false}:{}),
     enabled:raw.enabled===true&&voiceAccepted,
@@ -98,6 +102,7 @@ export function validateAnnouncementSettings(value:unknown):AnnouncementSettings
   if(raw.specialAnnouncements!==undefined)validateSpecialAnnouncements(raw.specialAnnouncements);
   if(raw.extraLanguages!==undefined)validateExtraLanguages(raw.extraLanguages);
   if(raw.duckExternalAudio!==undefined&&typeof raw.duckExternalAudio!=='boolean')throw Error('Ungültige Einstellung für die Absenkung anderer Programme.');
+  if(raw.cloudVoice!==undefined)validateCloudVoice(raw.cloudVoice);
   if(raw.musicMode!==undefined&&raw.musicMode!=='duck'&&raw.musicMode!=='pause')throw Error('Ungültige Einstellung für die Musik während einer Durchsage.');
   if(raw.mediaMaxWaitMinutes!==undefined&&!(Number.isInteger(raw.mediaMaxWaitMinutes)&&inRange(raw.mediaMaxWaitMinutes,0,15)))throw Error('Bitte eine Wartezeit für Videos von 0 bis 15 Minuten wählen.');
   if(raw.delayAnnouncements!==undefined&&typeof raw.delayAnnouncements!=='boolean')throw Error('Ungültige Einstellung für Verspätungsansagen.');

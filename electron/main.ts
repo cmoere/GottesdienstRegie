@@ -49,6 +49,7 @@ import {DocumentImportService} from './DocumentImportService';
 import {ExtraVoiceStore} from './announcements/ExtraVoiceStore';
 import {NeuralSpeechService} from './announcements/NeuralSpeechService';
 import {SpeechAccess,SpeechIndicator,deviceSelectedSpeech} from './announcements/SpeechAccess';
+import {CloudSpeechService} from './announcements/CloudSpeechService';
 import {readBannerOutputState} from '../src/outputState';
 import {readAnnotationState} from '../shared/liveAnnotations';
 import {readStageMessage} from '../src/outputState';
@@ -385,7 +386,12 @@ app.whenReady().then(async() => {
   const extraVoices=new ExtraVoiceStore(path.join(app.getPath('userData'),'announcement-voices'));
   const espeak=new NeuralSpeechService(app.isPackaged?path.join(process.resourcesPath,'speech'):path.join(app.getAppPath(),'work/neural-speech',process.platform+'-'+process.arch),process.platform,process.arch,undefined,extraVoices);
   const isSpeechControl=(event:import('electron').IpcMainInvokeEvent)=>Boolean(controlWindow&&!controlWindow.isDestroyed()&&!controlWindow.webContents.isDestroyed()&&event.sender.id===controlWindow.webContents.id&&event.senderFrame===controlWindow.webContents.mainFrame);
-  const speechAccess=new SpeechAccess(deviceSelectedSpeech(espeak,deviceSettings),isSpeechControl);
+  const cloudSpeech=new CloudSpeechService(path.join(app.getPath('userData'),'cloud-voice-key.bin'),path.join(app.getPath('userData'),'cloud-voice-cache'),{available:()=>safeStorage.isEncryptionAvailable(),encrypt:value=>safeStorage.encryptString(value),decrypt:value=>safeStorage.decryptString(value)});
+  const speechAccess=new SpeechAccess(deviceSelectedSpeech(espeak,deviceSettings,cloudSpeech),isSpeechControl);
+  // Natural cloud voice: the key goes in once and never comes back out to a renderer.
+  ipcMain.handle('announcements:cloud-status',event=>{speechAccess.authorize(event);return cloudSpeech.status()});
+  ipcMain.handle('announcements:cloud-key-set',(event,value:unknown)=>{speechAccess.authorize(event);return cloudSpeech.setKey(value)});
+  ipcMain.handle('announcements:cloud-test',async event=>{speechAccess.authorize(event);const settings=(await deviceSettings.readAnnouncements()).cloudVoice;if(!settings)throw Error('CLOUD_NOT_CONFIGURED');try{return await cloudSpeech.test(settings)}catch{return cloudSpeech.status()}});
   const speechIndicator=new SpeechIndicator(state=>{for(const window of BrowserWindow.getAllWindows())sendToLiveWindow(window,'announcements:indicator',state)});
   const speechOwners=new Set<number>();
   const watchSpeechOwner=(event:import('electron').IpcMainInvokeEvent)=>{speechAccess.authorize(event);if(speechOwners.has(event.sender.id))return;speechOwners.add(event.sender.id);const clear=()=>{espeak.cancel();speechIndicator.set(false)};event.sender.on('render-process-gone',clear);event.sender.once('destroyed',()=>{clear();speechOwners.delete(event.sender.id)})};
