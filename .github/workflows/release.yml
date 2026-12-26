@@ -156,7 +156,19 @@ jobs:
             ~/Library/Caches/electron-builder
           key: release-macos-${{ hashFiles('build/image-ai/manifest.json','scripts/prepare-image-ai.cjs','build/neural-speech/manifest.json','build/document-import/Cargo.lock','package-lock.json') }}
           restore-keys: release-macos-
-      - run: node scripts/package-ci.cjs --mac dmg zip --x64 --arm64 --publish never
+      # The macOS runner sometimes keeps the freshly built disk image mounted ("hdiutil: couldn't eject … Resource busy").
+      # Up to three attempts, with stuck images detached in between; any other error fails the same way as before.
+      - name: macOS-Pakete bauen
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            if node scripts/package-ci.cjs --mac dmg zip --x64 --arm64 --publish never 2>&1 | tee package.log; then exit 0; fi
+            grep -q "Resource busy" package.log || exit 1
+            echo "::warning::Disk-Image noch eingehängt (Versuch $attempt), neuer Versuch"
+            for disk in $(hdiutil info | awk '/^\/dev\/disk[0-9]+[[:space:]]/{print $1}'); do hdiutil detach "$disk" -force || true; done
+            sleep 15
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: release-macos
