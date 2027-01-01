@@ -579,10 +579,12 @@ export function Login({
           </p>
           <h2>{tx("Wer verwendet GottesdienstRegie?")}</h2>
           <label>
-            {t("email")}
+            {t("operatorLoginIdentifier")}
             <input
               autoFocus
-              type="email"
+              type="text"
+              autoCapitalize="none"
+              spellCheck={false}
               autoComplete="username"
               value={email}
               onChange={(e) => setEmail(e.target.value)}

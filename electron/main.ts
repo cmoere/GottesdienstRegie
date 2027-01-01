@@ -1,3 +1,5 @@
+import {AuthTransitionGate} from './AuthTransitionGate';
+import {LocalAdminAccess,isLocalAdminIdentifier} from './LocalAdminAccess';
 import {normalizeQuizQuestions,type QuizQuestion} from '../shared/screenQuiz';
 import {FollowAlongServer} from './FollowAlongServer';
 import {ShazamLookup} from './shazamLookup';
@@ -612,17 +614,26 @@ app.whenReady().then(async() => {
   const safeUser=(uid:string,user:any)=>{const profile=user.profile??{},settings=user.settings??{};return {uid,email:profile.email??user.email??'',firstname:profile.firstName??user.firstname??'',lastName:profile.lastName??user.lastName??'',phone:profile.phone??user.phone??'',role:user.role??'user',profile:{firstName:profile.firstName??'',lastName:profile.lastName??'',photoUrl:profile.photoUrl??'',emailVerified:profile.emailVerified===true},settings,darkmode:settings.darkmode??user.darkmode,verification:user.verification,appAccess:{gottesdienstRegie:normalizedAccess(user)}}};
   async function readStored(){try{if(!safeStorage.isEncryptionAvailable())return null;return JSON.parse(safeStorage.decryptString(await fs.readFile(sessionFile)))}catch{return null}}
   async function saveStored(value:unknown){if(!safeStorage.isEncryptionAvailable())throw new Error('SECURE_STORAGE_UNAVAILABLE');await fs.writeFile(sessionFile,safeStorage.encryptString(JSON.stringify(value)))}
-  type PendingLogin={uid:string;user:any;access:ReturnType<typeof normalizedAccess>;passwordHashProof:string;remember:boolean;expiresAt:number};
+  const authTransitions=new AuthTransitionGate();
+  const localAdminFile=path.join(app.getPath('userData'),'local-admin-session.bin');
+  const localAdmin=new LocalAdminAccess({permissions:servicePermissionKeys,io:{secure:()=>safeStorage.isEncryptionAvailable(),read:async()=>JSON.parse(safeStorage.decryptString(await fs.readFile(localAdminFile))),write:async value=>{await fs.writeFile(localAdminFile,safeStorage.encryptString(JSON.stringify(value)))},clear:async()=>{try{await fs.unlink(localAdminFile)}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error}}}});
+  async function clearStoredSession(){try{await fs.unlink(sessionFile)}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error}}
+  type PendingLogin={generation:number;uid:string;user:any;access:ReturnType<typeof normalizedAccess>;passwordHashProof:string;remember:boolean;expiresAt:number};
   const pendingLogins=new Map<string,PendingLogin>();
   function prunePendingLogins(){const now=Date.now();for(const [id,pending] of pendingLogins){if(pending.expiresAt<=now)pendingLogins.delete(id)}}
   async function createAuthenticatedSession(pending:PendingLogin,challengeId:string,twoFactorVerified=false){
+    authTransitions.assert(pending.generation);
     const sessionResult=await gasRequest({action:'user_login_session_create',userId:pending.uid,passwordHashProof:pending.passwordHashProof,challengeId,rememberMe:pending.remember?'yes':'no',deviceName:'Windows-PC',browser:'GottesdienstRegie',platform:process.platform,timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone,userAgent:`GottesdienstRegie/${app.getVersion()}`,signature:`Windows-PC|GottesdienstRegie|${process.platform}`});
     if(sessionResult?.ok!==true||!sessionResult.sessionId)throw new Error(`SESSION_CREATE_FAILED:${String(sessionResult?.error??'unbekannt')}`);
     const now=Date.now(),expiresAt=Number(sessionResult?.sessionData?.expiresAt??(now+(pending.remember?30*86400_000:12*3600_000))),sessionId=String(sessionResult.sessionId),profile=safeUser(pending.uid,pending.user),session={user:profile,permissions:Object.entries(pending.access.permissions).filter(([,enabled])=>enabled).map(([key])=>key),expiresAt,sessionId,serverSession:true};
-    await saveStored(session);
-    if(twoFactorVerified)await localAccess.rememberVerified(session).catch(()=>console.warn('LOCAL_MODE_GRANT_NOT_SAVED'));
-    localAccess.authenticated();
+    let sessionWritten=false,grantWritten=false;
+    return authTransitions.commit(pending.generation,async assertCurrent=>{
+    await localAdmin.logout();assertCurrent();
+    sessionWritten=true;await saveStored(session);assertCurrent();
+    if(twoFactorVerified){grantWritten=true;await localAccess.rememberVerified(session).catch(()=>console.warn('LOCAL_MODE_GRANT_NOT_SAVED'))}
+    assertCurrent();localAccess.authenticated();
     return {user:session.user,permissions:session.permissions,expiresAt};
+    },async()=>{if(sessionWritten)await clearStoredSession();if(grantWritten)await localAccess.revokeUser(pending.uid)});
   }
   ipcMain.handle('window-preferences:get',()=>({...appPreferences.get(),loginStartupSupported:process.platform==='win32'&&app.isPackaged}));
   ipcMain.handle('window-preferences:set',async(_event,input:unknown)=>{
@@ -662,12 +673,14 @@ app.whenReady().then(async() => {
   });
   ipcMain.handle('session:clear', async () => { try { await fs.unlink(sessionFile); } catch {} return true; });
   ipcMain.handle('auth:login',async(_event,input:{email:string;password:string;remember:boolean})=>{
+    requireLocalControl(_event);const generation=authTransitions.begin();
     prunePendingLogins();
     const email=String(input.email??'').trim().toLowerCase(),password=String(input.password??'');if(!email||!password)throw new Error('INVALID_CREDENTIALS');
+    if(isLocalAdminIdentifier(email)){let adminWritten=false;return authTransitions.commit(generation,async assertCurrent=>{const session=await localAdmin.login(password,input.remember===true&&appPreferences.get().registeredDevice?.type!=='shared');adminWritten=true;assertCurrent();await clearStoredSession();assertCurrent();pendingLogins.clear();localAccess.authenticated();return session},async()=>{if(adminWritten)await localAdmin.logout()})}
     const resolved=await gasRequest({action:'user_login_resolve',login:email});if(resolved?.code==='LOGIN_DISABLED')throw new Error('DISABLED');if(resolved?.ok!==true||!resolved.userId||!resolved.userData)throw new Error('INVALID_CREDENTIALS');const uid=String(resolved.userId),resolvedUser=resolved.userData,profileData=resolvedUser.profile??{},security=resolvedUser.security??{};if(profileData.emailVerified!==true)throw new Error('EMAIL_NOT_VERIFIED');if(Number(security.lockUntil??0)>Date.now())throw new Error('ACCOUNT_LOCKED');if(!await verifyPassword(password,resolvedUser)){await gasRequest({action:'user_login_failed',userId:uid}).catch(()=>{});throw new Error('INVALID_CREDENTIALS')}if(security.mustChangePassword===true)throw new Error('INITIAL_PASSWORD_CHANGE_REQUIRED');const current=await userWithCurrentServiceAccess(uid,resolvedUser),user=current.user;if(!current.accessResolved)throw new Error('SERVICE_ACCESS_UNAVAILABLE');const access=normalizedAccess(user);if(!access.enabled)throw new Error('NO_SERVICE_ACCESS');
-    const passwordHashProof=String(security.passwordHash??''),pending:PendingLogin={uid,user,access,passwordHashProof,remember:input.remember,expiresAt:Date.now()+5*60_000};
+    authTransitions.assert(generation);const passwordHashProof=String(security.passwordHash??''),pending:PendingLogin={generation,uid,user,access,passwordHashProof,remember:input.remember,expiresAt:Date.now()+5*60_000};
     const twoFactor=await gasRequest({action:'user_login_2fa_start',userId:uid,passwordHashProof});
-    if(twoFactor?.ok!==true)throw new Error(`TWO_FACTOR_ERROR:${String(twoFactor?.error??'unbekannt')}`);
+    authTransitions.assert(generation);if(twoFactor?.ok!==true)throw new Error(`TWO_FACTOR_ERROR:${String(twoFactor?.error??'unbekannt')}`);
     if(twoFactor.required===true){
       const challengeId=String(twoFactor.challengeId??'');
       if(!challengeId)throw new Error('TWO_FACTOR_COOLDOWN');
@@ -677,6 +690,7 @@ app.whenReady().then(async() => {
     return createAuthenticatedSession(pending,'');
   });
   ipcMain.handle('auth:2fa:verify',async(_event,input:{challengeId:string;code:string;recovery:boolean})=>{
+    requireLocalControl(_event);
     prunePendingLogins();
     const challengeId=String(input.challengeId??''),pending=pendingLogins.get(challengeId);
     if(!pending)throw new Error('TWO_FACTOR_EXPIRED');
@@ -689,7 +703,7 @@ app.whenReady().then(async() => {
       if(/abgelaufen|fehlversuche/i.test(detail))pendingLogins.delete(challengeId);
       throw new Error(`TWO_FACTOR_INVALID:${detail}`);
     }
-    try{return await createAuthenticatedSession(pending,challengeId,true)}finally{pendingLogins.delete(challengeId)}
+    try{return await createAuthenticatedSession(pending,challengeId,true)}finally{if(pendingLogins.get(challengeId)===pending)pendingLogins.delete(challengeId)}
   });
   const requireLocalControl=(event:Electron.IpcMainInvokeEvent)=>{if(!controlWindow||controlWindow.isDestroyed()||event.sender!==controlWindow.webContents||event.senderFrame!==controlWindow.webContents.mainFrame)throw Error('LOCAL_MODE_CONTROL_REQUIRED')};
   const reminderDialog=new OnAirReminderDialog();
@@ -697,10 +711,10 @@ app.whenReady().then(async() => {
   ipcMain.handle('service-reminder:close',event=>{requireLocalControl(event);reminderDialog.close();return true});
   const localEndpoints=createLocalEmergencyEndpoints(localAccess,requireLocalControl,()=>outputManager.isActive(),()=>{pendingLogins.clear();setImmediate(()=>{if(localAccess.restricted&&localAccess.current()&&controlWindow&&!controlWindow.isDestroyed())controlWindow.webContents.reload()})});
   ipcMain.handle('auth:local-status',event=>localEndpoints.status(event));
-  ipcMain.handle('auth:local-start',event=>localEndpoints.start(event));
-  ipcMain.handle('auth:2fa:cancel',async(_event,challengeId:string)=>{pendingLogins.delete(String(challengeId??''));return true});
-  ipcMain.handle('auth:restore',async(_event,activeSession=false)=>{if(localAccess.restricted)return localAccess.current();if(appPreferences.get().registeredDevice?.type==='shared'&&!activeSession){if(_event.sender!==controlWindow?.webContents||_event.senderFrame!==controlWindow?.webContents.mainFrame)return null;try{await fs.unlink(sessionFile)}catch{}return null}const stored=await readStored();if(!stored||Number(stored.expiresAt??0)<Date.now()){try{await fs.unlink(sessionFile)}catch{}return null}try{const [sessionResponse,userResponse]=await Promise.all([fetch(`${databaseUrl}/users/${encodeURIComponent(stored.user.uid)}/sessions/${encodeURIComponent(stored.sessionId)}.json`,{signal:AbortSignal.timeout(8000),cache:'no-store'}),fetch(`${databaseUrl}/users/${encodeURIComponent(stored.user.uid)}.json`,{signal:AbortSignal.timeout(8000),cache:'no-store'})]);if(!sessionResponse.ok||!userResponse.ok)throw new Error('SESSION_CHECK_NETWORK');const remoteSession=await sessionResponse.json(),user=await userResponse.json(),access=normalizedAccess(user);const tokenValid=stored.serverSession===true?true:(typeof stored.secret==='string'&&same(createHash('sha256').update(stored.secret).digest('hex'),String(remoteSession?.tokenHash??'')));const accountDisabled=String(user?.status??'active').toLowerCase()==='disabled'||user?.anmeldungErlaubt===false||user?.forceLogout===true||user?.deletion?.pending===true;if(!remoteSession||remoteSession.revoked===true||Number(remoteSession.expiresAt??stored.expiresAt)<=Date.now()||!tokenValid||accountDisabled||!access.enabled){await localAccess.revokeUser(stored.user.uid).catch(()=>{});await fs.unlink(sessionFile).catch(()=>{});return null}const expiresAt=Number(remoteSession.expiresAt??stored.expiresAt);return {user:safeUser(stored.user.uid,user),permissions:Object.entries(access.permissions).filter(([,enabled])=>enabled).map(([key])=>key),expiresAt}}catch{return {user:stored.user,permissions:stored.permissions,expiresAt:stored.expiresAt,offline:true}}});
-  ipcMain.handle('auth:logout',async()=>{if(localAccess.restricted){localAccess.leave();pendingLogins.clear();return true}const stored=await readStored();if(stored?.sessionId&&stored?.user?.uid)await fetch(`${databaseUrl}/users/${encodeURIComponent(stored.user.uid)}/sessions/${encodeURIComponent(stored.sessionId)}.json`,{method:'PATCH',headers:{'content-type':'application/json'},body:JSON.stringify({revoked:true,revokedAt:Date.now()})}).catch(()=>{});try{await fs.unlink(sessionFile)}catch{}return true});
+  ipcMain.handle('auth:local-start',async event=>{requireLocalControl(event);const generation=authTransitions.begin();let entered=false;return authTransitions.commit(generation,async assertCurrent=>{const session=await localEndpoints.start(event);entered=true;assertCurrent();await localAdmin.logout();assertCurrent();return session},async()=>{if(entered)localAccess.leave()})});
+  ipcMain.handle('auth:2fa:cancel',async(_event,challengeId:string)=>{requireLocalControl(_event);const key=String(challengeId??''),pending=pendingLogins.get(key);if(pending)authTransitions.cancel(pending.generation);pendingLogins.delete(key);return true});
+  ipcMain.handle('auth:restore',async(_event,activeSession=false)=>authTransitions.inspect(async()=>{if(_event.sender===controlWindow?.webContents&&_event.senderFrame===controlWindow?.webContents.mainFrame){const admin=await localAdmin.restore(activeSession,appPreferences.get().registeredDevice?.type==='shared');if(admin){localAccess.authenticated();return admin}}if(localAccess.restricted)return localAccess.current();if(appPreferences.get().registeredDevice?.type==='shared'&&!activeSession){if(_event.sender!==controlWindow?.webContents||_event.senderFrame!==controlWindow?.webContents.mainFrame)return null;try{await fs.unlink(sessionFile)}catch{}return null}const stored=await readStored();if(!stored||Number(stored.expiresAt??0)<Date.now()){try{await fs.unlink(sessionFile)}catch{}return null}try{const [sessionResponse,userResponse]=await Promise.all([fetch(`${databaseUrl}/users/${encodeURIComponent(stored.user.uid)}/sessions/${encodeURIComponent(stored.sessionId)}.json`,{signal:AbortSignal.timeout(8000),cache:'no-store'}),fetch(`${databaseUrl}/users/${encodeURIComponent(stored.user.uid)}.json`,{signal:AbortSignal.timeout(8000),cache:'no-store'})]);if(!sessionResponse.ok||!userResponse.ok)throw new Error('SESSION_CHECK_NETWORK');const remoteSession=await sessionResponse.json(),user=await userResponse.json(),access=normalizedAccess(user);const tokenValid=stored.serverSession===true?true:(typeof stored.secret==='string'&&same(createHash('sha256').update(stored.secret).digest('hex'),String(remoteSession?.tokenHash??'')));const accountDisabled=String(user?.status??'active').toLowerCase()==='disabled'||user?.anmeldungErlaubt===false||user?.forceLogout===true||user?.deletion?.pending===true;if(!remoteSession||remoteSession.revoked===true||Number(remoteSession.expiresAt??stored.expiresAt)<=Date.now()||!tokenValid||accountDisabled||!access.enabled){await localAccess.revokeUser(stored.user.uid).catch(()=>{});await fs.unlink(sessionFile).catch(()=>{});return null}const expiresAt=Number(remoteSession.expiresAt??stored.expiresAt);return {user:safeUser(stored.user.uid,user),permissions:Object.entries(access.permissions).filter(([,enabled])=>enabled).map(([key])=>key),expiresAt}}catch{return {user:stored.user,permissions:stored.permissions,expiresAt:stored.expiresAt,offline:true}}}));
+  ipcMain.handle('auth:logout',async event=>{requireLocalControl(event);const generation=authTransitions.begin();pendingLogins.clear();return authTransitions.commit(generation,async assertCurrent=>{await localAdmin.logout();assertCurrent();if(localAccess.restricted){localAccess.leave();pendingLogins.clear();return true}const stored=await readStored();if(stored?.sessionId&&stored?.user?.uid)await fetch(`${databaseUrl}/users/${encodeURIComponent(stored.user.uid)}/sessions/${encodeURIComponent(stored.sessionId)}.json`,{method:'PATCH',headers:{'content-type':'application/json'},body:JSON.stringify({revoked:true,revokedAt:Date.now()})}).catch(()=>{});try{await fs.unlink(sessionFile)}catch{}assertCurrent();return true})});
   ipcMain.handle('auth:connection',async()=>{try{const response=await fetch(`${databaseUrl}/.json?shallow=true`,{signal:AbortSignal.timeout(6000)});return response.ok}catch{return false}});
   ipcMain.handle('presentation:list',(_event,options?:{archived?:boolean;trashed?:boolean})=>presentationRepository.list(options?.archived===true,options?.trashed===true));
   ipcMain.handle('presentation:create',(_event,input:{title?:string;date?:string;template?:unknown})=>presentationRepository.create(input??{}));

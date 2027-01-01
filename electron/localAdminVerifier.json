@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "username": "admin",
+  "algorithm": "bcrypt",
+  "passwordVerifier": "$2b$12$Wkcnj.JAf1sO4WS3/5OVn.YPptVg4ypXS2gPhvRDKbvcE2TWTj.w."
+}

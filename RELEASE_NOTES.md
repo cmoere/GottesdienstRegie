@@ -1,3 +1,18 @@
+# GottesdienstRegie 0.99.77
+
+## 0.99.77 – 01.01.2027
+
+### Neu
+- Zusätzliche lokale Administratoranmeldung für die Desktop-Regie, unabhängig vom zentralen Anmeldedienst.
+
+### Verbessert
+- Das Anmeldefeld unterstützt E-Mail-Adressen und Benutzernamen.
+- Lokale Fehlversuche werden begrenzt; gemerkte Sitzungen werden vom Betriebssystem geschützt und bei Ablauf oder Abmeldung entfernt. Gemeinsame Regie-PCs melden beim Neustart erneut an.
+
+### Hinweise
+- Der lokale Admin-Zugang erzeugt keine zentrale Gemeindesitzung. Bestehende Konten behalten ihre bisherige Zwei-Faktor-Anmeldung; externe Dienstberechtigungen bleiben separat.
+- Die bekannten Einschränkungen aus 0.99.76 gelten weiterhin.
+
 # GottesdienstRegie 0.99.76
 
 Durchsagen klingen mit einer Cloud-Stimme von ElevenLabs oder Microsoft deutlich natürlicher; die eingebaute Stimme bleibt als Rückfall.

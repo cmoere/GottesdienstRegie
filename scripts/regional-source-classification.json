@@ -17093,6 +17093,18 @@
       "context": "property:key",
       "text": "Zugangsschlüssel (Schlüssel 1 aus dem Azure-Portal)",
       "reason": "2026-12-26: Reviewed canonical status/label source: displayed via tx at render and resolved to its registered v98 template resource."
+    },
+    "source.9a4e465bdf801464a42f.1": {
+      "source": "electron/main.ts",
+      "context": "BinaryExpression",
+      "text": "ENOENT",
+      "reason": "Filesystem missing-file code in session cleanup; never displayed as interface copy."
+    },
+    "source.9a4e465bdf801464a42f.2": {
+      "source": "electron/main.ts",
+      "context": "BinaryExpression",
+      "text": "ENOENT",
+      "reason": "Filesystem missing-file code in session cleanup; never displayed as interface copy."
     }
   },
   "reviewedTechnicalFiles": {
@@ -17627,6 +17639,14 @@
     "electron/announcements/CloudSpeechService.ts": {
       "sha256": "c814b96e1cf8ecb7cdf58eef8b23ceac9a488a7d5ec1dda9626ee2bfa6b105d7",
       "reason": "2026-12-26: Main-process Azure Speech and ElevenLabs client: HTTP protocol tokens, WAV header tokens, internal error codes and a fixed German test sentence that is synthesised but never displayed; the renderer shows its own translated status."
+    },
+    "electron/LocalAdminAccess.ts": {
+      "sha256": "9c5396209f9d357c6ddecfba99eb6aef1735f20d566f31d4f4e577b85d0a5456",
+      "reason": "2027-01-01: Native local authentication/session synchronization. Reserved local principal identifiers, protocol values and internal error codes; existing authMessage translates all user-facing errors. No password, verifier or native session payload is rendered as operator copy."
+    },
+    "electron/AuthTransitionGate.ts": {
+      "sha256": "8cdb570b064c7bfc4e35176830d8e4aa40203b502d770c0345e2f399dafd72d4",
+      "reason": "2027-01-01: Native local authentication/session synchronization. Reserved local principal identifiers, protocol values and internal error codes; existing authMessage translates all user-facing errors. No password, verifier or native session payload is rendered as operator copy."
     }
   }
 }

@@ -3803,7 +3803,8 @@
     "v9976_43c3b5226fe0": "Kostenlos mit einem Microsoft-Azure-Abo im Tarif „Free F0“ (500.000 Zeichen im Monat). Für das Abo verlangt Microsoft eine Kreditkarte zur Prüfung.",
     "v9976_98e004b37950": "Natürliche Cloud-Stimme",
     "v9976_1f11888dbc04": "Deutlich natürlicher als die mitgelieferten Stimmen. Der Durchsagetext wird dafür an den Anbieter gesendet. Ohne Internet oder bei einem Fehler spricht automatisch die mitgelieferte Stimme. Bereits gesprochene Texte werden auf diesem PC gespeichert und kosten kein Kontingent mehr.",
-    "v9976_9080a78b3e99": "Anbieter"
+    "v9976_9080a78b3e99": "Anbieter",
+    "operatorLoginIdentifier": "E-Mail-Adress odder Benotzername"
   },
   "native": {
     "updateAvailableTitle": "En neue Version es do",
